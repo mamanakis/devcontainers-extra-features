@@ -6,7 +6,7 @@ on:
       on_changes_only:
         type: boolean
         description: "on_changes_only"
-        default: false
+        default: true
       enabled:
         type: boolean
         description: "enabled"
@@ -24,10 +24,16 @@ on:
         default: true
 
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
 
   push:
     branches:
       - main
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -45,10 +51,25 @@ jobs:
     outputs:
       all-features: ${{ steps.list-features.outputs.all_features }}
       changed-features: ${{ steps.list-features.outputs.changed_features }}
+      test-mode: ${{ steps.parse-commit.outputs.test_mode }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+
+      - name: Parse commit flags
+        id: parse-commit
+        env:
+          TARGET_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          MSG=$(git log -1 --pretty=%B "$TARGET_SHA")
+          if echo "$MSG" | grep -qi "[test-all]"; then
+            echo "test_mode=all" >> "$GITHUB_OUTPUT"
+          elif echo "$MSG" | grep -qi "[test-changed]"; then
+            echo "test_mode=changed" >> "$GITHUB_OUTPUT"
+          else
+            echo "test_mode=default" >> "$GITHUB_OUTPUT"
+          fi
 
       - id: list-features
         uses: ./.github/actions/list-changed-features-action
@@ -64,12 +85,17 @@ jobs:
       - name: "Resolving features to test"
         id: resolve_features
         env:
+          TEST_MODE: ${{ needs.find-features.outputs.test-mode }}
           EVENT_NAME: ${{ github.event_name }}
           ON_CHANGES_ONLY: ${{ inputs.on_changes_only }}
           CHANGED_FEATURES: ${{ needs.find-features.outputs.changed-features }}
           ALL_FEATURES: ${{ needs.find-features.outputs.all-features }}
         run: |
-          if [ "$EVENT_NAME" == "pull_request" ] \vert{}\vert{} [ "$EVENT_NAME" == "push" ]; then
+          if [ "$TEST_MODE" == "all" ]; then
+            echo "features_to_test=$ALL_FEATURES" >> "$GITHUB_OUTPUT"
+          elif [ "$TEST_MODE" == "changed" ]; then
+            echo "features_to_test=$CHANGED_FEATURES" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT_NAME" == "pull_request" ] \vert{}\vert{} [ "$EVENT_NAME" == "push" ]; then
             echo "features_to_test=$CHANGED_FEATURES" >> "$GITHUB_OUTPUT"
           elif [ "$EVENT_NAME" == "workflow_dispatch" ] \vert{}\vert{} [ "$EVENT_NAME" == "workflow_call" ]; then
             if [ "$ON_CHANGES_ONLY" == "true" ]; then
@@ -134,7 +160,10 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Log in to Docker Hub
-        if: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        if: ${{ env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != '' }}
         uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -265,6 +294,7 @@ jobs:
           name: test-results-${{ strategy.job-index }}
           path: results/*
           if-no-files-found: ignore
+          retention-days: 1
 
   summary:
     if: always() && (needs.test.result != 'skipped' || needs.test-global.result != 'skipped')
@@ -302,6 +332,10 @@ jobs:
           fi
 
   test-global:
+    needs: [find-features]
+    if: >-
+      needs.find-features.outputs.test-mode == 'all' ||
+      ((github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && !inputs.on_changes_only)
     runs-on: ubuntu-latest
     timeout-minutes: 25
     continue-on-error: true
@@ -316,7 +350,10 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Log in to Docker Hub
-        if: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        if: ${{ env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != '' }}
         uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -375,3 +412,4 @@ jobs:
           name: test-results-global
           path: results/*
           if-no-files-found: ignore
+          retention-days: 1
