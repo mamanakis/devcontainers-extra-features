@@ -1,59 +1,52 @@
 name: "List changed features"
-description: "Get a json list the changed features (accounting for generator changes)"
+description: "Get a JSON list of changed features (excluding Markdown docs and _global)"
+
 inputs:
   path:
     description: "Base feature folder (containing src and test folders)"
-    type: string
     required: true
 
 outputs:
-  changed_features: # id of output
-    description: "A JSON formatted list of all changed features"
+  changed_features:
+    description: "A JSON-formatted list of all changed features"
     value: ${{ steps.feature-finder.outputs.changed_features }}
 
-  all_features: # id of output
-    description: "A JSON formatted list of all features"
+  all_features:
+    description: "A JSON-formatted list of all features"
     value: ${{ steps.feature-finder.outputs.all_features }}
-
-  all_generated_features: # id of output
-    description: "A JSON formatted list of all generated features"
-    value: ${{ steps.feature-finder.outputs.all_generated_features }}
 
 runs:
   using: "composite"
   steps:
-    - run: sudo apt update && sudo apt install tree jq -y
-      shell: bash
-
     - uses: dorny/paths-filter@v4
       id: filter
       with:
         list-files: json
         filters: |
           src:
-            - src/**/*.sh
+            - 'src/**'
+            - '!src/**/*.md'
           test:
-            - test/**/*.sh
+            - 'test/**'
+            - '!test/**/*.md'
 
     - id: feature-finder
       shell: bash
+      env:
+        BASE_PATH: ${{ inputs.path }}
+        SRC_FILES: ${{ steps.filter.outputs.src_files }}
+        TEST_FILES: ${{ steps.filter.outputs.test_files }}
       run: |
-        echo '${{ steps.filter.outputs.changes }}'
+        cd "$BASE_PATH"
 
-        # prepare all features
-        all_features=$(sudo tree -J -d  ./src | sudo jq -c '.[0].contents | map(.name)')
+        # List all feature directories under src/ without needing tree
+        all_features=$(find ./src -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | jq -R -s -c 'split("\n") | map(select(length > 0))')
 
-        # prepare changed features
-        cd ${{ inputs.path }}
-        echo '${{ steps.filter.outputs.src_files }}' > src_files.json
-        echo '${{ steps.filter.outputs.test_files }}' > test_files.json
-        cat src_files.json |  jq --raw-output | awk -F'/' '{print $2}' | jq -R -s -c 'split("\n")' | jq -c 'map(select(length > 0))' > changed_src_features.json
-        cat test_files.json |  jq --raw-output | awk -F'/' '{print $2}' | jq -R -s -c 'split("\n")' | jq -c 'map(select(length > 0))' > changed_test_features.json
-        jq -sc '.[0] + .[1] | unique'  changed_src_features.json changed_test_features.json > changed_features.json
-        changed_features=$(cat changed_features.json)
+        # Extract unique feature names from changed src/ and test/ files, excluding _global
+        changed_features=$(jq -n -c \
+          --argjson src "${SRC_FILES:-[]}" \
+          --argjson test "${TEST_FILES:-[]}" \
+          '($src + $test) | map(split("/")[1]) | map(select(. != null and . != "" and . != "_global")) | unique')
 
-        # outputs
-        echo "all_features=$all_features" >> $GITHUB_OUTPUT
-        echo "changed_features=$changed_features" >> $GITHUB_OUTPUT
-
-
+        echo "all_features=$all_features" >> "$GITHUB_OUTPUT"
+        echo "changed_features=$changed_features" >> "$GITHUB_OUTPUT"
