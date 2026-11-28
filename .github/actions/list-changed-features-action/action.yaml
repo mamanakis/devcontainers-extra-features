@@ -25,10 +25,8 @@ runs:
         filters: |
           src:
             - 'src/**'
-            - '!src/**/*.md'
           test:
             - 'test/**'
-            - '!test/**/*.md'
 
     - id: feature-finder
       shell: bash
@@ -39,14 +37,16 @@ runs:
       run: |
         cd "$BASE_PATH"
 
-        # List all feature directories under src/ without needing tree
         all_features=$(find ./src -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | jq -R -s -c 'split("\n") | map(select(length > 0))')
 
-        # Extract unique feature names from changed src/ and test/ files, excluding _global
         changed_features=$(jq -n -c \
           --argjson src "${SRC_FILES:-[]}" \
           --argjson test "${TEST_FILES:-[]}" \
-          '($src + $test) | map(split("/")[1]) | map(select(. != null and . != "" and . != "_global")) | unique')
+          '($src + $test)
+           | map(select(endswith(".md") | not))
+           | map(split("/")[1])
+           | map(select(. != null and . != "" and . != "_global"))
+           | unique')
 
         echo "all_features=$all_features" >> "$GITHUB_OUTPUT"
         echo "changed_features=$changed_features" >> "$GITHUB_OUTPUT"
