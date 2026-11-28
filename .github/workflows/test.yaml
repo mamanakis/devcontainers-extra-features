@@ -91,20 +91,26 @@ jobs:
           CHANGED_FEATURES: ${{ needs.find-features.outputs.changed-features }}
           ALL_FEATURES: ${{ needs.find-features.outputs.all-features }}
         run: |
-          if [ "$TEST_MODE" == "all" ]; then
+          if [[ "$TEST_MODE" == "all" ]]; then
             echo "features_to_test=$ALL_FEATURES" >> "$GITHUB_OUTPUT"
-          elif [ "$TEST_MODE" == "changed" ]; then
+          elif [[ "$TEST_MODE" == "changed" ]]; then
             echo "features_to_test=$CHANGED_FEATURES" >> "$GITHUB_OUTPUT"
-          elif [ "$EVENT_NAME" == "pull_request" ] \vert{}\vert{} [ "$EVENT_NAME" == "push" ]; then
-            echo "features_to_test=$CHANGED_FEATURES" >> "$GITHUB_OUTPUT"
-          elif [ "$EVENT_NAME" == "workflow_dispatch" ] \vert{}\vert{} [ "$EVENT_NAME" == "workflow_call" ]; then
-            if [ "$ON_CHANGES_ONLY" == "true" ]; then
-              echo "features_to_test=$CHANGED_FEATURES" >> "$GITHUB_OUTPUT"
-            else
-              echo "features_to_test=$ALL_FEATURES" >> "$GITHUB_OUTPUT"
-            fi
-          elif [ "$EVENT_NAME" == "schedule" ]; then
-            echo "features_to_test=$ALL_FEATURES" >> "$GITHUB_OUTPUT"
+          else
+            case "$EVENT_NAME" in
+              pull_request|push)
+                echo "features_to_test=$CHANGED_FEATURES" >> "$GITHUB_OUTPUT"
+                ;;
+              workflow_dispatch|workflow_call)
+                if [[ "$ON_CHANGES_ONLY" == "true" ]]; then
+                  echo "features_to_test=$CHANGED_FEATURES" >> "$GITHUB_OUTPUT"
+                else
+                  echo "features_to_test=$ALL_FEATURES" >> "$GITHUB_OUTPUT"
+                fi
+                ;;
+              schedule)
+                echo "features_to_test=$ALL_FEATURES" >> "$GITHUB_OUTPUT"
+                ;;
+            esac
           fi
 
       - name: Binning
