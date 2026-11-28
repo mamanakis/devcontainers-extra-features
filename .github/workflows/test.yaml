@@ -129,13 +129,19 @@ jobs:
               return baskets
 
           raw = sys.stdin.read().strip()
-          items = json.loads(raw) if raw else []
+          try:
+              items = json.loads(raw) if raw else []
+          except json.JSONDecodeError as e:
+              sys.stderr.write(f"ERROR: Failed to parse FEATURES_TO_TEST as JSON: {e}\n")
+              sys.stderr.write(f"Raw input (repr): {raw!r}\n")
+              sys.exit(1)
+
           list_binned_values = cycle_baskets(items, MAX_BIN_NUM)
           comma_binned_values = [",".join(values) for values in list_binned_values]
           sys.stdout.write(json.dumps(comma_binned_values))
           EOF
 
-          binned_features=$(printf '\%s' "$FEATURES_TO_TEST" | python3 bin_cycle.py)
+          binned_features=$(printf '%s' "$FEATURES_TO_TEST" | python3 bin_cycle.py)
           echo "binned_features=$binned_features" >> "$GITHUB_OUTPUT"
 
   test:
