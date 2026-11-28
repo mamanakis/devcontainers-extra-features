@@ -385,6 +385,40 @@ jobs:
 
           fail_files=(all-results/fail_*.details)
           if [ ${#fail_files[@]} -gt 0 ]; then
+            python3 - "${fail_files[@]}" >> "$GITHUB_STEP_SUMMARY" << 'EOF'
+          import os, re, sys
+          from collections import defaultdict
+
+          err_re = re.compile(
+              r'(No such file or directory|401|403|429|timed out|Unable to locate package|E: |ERROR:|FATAL|Exception|command not found|SC\d{4})',
+              re.IGNORECASE
+          )
+          prefix_re = re.compile(r'^(?:\[[^\]]+\]\s*)?(?:#\d+\s+[\d.]+\s+)?')
+          tmp_re = re.compile(r'/tmp/[A-Za-z0-9_.-]+')
+
+          groups = defaultdict(list)
+          for path in sorted(sys.argv[1:]):
+              feature = os.path.basename(path).removeprefix("fail_").removesuffix(".details")
+              text = open(path, encoding="utf-8", errors="replace").read()
+              reason = "Unclassified error (see details below)"
+              for line in text.splitlines():
+                  if err_re.search(line):
+                      clean = prefix_re.sub("", line).strip()
+                      clean = tmp_re.sub("/tmp/<tmp>", clean)
+                      clean = clean.replace("|", "\\|").replace("`", "'")
+                      if len(clean) > 120:
+                          clean = clean[:117] + "..."
+                      reason = clean
+                      break
+              groups[reason].append(f"`{feature}`")
+
+          print("\n### Failure Summary (Grouped by Root Cause)")
+          print("| Count | Error Signature | Affected Features |")
+          print("| :---: | :--- | :--- |")
+          for reason, features in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+              print(f"| {len(features)} | `{reason}` | {', '.join(features)} |")
+          EOF
+
             {
               echo ""
               echo "### Failure Details (Copy-Paste Ready)"
