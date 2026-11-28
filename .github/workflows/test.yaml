@@ -321,6 +321,15 @@ jobs:
           merge-multiple: true
           path: all-results
 
+      - name: Upload consolidated failure details
+        if: needs.test.result != 'skipped' || needs.test-global.result != 'skipped'
+        uses: actions/upload-artifact@v7
+        with:
+          name: failure-details
+          path: all-results/fail_*.details
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Generate unified summary table
         env:
           EVENT_NAME: ${{ github.event_name }}
