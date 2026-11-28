@@ -128,7 +128,7 @@ jobs:
       matrix:
         features: ${{ fromJson(needs.prepare-matrix.outputs.features_to_test) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v4
@@ -161,7 +161,7 @@ jobs:
           done
 
       - name: Free Disk Space
-        uses: jlumbroso/free-disk-space@v1.3.1
+        uses: jlumbroso/free-disk-space@main
         if: ${{ steps.check-disk-space-requirement.outputs.clean_disk_space == 'true' }}
         with:
           tool-cache: false
@@ -264,7 +264,7 @@ jobs:
 
       - name: Upload bin results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results-${{ strategy.job-index }}
           path: results/*
@@ -276,7 +276,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download all test result rows
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: test-results-*
           merge-multiple: true
@@ -310,7 +310,7 @@ jobs:
     timeout-minutes: 25
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v4
@@ -374,7 +374,7 @@ jobs:
 
       - name: Upload global test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results-global
           path: results/*
