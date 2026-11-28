@@ -6,7 +6,6 @@ on:
         type: boolean
         description: 'on_changes_only'
         default: false
-
       enabled:
         type: boolean
         description: 'enabled'
@@ -18,15 +17,10 @@ on:
         type: boolean
         description: 'on_changes_only'
         default: false
-
       enabled:
         type: boolean
         description: 'enabled'
         default: true
-
-  schedule:
-    # every day at 01:00
-    - cron:  '0 1 * * *'
 
   pull_request:
 
@@ -34,10 +28,13 @@ on:
     branches:
       - main
 
-jobs:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
+jobs:
   find-features:
-    if: ${{ ( ( github.event_name != 'workflow_call' ) && ( github.event_name != 'workflow_dispatch' ) ) || inputs.enabled  }}
+    if: ${{ ( ( github.event_name != 'workflow_call' ) && ( github.event_name != 'workflow_dispatch' ) ) || inputs.enabled }}
     runs-on: ubuntu-latest
     name: Find feature
     outputs:
@@ -45,10 +42,6 @@ jobs:
       changed-features: ${{ steps.list-features.outputs.changed_features }}
     steps:
       - uses: actions/checkout@v7
-      - run: |
-          echo ${{ inputs.enabled  }}
-          echo ${{ github.event_name  }}
-
       - id: list-features
         uses: ./.github/actions/list-changed-features-action
         with:
@@ -63,34 +56,22 @@ jobs:
       - name: "resolving features to test"
         id: resolve_features
         run: |
-          if [ ${{ github.event_name }} == 'pull_request' ]; then
+          if [ "${{ github.event_name }}" == "pull_request" ] || [ "${{ github.event_name }}" == "push" ]; then
             echo 'features_to_test=${{ needs.find-features.outputs.changed-features }}' >> $GITHUB_OUTPUT
-
-          elif [ ${{ github.event_name }} == 'push' ]; then
-            echo 'features_to_test=${{ needs.find-features.outputs.changed-features }}' >> $GITHUB_OUTPUT
-
-          elif [ ${{ github.event_name }} == 'workflow_dispatch' ]; then
-            if [ ${{ inputs.on_changes_only }} == 'true' ]; then
+          elif [ "${{ github.event_name }}" == "workflow_dispatch" ] || [ "${{ github.event_name }}" == "workflow_call" ]; then
+            if [ "${{ inputs.on_changes_only }}" == "true" ]; then
               echo 'features_to_test=${{ needs.find-features.outputs.changed-features }}' >> $GITHUB_OUTPUT
             else
               echo 'features_to_test=${{ needs.find-features.outputs.all-features }}' >> $GITHUB_OUTPUT
             fi
-
-          elif [ ${{ github.event_name }} == 'workflow_call' ]; then
-            if [ ${{ inputs.on_changes_only }} == 'true' ]; then
-              echo 'features_to_test=${{ needs.find-features.outputs.changed-features }}' >> $GITHUB_OUTPUT
-            else
-              echo 'features_to_test=${{ needs.find-features.outputs.all-features }}' >> $GITHUB_OUTPUT
-            fi
-
-          elif [ ${{ github.event_name }} == 'schedule' ]; then
+          elif [ "${{ github.event_name }}" == "schedule" ]; then
             echo 'features_to_test=${{ needs.find-features.outputs.all-features }}' >> $GITHUB_OUTPUT
           fi
 
       - name: binning
         id: binning
         run: |
-          cat > bin_cycle.py << EOF
+          cat > bin_cycle.py << 'EOF'
           import sys
           from itertools import cycle
           from typing import List, Any
@@ -112,9 +93,7 @@ jobs:
           EOF
 
           binned_features=$(echo '${{ steps.resolve_features.outputs.features_to_test }}' | python3 bin_cycle.py)
-          echo $binned_features
           echo "binned_features=$binned_features" >> $GITHUB_OUTPUT
-
 
   test:
     if: ${{ fromJson(needs.prepare-matrix.outputs.features_to_test)[0] != null }}
@@ -122,6 +101,8 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     strategy:
+      fail-fast: false
+      max-parallel: 1 # Runs 1 bin at a time to prevent rate-limit spikes
       matrix:
         features: ${{ fromJson(needs.prepare-matrix.outputs.features_to_test) }}
     steps:
@@ -130,15 +111,8 @@ jobs:
       - name: Check if the disk has to be cleaned up
         id: check-disk-space-requiement
         run: |
-          # Array of features that require more disk storage
-          # If there's a feature that fails during tests due to lack of disk space, add it here
           features_that_require_more_disk_storage=("homebrew-package" "haskell")
-
-          # Array of features to test from comma separated list passed in matrix.features
           IFS=',' read -r -a features_to_test <<< "${{ matrix.features }}"
-
-          # Check if any feature to test requires more disk storage
-          # If so, set the output to true
           for feature in "${features_that_require_more_disk_storage[@]}"; do
             for f in "${features_to_test[@]}"; do
               if [ "$f" == "$feature" ]; then
@@ -158,32 +132,75 @@ jobs:
       - name: "Install latest devcontainer CLI"
         run: npm install -g @devcontainers/cli
 
-      - name: "Generating test scenarios for '${{ matrix.features }}'"
+      - name: "Test & Lint binned features: '${{ matrix.features }}'"
         run: |
-          comma_separated_features=${{ matrix.features }}
-          feature_array=("${comma_separated_features//,/ }")
-          devcontainer features test -f ${feature_array[*]} --skip-autogenerated .
+          IFS=',' read -r -a feature_array <<< "${{ matrix.features }}"
+          failed_features=()
 
-      - name: Shell Linter
-        run: |
-          set -e
+          # Start Markdown summary table for this job
+          echo "### Bin Results: \`${{ matrix.features }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Feature | Devcontainer Test | ShellCheck | Status |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| :--- | :---: | :---: | :---: |" >> "$GITHUB_STEP_SUMMARY"
 
-          # install shellcheck
-          comma_separated_features=${{ matrix.features }}
+          for i in "${!feature_array[@]}"; do
+            feature="${feature_array[$i]}"
 
-          for i in ${comma_separated_features//,/ }
-          do
-            shellcheck --severity=error -e SC2148 src/"$i"/*.sh
+            # Collapsible log group in the UI so logs don't bleed together
+            echo "::group::Testing feature: $feature"
+
+            # 1. Run devcontainer test with a 15-minute per-feature timeout
+            if timeout 15m devcontainer features test -f "$feature" --skip-autogenerated .; then
+              test_status="✅"
+              test_ok=true
+            else
+              test_status="❌"
+              test_ok=false
+            fi
+
+            # 2. Run ShellCheck for this feature
+            if shellcheck --severity=error -e SC2148 src/"$feature"/*.sh; then
+              lint_status="✅"
+              lint_ok=true
+            else
+              lint_status="❌"
+              lint_ok=false
+            fi
+
+            echo "::endgroup::"
+
+            # 3. Record outcome and emit clear UI annotations
+            if [ "$test_ok" = true ] && [ "$lint_ok" = true ]; then
+              echo "| \`$feature\` | $test_status | $lint_status | **PASS** |" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::error title=Feature Failed: $feature::Feature '$feature' failed (Test: $test_status, Lint: $lint_status)"
+              echo "| \`$feature\` | $test_status | $lint_status | **FAIL** |" >> "$GITHUB_STEP_SUMMARY"
+              failed_features+=("$feature")
+            fi
+
+            # 4. Cooldown sleep between features inside the same bin
+            if [ "$i" -lt $((${#feature_array[@]} - 1)) ]; then
+              echo "Sleeping 30s before next feature in bin..."
+              sleep 30
+            fi
           done
 
+          # Fail the step at the very end if ANY feature in the bin failed
+          if [ ${#failed_features[@]} -gt 0 ]; then
+            echo "❌ Failed features in this bin: ${failed_features[*]}"
+            exit 1
+          fi
+
+      - name: Cooldown delay between bins
+        if: always()
+        run: sleep 30
+
   test-global:
+    needs: [test]
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
-
       - name: "Install latest devcontainer CLI"
         run: npm install -g @devcontainers/cli
-
       - name: "Testing global scenarios"
-        run: devcontainer features test --global-scenarios-only .
+        run: timeout 20m devcontainer features test --global-scenarios-only .
