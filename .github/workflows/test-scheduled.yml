@@ -1,0 +1,14 @@
+name: "Features - Scheduled Test"
+
+on:
+  schedule:
+    # every day at 01:00 UTC
+    - cron: "0 1 * * *"
+
+jobs:
+  run-tests:
+    uses: ./.github/workflows/test.yaml
+    with:
+      on_changes_only: false
+      enabled: true
+    secrets: inherit
