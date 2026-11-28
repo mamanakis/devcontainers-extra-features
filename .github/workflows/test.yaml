@@ -52,10 +52,20 @@ jobs:
       all-features: ${{ steps.list-features.outputs.all_features }}
       changed-features: ${{ steps.list-features.outputs.changed_features }}
       test-mode: ${{ steps.parse-commit.outputs.test_mode }}
+      has-global-tests: ${{ steps.check-global.outputs.exists }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+
+      - name: Check for global scenarios
+        id: check-global
+        run: |
+          if [[ -f "test/_global/scenarios.json" ]]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Parse commit flags
         id: parse-commit
@@ -338,6 +348,7 @@ jobs:
           TEST_MODE: ${{ needs.find-features.outputs.test-mode }}
           FIND_RESULT: ${{ needs.find-features.result }}
           TEST_RESULT: ${{ needs.test.result }}
+          HAS_GLOBAL_TESTS: ${{ needs.find-features.outputs.has-global-tests }}
           GLOBAL_RESULT: ${{ needs.test-global.result }}
         run: |
           shopt -s nullglob
@@ -354,7 +365,11 @@ jobs:
             fi
 
             if [[ "$GLOBAL_RESULT" == "skipped" ]]; then
-              global_reason="Only runs on full sweeps (use [test-all] or uncheck on_changes_only)"
+              if [[ "$HAS_GLOBAL_TESTS" != "true" ]]; then
+                global_reason="No test/_global/scenarios.json found"
+              else
+                global_reason="Only runs on full sweeps (use [test-all] or uncheck on_changes_only)"
+              fi
             else
               global_reason="Executed"
             fi
@@ -432,8 +447,13 @@ jobs:
   test-global:
     needs: [find-features]
     if: >-
-      needs.find-features.outputs.test-mode == 'all' ||
-      ((github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && !inputs.on_changes_only)
+      needs.find-features.outputs.has-global-tests == 'true' &&
+      (inputs.enabled != false) &&
+      (
+        needs.find-features.outputs.test-mode == 'all' ||
+        github.event_name == 'schedule' ||
+        ((github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && !inputs.on_changes_only)
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 25
     continue-on-error: true
