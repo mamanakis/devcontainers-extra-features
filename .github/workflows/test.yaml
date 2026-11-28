@@ -309,11 +309,12 @@ jobs:
           retention-days: 1
 
   summary:
-    if: always() && (needs.test.result != 'skipped' || needs.test-global.result != 'skipped')
-    needs: [test, test-global]
+    if: always()
+    needs: [find-features, prepare-matrix, test, test-global]
     runs-on: ubuntu-latest
     steps:
       - name: Download all test result rows
+        if: needs.test.result != 'skipped' || needs.test-global.result != 'skipped'
         uses: actions/download-artifact@v8
         with:
           pattern: test-results-*
@@ -321,15 +322,57 @@ jobs:
           path: all-results
 
       - name: Generate unified summary table
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_ENABLED: ${{ inputs.enabled }}
+          ON_CHANGES_ONLY: ${{ inputs.on_changes_only }}
+          TEST_MODE: ${{ needs.find-features.outputs.test-mode }}
+          FIND_RESULT: ${{ needs.find-features.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+          GLOBAL_RESULT: ${{ needs.test-global.result }}
         run: |
           shopt -s nullglob
+
+          # Determine why jobs were skipped
+          if [[ "$FIND_RESULT" == "skipped" ]]; then
+            test_reason="Workflow disabled (inputs.enabled=false)"
+            global_reason="Workflow disabled (inputs.enabled=false)"
+          else
+            if [[ "$TEST_RESULT" == "skipped" ]]; then
+              test_reason="No changed features detected in src/ or test/"
+            else
+              test_reason="Executed"
+            fi
+
+            if [[ "$GLOBAL_RESULT" == "skipped" ]]; then
+              global_reason="Only runs on full sweeps (use [test-all] or uncheck on_changes_only)"
+            else
+              global_reason="Executed"
+            fi
+          fi
+
           {
             echo "## Feature Test Report"
-            echo "| Feature | Devcontainer Test | ShellCheck | Status |"
-            echo "| :--- | :---: | :---: | :---: |"
-            grep -h "\*\*FAIL\*\*" all-results/row_*.md | sort || true
-            grep -h "\*\*PASS\*\*" all-results/row_*.md | sort || true
+            echo ""
+            echo "**Trigger:** \`$EVENT_NAME\` | **Commit Flag:** \`${TEST_MODE:-none}\` | **Changes Only:** \`${ON_CHANGES_ONLY:-auto}\`"
+            echo ""
+            echo "| Job | Result | Notes |"
+            echo "| :--- | :---: | :--- |"
+            echo "| Feature Tests (\`test\`) | \`$TEST_RESULT\` | $test_reason |"
+            echo "| Global Scenarios (\`test-global\`) | \`$GLOBAL_RESULT\` | $global_reason |"
           } >> "$GITHUB_STEP_SUMMARY"
+
+          row_files=(all-results/row_*.md)
+          if [ ${#row_files[@]} -gt 0 ]; then
+            {
+              echo ""
+              echo "### Test Results"
+              echo "| Feature | Devcontainer Test | ShellCheck | Status |"
+              echo "| :--- | :---: | :---: | :---: |"
+              grep -h "\*\*FAIL\*\*" all-results/row_*.md | sort || true
+              grep -h "\*\*PASS\*\*" all-results/row_*.md | sort || true
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
           fail_files=(all-results/fail_*.details)
           if [ ${#fail_files[@]} -gt 0 ]; then
