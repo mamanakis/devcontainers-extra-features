@@ -1,4 +1,4 @@
-name: "Features - Test"
+name: Features - Test
 
 on:
   workflow_dispatch:
@@ -22,10 +22,6 @@ on:
         type: boolean
         description: "enabled"
         default: true
-
-  schedule:
-    # every day at 01:00 UTC
-    - cron: "0 1 * * *"
 
   pull_request:
 
