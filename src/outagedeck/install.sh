@@ -6,7 +6,7 @@ source ./library_scripts.sh
 
 # nanolayer is a CLI utility which keeps container layers as small as possible.
 # Source: https://github.com/devcontainers-extra/nanolayer
-ensure_nanolayer nanolayer_location "v0.5.6"
+ensure_nanolayer nanolayer_location "v0.6.0rc4"
 
 "$nanolayer_location" \
     install \

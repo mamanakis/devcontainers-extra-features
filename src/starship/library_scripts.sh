@@ -1,5 +1,3 @@
-
-
 clean_download() {
     # The purpose of this function is to download a file with minimal impact on container layer size
     # this means if no valid downloader is found (curl or wget) then we install a downloader (currently wget) in a
@@ -118,9 +116,9 @@ ensure_nanolayer() {
         if ! [ -z "${__nanolayer_location}" ]; then
             local current_version
             current_version=$($__nanolayer_location --version)
+            echo "Found pre-existing nanolayer version: ${current_version} (required: ${required_version})"
 
-
-            if ! [ $current_version == $required_version ]; then
+            if [ "${current_version#v}" != "${required_version#v}" ]; then
                 echo "skipping usage of pre-existing nanolayer. (required version $required_version does not match existing version $current_version)"
                 __nanolayer_location=""
             fi
@@ -151,7 +149,7 @@ ensure_nanolayer() {
             tar_filename=nanolayer-"$(uname -m)"-unknown-linux-$clib_type.tgz
 
             # clean download will minimize leftover in case a downloaderlike wget or curl need to be installed
-            clean_download https://github.com/devcontainers-extra/nanolayer/releases/download/$required_version/$tar_filename $tmp_dir/$tar_filename
+            clean_download https://github.com/mamanakis/devcontainers-extra-nanolayer/releases/download/$required_version/$tar_filename $tmp_dir/$tar_filename
 
             tar xfzv $tmp_dir/$tar_filename -C "$tmp_dir"
             chmod a+x $tmp_dir/nanolayer
@@ -164,9 +162,11 @@ ensure_nanolayer() {
         fi
     fi
 
+    local used_version
+    used_version=$("$__nanolayer_location" --version 2>/dev/null || echo "$required_version")
+    echo "Using nanolayer version: ${used_version} at ${__nanolayer_location}"
+
     # Expose outside the resolved location
     export ${variable_name}=$__nanolayer_location
 
 }
-
-

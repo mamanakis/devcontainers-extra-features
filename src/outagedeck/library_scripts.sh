@@ -120,7 +120,7 @@ ensure_nanolayer() {
         fi
         local tar_filename="nanolayer-$(uname -m)-unknown-linux-$clib_type.tgz"
         clean_download \
-            "https://github.com/devcontainers-extra/nanolayer/releases/download/$required_version/$tar_filename" \
+            "https://github.com/mamanakis/devcontainers-extra-nanolayer/releases/download/$required_version/$tar_filename" \
             "$nanolayer_tempdir/$tar_filename"
         tar xfz "$nanolayer_tempdir/$tar_filename" -C "$nanolayer_tempdir"
         chmod a+x "$nanolayer_tempdir/nanolayer"

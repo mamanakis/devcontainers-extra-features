@@ -1,5 +1,3 @@
-
-
 clean_download() {
     # The purpose of this function is to download a file with minimal impact on container layer size
     # this means if no valid downloader is found (curl or wget) then we install a downloader (currently wget) in a
@@ -151,7 +149,7 @@ ensure_nanolayer() {
             tar_filename=nanolayer-"$(uname -m)"-unknown-linux-$clib_type.tgz
 
             # clean download will minimize leftover in case a downloaderlike wget or curl need to be installed
-            clean_download https://github.com/devcontainers-extra/nanolayer/releases/download/$required_version/$tar_filename $tmp_dir/$tar_filename
+            clean_download https://github.com/mamanakis/devcontainers-extra-nanolayer/releases/download/$required_version/$tar_filename $tmp_dir/$tar_filename
 
             tar xfzv $tmp_dir/$tar_filename -C "$tmp_dir"
             chmod a+x $tmp_dir/nanolayer
@@ -168,5 +166,3 @@ ensure_nanolayer() {
     export ${variable_name}=$__nanolayer_location
 
 }
-
-
