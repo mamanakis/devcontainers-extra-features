@@ -1,0 +1,55 @@
+{
+    "install_black_debian_bookworm": {
+        "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+        "features": {
+            "pipx-package": {
+                "version": "latest",
+                "package": "black",
+                "injections": "tqdm pylint"
+            }
+        }
+    },
+    "install_black": {
+        "image": "debian:bookworm",
+        "features": {
+            "pipx-package": {
+                "version": "latest",
+                "package": "black",
+                "injections": "tqdm pylint"
+            }
+        }
+    },
+    "install_precommit": {
+        "image": "mcr.microsoft.com/devcontainers/python:bookworm",
+        "features": {
+            "pipx-package": {
+                "version": "latest",
+                "package": "pre-commit"
+            }
+        }
+    },
+    "install_black_custom_interpreter": {
+        "image": "debian:bookworm",
+        "features": {
+            "ghcr.io/devcontainers/features/python:1": {
+                "version": "3.14.10"
+            },
+            "pipx-package": {
+                "interpreter": "/usr/local/python/3.14.10/bin/python3",
+                "version": "latest",
+                "package": "black",
+                "injections": "tqdm pylint"
+            }
+        }
+    },
+    "install_ansible_specific_version": {
+        "image": "mcr.microsoft.com/devcontainers/base:trixie",
+        "features": {
+            "pipx-package": {
+                "version": "2.22.1",
+                "package": "ansible-core",
+                "injections": "ansible"
+            }
+        }
+    }
+}
