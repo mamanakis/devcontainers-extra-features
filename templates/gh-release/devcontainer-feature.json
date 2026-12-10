@@ -2,16 +2,56 @@
     "id": "{{.ID}}",
     "version": "1.0.0",
     "name": "{{.ID}} (via Github Releases)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/{{.ID}}",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/{{.ID}}",
     "description": "{{.Description}}",
     "options": {
+        "repo": {
+            "type": "string",
+            "default": "cli/cli",
+            "description": "GitHub repository in owner/repo format containing the release."
+        },
+        "binaryNames": {
+            "type": "string",
+            "default": "gh",
+            "description": "Comma-separated binary names to extract or install."
+        },
         "version": {
+            "type": "string",
             "default": "latest",
-            "description": "Select the version to install.",
             "proposals": [
                 "latest"
             ],
-            "type": "string"
+            "description": "Release version or tag to install."
+        },
+        "binLocation": {
+            "type": "string",
+            "default": "/usr/local/bin",
+            "description": "Target directory for installed binaries or symlinks."
+        },
+        "libLocation": {
+            "type": "string",
+            "default": "/usr/local/lib",
+            "description": "Target directory for extracted archive contents or libraries."
+        },
+        "libName": {
+            "type": "string",
+            "default": "",
+            "description": "Optional library directory name when an archive contains extra files."
+        },
+        "assetRegex": {
+            "type": "string",
+            "default": "",
+            "description": "Optional regular expression used to match release assets."
+        },
+        "releaseTagRegex": {
+            "type": "string",
+            "default": "",
+            "description": "Optional regular expression used to match release tags."
+        },
+        "additionalFlags": {
+            "type": "string",
+            "default": "",
+            "description": "Optional extra CLI flags passed through to nanolayer gh-release."
         }
     },
     "installsAfter": []
