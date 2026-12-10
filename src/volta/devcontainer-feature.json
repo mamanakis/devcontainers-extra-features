@@ -1,6 +1,6 @@
 {
     "id": "volta",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "name": "Volta (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/volta",
     "description": "Volta is a hassle-free way to manage your JavaScript command-line tools.",

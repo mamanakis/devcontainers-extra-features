@@ -1,6 +1,6 @@
 {
     "id": "tea",
-    "version": "1.0.11",
+    "version": "1.0.12",
     "name": "tea (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/tea",
     "description": "tea is the next-generation, cross-platform package manager from the creator of brew.",

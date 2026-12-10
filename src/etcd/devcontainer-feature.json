@@ -1,6 +1,6 @@
 {
     "id": "etcd",
-    "version": "1.0.13",
+    "version": "1.0.14",
     "name": "etcd (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/etcd",
     "description": "etcd is a distributed reliable key-value store for the most critical data of a distributed system.",

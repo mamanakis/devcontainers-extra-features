@@ -1,6 +1,6 @@
 {
     "id": "ory-hydra",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "name": "Ory Hydra (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ory-hydra",
     "description": "Ory Hydra is a hardened, OpenID Certified OAuth 2.0 Server and OpenID Connect Provider optimized for low-latency, high throughput, and low resource consumption.",

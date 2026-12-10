@@ -1,6 +1,6 @@
 {
     "id": "composer",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "name": "Composer (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/composer",
     "description": "Composer is an open source dependency management tool for PHP.",

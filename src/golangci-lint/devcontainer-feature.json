@@ -1,6 +1,6 @@
 {
     "id": "golangci-lint",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "name": "golangci-lint (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/golangci-lint",
     "description": "Fast linters runner for Go",

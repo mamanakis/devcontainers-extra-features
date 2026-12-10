@@ -1,6 +1,6 @@
 {
     "id": "gleam",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "name": "Gleam",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gleam",
     "description": "Gleam is a friendly language for building type-safe, scalable systems that scale.",

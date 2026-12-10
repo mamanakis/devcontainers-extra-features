@@ -1,6 +1,6 @@
 {
     "id": "ripgrep",
-    "version": "1.0.16",
+    "version": "1.0.17",
     "name": "ripgrep (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ripgrep",
     "description": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore.",

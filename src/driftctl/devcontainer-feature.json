@@ -1,6 +1,6 @@
 {
     "id": "driftctl",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "name": "driftctl (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/driftctl",
     "description": "driftctl detect, track and alert on infrastructure drift.",

@@ -1,6 +1,6 @@
 {
     "id": "syft",
-    "version": "1.0.11",
+    "version": "1.0.12",
     "name": "Syft (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/syft",
     "description": "Syft is A CLI tool and Go library for generating a Software Bill of Materials (SBOM) from container images and filesystems.",

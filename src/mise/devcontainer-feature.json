@@ -1,7 +1,7 @@
 {
     "name": "Mise",
     "id": "mise",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "The front-end to your dev env",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/mise",
     "options": {

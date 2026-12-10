@@ -1,6 +1,6 @@
 {
     "id": "chisel",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "name": "Chisel (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/chisel",
     "description": "Chisel is a fast TCP/UDP tunnel, transported over HTTP, secured via SSH.",

@@ -1,6 +1,6 @@
 {
     "id": "codefresh-cli",
-    "version": "1.0.9",
+    "version": "1.0.10",
     "name": "Codefresh CLI (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/codefresh-cli",
     "description": "Codefresh CLI provides a full and flexible interface to interact with Codefresh.",

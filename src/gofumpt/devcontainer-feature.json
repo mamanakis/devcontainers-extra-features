@@ -1,6 +1,6 @@
 {
     "id": "gofumpt",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "name": "gofumpt (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gofumpt",
     "description": "A stricter gofmt",

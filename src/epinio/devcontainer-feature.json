@@ -1,6 +1,6 @@
 {
     "id": "epinio",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "name": "Epinio (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/epinio",
     "description": "Epinio is an opinionated platform that runs on Kubernetes to take you from Code to URL in one step.",

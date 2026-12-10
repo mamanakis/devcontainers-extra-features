@@ -1,6 +1,6 @@
 {
     "id": "gitsign",
-    "version": "1.0.11",
+    "version": "1.0.12",
     "name": "Gitsign (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gitsign",
     "description": "Gitsign implements keyless Sigstore to sign Git commits with a valid OpenID Connect identity.",

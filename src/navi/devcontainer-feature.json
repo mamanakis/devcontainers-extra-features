@@ -1,6 +1,6 @@
 {
     "id": "navi",
-    "version": "1.0.11",
+    "version": "1.0.12",
     "name": "navi (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/navi",
     "description": "navi is an interactive cheatsheet tool for the command-line. navi allows you to browse through cheatsheets (that you may write yourself or download from maintainers) and execute commands. Suggested values for arguments are dynamically displayed in a list.",

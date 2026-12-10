@@ -1,6 +1,6 @@
 {
     "id": "gitty",
-    "version": "1.0.16",
+    "version": "1.0.17",
     "name": "gitty (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gitty",
     "description": "gitty is a smart little CLI helper for git projects, that shows you all the relevant issues, pull requests and changes at a quick glance, right on the command-line.",
