@@ -3,7 +3,7 @@ set -eu
 
 . ./library_scripts.sh
 
-ensure_nanolayer nanolayer_location "v0.6.0rc4"
+ensure_nanolayer nanolayer_location "v0.6.1"
 
 if [ -n "${ASSETREGEX:-}" ]; then
     RESOLVED_ASSET_REGEX="$ASSETREGEX"

@@ -9,7 +9,7 @@ set -e
 # `ensure_nanolayer` is a bash function that will find any existing nanolayer installations,
 # and if missing - will download a temporary copy that automatically get deleted at the end
 # of the script
-ensure_nanolayer nanolayer_location "v0.6.0rc4"
+ensure_nanolayer nanolayer_location "v0.6.1"
 
 # Upstream tags use a non-standard "bazel-compile-commands-v<ver>" format. Normalise
 # any plain version (e.g. "0.22.4" or "v0.22.4") so nanolayer can match it exactly.

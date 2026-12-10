@@ -91,7 +91,7 @@ clean_download() {
     return "$dl_status"
 }
 
-# Normalize inputs like "v0.6.0rc4", "0.6.0rc4", "v0.5.6", or "0.5.6" -> bare version string
+# Normalize inputs like "v0.6.1", "0.6.0rc4", "v0.5.6", or "0.5.6" -> bare version string
 _normalize_version() {
     printf '%s\n' "$1" | sed -e 's/^[[:space:]]*//' \
         -e 's/[[:space:]]*$//' \

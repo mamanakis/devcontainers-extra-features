@@ -7,7 +7,7 @@ set -e
 
 # nanolayer is a CLI utility which keeps container layers as small as possible.
 
-ensure_nanolayer nanolayer_location "v0.6.0rc4"
+ensure_nanolayer nanolayer_location "v0.6.1"
 
 "$nanolayer_location" \
     install \

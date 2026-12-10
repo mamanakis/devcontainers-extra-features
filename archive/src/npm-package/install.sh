@@ -29,7 +29,7 @@ install_via_npm() {
 		echo "Installing node and npm..."
 		. ./library_scripts.sh
 		local nanolayer_location=""
-		ensure_nanolayer nanolayer_location "v0.6.0rc4"
+		ensure_nanolayer nanolayer_location "v0.6.1"
 		"$nanolayer_location" install devcontainer-feature \
 			"ghcr.io/devcontainers/features/node:2" --option version="lts"
 		export NVM_DIR=/usr/local/share/nvm

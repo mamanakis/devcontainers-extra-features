@@ -8,7 +8,7 @@ fi
 
 . ./library_scripts.sh
 
-ensure_nanolayer nanolayer_location "v0.6.0rc4"
+ensure_nanolayer nanolayer_location "v0.6.1"
 
 if [ -z "${nanolayer_location:-}" ] || [ ! -x "$nanolayer_location" ]; then
     echo "Error: failed to locate an executable nanolayer binary" >&2
