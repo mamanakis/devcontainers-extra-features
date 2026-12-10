@@ -7,7 +7,7 @@ Localstack is a fully functional local AWS cloud stack.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/localstack:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/localstack:2": {}
 }
 ```
 

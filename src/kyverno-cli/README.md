@@ -7,7 +7,7 @@ Kyverno is a policy engine designed for Kubernetes. The Kyverno Command Line Int
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/kyverno-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/kyverno-cli:1": {}
 }
 ```
 

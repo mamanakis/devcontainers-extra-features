@@ -7,7 +7,7 @@ nox is a command-line tool that automates testing in multiple Python environment
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/nox:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/nox:2": {}
 }
 ```
 

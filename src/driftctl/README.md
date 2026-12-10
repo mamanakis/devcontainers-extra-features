@@ -7,7 +7,7 @@ driftctl detect, track and alert on infrastructure drift.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/driftctl:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/driftctl:1": {}
 }
 ```
 

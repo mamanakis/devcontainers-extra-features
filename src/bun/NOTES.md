@@ -17,7 +17,7 @@ Default (latest):
 
 ```json
 "features": {
-  "ghcr.io/devcontainers-extra/features/bun:1": {}
+  "ghcr.io/mamanakis/devcontainers-extra-features/bun:1": {}
 }
 ```
 
@@ -25,7 +25,7 @@ Pin a specific version:
 
 ```json
 "features": {
-  "ghcr.io/devcontainers-extra/features/bun:1": {
+  "ghcr.io/mamanakis/devcontainers-extra-features/bun:1": {
     "version": "1.1.38"
   }
 }

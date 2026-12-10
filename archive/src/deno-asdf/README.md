@@ -7,7 +7,7 @@ Deno is a simple, modern runtime for JavaScript and TypeScript that uses V8 and 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/deno-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/deno-asdf:2": {}
 }
 ```
 

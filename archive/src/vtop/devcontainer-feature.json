@@ -2,7 +2,7 @@
     "id": "vtop",
     "version": "2.0.17",
     "name": "vtop (via npm)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/vtop",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/vtop",
     "description": "vtop is a graphical activity monitor for the command line.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/npm-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/npm-package",
         "ghcr.io/devcontainers/features/node"
     ]
 }

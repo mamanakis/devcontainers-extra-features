@@ -7,7 +7,7 @@ yamllint is a Python utility / library to sort imports alphabetically, and autom
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/yamllint:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/yamllint:2": {}
 }
 ```
 

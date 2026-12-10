@@ -8,7 +8,7 @@ code and dependency management and allows you to run it directly.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jbang-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jbang-sdkman:2": {}
 }
 ```
 

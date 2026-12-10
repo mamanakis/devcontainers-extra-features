@@ -7,7 +7,7 @@ The Expo CLI is a command-line tool that is the primary interface between a deve
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/expo-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/expo-cli:1": {}
 }
 ```
 

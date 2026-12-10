@@ -7,7 +7,7 @@ how2 finds the simplest way to do something in a unix shell. It's like man, but 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/how2:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/how2:1": {}
 }
 ```
 

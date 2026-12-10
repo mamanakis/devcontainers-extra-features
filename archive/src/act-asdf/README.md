@@ -7,7 +7,7 @@ Act is an open source project that allows you to run your github flow locally.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/act-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/act-asdf:2": {}
 }
 ```
 

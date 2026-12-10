@@ -7,7 +7,7 @@ PowerShell is a cross-platform (Windows, Linux, and macOS) automation and config
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/powershell:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/powershell:1": {}
 }
 ```
 

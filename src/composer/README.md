@@ -7,7 +7,7 @@ Composer is an open source dependency management tool for PHP.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/composer:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/composer:1": {}
 }
 ```
 

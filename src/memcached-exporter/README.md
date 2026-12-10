@@ -7,7 +7,7 @@ The memcached exporter exports metrics from a memcached server for consumption b
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/memcached-exporter:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/memcached-exporter:1": {}
 }
 ```
 

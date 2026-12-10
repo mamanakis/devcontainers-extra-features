@@ -7,7 +7,7 @@ cert-manager adds certificates and certificate issuers as resource types in Kube
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/cert-manager:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/cert-manager:1": {}
 }
 ```
 

@@ -2,7 +2,7 @@
     "id": "git-lfs",
     "version": "1.0.4",
     "name": "Git LFS (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/git-lfs",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/git-lfs",
     "description": "Git LFS is a command line extension and specification for managing large files with Git.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

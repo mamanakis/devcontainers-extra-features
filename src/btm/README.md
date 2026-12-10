@@ -7,7 +7,7 @@ bottom is a customizable cross-platform graphical process/system monitor for the
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/btm:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/btm:1": {}
 }
 ```
 

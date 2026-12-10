@@ -7,7 +7,7 @@ The Ember CLI (command line interface) is the official way to create, build, tes
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ember-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ember-cli:1": {}
 }
 ```
 

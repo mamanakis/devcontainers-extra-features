@@ -2,7 +2,7 @@
     "id": "hatch",
     "version": "2.0.19",
     "name": "Hatch (via pipx)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/hatch",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/hatch",
     "description": "Hatch is a modern, extensible Python project manager.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/pipx-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package",
         "ghcr.io/devcontainers/features/python"
     ]
 }

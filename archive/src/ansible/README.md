@@ -7,7 +7,7 @@ Ansible is a suite of software tools that enables infrastructure as code.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ansible:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ansible:2": {}
 }
 ```
 

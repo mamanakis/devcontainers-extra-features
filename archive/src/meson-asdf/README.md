@@ -7,7 +7,7 @@ Meson is an open source build system meant to be both extremely fast, and, even 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/meson-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/meson-asdf:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Cloudinary CLI.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/cloudinary-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/cloudinary-cli:1": {}
 }
 ```
 

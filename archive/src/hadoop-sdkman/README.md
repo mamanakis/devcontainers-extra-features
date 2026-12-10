@@ -11,7 +11,7 @@ of machines, each offering local computation and storage.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/hadoop-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/hadoop-sdkman:2": {}
 }
 ```
 

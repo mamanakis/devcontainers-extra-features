@@ -7,7 +7,7 @@ immuclient is a CLI client for immudb - the lightweight, high-speed immutable da
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/immuclient:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/immuclient:1": {}
 }
 ```
 

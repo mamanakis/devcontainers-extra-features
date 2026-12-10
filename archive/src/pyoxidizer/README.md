@@ -7,7 +7,7 @@ PyOxidizer is a modern Python application packaging and distribution tool.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pyoxidizer:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pyoxidizer:1": {}
 }
 ```
 

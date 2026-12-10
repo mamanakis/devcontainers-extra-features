@@ -7,7 +7,7 @@ ncdu (NCurses Disk Usage) is a disk utility for Unix systems.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ncdu:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ncdu:1": {}
 }
 ```
 

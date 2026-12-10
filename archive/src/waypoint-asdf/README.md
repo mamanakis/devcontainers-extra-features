@@ -7,7 +7,7 @@ Waypoint is an open source solution that provides a modern workflow for build, d
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/waypoint-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/waypoint-asdf:2": {}
 }
 ```
 

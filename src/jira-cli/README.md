@@ -7,7 +7,7 @@ Jira CLI is an interactive command line tool for Atlassian Jira that will help y
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jira-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jira-cli:1": {}
 }
 ```
 

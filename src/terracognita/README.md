@@ -7,7 +7,7 @@ TerraCognita is open-source software that quickly and automatically creates Terr
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/terracognita:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/terracognita:1": {}
 }
 ```
 

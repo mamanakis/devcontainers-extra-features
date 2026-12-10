@@ -7,7 +7,7 @@ AssemblyScript compiles a variant of TypeScript to WebAssembly using Binaryen.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/assemblyscript:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/assemblyscript:2": {}
 }
 ```
 

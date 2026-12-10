@@ -7,7 +7,7 @@ vtop is a graphical activity monitor for the command line.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/vtop:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/vtop:2": {}
 }
 ```
 

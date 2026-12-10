@@ -7,7 +7,7 @@ serve is a static http server anywhere you need one. It's basically python -m Si
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/syntaqx-serve:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/syntaqx-serve:1": {}
 }
 ```
 

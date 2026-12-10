@@ -7,7 +7,7 @@ duf is a better 'df' alternative.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/duf:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/duf:1": {}
 }
 ```
 

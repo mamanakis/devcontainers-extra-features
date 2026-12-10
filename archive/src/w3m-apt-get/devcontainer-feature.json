@@ -2,10 +2,10 @@
     "id": "w3m-apt-get",
     "version": "1.0.18",
     "name": "w3m (via apt-get)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/w3m-apt-get",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/w3m-apt-get",
     "description": "w3m is a free software/open source text-based web browser and terminal pager.",
     "options": {},
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/apt-get-packages"
+        "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages"
     ]
 }

@@ -7,7 +7,7 @@ The Firebase CLI (GitHub) provides a variety of tools for managing, viewing, and
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/firebase-cli:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/firebase-cli:2": {}
 }
 ```
 

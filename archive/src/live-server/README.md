@@ -7,7 +7,7 @@ Live Server is a little development server with live reload capability. Use it f
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/live-server:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/live-server:1": {}
 }
 ```
 

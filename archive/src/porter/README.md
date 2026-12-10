@@ -7,7 +7,7 @@ Porter enables you to package your application artifact, client tools, configura
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/porter:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/porter:1": {}
 }
 ```
 

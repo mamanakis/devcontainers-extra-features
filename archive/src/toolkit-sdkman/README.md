@@ -8,7 +8,7 @@ MQTT and COAP. It provides a command line client tool for IoT development.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/toolkit-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/toolkit-sdkman:2": {}
 }
 ```
 

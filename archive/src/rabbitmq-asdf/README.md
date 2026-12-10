@@ -7,7 +7,7 @@ RabbitMQ is a feature rich, multi-protocol messaging and streaming broker.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/rabbitmq-asdf:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/rabbitmq-asdf:1": {}
 }
 ```
 

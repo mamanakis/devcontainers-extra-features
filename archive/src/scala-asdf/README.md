@@ -7,7 +7,7 @@ Scala combines object-oriented and functional programming in one concise, high-l
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/scala-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/scala-asdf:2": {}
 }
 ```
 

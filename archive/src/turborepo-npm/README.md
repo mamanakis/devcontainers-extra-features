@@ -7,7 +7,7 @@ Turborepo is a high-performance build system for JavaScript and TypeScript codeb
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/turborepo-npm:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/turborepo-npm:1": {}
 }
 ```
 

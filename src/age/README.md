@@ -7,7 +7,7 @@ age is a simple, modern and secure encryption tool (and Go library) with small e
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/age:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/age:1": {}
 }
 ```
 

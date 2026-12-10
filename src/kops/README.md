@@ -7,7 +7,7 @@ Kubernetes Operations (kOps) - Production Grade k8s Installation, Upgrades and M
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/kops:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/kops:1": {}
 }
 ```
 

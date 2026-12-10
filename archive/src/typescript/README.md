@@ -7,7 +7,7 @@ TypeScript is a strongly typed programming language that builds on JavaScript, g
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/typescript:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/typescript:2": {}
 }
 ```
 

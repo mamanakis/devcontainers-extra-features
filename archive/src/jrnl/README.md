@@ -7,7 +7,7 @@ jrnl is a simple journal application for the command line.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jrnl:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jrnl:2": {}
 }
 ```
 

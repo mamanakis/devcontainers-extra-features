@@ -9,7 +9,7 @@
         "image": "mcr.microsoft.com/devcontainers/base:debian",
         "features": {
             "archon": {
-                "version": "0.3.4"
+                "version": "0.17.2"
             }
         }
     }

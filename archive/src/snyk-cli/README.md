@@ -7,7 +7,7 @@ Snyk CLI scans and monitors your projects for security vulnerabilities.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/snyk-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/snyk-cli:1": {}
 }
 ```
 

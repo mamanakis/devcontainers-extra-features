@@ -7,7 +7,7 @@ Elixir is a functional, concurrent, general-purpose programming language that ru
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/elixir-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/elixir-asdf:2": {}
 }
 ```
 

@@ -2,7 +2,7 @@
     "id": "talosctl",
     "version": "1.0.2",
     "name": "talosctl (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/talosctl",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/talosctl",
     "description": "A CLI tool that interfaces with the Talos Linux API.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

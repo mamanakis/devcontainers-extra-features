@@ -7,7 +7,7 @@ tea is the next-generation, cross-platform package manager from the creator of b
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tea:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tea:1": {}
 }
 ```
 

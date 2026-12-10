@@ -7,7 +7,7 @@ Installs alp
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/alp-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/alp-asdf:2": {}
 }
 ```
 

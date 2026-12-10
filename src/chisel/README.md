@@ -7,7 +7,7 @@ Chisel is a fast TCP/UDP tunnel, transported over HTTP, secured via SSH.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/chisel:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/chisel:1": {}
 }
 ```
 

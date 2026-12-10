@@ -7,7 +7,7 @@ gitomatic is a tool to monitor git repositories and automatically pull & push ch
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/gitomatic:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/gitomatic:1": {}
 }
 ```
 

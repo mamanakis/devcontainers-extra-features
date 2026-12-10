@@ -7,7 +7,7 @@ The Alertmanager handles alerts sent by client applications such as the Promethe
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/alertmanager:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/alertmanager:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ tmux is a terminal multiplexer: it enables a number of terminals to be created, 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tmux-apt-get:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tmux-apt-get:1": {}
 }
 ```
 

@@ -8,7 +8,7 @@ programmers to easily write software that just works.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ballerina-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ballerina-sdkman:2": {}
 }
 ```
 

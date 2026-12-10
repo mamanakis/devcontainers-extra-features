@@ -7,7 +7,7 @@ Atmos is a workflow automation tool. Atmos is lets you take a complex workflow a
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/atmos:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/atmos:1": {}
 }
 ```
 

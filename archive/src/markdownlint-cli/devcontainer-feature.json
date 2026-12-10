@@ -2,7 +2,7 @@
     "id": "markdownlint-cli",
     "version": "1.0.3",
     "name": "markdownlint-cli (via npm)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/markdownlint-cli",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/markdownlint-cli",
     "description": "Command Line interface for MarkdownLint",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/npm-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/npm-package",
         "ghcr.io/devcontainers/features/node"
     ]
 }

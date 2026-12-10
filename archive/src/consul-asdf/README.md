@@ -7,7 +7,7 @@ Consul is a service networking solution to automate network configurations, disc
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/consul-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/consul-asdf:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Executes a bash command
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/bash-command:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/bash-command:1": {}
 }
 ```
 

@@ -9,7 +9,7 @@ dependencies.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ki-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ki-sdkman:2": {}
 }
 ```
 

@@ -6,7 +6,7 @@ prek is a faster, dependency-free alternative to pre-commit, re-engineered in Ru
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/prek:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/prek:1": {}
 }
 ```
 

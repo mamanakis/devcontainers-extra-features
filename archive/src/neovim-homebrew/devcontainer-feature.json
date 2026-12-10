@@ -2,7 +2,7 @@
     "id": "neovim-homebrew",
     "version": "1.0.22",
     "name": "Neovim (via Homebrew)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/neovim-homebrew",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/neovim-homebrew",
     "description": "Neovim is a fork of Vim focused on modern code and features, rather than running in legacy environments.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/homebrew-package"
+        "ghcr.io/mamanakis/devcontainers-extra-features/homebrew-package"
     ]
 }

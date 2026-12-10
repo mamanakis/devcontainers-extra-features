@@ -1,8 +1,8 @@
 {
     "id": "archon",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "name": "archon (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/archon",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/archon",
     "description": "The first open-source harness builder for AI coding. Make AI coding deterministic and repeatable.",
     "options": {
         "version": {
@@ -10,6 +10,20 @@
             "description": "Select the version to install.",
             "proposals": [
                 "latest"
+            ],
+            "type": "string"
+        },
+        "variant": {
+            "default": "base",
+            "description": "Select the Archon asset variant to install.",
+            "proposals": [
+                "base",
+                "chat-slack",
+                "forge-github",
+                "provider-claude",
+                "provider-codex",
+                "provider-pi",
+                "server"
             ],
             "type": "string"
         }

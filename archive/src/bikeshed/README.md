@@ -7,7 +7,7 @@ A preprocessor for anyone writing specifications that converts source files into
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/bikeshed:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/bikeshed:2": {}
 }
 ```
 

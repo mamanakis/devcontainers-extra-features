@@ -7,7 +7,7 @@ The Tekton Pipelines CLI project provides a command-line interface (CLI) for int
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tekton-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tekton-cli:1": {}
 }
 ```
 

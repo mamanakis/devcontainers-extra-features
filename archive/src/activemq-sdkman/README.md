@@ -14,7 +14,7 @@ ActiveMQ offers the power and flexibility to support any messaging use-case.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/activemq-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/activemq-sdkman:2": {}
 }
 ```
 

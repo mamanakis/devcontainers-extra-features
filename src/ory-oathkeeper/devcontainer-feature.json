@@ -2,7 +2,7 @@
     "id": "ory-oathkeeper",
     "version": "1.0.7",
     "name": "Ory Oathkeeper (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ory-oathkeeper",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ory-oathkeeper",
     "description": "ORY Oathkeeper is an Identity & Access Proxy (IAP) and Access Control Decision API that authorizes HTTP requests based on sets of Access Rules.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

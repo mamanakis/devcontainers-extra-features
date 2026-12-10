@@ -2,7 +2,7 @@
     "id": "exercism-cli",
     "version": "1.0.8",
     "name": "Exercism CLI (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/exercism-cli",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/exercism-cli",
     "description": "Exercism CLI  is the link between the Exercism website and your local work environment. It lets you download exercises and submit your solution to the site.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

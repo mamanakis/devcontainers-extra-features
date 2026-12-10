@@ -7,7 +7,7 @@ Codefresh CLI provides a full and flexible interface to interact with Codefresh.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/codefresh-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/codefresh-cli:1": {}
 }
 ```
 

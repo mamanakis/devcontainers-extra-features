@@ -7,7 +7,7 @@ MySQL is an open-source relational database management system (RDBMS)
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mysql-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mysql-homebrew:1": {}
 }
 ```
 

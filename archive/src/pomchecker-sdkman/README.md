@@ -8,7 +8,7 @@ publication to Maven Central. It can also check if a POM is a valid BOM file.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pomchecker-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pomchecker-sdkman:2": {}
 }
 ```
 

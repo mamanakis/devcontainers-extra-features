@@ -7,7 +7,7 @@ Ory Hydra is a hardened, OpenID Certified OAuth 2.0 Server and OpenID Connect Pr
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ory-hydra:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ory-hydra:1": {}
 }
 ```
 

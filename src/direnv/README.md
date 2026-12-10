@@ -7,7 +7,7 @@ direnv is an extension for your shell. It augments existing shells with a new fe
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/direnv:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/direnv:1": {}
 }
 ```
 

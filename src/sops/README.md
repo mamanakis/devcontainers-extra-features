@@ -7,7 +7,7 @@ sops is an editor of encrypted files that supports YAML, JSON, ENV, INI and BINA
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/sops:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/sops:1": {}
 }
 ```
 

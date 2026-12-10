@@ -2,7 +2,7 @@
     "id": "immudb",
     "version": "1.0.11",
     "name": "immudb (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/immudb",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/immudb",
     "description": "immudb is an immutable database based on zero trust, SQL and Key-Value, tamperproof, data change history.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

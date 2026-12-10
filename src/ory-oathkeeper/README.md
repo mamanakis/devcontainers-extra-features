@@ -7,7 +7,7 @@ ORY Oathkeeper is an Identity & Access Proxy (IAP) and Access Control Decision A
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ory-oathkeeper:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ory-oathkeeper:1": {}
 }
 ```
 

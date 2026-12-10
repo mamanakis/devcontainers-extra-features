@@ -7,7 +7,7 @@ http4k is the Functional toolkit for building HTTP applications in Kotlin
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/http4k-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/http4k-sdkman:2": {}
 }
 ```
 

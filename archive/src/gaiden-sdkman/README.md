@@ -7,7 +7,7 @@ Gaiden is a tool that makes it easy to create documentation with Markdown.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/gaiden-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/gaiden-sdkman:2": {}
 }
 ```
 

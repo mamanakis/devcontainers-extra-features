@@ -7,7 +7,7 @@ Community Attestation Service (CAS) can give any digital asset a meaningful, glo
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/codenotary-cas:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/codenotary-cas:1": {}
 }
 ```
 

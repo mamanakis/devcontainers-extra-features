@@ -7,7 +7,7 @@ Task is a task runner / build tool that aims to be simpler and easier to use tha
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/go-task:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/go-task:1": {}
 }
 ```
 

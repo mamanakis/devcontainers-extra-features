@@ -10,7 +10,7 @@ application to inject bytecode tracing code.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/btrace-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/btrace-sdkman:2": {}
 }
 ```
 

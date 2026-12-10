@@ -13,7 +13,7 @@ programming.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/groovy-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/groovy-sdkman:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ The Prometheus Pushgateway exists to allow ephemeral and batch jobs to expose th
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pushgateway:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pushgateway:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Access the entire Linode platform from the command line, easily adding, removing
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/linode-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/linode-cli:1": {}
 }
 ```
 

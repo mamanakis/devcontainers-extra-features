@@ -7,7 +7,7 @@ Static checker for GitHub Actions workflow files.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/actionlint:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/actionlint:1": {}
 }
 ```
 

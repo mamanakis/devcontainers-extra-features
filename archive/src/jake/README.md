@@ -7,7 +7,7 @@ jake is a tool to check your Python environments for vulnerable Open Source pack
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jake:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jake:1": {}
 }
 ```
 

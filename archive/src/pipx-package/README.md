@@ -7,7 +7,7 @@ Installs a pipx package.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pipx-package:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package:1": {}
 }
 ```
 

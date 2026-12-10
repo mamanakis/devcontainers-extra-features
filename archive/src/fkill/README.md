@@ -7,7 +7,7 @@ fkill fabulously kill processes. Cross-platform.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/fkill:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/fkill:2": {}
 }
 ```
 

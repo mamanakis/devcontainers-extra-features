@@ -7,7 +7,7 @@ Pulumi is a modern infrastructure as code platform
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pulumi:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pulumi:1": {}
 }
 ```
 

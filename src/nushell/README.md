@@ -7,7 +7,7 @@ Nushell is a shell with a focus on operating on structured data in the command l
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/nushell:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/nushell:1": {}
 }
 ```
 

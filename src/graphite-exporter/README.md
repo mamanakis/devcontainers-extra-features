@@ -7,7 +7,7 @@ An exporter for metrics exported in the Graphite plaintext protocol.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/graphite-exporter:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/graphite-exporter:1": {}
 }
 ```
 

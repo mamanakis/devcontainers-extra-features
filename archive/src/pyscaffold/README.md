@@ -7,7 +7,7 @@ PyScaffold is a python project template generator with batteries included.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pyscaffold:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pyscaffold:2": {}
 }
 ```
 

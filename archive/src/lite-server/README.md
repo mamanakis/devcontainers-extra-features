@@ -7,7 +7,7 @@ lite-server is a lightweight development only node server that serves a web app,
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/lite-server:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/lite-server:1": {}
 }
 ```
 

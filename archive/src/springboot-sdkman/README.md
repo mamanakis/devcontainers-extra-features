@@ -9,7 +9,7 @@ up and running as quickly as possible.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/springboot-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/springboot-sdkman:2": {}
 }
 ```
 

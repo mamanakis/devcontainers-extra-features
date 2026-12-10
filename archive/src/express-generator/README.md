@@ -7,7 +7,7 @@ Express Application Generator is a handy tool for creating skeleton Express web 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/express-generator:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/express-generator:2": {}
 }
 ```
 

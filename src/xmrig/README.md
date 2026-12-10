@@ -7,7 +7,7 @@ XMRig is a high performance, open source, cross platform RandomX, KawPow, Crypto
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/xmrig:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/xmrig:1": {}
 }
 ```
 

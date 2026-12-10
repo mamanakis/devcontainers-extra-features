@@ -9,7 +9,7 @@ self-contained mini-applications with Kotlin.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/kscript-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/kscript-sdkman:2": {}
 }
 ```
 

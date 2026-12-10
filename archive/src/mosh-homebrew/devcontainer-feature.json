@@ -2,7 +2,7 @@
     "id": "mosh-homebrew",
     "version": "1.0.22",
     "name": "Mosh (via Homebrew)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/mosh-homebrew",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/mosh-homebrew",
     "description": "Mosh is a remote terminal application that allows roaming, supports intermittent connectivity, and provides intelligent local echo and line editing of user keystrokes.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/homebrew-package"
+        "ghcr.io/mamanakis/devcontainers-extra-features/homebrew-package"
     ]
 }

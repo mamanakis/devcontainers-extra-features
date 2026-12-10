@@ -2,7 +2,7 @@
     "id": "localstack",
     "version": "2.0.24",
     "name": "Localstack (via pipx)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/localstack",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/localstack",
     "description": "Localstack is a fully functional local AWS cloud stack.",
     "options": {
         "version": {
@@ -15,8 +15,8 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/apt-get-packages",
-        "ghcr.io/devcontainers-extra/features/pipx-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages",
+        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package",
         "ghcr.io/devcontainers/features/python"
     ],
     "entrypoint": "/usr/local/share/docker-init.sh",

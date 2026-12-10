@@ -2,10 +2,10 @@
     "id": "ddgr-apt-get",
     "version": "1.0.18",
     "name": "ddgr (via apt-get)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ddgr-apt-get",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ddgr-apt-get",
     "description": "ddgr is a cmdline utility to search DuckDuckGo from the terminal.",
     "options": {},
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/apt-get-packages"
+        "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages"
     ]
 }

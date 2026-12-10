@@ -7,7 +7,7 @@ Lektor is a static website generator.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/lektor:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/lektor:2": {}
 }
 ```
 

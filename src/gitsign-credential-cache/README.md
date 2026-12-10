@@ -7,7 +7,7 @@ gitsign-credential-cache is a optional helper binary that allows users to cache 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/gitsign-credential-cache:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/gitsign-credential-cache:1": {}
 }
 ```
 

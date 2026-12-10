@@ -7,7 +7,7 @@ Starship is fast and highly customizable cross-shell prompt that can display con
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/starship:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/starship:1": {}
 }
 ```
 

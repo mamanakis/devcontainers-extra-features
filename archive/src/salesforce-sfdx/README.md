@@ -7,7 +7,7 @@ sfdx provide you with the ability to develop and test your apps more easily on S
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/salesforce-sfdx:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/salesforce-sfdx:1": {}
 }
 ```
 

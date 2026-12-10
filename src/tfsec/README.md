@@ -7,7 +7,7 @@ tfsec is a static analysis security scanner for your Terraform code. Designed to
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tfsec:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tfsec:1": {}
 }
 ```
 

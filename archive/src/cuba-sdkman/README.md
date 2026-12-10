@@ -8,7 +8,7 @@ create projects based on CUBA Platform
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/cuba-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/cuba-sdkman:2": {}
 }
 ```
 

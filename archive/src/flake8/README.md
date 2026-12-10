@@ -7,7 +7,7 @@ Flake8 is a python tool that glues together pycodestyle, pyflakes, mccabe, and t
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/flake8:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/flake8:2": {}
 }
 ```
 

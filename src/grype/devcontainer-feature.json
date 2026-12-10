@@ -2,7 +2,7 @@
     "id": "grype",
     "version": "1.0.11",
     "name": "Grype (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/grype",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/grype",
     "description": "Grype is a vulnerability scanner for container images and filesystems.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

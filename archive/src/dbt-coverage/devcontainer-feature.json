@@ -2,7 +2,7 @@
     "id": "dbt-coverage",
     "version": "1.0.3",
     "name": "dbt-coverage (via pipx)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/dbt-coverage",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/dbt-coverage",
     "description": "dbt-coverage is a one-stop-shop for docs and test coverage of dbt projects.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/pipx-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package",
         "ghcr.io/devcontainers/features/python"
     ]
 }

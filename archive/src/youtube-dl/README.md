@@ -7,7 +7,7 @@ youtube-dl is a command-line program to download videos from YouTube.com and oth
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/youtube-dl:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/youtube-dl:2": {}
 }
 ```
 

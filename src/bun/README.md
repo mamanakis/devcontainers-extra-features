@@ -6,7 +6,7 @@ Installs the Bun JavaScript runtime and package manager via GitHub Releases usin
 
 ```json
 "features": {
-  "ghcr.io/devcontainers-extra/features/bun:1": {}
+  "ghcr.io/mamanakis/devcontainers-extra-features/bun:1": {}
 }
 ```
 

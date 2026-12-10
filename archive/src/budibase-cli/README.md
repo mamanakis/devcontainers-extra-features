@@ -7,7 +7,7 @@ The Budibase CLI tool can be used to create a new Budibase installation, to mana
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/budibase-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/budibase-cli:1": {}
 }
 ```
 

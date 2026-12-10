@@ -7,7 +7,7 @@ Edge Impulse CLI is used to control local devices, act as a proxy to synchronise
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/edge-impulse-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/edge-impulse-cli:1": {}
 }
 ```
 

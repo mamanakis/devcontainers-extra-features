@@ -12,7 +12,7 @@ meta-programming and Asynchronous programming.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/grails-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/grails-sdkman:2": {}
 }
 ```
 

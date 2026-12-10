@@ -2,7 +2,7 @@
     "id": "shfmt",
     "version": "1.0.3",
     "name": "shfmt (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/shfmt",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/shfmt",
     "description": "Shfmt is a shell parser, formatter, and interpreter.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

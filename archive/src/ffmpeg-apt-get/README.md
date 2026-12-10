@@ -7,7 +7,7 @@ FFmpeg is the leading multimedia framework, able to decode, encode, transcode, m
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ffmpeg-apt-get:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ffmpeg-apt-get:1": {}
 }
 ```
 

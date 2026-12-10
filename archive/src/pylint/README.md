@@ -7,7 +7,7 @@ Pylint is a static code analyser for Python 2 or 3.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pylint:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pylint:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ pass is a very simple password store that encrypts passwords using gpg and place
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pass-apt-get:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pass-apt-get:1": {}
 }
 ```
 

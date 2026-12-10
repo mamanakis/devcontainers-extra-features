@@ -2,7 +2,7 @@
     "id": "outagedeck",
     "version": "1.0.1",
     "name": "OutageDeck CLI (via GitHub Releases)",
-    "documentationURL": "https://github.com/devcontainers-extra/features/tree/main/src/outagedeck",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/outagedeck",
     "description": "Check the live status of cloud and SaaS providers from a terminal or CI script.",
     "options": {
         "version": {
@@ -16,6 +16,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

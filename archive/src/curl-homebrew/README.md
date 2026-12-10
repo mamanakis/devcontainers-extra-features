@@ -7,7 +7,7 @@ cURL is a computer software project providing a library and command-line tool fo
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/curl-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/curl-homebrew:1": {}
 }
 ```
 

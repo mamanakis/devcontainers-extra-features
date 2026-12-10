@@ -7,7 +7,7 @@ immuadmin is the admin CLI for immudb and immugw. You can install and manage the
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/immuadmin-fips:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/immuadmin-fips:1": {}
 }
 ```
 

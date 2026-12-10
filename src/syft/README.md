@@ -7,7 +7,7 @@ Syft is A CLI tool and Go library for generating a Software Bill of Materials (S
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/syft:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/syft:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Black is an uncompromising Python code formatter.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/black:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/black:2": {}
 }
 ```
 

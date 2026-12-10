@@ -7,7 +7,7 @@ The Salesforce CLI is a powerful command line interface that simplifies developm
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/salesforce-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/salesforce-cli:1": {}
 }
 ```
 

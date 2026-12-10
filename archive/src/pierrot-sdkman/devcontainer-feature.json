@@ -2,7 +2,7 @@
     "id": "pierrot-sdkman",
     "version": "2.0.18",
     "name": "Pierrot (via SDKMAN)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/pierrot-sdkman",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/pierrot-sdkman",
     "description": "Pierrot helps you to manage many GitHub repositories with a single command.",
     "options": {
         "version": {

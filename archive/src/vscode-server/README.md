@@ -7,7 +7,7 @@ Visual Studio Code Server (official Microsoft build), which hosts Visual Studio 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/vscode-server:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/vscode-server:1": {}
 }
 ```
 

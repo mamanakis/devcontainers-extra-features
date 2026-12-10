@@ -3,7 +3,7 @@
     "id": "terrascan",
     "version": "1.0.3",
     "description": "Terrascan is a static code analyzer for Infrastructure as Code.",
-    "documentationURL": "https://github.com/devcontainers-extra/features/tree/main/src/terrascan",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/terrascan",
     "options": {
         "version": {
             "type": "string",

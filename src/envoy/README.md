@@ -7,7 +7,7 @@ Envoy is an L7 proxy and communication bus designed for large modern service ori
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/envoy:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/envoy:1": {}
 }
 ```
 

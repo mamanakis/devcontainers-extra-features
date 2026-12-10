@@ -7,7 +7,7 @@ Keeper Commander is a command-line and SDK interface to Keeper® Password Manage
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/keepercommander:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/keepercommander:1": {}
 }
 ```
 

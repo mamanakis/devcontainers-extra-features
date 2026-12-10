@@ -7,7 +7,7 @@ Erlang is a general-purpose, concurrent, functional programming language, and a 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/erlang-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/erlang-asdf:2": {}
 }
 ```
 

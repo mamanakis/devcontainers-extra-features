@@ -7,7 +7,7 @@ MongoDB Shell to connect, configure, query, and work with your MongoDB database.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mongosh-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mongosh-homebrew:1": {}
 }
 ```
 

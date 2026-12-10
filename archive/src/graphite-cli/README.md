@@ -7,7 +7,7 @@ The Graphite command-line interface (CLI) is the CLI utility for working with st
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/graphite-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/graphite-cli:1": {}
 }
 ```
 

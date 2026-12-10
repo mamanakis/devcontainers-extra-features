@@ -7,7 +7,7 @@ Pandoc is a Haskell library for converting from one markup format to another, an
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pandoc:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pandoc:1": {}
 }
 ```
 

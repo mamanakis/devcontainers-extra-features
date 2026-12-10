@@ -7,7 +7,7 @@ Autoenv is a tool which automatically reads and setups configuration from a . en
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/autoenv:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/autoenv:1": {}
 }
 ```
 

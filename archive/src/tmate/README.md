@@ -7,7 +7,7 @@ tmate is a terminal multiplexer with instant terminal sharing. It enables a numb
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tmate:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tmate:1": {}
 }
 ```
 

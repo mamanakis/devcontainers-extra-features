@@ -7,7 +7,7 @@ kubectx is a tool to switch between contexts (clusters) on kubectl faster. kuben
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/kubectx-kubens:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/kubectx-kubens:1": {}
 }
 ```
 

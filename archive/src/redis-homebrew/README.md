@@ -7,7 +7,7 @@ Redis is an in-memory data structure store, used as a distributed, in-memory key
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/redis-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/redis-homebrew:1": {}
 }
 ```
 

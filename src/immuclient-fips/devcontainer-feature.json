@@ -2,7 +2,7 @@
     "id": "immuclient-fips",
     "version": "1.0.11",
     "name": "immuclient (FIPS) (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/immuclient-fips",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/immuclient-fips",
     "description": "immuclient is a CLI client for immudb - the lightweight, high-speed immutable database for systems and applications.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

@@ -7,7 +7,7 @@ Drone CLI is a command line client for the Drone continuous integration server.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/drone-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/drone-cli:1": {}
 }
 ```
 

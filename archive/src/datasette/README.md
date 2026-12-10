@@ -7,7 +7,7 @@ Datasette is a tool for exploring and publishing data and is aimed at data journ
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/datasette:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/datasette:2": {}
 }
 ```
 

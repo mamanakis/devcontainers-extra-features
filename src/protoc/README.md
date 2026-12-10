@@ -7,7 +7,7 @@ A compiler for protocol buffer definition files.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/protoc:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/protoc:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ JFrog CLI is a compact and smart client that provides a simple interface that au
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jfrog-cli-npm:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jfrog-cli-npm:1": {}
 }
 ```
 

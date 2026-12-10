@@ -3,7 +3,7 @@
     "id": "mise",
     "version": "1.0.1",
     "description": "The front-end to your dev env",
-    "documentationURL": "https://github.com/devcontainers-extra/features/tree/main/src/mise",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/mise",
     "options": {
       "version": {
         "default": "latest",
@@ -15,6 +15,6 @@
       }
     },
     "installsAfter": [
-      "ghcr.io/devcontainers-extra/features/gh-release"
+      "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
   }

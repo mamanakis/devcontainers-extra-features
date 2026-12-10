@@ -7,7 +7,7 @@ Hatch is a modern, extensible Python project manager.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/hatch:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/hatch:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Jest is a delightful JavaScript Testing Framework with a focus on simplicity
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jest:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jest:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ CodeBuddy Code is an agentic coding tool that lives in your terminal
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/codebuddy-code:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/codebuddy-code:1": {}
 }
 ```
 

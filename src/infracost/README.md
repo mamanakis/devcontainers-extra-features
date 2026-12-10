@@ -7,7 +7,7 @@ Infracost shows cloud cost estimates for Terraform. It lets engineers see a cost
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/infracost:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/infracost:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ pip-audit is a tool for scanning Python environments for packages with known vul
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pip-audit:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pip-audit:1": {}
 }
 ```
 

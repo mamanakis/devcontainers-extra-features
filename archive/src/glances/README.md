@@ -7,7 +7,7 @@ Glances is a cross-platform monitoring tool which aims to present a large amount
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/glances:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/glances:2": {}
 }
 ```
 

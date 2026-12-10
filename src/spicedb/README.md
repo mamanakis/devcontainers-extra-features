@@ -7,7 +7,7 @@ SpiceDB is an open source, Google Zanzibar-inspired, database system for creatin
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/spicedb:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/spicedb:1": {}
 }
 ```
 

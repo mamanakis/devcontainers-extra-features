@@ -2,7 +2,7 @@
     "id": "cmake",
     "version": "1.0.1",
     "name": "cmake (via GitHub Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/cmake",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/cmake",
     "description": "CMake is a cross-platform, open-source build system generator.",
     "options": {
         "version": {
@@ -16,6 +16,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

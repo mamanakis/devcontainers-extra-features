@@ -7,7 +7,7 @@ Netlify CLI lets you configure continuous deployment straight from the command l
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/netlify-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/netlify-cli:1": {}
 }
 ```
 

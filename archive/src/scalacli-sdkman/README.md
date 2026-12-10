@@ -8,7 +8,7 @@ you compile, run, test, and package your Scala code (and more!)
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/scalacli-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/scalacli-sdkman:2": {}
 }
 ```
 

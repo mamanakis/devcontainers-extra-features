@@ -7,7 +7,7 @@ nnn is a free and open-source file manager which provides a text-based user inte
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/nnn-apt-get:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/nnn-apt-get:1": {}
 }
 ```
 

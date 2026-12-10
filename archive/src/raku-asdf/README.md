@@ -7,7 +7,7 @@ Raku is a general-purpose, interpreted, dynamic programming language.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/raku-asdf:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/raku-asdf:1": {}
 }
 ```
 

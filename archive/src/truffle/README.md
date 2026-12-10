@@ -7,7 +7,7 @@ Truffle is a development environment, testing framework, and asset pipeline for 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/truffle:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/truffle:1": {}
 }
 ```
 

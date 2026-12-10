@@ -7,7 +7,7 @@ Ory Keto is an implementation of 'Zanzibar: Google's Consistent, Global Authoriz
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ory-keto:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ory-keto:1": {}
 }
 ```
 

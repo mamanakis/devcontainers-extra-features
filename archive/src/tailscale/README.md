@@ -7,7 +7,7 @@ Tailscale is a VPN service that makes the devices and applications you own acces
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tailscale:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tailscale:1": {}
 }
 ```
 

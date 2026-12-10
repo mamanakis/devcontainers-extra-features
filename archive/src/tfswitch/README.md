@@ -7,7 +7,7 @@ The tfswitch command line tool lets you switch between different versions of ter
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tfswitch:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tfswitch:1": {}
 }
 ```
 

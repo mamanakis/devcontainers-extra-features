@@ -1,7 +1,7 @@
 # Contributing to devcontainers-extra/features
 
 > [!IMPORTANT]
-> This project's maintenance approach is changing - some features may be archived and non-Debian/Ubuntu support may be limited going forward. See [#244](https://github.com/devcontainers-extra/features/issues/244) for details and to share feedback.
+> This project's maintenance approach is changing - some features may be archived and non-Debian/Ubuntu support may be limited going forward. See [#244](https://github.com/mamanakis/devcontainers-extra-features/issues/244) for details and to share feedback.
 
 Thank you for considering contributing to the devcontainers-extra/features repository! We appreciate your time and effort in helping us improve this project. Below are the guidelines for contributing new features to the repository.
 
@@ -12,8 +12,8 @@ Thank you for considering contributing to the devcontainers-extra/features repos
 2. **Add Boilerplate**: Run `just add your-feature` to add boilerplate for your feature in `src` and `test`.
 
 3. **Install Feature**: Modify `src/your-feature/install.sh` to install the feature. Some helpers are available for common install methods
-    * [ghcr.io/devcontainers-extra/features/gh-release](https://github.com/devcontainers-extra/features/blob/main/src/gh-release/README.md) for GitHub Releases
-    * [ghcr.io/devcontainers-extra/features/pipx-package](https://github.com/devcontainers-extra/features/blob/main/src/pipx-package/README.md) for Python packages via pipx
+    * [ghcr.io/mamanakis/devcontainers-extra-features/gh-release](https://github.com/mamanakis/devcontainers-extra-features/blob/main/src/gh-release/README.md) for GitHub Releases
+    * [ghcr.io/mamanakis/devcontainers-extra-features/pipx-package](https://github.com/mamanakis/devcontainers-extra-features/blob/main/src/pipx-package/README.md) for Python packages via pipx
 
 4. **Update Metadata**: In `src/your-feature/devcontainer-feature.json`
     * Replace `<installation-method>`  with the feature's install method, like `GitHub Releases`
@@ -54,7 +54,7 @@ To use the `pipx-package` helper, follow these steps:
 
     ```json
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/pipx-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package",
         "ghcr.io/devcontainers/features/python"
     ]
     ```
@@ -65,7 +65,7 @@ To use the `pipx-package` helper, follow these steps:
     $nanolayer_location \
         install \
         devcontainer-feature \
-        "ghcr.io/devcontainers-extra/features/pipx-package:1.1.9" \
+        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package:1.1.9" \
         --option package='your-package' --option version="$VERSION"
     ```
 

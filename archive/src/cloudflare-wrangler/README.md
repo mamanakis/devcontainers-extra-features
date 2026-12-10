@@ -7,7 +7,7 @@ The Workers command-line interface, Wrangler, allows you to create, test, and de
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/cloudflare-wrangler:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/cloudflare-wrangler:1": {}
 }
 ```
 

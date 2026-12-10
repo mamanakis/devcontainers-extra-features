@@ -6,7 +6,7 @@ eza is a modern replacement for ls.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/eza:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/eza:1": {}
 }
 ```
 

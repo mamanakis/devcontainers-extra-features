@@ -7,7 +7,7 @@ qrcode is a command line QR-Code generator.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/qrcode:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/qrcode:2": {}
 }
 ```
 

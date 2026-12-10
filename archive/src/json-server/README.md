@@ -7,7 +7,7 @@ Get a full fake REST API with zero coding in less than 30 seconds.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/json-server:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/json-server:1": {}
 }
 ```
 

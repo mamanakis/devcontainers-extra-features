@@ -7,7 +7,7 @@
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/shellcheck:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/shellcheck:1": {}
 }
 ```
 

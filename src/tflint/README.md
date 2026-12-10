@@ -11,7 +11,7 @@ TFLint is a framework and each feature is provided by plugins, the key features 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tflint:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tflint:1": {}
 }
 ```
 

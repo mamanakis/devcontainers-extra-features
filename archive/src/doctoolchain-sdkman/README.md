@@ -10,7 +10,7 @@ together with the arc42 template for software architecture.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/doctoolchain-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/doctoolchain-sdkman:2": {}
 }
 ```
 

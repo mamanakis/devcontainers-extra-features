@@ -7,7 +7,7 @@ Meteor is a full-stack JavaScript platform for developing modern web and mobile 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/meteor-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/meteor-cli:1": {}
 }
 ```
 

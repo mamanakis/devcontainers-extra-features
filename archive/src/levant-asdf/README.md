@@ -7,7 +7,7 @@ Levant is an open source templating and deployment tool for HashiCorp Nomad jobs
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/levant-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/levant-asdf:2": {}
 }
 ```
 

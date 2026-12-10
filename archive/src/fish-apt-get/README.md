@@ -7,7 +7,7 @@ fish is a smart and user-friendly command line shell for macOS, Linux, and the r
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/fish-apt-get:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/fish-apt-get:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Nim is a statically typed compiled systems programming language. It combines suc
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/nim-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/nim-asdf:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Jenkins X CLI is the modular command line CLI for Jenkins X 3.x
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jenkinsx-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jenkinsx-cli:1": {}
 }
 ```
 

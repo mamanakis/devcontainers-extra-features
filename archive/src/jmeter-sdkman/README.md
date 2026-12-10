@@ -10,7 +10,7 @@ to other test functions.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jmeter-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jmeter-sdkman:2": {}
 }
 ```
 

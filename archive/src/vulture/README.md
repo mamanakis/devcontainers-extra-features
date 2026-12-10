@@ -7,7 +7,7 @@ Vulture finds unused code in Python programs.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/vulture:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/vulture:2": {}
 }
 ```
 

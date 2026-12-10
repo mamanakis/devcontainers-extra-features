@@ -7,7 +7,7 @@ The Former2 CLI allows you to use the former2.com tool directly from your comman
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/former2-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/former2-cli:1": {}
 }
 ```
 

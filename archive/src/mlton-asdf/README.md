@@ -7,7 +7,7 @@ MLton is a whole-program optimizing compiler for the Standard ML programming lan
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mlton-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mlton-asdf:2": {}
 }
 ```
 

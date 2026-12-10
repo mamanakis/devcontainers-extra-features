@@ -7,7 +7,7 @@ The official Terraform language server (terraform-ls) maintained by HashiCorp pr
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/terraform-ls-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/terraform-ls-asdf:2": {}
 }
 ```
 

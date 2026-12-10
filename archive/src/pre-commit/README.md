@@ -7,7 +7,7 @@ Pre-Commit is a framework for managing and maintaining multi-language pre-commit
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pre-commit:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pre-commit:2": {}
 }
 ```
 

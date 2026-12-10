@@ -2,7 +2,7 @@
     "id": "auditjs",
     "version": "1.0.7",
     "name": "AuditJS (via npm)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/auditjs",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/auditjs",
     "description": "AuditJS audits an NPM package.json file to identify known vulnerabilities.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/npm-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/npm-package",
         "ghcr.io/devcontainers/features/node"
     ]
 }

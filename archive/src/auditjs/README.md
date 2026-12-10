@@ -7,7 +7,7 @@ AuditJS audits an NPM package.json file to identify known vulnerabilities.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/auditjs:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/auditjs:1": {}
 }
 ```
 

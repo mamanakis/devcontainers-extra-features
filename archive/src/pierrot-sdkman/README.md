@@ -7,7 +7,7 @@ Pierrot helps you to manage many GitHub repositories with a single command.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pierrot-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pierrot-sdkman:2": {}
 }
 ```
 

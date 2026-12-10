@@ -7,7 +7,7 @@ Fluff is an extensible and modular linter designed to help you write good SQL an
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/sqlfluff:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/sqlfluff:1": {}
 }
 ```
 

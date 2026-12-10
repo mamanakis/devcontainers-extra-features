@@ -7,7 +7,7 @@ serve helps you serve a static site, single page application or just a static fi
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/vercel-serve:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/vercel-serve:1": {}
 }
 ```
 

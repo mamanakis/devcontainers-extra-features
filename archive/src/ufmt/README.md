@@ -7,7 +7,7 @@
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ufmt:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ufmt:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Command Line interface for MarkdownLint
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/markdownlint-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/markdownlint-cli:1": {}
 }
 ```
 

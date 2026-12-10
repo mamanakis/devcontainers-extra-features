@@ -7,7 +7,7 @@ Bpipe is a framework for running computational pipelines and workflows
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/bpipe-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/bpipe-sdkman:2": {}
 }
 ```
 

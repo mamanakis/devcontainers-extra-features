@@ -7,7 +7,7 @@ Podman is a tool for managing containers and images, volumes mounted into those 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/podman-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/podman-homebrew:1": {}
 }
 ```
 

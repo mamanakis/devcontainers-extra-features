@@ -7,7 +7,7 @@ Publish HTML, CSS, and JS for free, without leaving the command line.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/surge-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/surge-cli:1": {}
 }
 ```
 

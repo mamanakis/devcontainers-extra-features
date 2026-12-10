@@ -7,7 +7,7 @@ Crystal is a general-purpose, object-oriented programming language
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/crystal-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/crystal-asdf:2": {}
 }
 ```
 

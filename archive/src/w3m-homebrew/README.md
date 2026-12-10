@@ -7,7 +7,7 @@ w3m is a free software/open source text-based web browser and terminal pager.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/w3m-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/w3m-homebrew:1": {}
 }
 ```
 

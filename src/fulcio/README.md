@@ -7,7 +7,7 @@ Fulcio is a free-to-use certificate authority for issuing code signing certifica
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/fulcio:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/fulcio:1": {}
 }
 ```
 

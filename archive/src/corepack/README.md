@@ -7,7 +7,7 @@ Corepack is a zero-runtime-dependency Node.js script that acts as a bridge betwe
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/corepack:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/corepack:1": {}
 }
 ```
 

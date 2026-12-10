@@ -2,7 +2,7 @@
     "id": "checkov",
     "version": "1.0.18",
     "name": "Checkov (via pipx)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/checkov",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/checkov",
     "description": "Checkov is a static code analysis tool for infrastructure as code (IaC) and also a software composition analysis (SCA) tool for images and open source packages.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/pipx-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package",
         "ghcr.io/devcontainers/features/python"
     ]
 }

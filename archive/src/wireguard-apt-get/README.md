@@ -7,7 +7,7 @@ WireGuard is an extremely simple yet fast and modern VPN that utilizes state-of-
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/wireguard-apt-get:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/wireguard-apt-get:1": {}
 }
 ```
 

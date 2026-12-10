@@ -13,7 +13,7 @@ locally or deployed in production environments.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jmc-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jmc-sdkman:2": {}
 }
 ```
 

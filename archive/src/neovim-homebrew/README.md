@@ -7,7 +7,7 @@ Neovim is a fork of Vim focused on modern code and features, rather than running
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/neovim-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/neovim-homebrew:1": {}
 }
 ```
 

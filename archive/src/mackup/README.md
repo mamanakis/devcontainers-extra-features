@@ -7,7 +7,7 @@ Mackup keeps your application settings in sync (OS X/Linux).
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mackup:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mackup:1": {}
 }
 ```
 

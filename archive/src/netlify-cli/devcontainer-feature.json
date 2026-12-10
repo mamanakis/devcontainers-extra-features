@@ -2,7 +2,7 @@
     "id": "netlify-cli",
     "version": "1.0.5",
     "name": "Netlify CLI (via npm)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/netlify-cli",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/netlify-cli",
     "description": "Netlify CLI lets you configure continuous deployment straight from the command line. You can use Netlify CLI to run a local development server that you can share with others, run a local build and plugins, and deploy your site.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/npm-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/npm-package",
         "ghcr.io/devcontainers/features/node"
     ]
 }

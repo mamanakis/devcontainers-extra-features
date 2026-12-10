@@ -7,7 +7,7 @@ PowerBI Visual Tools Contains tools for building/packaging Power BI visuals
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/powerbi-visuals-tools:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/powerbi-visuals-tools:2": {}
 }
 ```
 

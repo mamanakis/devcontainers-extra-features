@@ -7,7 +7,7 @@ ToolJet is an open-source low-code framework to build and deploy internal tools 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tooljet-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tooljet-cli:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Twine is a utility for publishing Python packages on PyPI.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/twine:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/twine:2": {}
 }
 ```
 

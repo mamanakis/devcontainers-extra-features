@@ -7,7 +7,7 @@ CycloneDX Python creates CycloneDX Software Bill of Materials (SBOM) from Python
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/cyclonedx-python:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/cyclonedx-python:1": {}
 }
 ```
 

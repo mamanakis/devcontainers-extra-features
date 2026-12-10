@@ -7,7 +7,7 @@ Gitmux shows git status in your tmux status bar.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/gitmux:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/gitmux:1": {}
 }
 ```
 

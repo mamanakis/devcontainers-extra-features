@@ -7,7 +7,7 @@ gRPCurl is a command-line tool that lets you interact with gRPC servers.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/grpcurl-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/grpcurl-asdf:2": {}
 }
 ```
 

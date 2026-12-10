@@ -7,7 +7,7 @@ Use Akamai CLI to configure Akamai platform and products directly from the comma
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/akamai-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/akamai-cli:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ bomber is an application that scans SBOMs for security vulnerabilities.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/bomber:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/bomber:1": {}
 }
 ```
 

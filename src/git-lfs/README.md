@@ -7,7 +7,7 @@ Git LFS is a command line extension and specification for managing large files w
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/git-lfs:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/git-lfs:1": {}
 }
 ```
 

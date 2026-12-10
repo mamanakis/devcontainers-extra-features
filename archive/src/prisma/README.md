@@ -7,7 +7,7 @@ Prisma is a next-generation ORM for Node.js & TypeScript | PostgreSQL, MySQL, Ma
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/prisma:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/prisma:2": {}
 }
 ```
 

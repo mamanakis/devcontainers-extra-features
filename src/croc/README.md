@@ -7,7 +7,7 @@ croc is a tool that allows any two computers to simply and securely transfer fil
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/croc:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/croc:1": {}
 }
 ```
 

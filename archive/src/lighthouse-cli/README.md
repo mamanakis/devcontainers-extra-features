@@ -7,7 +7,7 @@ Lighthouse CLI provides the most flexibility in how Lighthouse runs can be confi
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/lighthouse-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/lighthouse-cli:1": {}
 }
 ```
 

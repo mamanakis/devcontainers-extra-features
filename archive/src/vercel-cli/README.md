@@ -7,7 +7,7 @@ With Vercel CLI command-line interface (CLI) you can interact with the Vercel pl
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/vercel-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/vercel-cli:1": {}
 }
 ```
 

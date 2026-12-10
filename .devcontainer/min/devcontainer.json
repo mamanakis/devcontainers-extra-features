@@ -17,7 +17,7 @@
     "ghcr.io/devcontainers/features/node:1.6.1": {},
     "ghcr.io/devcontainers/features/docker-in-docker:2.12.0": {},
     "ghcr.io/guiyomh/features/just:0": {},
-    "ghcr.io/devcontainers-extra/features/pre-commit:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pre-commit:2": {}
   },
   "postCreateCommand": "/bin/bash -ex ./.devcontainer/setup.sh > postCreateCommand.log"
 }

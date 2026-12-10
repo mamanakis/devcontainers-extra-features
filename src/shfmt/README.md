@@ -7,7 +7,7 @@ Shfmt is a shell parser, formatter, and interpreter.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/shfmt:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/shfmt:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Eget easily install prebuilt binaries from GitHub.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/eget:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/eget:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Wget is a free software package for retrieving files using HTTP, HTTPS, FTP and 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/wget-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/wget-homebrew:1": {}
 }
 ```
 

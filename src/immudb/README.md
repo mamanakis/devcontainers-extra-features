@@ -7,7 +7,7 @@ immudb is an immutable database based on zero trust, SQL and Key-Value, tamperpr
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/immudb:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/immudb:1": {}
 }
 ```
 

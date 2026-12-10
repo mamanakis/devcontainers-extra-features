@@ -7,7 +7,7 @@ Syncthing is a continuous file synchronization program. It synchronizes files be
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/syncthing:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/syncthing:1": {}
 }
 ```
 

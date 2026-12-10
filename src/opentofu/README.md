@@ -7,7 +7,7 @@ OpenTofu is an OSS tool for building, changing, and versioning infrastructure sa
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/opentofu:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/opentofu:1": {}
 }
 ```
 

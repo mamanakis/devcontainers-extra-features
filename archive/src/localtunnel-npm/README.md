@@ -7,7 +7,7 @@ Localtunnel allows you to easily share a web service on your local development m
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/localtunnel-npm:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/localtunnel-npm:1": {}
 }
 ```
 

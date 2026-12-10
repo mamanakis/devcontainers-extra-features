@@ -7,7 +7,7 @@ Fossil is a simple, high-reliability, distributed software configuration managem
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/fossil-apt-get:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/fossil-apt-get:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ The Linkerd CLI is the primary way to interact with Linkerd. It can install the 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/linkerd2-cli-edge:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/linkerd2-cli-edge:1": {}
 }
 ```
 

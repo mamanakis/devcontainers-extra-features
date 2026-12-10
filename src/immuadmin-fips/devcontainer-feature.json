@@ -2,7 +2,7 @@
     "id": "immuadmin-fips",
     "version": "1.0.11",
     "name": "immuadmin (FIPS) (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/immuadmin-fips",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/immuadmin-fips",
     "description": "immuadmin is the admin CLI for immudb and immugw. You can install and manage the service installation for both components and get statistics as well as runtime information.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

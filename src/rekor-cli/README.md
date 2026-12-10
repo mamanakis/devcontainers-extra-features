@@ -7,7 +7,7 @@ Rekor provide an immutable, tamper-resistant ledger of metadata generated within
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/rekor-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/rekor-cli:1": {}
 }
 ```
 

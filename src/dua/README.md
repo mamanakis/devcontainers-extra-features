@@ -7,7 +7,7 @@ dua (Disk Usage Analyzer) is a tool to conveniently learn about the usage of dis
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/dua:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/dua:1": {}
 }
 ```
 

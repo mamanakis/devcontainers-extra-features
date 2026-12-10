@@ -7,7 +7,7 @@ Nx is a smart, fast and extensible build system with first class monorepo suppor
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/nx-npm:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/nx-npm:1": {}
 }
 ```
 

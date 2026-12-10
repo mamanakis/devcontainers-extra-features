@@ -7,7 +7,7 @@ copier creates projects from project templates.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/copier:7": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/copier:7": {}
 }
 ```
 

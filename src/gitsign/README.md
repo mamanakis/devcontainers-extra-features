@@ -7,7 +7,7 @@ Gitsign implements keyless Sigstore to sign Git commits with a valid OpenID Conn
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/gitsign:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/gitsign:1": {}
 }
 ```
 

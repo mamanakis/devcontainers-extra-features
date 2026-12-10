@@ -7,7 +7,7 @@ Poetry is a tool for dependency management and packaging in Python.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/poetry:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/poetry:2": {}
 }
 ```
 

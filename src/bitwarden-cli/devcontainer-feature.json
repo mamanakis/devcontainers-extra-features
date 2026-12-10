@@ -1,9 +1,9 @@
 {
     "id": "bitwarden-cli",
-    "version": "1.0.4",
-    "name": "Bitwarden CLI (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/bitwarden-cli",
-    "description": "The Bitwarden command-line interface (CLI) is a powerful, fully-featured tool for accessing and managing your vault.",
+    "version": "1.0.5",
+    "name": "Bitwarden CLI",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/bitwarden-cli",
+    "description": "Bitwarden CLI is a command-line interface (CLI) to interact with a Bitwarden vault.",
     "options": {
         "version": {
             "default": "latest",
@@ -12,9 +12,18 @@
                 "latest"
             ],
             "type": "string"
+        },
+        "variant": {
+            "default": "oss",
+            "description": "Select the Bitwarden CLI build variant (oss or bit).",
+            "proposals": [
+                "oss",
+                "bit"
+            ],
+            "type": "string"
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/devcontainers/features/common-utils"
     ]
 }

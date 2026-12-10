@@ -1,28 +1,33 @@
 #!/bin/sh
-
-
-set -e
+set -eu
 
 . ./library_scripts.sh
 
-# nanolayer is a cli utility which keeps container layers as small as possible
-# source code: https://github.com/devcontainers-extra/nanolayer
-# `ensure_nanolayer` is a bash function that will find any existing nanolayer installations,
-# and if missing - will download a temporary copy that automatically get deleted at the end
-# of the script
 ensure_nanolayer nanolayer_location "v0.6.0rc4"
 
-echo "Installing goose $VERSION"
+if [ -n "${ASSETREGEX:-}" ]; then
+    RESOLVED_ASSET_REGEX="$ASSETREGEX"
+else
+    ARCH="$(uname -m)"
+    case "$ARCH" in
+        x86_64|amd64)
+            RESOLVED_ASSET_REGEX="^goose-x86_64-unknown-linux-gnu\\.tar\\.bz2$"
+            ;;
+        aarch64|arm64)
+            RESOLVED_ASSET_REGEX="^goose-aarch64-unknown-linux-gnu\\.tar\\.bz2$"
+            ;;
+        *)
+            echo "Unsupported architecture for goose: $ARCH" >&2
+            exit 1
+            ;;
+    esac
+fi
 
-$nanolayer_location \
+"$nanolayer_location" \
     install \
     devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
-    --option repo='block/goose' --option binaryNames='goose' --option version="$VERSION"
-
-$nanolayer_location \
-    install \
-    apt-get \
-    libxcb1
-
-echo 'Done!'
+    --option repo='aaif-block/goose' \
+    --option binaryNames="${BINARYNAMES:-goose}" \
+    --option version="${VERSION:-latest}" \
+    --option assetRegex="$RESOLVED_ASSET_REGEX"

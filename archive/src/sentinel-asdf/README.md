@@ -7,7 +7,7 @@ Sentinel is an embeddable policy as code framework to enable fine-grained, logic
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/sentinel-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/sentinel-asdf:2": {}
 }
 ```
 

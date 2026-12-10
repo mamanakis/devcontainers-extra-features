@@ -7,7 +7,7 @@ Bartib is a simple timetracker for the command line. It saves a log of all track
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/bartib:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/bartib:1": {}
 }
 ```
 

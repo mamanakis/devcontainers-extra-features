@@ -7,7 +7,7 @@ k2tf is a tool for converting Kubernetes API Objects (in YAML format) into Hashi
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/k2tf:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/k2tf:1": {}
 }
 ```
 

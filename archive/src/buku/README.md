@@ -7,7 +7,7 @@ buku is a powerful bookmark manager and a personal textual mini-web.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/buku:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/buku:1": {}
 }
 ```
 

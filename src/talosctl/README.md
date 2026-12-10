@@ -6,7 +6,7 @@ A CLI tool that interfaces with the [Talos Linux](https://www.talos.dev) API.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/talosctl:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/talosctl:1": {}
 }
 ```
 

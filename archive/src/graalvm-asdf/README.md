@@ -7,7 +7,7 @@ GraalVM is a high-performance JDK designed to accelerate Java application perfor
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/graalvm-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/graalvm-asdf:2": {}
 }
 ```
 

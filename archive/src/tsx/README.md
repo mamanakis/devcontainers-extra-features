@@ -7,7 +7,7 @@ tsx is a CLI command (alternative to node) for seamlessly running TypeScript & E
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tsx:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tsx:1": {}
 }
 ```
 

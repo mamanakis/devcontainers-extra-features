@@ -7,7 +7,7 @@ UPX is a free, secure, portable, extendable, high-performance executable packer 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/upx:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/upx:1": {}
 }
 ```
 

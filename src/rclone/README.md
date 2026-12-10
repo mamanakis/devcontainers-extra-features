@@ -7,7 +7,7 @@ Rclone ('rsync for cloud storage') is a command-line program to sync files and d
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/rclone:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/rclone:1": {}
 }
 ```
 

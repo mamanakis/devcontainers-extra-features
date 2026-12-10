@@ -7,7 +7,7 @@ Neofetch displays information about your operating system, software and hardware
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/neofetch:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/neofetch:1": {}
 }
 ```
 

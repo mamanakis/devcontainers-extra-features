@@ -7,7 +7,7 @@ Trivy is a comprehensive and versatile security scanner. It finds vulnerabilitie
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/trivy:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/trivy:1": {}
 }
 ```
 

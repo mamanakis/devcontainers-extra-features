@@ -7,7 +7,7 @@ Cloudflare Tunnel client is a command-line client for Cloudflare Tunnel, a tunne
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/cloudflared-fips:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/cloudflared-fips:1": {}
 }
 ```
 

@@ -8,7 +8,7 @@ graph and diagrams for your Mule configurations.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mulefd-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mulefd-sdkman:2": {}
 }
 ```
 

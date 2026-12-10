@@ -7,7 +7,7 @@ bin is an effortless binary manager. It manages binary files downloaded from dif
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/bin:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/bin:1": {}
 }
 ```
 

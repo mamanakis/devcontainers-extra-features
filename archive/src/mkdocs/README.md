@@ -7,7 +7,7 @@ MkDocs is a fast, simple and downright gorgeous static site generator that's gea
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mkdocs:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mkdocs:2": {}
 }
 ```
 

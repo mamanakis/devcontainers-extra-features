@@ -7,7 +7,7 @@ The Atlas CLI is a command line interface built specifically for MongoDB Atlas.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mongodb-atlas-cli-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mongodb-atlas-cli-homebrew:1": {}
 }
 ```
 

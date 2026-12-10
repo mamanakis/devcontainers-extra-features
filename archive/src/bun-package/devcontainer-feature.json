@@ -2,7 +2,7 @@
     "id": "bun-package",
     "version": "1.0.1",
     "name": "Bun package",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/bun-package",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/bun-package",
     "description": "Installs a Bun package globally using Bun.",
     "options": {
         "package": {
@@ -25,6 +25,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/bun"
+        "ghcr.io/mamanakis/devcontainers-extra-features/bun"
     ]
 }

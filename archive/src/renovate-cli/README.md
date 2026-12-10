@@ -7,7 +7,7 @@ Renovate is a universal dependency update tool. Multi-platform and multi-languag
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/renovate-cli:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/renovate-cli:2": {}
 }
 ```
 

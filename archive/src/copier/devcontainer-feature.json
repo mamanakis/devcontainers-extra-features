@@ -2,7 +2,7 @@
     "id": "copier",
     "version": "7.0.16",
     "name": "copier (via pipx)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/copier",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/copier",
     "description": "copier creates projects from project templates.",
     "options": {
         "version": {
@@ -20,7 +20,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/pipx-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package",
         "ghcr.io/devcontainers/features/python"
     ]
 }

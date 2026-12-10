@@ -7,7 +7,7 @@ stew is an independent package manager for compiled binaries.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/stew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/stew:1": {}
 }
 ```
 

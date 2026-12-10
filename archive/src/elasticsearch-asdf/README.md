@@ -7,7 +7,7 @@ Elasticsearch is a search engine based on the Lucene library.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/elasticsearch-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/elasticsearch-asdf:2": {}
 }
 ```
 

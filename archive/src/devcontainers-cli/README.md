@@ -7,7 +7,7 @@ The devcontainers CLI, which configures devcontainers from devcontainer.json. Re
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/devcontainers-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/devcontainers-cli:1": {}
 }
 ```
 

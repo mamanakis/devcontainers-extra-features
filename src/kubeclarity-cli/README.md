@@ -7,7 +7,7 @@ KubeClarity is a tool for detection and management of Software Bill Of Materials
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/kubeclarity-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/kubeclarity-cli:1": {}
 }
 ```
 

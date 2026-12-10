@@ -2,7 +2,7 @@
     "id": "uv-tool",
     "version": "1.0.1",
     "name": "Python tool (via uv)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/uv-tool",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/uv-tool",
     "description": "Installs a Python tool using uv.",
     "options": {
         "uv_version": {
@@ -37,6 +37,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/uv"
+        "ghcr.io/mamanakis/devcontainers-extra-features/uv"
     ]
 }

@@ -7,7 +7,7 @@ AWS Elastic Beanstalk CLI.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/aws-eb-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/aws-eb-cli:1": {}
 }
 ```
 

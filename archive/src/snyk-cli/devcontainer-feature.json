@@ -2,7 +2,7 @@
     "id": "snyk-cli",
     "version": "1.0.4",
     "name": "Snyk CLI (via npm)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/snyk-cli",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/snyk-cli",
     "description": "Snyk CLI scans and monitors your projects for security vulnerabilities.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/npm-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/npm-package",
         "ghcr.io/devcontainers/features/node"
     ]
 }

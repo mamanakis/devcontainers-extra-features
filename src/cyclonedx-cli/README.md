@@ -7,7 +7,7 @@ CycloneDX CLI is a utility with many functions to view, convert, and perform ope
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/cyclonedx-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/cyclonedx-cli:1": {}
 }
 ```
 

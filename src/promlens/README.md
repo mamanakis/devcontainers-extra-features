@@ -7,7 +7,7 @@ PromLens is a web-based PromQL query builder, analyzer, and visualizer.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/promlens:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/promlens:1": {}
 }
 ```
 

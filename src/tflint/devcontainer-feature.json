@@ -2,7 +2,7 @@
     "id": "tflint",
     "version": "1.0.1",
     "name": "tflint (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/tflint",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/tflint",
     "description": "A Pluggable Terraform Linter",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

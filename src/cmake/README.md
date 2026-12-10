@@ -7,7 +7,7 @@ CMake is a cross-platform, open-source build system generator.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/cmake:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/cmake:1": {}
 }
 ```
 

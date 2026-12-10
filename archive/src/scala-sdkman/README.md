@@ -19,7 +19,7 @@ strings, and no checked exceptions.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/scala-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/scala-sdkman:2": {}
 }
 ```
 

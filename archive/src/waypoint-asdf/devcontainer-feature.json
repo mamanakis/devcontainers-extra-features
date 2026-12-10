@@ -2,7 +2,7 @@
     "id": "waypoint-asdf",
     "version": "2.0.17",
     "name": "Waypoint (via asdf)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/waypoint-asdf",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/waypoint-asdf",
     "description": "Waypoint is an open source solution that provides a modern workflow for build, deploy, and release across platforms.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/asdf-package"
+        "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package"
     ]
 }

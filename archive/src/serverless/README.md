@@ -7,7 +7,7 @@ Serverless Framework is a widely used open-source IaC tool that allows you to bu
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/serverless:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/serverless:2": {}
 }
 ```
 

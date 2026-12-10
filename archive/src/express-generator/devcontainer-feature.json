@@ -2,7 +2,7 @@
     "id": "express-generator",
     "version": "2.0.17",
     "name": "Express Application Generator (via npm)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/express-generator",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/express-generator",
     "description": "Express Application Generator is a handy tool for creating skeleton Express web apps.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/npm-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/npm-package",
         "ghcr.io/devcontainers/features/node"
     ]
 }

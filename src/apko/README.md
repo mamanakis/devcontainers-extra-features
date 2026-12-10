@@ -7,7 +7,7 @@ apko is an apk-based OCI image builder
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/apko:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/apko:1": {}
 }
 ```
 

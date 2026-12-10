@@ -7,7 +7,7 @@ The Supabase CLI provides tools to develop your project locally and deploy to th
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/supabase-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/supabase-cli:1": {}
 }
 ```
 

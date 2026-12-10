@@ -9,7 +9,7 @@ regular Groovy.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/groovyserv-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/groovyserv-sdkman:2": {}
 }
 ```
 

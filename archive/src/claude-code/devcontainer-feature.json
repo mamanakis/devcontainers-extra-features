@@ -2,7 +2,7 @@
     "id": "claude-code",
     "version": "2.0.4",
     "name": "claude-code",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/claude-code",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/claude-code",
     "description": "Claude Code is an agentic coding tool that lives in your terminal",
     "options": {
         "version": {

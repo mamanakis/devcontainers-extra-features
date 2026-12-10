@@ -7,7 +7,7 @@ Prometheus, a Cloud Native Computing Foundation project, is a systems and servic
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/prometheus:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/prometheus:1": {}
 }
 ```
 

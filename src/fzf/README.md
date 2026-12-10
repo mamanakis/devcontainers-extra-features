@@ -7,7 +7,7 @@ fzf is a general-purpose command-line fuzzy finder.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/fzf:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/fzf:1": {}
 }
 ```
 

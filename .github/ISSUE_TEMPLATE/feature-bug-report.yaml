@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: Feature id and version
-      description: "For example: ghcr.io/devcontainers-extra/features/deno:1.0.2"
+      description: "For example: ghcr.io/mamanakis/devcontainers-extra-features/deno:1.0.2"
     validations:
       required: false
   - type: input

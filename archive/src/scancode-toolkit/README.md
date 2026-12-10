@@ -7,7 +7,7 @@ ScanCode scan code to detect packages and dependencies, licenses, copyrights and
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/scancode-toolkit:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/scancode-toolkit:1": {}
 }
 ```
 

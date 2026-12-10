@@ -7,7 +7,7 @@ Heroku CLI allows you to interact with the Heroku API via the command line
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/heroku-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/heroku-cli:1": {}
 }
 ```
 

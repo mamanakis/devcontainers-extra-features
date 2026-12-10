@@ -10,7 +10,7 @@ this candidate provides the migrate command for managing database migrations
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mybatis-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mybatis-sdkman:2": {}
 }
 ```
 

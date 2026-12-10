@@ -8,7 +8,7 @@ Connect source connector offsets.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/connor-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/connor-sdkman:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ JSHint is a tool that helps to detect errors and potential problems in your Java
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jshint:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jshint:2": {}
 }
 ```
 

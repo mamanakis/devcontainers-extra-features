@@ -7,7 +7,7 @@ Terragrunt is a thin wrapper that provides extra tools for keeping your configur
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/terragrunt:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/terragrunt:1": {}
 }
 ```
 

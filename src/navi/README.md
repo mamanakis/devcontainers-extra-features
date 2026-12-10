@@ -7,7 +7,7 @@ navi is an interactive cheatsheet tool for the command-line. navi allows you to 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/navi:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/navi:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ projen synthesizes project configuration files such as package.json, tsconfig.js
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/projen:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/projen:1": {}
 }
 ```
 

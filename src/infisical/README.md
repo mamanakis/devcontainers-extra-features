@@ -6,7 +6,7 @@ Infisical is an OSS tool for secret management.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/infisical:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/infisical:1": {}
 }
 ```
 

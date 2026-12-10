@@ -7,7 +7,7 @@ Epinio is an opinionated platform that runs on Kubernetes to take you from Code 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/epinio:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/epinio:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ D is a general-purpose programming language with static typing, systems-level ac
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/d:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/d:1": {}
 }
 ```
 

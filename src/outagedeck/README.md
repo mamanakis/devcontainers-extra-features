@@ -8,7 +8,7 @@ replace synthetic monitoring.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/outagedeck:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/outagedeck:1": {}
 }
 ```
 

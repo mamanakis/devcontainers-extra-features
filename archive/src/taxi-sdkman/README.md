@@ -9,7 +9,7 @@ discover and map data based on it's meaning, rather than the name of a field.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/taxi-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/taxi-sdkman:2": {}
 }
 ```
 

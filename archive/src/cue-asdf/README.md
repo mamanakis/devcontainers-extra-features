@@ -7,7 +7,7 @@ CUE is an open source data constraint language which aims to simplify tasks invo
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/cue-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/cue-asdf:2": {}
 }
 ```
 

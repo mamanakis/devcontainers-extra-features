@@ -2,7 +2,7 @@
     "id": "nmap-homebrew",
     "version": "1.0.22",
     "name": "Nmap (via Homebrew)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/nmap-homebrew",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/nmap-homebrew",
     "description": "Nmap (Network Mapper) is a free and open source utility for network discovery and security auditing.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/homebrew-package"
+        "ghcr.io/mamanakis/devcontainers-extra-features/homebrew-package"
     ]
 }

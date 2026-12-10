@@ -7,7 +7,7 @@ ncc is a simple CLI for compiling a Node.js module into a single file, together 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/vercel-ncc:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/vercel-ncc:1": {}
 }
 ```
 

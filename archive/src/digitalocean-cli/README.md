@@ -7,7 +7,7 @@ DigitalOcean CLI allows you to interact with the DigitalOcean API via the comman
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/digitalocean-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/digitalocean-cli:1": {}
 }
 ```
 

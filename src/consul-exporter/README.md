@@ -7,7 +7,7 @@ Prometheus exporter for Consul metrics.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/consul-exporter:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/consul-exporter:1": {}
 }
 ```
 

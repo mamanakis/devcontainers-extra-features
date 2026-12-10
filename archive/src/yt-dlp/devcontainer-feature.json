@@ -2,7 +2,7 @@
     "id": "yt-dlp",
     "version": "2.0.19",
     "name": "yt-dlp (via pipx)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/yt-dlp",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/yt-dlp",
     "description": "yt-dlp is a youtube-dl fork with additional features and fixes.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/pipx-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package",
         "ghcr.io/devcontainers/features/python"
     ]
 }

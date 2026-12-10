@@ -7,7 +7,7 @@ Visual Studio Code CLI (official Microsoft build), which manages the Visual Stud
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/vscode-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/vscode-cli:1": {}
 }
 ```
 

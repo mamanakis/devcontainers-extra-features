@@ -7,7 +7,7 @@ Terrascan is a static code analyzer for Infrastructure as Code.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/terrascan:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/terrascan:1": {}
 }
 ```
 

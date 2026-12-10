@@ -7,7 +7,7 @@ etcd is a distributed reliable key-value store for the most critical data of a d
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/etcd:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/etcd:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Shopify CLI is a command-line interface tool that helps you build Shopify apps a
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/shopify-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/shopify-cli:1": {}
 }
 ```
 

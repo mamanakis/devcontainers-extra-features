@@ -7,7 +7,7 @@ sv2v converts SystemVerilog (IEEE 1800-2017) to Verilog (IEEE 1364-2005), with a
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/sv2v:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/sv2v:1": {}
 }
 ```
 

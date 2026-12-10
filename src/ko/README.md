@@ -7,7 +7,7 @@ ko is a simple, fast container image builder for Go applications.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ko:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ko:1": {}
 }
 ```
 

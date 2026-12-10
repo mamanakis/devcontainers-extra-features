@@ -7,7 +7,7 @@ Invoke is a Python (2.7 and 3.4+) library for managing shell-oriented subprocess
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/invoke:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/invoke:1": {}
 }
 ```
 

@@ -2,7 +2,7 @@
     "id": "dart",
     "version": "1.0.1",
     "name": "dart (via asdf)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/dart",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/dart",
     "description": "Dart is an approachable, portable, and productive programming language for high-quality apps on any platform",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/asdf-package"
+        "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package"
     ]
 }

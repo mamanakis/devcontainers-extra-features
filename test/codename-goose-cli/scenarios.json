@@ -9,7 +9,7 @@
         "image": "mcr.microsoft.com/devcontainers/base:debian",
         "features": {
             "codename-goose-cli": {
-                "version": "v1.0.35"
+                "version": "v1.61.1"
             }
         }
     }

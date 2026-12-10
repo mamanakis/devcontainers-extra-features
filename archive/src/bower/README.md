@@ -7,7 +7,7 @@ Bower offers a generic, unopinionated solution to the problem of front-end packa
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/bower:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/bower:1": {}
 }
 ```
 

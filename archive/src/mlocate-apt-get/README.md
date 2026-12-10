@@ -7,7 +7,7 @@ mlocate is a locate/updatedb implementation used for quick lookup of file names.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mlocate-apt-get:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mlocate-apt-get:1": {}
 }
 ```
 

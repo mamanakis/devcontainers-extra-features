@@ -7,7 +7,7 @@ Quasar is an MIT licensed open-source Vue.js based framework, which allows you a
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/quasar-cli:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/quasar-cli:2": {}
 }
 ```
 

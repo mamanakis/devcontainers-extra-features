@@ -19,7 +19,7 @@ Default latest:
 
 ```json
 "features": {
-  "ghcr.io/devcontainers-extra/features/bun-package:1": {
+  "ghcr.io/mamanakis/devcontainers-extra-features/bun-package:1": {
     "package": "@vercel/turbo"
   }
 }
@@ -29,7 +29,7 @@ Pinned version:
 
 ```json
 "features": {
-  "ghcr.io/devcontainers-extra/features/bun-package:1": {
+  "ghcr.io/mamanakis/devcontainers-extra-features/bun-package:1": {
     "package": "@vercel/turbo",
     "version": "2.5.6"
   }
@@ -45,8 +45,8 @@ Pinned version:
 
 ```json
 "features": {
-  "ghcr.io/devcontainers-extra/features/bun:1": {},
-  "ghcr.io/devcontainers-extra/features/bun-package:1": {
+  "ghcr.io/mamanakis/devcontainers-extra-features/bun:1": {},
+  "ghcr.io/mamanakis/devcontainers-extra-features/bun-package:1": {
     "package": "git+https://github.com/user/tool.git",
     "nameHint": "tool"
   }
@@ -55,8 +55,8 @@ Pinned version:
 
 ```json
 "features": {
-  "ghcr.io/devcontainers-extra/features/bun:1": {},
-  "ghcr.io/devcontainers-extra/features/bun-package:1": {
+  "ghcr.io/mamanakis/devcontainers-extra-features/bun:1": {},
+  "ghcr.io/mamanakis/devcontainers-extra-features/bun-package:1": {
     "package": "github:user/repo",
     "nameHint": "repo"
   }

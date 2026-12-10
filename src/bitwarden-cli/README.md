@@ -7,7 +7,7 @@ The Bitwarden command-line interface (CLI) is a powerful, fully-featured tool fo
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/bitwarden-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/bitwarden-cli:1": {}
 }
 ```
 

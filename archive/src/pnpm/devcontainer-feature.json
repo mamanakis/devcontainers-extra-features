@@ -2,7 +2,7 @@
     "id": "pnpm",
     "version": "2.0.6",
     "name": "Pnpm (via npm)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/pnpm",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/pnpm",
     "description": "Pnpm is a fast and disk space efficient package manager.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/npm-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/npm-package",
         "ghcr.io/devcontainers/features/node"
     ]
 }

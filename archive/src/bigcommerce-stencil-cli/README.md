@@ -7,7 +7,7 @@ Stencil CLI gives developers the power to locally edit and preview themes with n
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/bigcommerce-stencil-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/bigcommerce-stencil-cli:1": {}
 }
 ```
 

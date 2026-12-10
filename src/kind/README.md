@@ -7,7 +7,7 @@ kind is a tool for running local Kubernetes clusters using Docker container 'nod
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/kind:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/kind:1": {}
 }
 ```
 

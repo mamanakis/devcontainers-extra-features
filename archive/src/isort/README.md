@@ -7,7 +7,7 @@ isort is a Python utility / library to sort imports alphabetically, and automati
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/isort:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/isort:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Meltano lets you extract and load data with a software development-inspired appr
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/meltano:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/meltano:2": {}
 }
 ```
 

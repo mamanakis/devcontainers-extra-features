@@ -7,7 +7,7 @@ age-keygen generate a key pair for use with age.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/age-keygen:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/age-keygen:1": {}
 }
 ```
 

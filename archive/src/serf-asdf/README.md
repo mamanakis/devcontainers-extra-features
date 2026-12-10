@@ -7,7 +7,7 @@ Serf is a decentralized solution for cluster membership, failure detection, and 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/serf-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/serf-asdf:2": {}
 }
 ```
 

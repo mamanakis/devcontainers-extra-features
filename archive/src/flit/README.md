@@ -7,7 +7,7 @@ Flit is a simple way to put Python packages and modules on PyPI.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/flit:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/flit:2": {}
 }
 ```
 

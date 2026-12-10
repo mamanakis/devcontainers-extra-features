@@ -8,7 +8,7 @@ servers through SSH.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/sshoogr-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/sshoogr-sdkman:2": {}
 }
 ```
 

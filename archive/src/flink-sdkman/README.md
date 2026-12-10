@@ -10,7 +10,7 @@ cluster environments, perform computations at in-memory speed and at any scale.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/flink-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/flink-sdkman:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Ninja is a small build system with a focus on speed.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ninja-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ninja-asdf:2": {}
 }
 ```
 

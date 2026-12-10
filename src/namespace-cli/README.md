@@ -6,7 +6,7 @@ The CLI for [Namespace](https://namespace.so).
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/namespace-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/namespace-cli:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ svu is a tool to manage semantic versions at ease.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/svu-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/svu-asdf:2": {}
 }
 ```
 

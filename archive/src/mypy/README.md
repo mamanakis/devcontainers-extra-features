@@ -7,7 +7,7 @@ Mypy is a static type checker for Python.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mypy:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mypy:2": {}
 }
 ```
 

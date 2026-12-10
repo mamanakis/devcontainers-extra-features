@@ -7,7 +7,7 @@ Ganache is an Ethereum simulator that makes developing Ethereum applications fas
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ganache:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ganache:1": {}
 }
 ```
 

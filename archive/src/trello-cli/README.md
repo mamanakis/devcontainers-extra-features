@@ -7,7 +7,7 @@ trello-cli is a CLI tool for Trello. Makes sense, right?
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/trello-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/trello-cli:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Grype is a vulnerability scanner for container images and filesystems.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/grype:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/grype:1": {}
 }
 ```
 

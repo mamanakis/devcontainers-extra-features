@@ -2,7 +2,7 @@
     "id": "pyinfra",
     "version": "2.0.19",
     "name": "pyinfra (via pipx)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/pyinfra",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/pyinfra",
     "description": "pyinfra is a Python alternative to Ansible where you don't write your deployment in YAML file, but in Python.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/pipx-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package",
         "ghcr.io/devcontainers/features/python"
     ]
 }

@@ -9,7 +9,7 @@ parsed AsciiDoc document from Java and other JVM languages.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/asciidoctorj-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/asciidoctorj-sdkman:2": {}
 }
 ```
 

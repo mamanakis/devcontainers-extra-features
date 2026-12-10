@@ -7,7 +7,7 @@ pyinfra is a Python alternative to Ansible where you don't write your deployment
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pyinfra:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pyinfra:2": {}
 }
 ```
 

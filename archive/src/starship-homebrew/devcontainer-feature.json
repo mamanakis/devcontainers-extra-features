@@ -2,7 +2,7 @@
     "id": "starship-homebrew",
     "version": "1.0.22",
     "name": "Starship (via Homebrew)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/starship-homebrew",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/starship-homebrew",
     "description": "Starship is fast and highly customizable cross-shell prompt that can display contextual information.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/homebrew-package"
+        "ghcr.io/mamanakis/devcontainers-extra-features/homebrew-package"
     ]
 }

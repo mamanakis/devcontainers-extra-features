@@ -7,7 +7,7 @@ Zig is a general-purpose programming language and toolchain for maintaining robu
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/zig:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/zig:1": {}
 }
 ```
 

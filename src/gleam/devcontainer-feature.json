@@ -1,9 +1,9 @@
 {
     "id": "gleam",
     "version": "1.0.2",
-    "name": "Gleam (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gleam",
-    "description": "Gleam is a friendly language for building type-safe, scalable systems. (Gleam compiles to Erlang code, so Erlang needs to be installed to run Gleam code.)",
+    "name": "Gleam",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gleam",
+    "description": "Gleam is a friendly language for building type-safe, scalable systems that scale.",
     "options": {
         "version": {
             "default": "latest",
@@ -12,9 +12,15 @@
                 "latest"
             ],
             "type": "string"
+        },
+        "assetRegex": {
+            "default": "\\.tar\\.gz$",
+            "description": "Regex used to match the release archive and exclude signature bundles (such as .sigstore).",
+            "proposals": [
+                "\\.tar\\.gz$"
+            ],
+            "type": "string"
         }
     },
-    "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
-    ]
+    "installsAfter": []
 }

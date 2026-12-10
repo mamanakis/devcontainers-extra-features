@@ -19,7 +19,7 @@ pdfunite - merges several PDFs.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/poppler-utils-apt-get:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/poppler-utils-apt-get:1": {}
 }
 ```
 

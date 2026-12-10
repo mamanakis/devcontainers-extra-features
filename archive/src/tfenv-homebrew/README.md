@@ -7,7 +7,7 @@ tfenv is an open-source Terraform version manager tool.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tfenv-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tfenv-homebrew:1": {}
 }
 ```
 

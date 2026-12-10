@@ -7,7 +7,7 @@ Vue CLI is a full system for rapid Vue.js development.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/vue-cli:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/vue-cli:2": {}
 }
 ```
 

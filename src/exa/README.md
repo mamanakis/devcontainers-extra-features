@@ -8,7 +8,7 @@ Note: exa is no longer maintained. Use eza instead.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/exa:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/exa:1": {}
 }
 ```
 

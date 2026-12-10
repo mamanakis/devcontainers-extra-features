@@ -7,7 +7,7 @@ ddgr is a cmdline utility to search DuckDuckGo from the terminal.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ddgr-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ddgr-homebrew:1": {}
 }
 ```
 

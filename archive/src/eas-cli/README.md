@@ -7,7 +7,7 @@ EAS CLI is the command line app you will use to interact with EAS services from 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/eas-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/eas-cli:1": {}
 }
 ```
 

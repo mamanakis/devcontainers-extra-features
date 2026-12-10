@@ -7,7 +7,7 @@ Rollup is a module bundler for JavaScript which compiles small pieces of code in
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/rollup:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/rollup:2": {}
 }
 ```
 

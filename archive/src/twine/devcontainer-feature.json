@@ -2,7 +2,7 @@
     "id": "twine",
     "version": "2.0.19",
     "name": "Twine (via pipx)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/twine",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/twine",
     "description": "Twine is a utility for publishing Python packages on PyPI.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/pipx-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package",
         "ghcr.io/devcontainers/features/python"
     ]
 }

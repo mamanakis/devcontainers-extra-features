@@ -7,7 +7,7 @@ Haxe is an open source high-level cross-platform programming language and compil
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/haxe-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/haxe-asdf:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Ruff is an extremely fast Python linter, written in Rust.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ruff:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ruff:1": {}
 }
 ```
 

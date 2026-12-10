@@ -7,7 +7,7 @@ Dnote is a simple command line notebook for programmers. It keeps you focused by
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/dnote:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/dnote:1": {}
 }
 ```
 

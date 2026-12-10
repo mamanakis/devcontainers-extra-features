@@ -7,7 +7,7 @@ jsii-rosetta is a utility to transcribe example code snippets from TypeScript to
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jsii-rosetta:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jsii-rosetta:1": {}
 }
 ```
 

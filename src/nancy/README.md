@@ -7,7 +7,7 @@ Nancy is a tool to check for vulnerabilities in your Golang dependencies, powere
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/nancy:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/nancy:1": {}
 }
 ```
 

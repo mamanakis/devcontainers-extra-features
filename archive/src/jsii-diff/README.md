@@ -7,7 +7,7 @@ jsii-diff compares two jsii assemblies for compatibility.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jsii-diff:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jsii-diff:1": {}
 }
 ```
 

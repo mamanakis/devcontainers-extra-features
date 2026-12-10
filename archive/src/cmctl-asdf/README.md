@@ -7,7 +7,7 @@ cmctl is a command line tool that can help you manage cert-manager and its resou
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/cmctl-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/cmctl-asdf:2": {}
 }
 ```
 

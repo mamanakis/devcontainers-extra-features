@@ -7,7 +7,7 @@ btop is a resource monitor that shows usage and stats for processor, memory, dis
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/btop-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/btop-homebrew:1": {}
 }
 ```
 

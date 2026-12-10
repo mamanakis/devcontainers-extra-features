@@ -7,7 +7,7 @@ Browserify lets you require('modules') in the browser by bundling up all of your
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/browserify:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/browserify:2": {}
 }
 ```
 

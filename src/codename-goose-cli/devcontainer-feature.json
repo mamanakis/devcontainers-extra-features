@@ -1,17 +1,30 @@
 {
-    "id": "codename-goose-cli",
-    "version": "1.0.1",
-    "name": "codename-goose-cli",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/codename-goose-cli",
-    "description": "An open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
+    "id": "codename-goose",
+    "version": "1.0.2",
+    "name": "codename-goose (via Github Releases)",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/codename-goose",
+    "description": "Installs codename-goose from GitHub Releases.",
     "options": {
         "version": {
-            "default": "stable",
+            "default": "latest",
             "description": "Select the version to install.",
             "proposals": [
-                "stable"
+                "latest"
+            ],
+            "type": "string"
+        },
+        "assetRegex": {
+            "default": "^goose-x86_64-unknown-linux-gnu\\.tar\\.bz2$",
+            "description": "Regex used to select a single release asset archive.",
+            "proposals": [
+                "^goose-x86_64-unknown-linux-gnu\\.tar\\.bz2$",
+                "^goose-aarch64-unknown-linux-gnu\\.tar\\.bz2$",
+                "^goose-x86_64-unknown-linux-gnu\\.tar\\.gz$"
             ],
             "type": "string"
         }
-    }
+    },
+    "installsAfter": [
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
+    ]
 }

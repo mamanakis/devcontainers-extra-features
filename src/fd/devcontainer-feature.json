@@ -2,7 +2,7 @@
     "id": "fd",
     "version": "1.0.16",
     "name": "fd (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/fd",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/fd",
     "description": "fd is a simple, fast and user-friendly alternative to 'find'.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

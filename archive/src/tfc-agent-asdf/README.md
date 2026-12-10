@@ -7,7 +7,7 @@ Installs tfc-agent
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tfc-agent-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tfc-agent-asdf:2": {}
 }
 ```
 

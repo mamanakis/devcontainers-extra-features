@@ -10,7 +10,7 @@ and work over a variety of transports such as HTTP, JMS or JBI.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/cxf-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/cxf-sdkman:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Checkov is a static code analysis tool for infrastructure as code (IaC) and also
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/checkov:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/checkov:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Nmap (Network Mapper) is a free and open source utility for network discovery an
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/nmap-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/nmap-homebrew:1": {}
 }
 ```
 

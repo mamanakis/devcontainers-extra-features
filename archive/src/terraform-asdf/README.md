@@ -7,7 +7,7 @@ Terraform is an open-source infrastructure as code software tool that enables yo
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/terraform-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/terraform-asdf:2": {}
 }
 ```
 

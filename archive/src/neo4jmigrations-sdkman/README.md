@@ -9,7 +9,7 @@ repeatable fashion against one or more Neo4j database.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/neo4jmigrations-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/neo4jmigrations-sdkman:2": {}
 }
 ```
 

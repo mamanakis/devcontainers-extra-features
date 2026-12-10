@@ -7,7 +7,7 @@ Exercism CLI  is the link between the Exercism website and your local work envir
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/exercism-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/exercism-cli:1": {}
 }
 ```
 

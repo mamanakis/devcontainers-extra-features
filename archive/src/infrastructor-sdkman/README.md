@@ -7,7 +7,7 @@ Infrastructor is an open source server provisioning tool written in Groovy
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/infrastructor-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/infrastructor-sdkman:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ The istioctl tool is a configuration command line utility that allows service op
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/istioctl:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/istioctl:1": {}
 }
 ```
 

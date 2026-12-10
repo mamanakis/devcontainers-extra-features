@@ -7,7 +7,7 @@ Lerna is a fast modern build system for managing and publishing multiple JavaScr
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/lerna-npm:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/lerna-npm:1": {}
 }
 ```
 

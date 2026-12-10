@@ -12,7 +12,7 @@ at application runtime.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/layrry-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/layrry-sdkman:2": {}
 }
 ```
 

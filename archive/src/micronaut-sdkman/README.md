@@ -7,7 +7,7 @@ Micronaut is an open source microservice framework for the JVM
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/micronaut-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/micronaut-sdkman:2": {}
 }
 ```
 

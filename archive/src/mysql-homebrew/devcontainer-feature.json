@@ -2,7 +2,7 @@
     "id": "mysql-homebrew",
     "version": "1.0.22",
     "name": "MySQL (via Homebrew)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/mysql-homebrew",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/mysql-homebrew",
     "description": "MySQL is an open-source relational database management system (RDBMS)",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/homebrew-package"
+        "ghcr.io/mamanakis/devcontainers-extra-features/homebrew-package"
     ]
 }

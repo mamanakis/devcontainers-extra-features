@@ -7,7 +7,7 @@ Kubie offers kubernetes context switching, namespace switching and prompt modifi
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/kubie:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/kubie:1": {}
 }
 ```
 

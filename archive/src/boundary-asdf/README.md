@@ -7,7 +7,7 @@ Installs boundary
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/boundary-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/boundary-asdf:2": {}
 }
 ```
 

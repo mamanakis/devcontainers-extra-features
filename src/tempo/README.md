@@ -7,7 +7,7 @@ Grafana Tempo is an open source, easy-to-use and high-scale distributed tracing 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tempo:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tempo:1": {}
 }
 ```
 

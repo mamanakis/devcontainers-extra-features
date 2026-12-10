@@ -7,7 +7,7 @@ AWS CDK is an open-source software development framework to define cloud infrast
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/aws-cdk:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/aws-cdk:2": {}
 }
 ```
 

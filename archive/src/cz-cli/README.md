@@ -7,7 +7,7 @@ Commitizen is release management tool designed for teams. Commitizen assumes you
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/cz-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/cz-cli:1": {}
 }
 ```
 

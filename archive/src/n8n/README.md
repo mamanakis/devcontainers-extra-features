@@ -7,7 +7,7 @@ n8n is a free and source-available fair-code licensed workflow automation tool.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/n8n:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/n8n:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Install webi and use it to install specified packages
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/webi-packages:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/webi-packages:1": {}
 }
 ```
 

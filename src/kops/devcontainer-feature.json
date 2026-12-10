@@ -2,7 +2,7 @@
     "id": "kops",
     "version": "1.0.4",
     "name": "kOps (via Github Releases)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/kops",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/kops",
     "description": "Kubernetes Operations (kOps) - Production Grade k8s Installation, Upgrades and Management.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
     ]
 }

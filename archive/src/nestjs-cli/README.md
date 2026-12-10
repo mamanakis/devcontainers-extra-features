@@ -7,7 +7,7 @@ Nestjs is a progressive Node.js framework for building efficient, reliable and s
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/nestjs-cli:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/nestjs-cli:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ mkcert is a simple tool for making locally-trusted development certificates.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mkcert:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mkcert:1": {}
 }
 ```
 

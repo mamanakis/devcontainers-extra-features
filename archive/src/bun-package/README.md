@@ -6,7 +6,7 @@ Installs a Bun package globally using Bun. Ensures system-wide bin availability.
 
 ```json
 "features": {
-  "ghcr.io/devcontainers-extra/features/bun-package:1": {
+  "ghcr.io/mamanakis/devcontainers-extra-features/bun-package:1": {
     "package": "@vercel/turbo",
     "version": "latest"
   }

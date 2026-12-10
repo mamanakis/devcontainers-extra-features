@@ -7,7 +7,7 @@ Gulp CLI is Command Line Utility for Gulp
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/gulp-cli:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/gulp-cli:2": {}
 }
 ```
 

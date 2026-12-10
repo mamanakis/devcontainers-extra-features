@@ -2,7 +2,7 @@
     "id": "gcovr",
     "version": "1.0.1",
     "name": "gcovr (via pipx)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gcovr",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gcovr",
     "description": "Generate code coverage reports with gcc/gcov",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/pipx-package"
+        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package"
     ]
 }

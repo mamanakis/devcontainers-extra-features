@@ -14,7 +14,7 @@ tasks.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ant-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ant-sdkman:2": {}
 }
 ```
 

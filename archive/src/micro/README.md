@@ -7,7 +7,7 @@ micro is a terminal-based text editor that aims to be easy to use and intuitive,
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/micro:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/micro:1": {}
 }
 ```
 

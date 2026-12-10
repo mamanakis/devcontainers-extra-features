@@ -7,7 +7,7 @@ Installs Kubectl
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/kubectl-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/kubectl-asdf:2": {}
 }
 ```
 

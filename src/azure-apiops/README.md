@@ -7,7 +7,7 @@ APIOps applies the concepts of GitOps and DevOps to API deployment. By using pra
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/azure-apiops:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/azure-apiops:1": {}
 }
 ```
 

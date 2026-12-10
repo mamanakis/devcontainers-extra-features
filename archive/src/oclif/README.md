@@ -7,7 +7,7 @@ The oclif generator creates a CLI project in TypeScript to get you started quick
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/oclif:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/oclif:1": {}
 }
 ```
 

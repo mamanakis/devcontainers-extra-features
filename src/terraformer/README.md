@@ -7,7 +7,7 @@ Terraformer is a CLI tool to generate terraform files from existing infrastructu
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/terraformer:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/terraformer:1": {}
 }
 ```
 

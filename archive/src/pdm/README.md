@@ -7,7 +7,7 @@ PDM is a modern Python package and dependency manager supporting the latest PEP 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pdm:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pdm:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ The Ionic command-line interface (CLI) is the go-to tool for developing Ionic ap
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ionic-cli:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ionic-cli:2": {}
 }
 ```
 

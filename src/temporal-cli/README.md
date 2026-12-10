@@ -7,7 +7,7 @@ Temporal CLI is a Command-line interface for running Temporal Server and interac
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/temporal-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/temporal-cli:1": {}
 }
 ```
 

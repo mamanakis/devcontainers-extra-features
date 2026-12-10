@@ -7,7 +7,7 @@ This command line interface enables you to package your Node.js project into an 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/vercel-pkg:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/vercel-pkg:1": {}
 }
 ```
 

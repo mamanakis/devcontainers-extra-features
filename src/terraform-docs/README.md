@@ -7,7 +7,7 @@ terraform-docs is a utility to generate documentation from Terraform modules in 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/terraform-docs:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/terraform-docs:1": {}
 }
 ```
 

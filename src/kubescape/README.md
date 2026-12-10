@@ -7,7 +7,7 @@ Kubescape is an open-source Kubernetes security platform. It includes risk analy
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/kubescape:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/kubescape:1": {}
 }
 ```
 

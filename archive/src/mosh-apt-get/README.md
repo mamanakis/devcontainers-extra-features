@@ -7,7 +7,7 @@ Mosh is a remote terminal application that allows roaming, supports intermittent
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mosh-apt-get:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mosh-apt-get:1": {}
 }
 ```
 

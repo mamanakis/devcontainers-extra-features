@@ -7,7 +7,7 @@ Perl is a general-purpose, interpreted, dynamic programming language.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/perl-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/perl-asdf:2": {}
 }
 ```
 

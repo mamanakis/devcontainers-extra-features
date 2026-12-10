@@ -8,7 +8,7 @@ and designers.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jbake-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jbake-sdkman:2": {}
 }
 ```
 

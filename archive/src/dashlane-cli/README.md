@@ -7,7 +7,7 @@ Dashlane Command Line Interface allows you to get your passwords, otp and secure
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/dashlane-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/dashlane-cli:1": {}
 }
 ```
 

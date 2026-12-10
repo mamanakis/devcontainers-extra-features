@@ -7,7 +7,7 @@ jsii-pacmak generates ready-to-publish language-specific packages for jsii modul
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jsii-pacmak:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jsii-pacmak:1": {}
 }
 ```
 

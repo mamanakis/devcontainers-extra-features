@@ -7,7 +7,7 @@ Nomad is an easy-to-use, flexible, and performant workload orchestrator that can
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/nomad-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/nomad-asdf:2": {}
 }
 ```
 

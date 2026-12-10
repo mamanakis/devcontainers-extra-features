@@ -7,7 +7,7 @@ Piper offers default pipelines to easily implement CI/CD processes integrating S
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/sap-piper:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/sap-piper:1": {}
 }
 ```
 

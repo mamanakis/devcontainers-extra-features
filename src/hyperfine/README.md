@@ -7,7 +7,7 @@ hyperfine is a command-line benchmarking tool.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/hyperfine:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/hyperfine:1": {}
 }
 ```
 

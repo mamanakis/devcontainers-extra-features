@@ -6,7 +6,7 @@ Generates `compile_commands.json` from Bazel builds, enabling accurate code inte
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/bazel-compile-commands:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/bazel-compile-commands:1": {}
 }
 ```
 
@@ -33,7 +33,7 @@ This feature pairs naturally with [`ghcr.io/devcontainers-community/features/baz
 ```json
 "features": {
     "ghcr.io/devcontainers-community/features/bazel:1": {},
-    "ghcr.io/devcontainers-extra/features/bazel-compile-commands:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/bazel-compile-commands:1": {}
 }
 ```
 

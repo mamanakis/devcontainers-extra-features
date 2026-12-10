@@ -7,7 +7,7 @@ Argo Workflows is an open source container-native workflow engine for orchestrat
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/argo-workflows:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/argo-workflows:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ The Squarespace local development server is a command line tool that sets up a t
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/squarespace-server:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/squarespace-server:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Brownie is a Python-based development and testing framework for smart contracts 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/brownie:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/brownie:2": {}
 }
 ```
 

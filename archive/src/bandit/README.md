@@ -7,7 +7,7 @@ Bandit is a tool designed to find common security issues in Python code.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/bandit:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/bandit:2": {}
 }
 ```
 

@@ -2,7 +2,7 @@
     "id": "protoc-asdf",
     "version": "1.0.8",
     "name": "protoc (via asdf)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/protoc-asdf",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/protoc-asdf",
     "description": "protoc is the protocol buffer compiler",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/asdf-package"
+        "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package"
     ]
 }

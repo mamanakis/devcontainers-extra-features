@@ -7,7 +7,7 @@ The LastPass command line application is an open source project that allows you 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/lastpass-cli-homebrew:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/lastpass-cli-homebrew:1": {}
 }
 ```
 

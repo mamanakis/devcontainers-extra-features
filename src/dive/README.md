@@ -7,7 +7,7 @@ Dive is a tool for exploring a docker image, layer contents, and discovering way
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/dive:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/dive:1": {}
 }
 ```
 

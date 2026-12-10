@@ -4,7 +4,7 @@
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/aws-sso-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/aws-sso-cli:1": {}
 }
 ```
 

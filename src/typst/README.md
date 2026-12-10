@@ -7,7 +7,7 @@ Typst is a new markup-based typesetting system that is designed to be as powerfu
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/typst:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/typst:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Installs an npm package globally.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/npm-package:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/npm-package:1": {}
 }
 ```
 

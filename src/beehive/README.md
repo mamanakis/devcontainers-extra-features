@@ -7,7 +7,7 @@ Beehive is an event and agent system, which allows you to create your own agents
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/beehive:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/beehive:1": {}
 }
 ```
 

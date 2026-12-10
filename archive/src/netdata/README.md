@@ -7,7 +7,7 @@ Netdata is a distributed, real-time, performance and health monitoring platform 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/netdata:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/netdata:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ GitHub CLI is a command-line interface to GitHub for use in your terminal or you
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/gh-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-cli:1": {}
 }
 ```
 

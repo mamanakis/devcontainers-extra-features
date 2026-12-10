@@ -7,7 +7,7 @@ Open Policy Agent (OPA) is an open source, general-purpose policy engine that en
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/opa:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/opa:1": {}
 }
 ```
 

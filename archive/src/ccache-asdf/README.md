@@ -7,7 +7,7 @@ Ccache is a compiler cache. It speeds up recompilation by caching previous compi
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ccache-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ccache-asdf:2": {}
 }
 ```
 

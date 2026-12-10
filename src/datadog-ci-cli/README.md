@@ -7,7 +7,7 @@ Execute commands with Datadog from within your Continuous Integration/Continuous
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/datadog-ci-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/datadog-ci-cli:1": {}
 }
 ```
 

@@ -4,10 +4,10 @@
 [devcontainers](https://code.visualstudio.com/docs/devcontainers/containers) and
 [GitHub Codespaces](https://github.com/features/codespaces)
 
-🔍 Found a bug? [🐞 Open a bug report! 🐞](https://github.com/devcontainers-extra/features/issues/new?template=feature-bug-report.yaml)
+🔍 Found a bug? [🐞 Open a bug report! 🐞](https://github.com/mamanakis/devcontainers-extra-features/issues/new?template=feature-bug-report.yaml)
 
 > [!IMPORTANT]
-> This project's maintenance approach is changing - some features may be archived and non-Debian/Ubuntu support may be limited going forward. See [#244](https://github.com/devcontainers-extra/features/issues/244) for details and to share feedback.
+> This project's maintenance approach is changing - some features may be archived and non-Debian/Ubuntu support may be limited going forward. See [#244](https://github.com/mamanakis/devcontainers-extra-features/issues/244) for details and to share feedback.
 > If you want to make it easier for me to work on this project, you may consider hitting the Sponsor button [here](https://github.com/sponsors/koralowiec).
 
 ## About This Fork
@@ -29,8 +29,8 @@ of an `options` object.
 {
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
-    "ghcr.io/devcontainers-extra/features/deno": {},
-    "ghcr.io/devcontainers-extra/features/neovim": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/deno": {},
+    "ghcr.io/mamanakis/devcontainers-extra-features/neovim": {}
   }
 }
 ```

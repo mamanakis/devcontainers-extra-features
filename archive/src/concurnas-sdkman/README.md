@@ -9,7 +9,7 @@ systems.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/concurnas-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/concurnas-sdkman:2": {}
 }
 ```
 

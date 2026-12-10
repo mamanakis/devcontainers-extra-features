@@ -7,7 +7,7 @@ yapf is a formatter for Python files.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/yapf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/yapf:2": {}
 }
 ```
 

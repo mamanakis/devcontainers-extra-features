@@ -7,7 +7,7 @@ Release is a command line tool to automatically generate a new GitHub Release an
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/vercel-release:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/vercel-release:1": {}
 }
 ```
 

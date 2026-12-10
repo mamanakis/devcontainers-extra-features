@@ -7,7 +7,7 @@ tox is a generic virtual environment management and test command line tool.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tox:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tox:2": {}
 }
 ```
 

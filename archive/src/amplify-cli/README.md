@@ -7,7 +7,7 @@ The Amplify Command Line Interface (CLI) is a unified toolchain to create AWS cl
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/amplify-cli:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/amplify-cli:2": {}
 }
 ```
 

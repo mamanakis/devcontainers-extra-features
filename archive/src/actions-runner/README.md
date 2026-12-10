@@ -7,7 +7,7 @@ The runner is the application that runs a job from a GitHub Actions workflow. It
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/actions-runner:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/actions-runner:1": {}
 }
 ```
 

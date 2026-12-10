@@ -7,7 +7,7 @@ Prometheus exporter for MySQL server metrics.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mysqld-exporter:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mysqld-exporter:1": {}
 }
 ```
 

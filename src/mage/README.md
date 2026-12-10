@@ -7,7 +7,7 @@ Mage is a make-like build tool using Go. You write plain-old go functions, and M
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mage:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mage:1": {}
 }
 ```
 

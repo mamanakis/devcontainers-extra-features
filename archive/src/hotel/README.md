@@ -7,7 +7,7 @@ hotel is a simple process manager for developers. Start apps from your browser a
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/hotel:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/hotel:1": {}
 }
 ```
 

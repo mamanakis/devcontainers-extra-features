@@ -7,7 +7,7 @@ The CircleCI command line interface (CLI) tool enables developers to build, vali
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/circleci-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/circleci-cli:1": {}
 }
 ```
 

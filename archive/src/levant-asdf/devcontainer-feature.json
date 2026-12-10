@@ -2,7 +2,7 @@
     "id": "levant-asdf",
     "version": "2.0.17",
     "name": "levant (via asdf)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/levant-asdf",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/levant-asdf",
     "description": "Levant is an open source templating and deployment tool for HashiCorp Nomad jobs",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/asdf-package"
+        "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package"
     ]
 }

@@ -7,7 +7,7 @@ The tldr pages are a community effort to simplify the beloved man pages with pra
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tldr:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tldr:2": {}
 }
 ```
 

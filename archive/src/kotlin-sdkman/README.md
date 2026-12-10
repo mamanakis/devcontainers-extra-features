@@ -8,7 +8,7 @@ Machine and can also be compiled to JavaScript source code.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/kotlin-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/kotlin-sdkman:2": {}
 }
 ```
 

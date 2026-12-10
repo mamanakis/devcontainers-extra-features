@@ -7,7 +7,7 @@ Coverage.py is a tool for measuring code coverage of Python programs.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/coverage-py:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/coverage-py:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Volta is a hassle-free way to manage your JavaScript command-line tools.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/volta:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/volta:1": {}
 }
 ```
 

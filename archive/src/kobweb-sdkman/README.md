@@ -8,7 +8,7 @@ The CLI provides commands to help setup and manage your project.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/kobweb-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/kobweb-sdkman:2": {}
 }
 ```
 

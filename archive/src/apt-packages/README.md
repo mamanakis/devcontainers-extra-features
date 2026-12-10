@@ -7,7 +7,7 @@ Advanced package tool, or APT, is a free-software user interface that works with
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/apt-packages:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/apt-packages:1": {}
 }
 ```
 

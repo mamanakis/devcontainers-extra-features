@@ -7,7 +7,7 @@ Installs Haskell. An advanced, purely functional programming language
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/haskell:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/haskell:2": {}
 }
 ```
 

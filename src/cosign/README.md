@@ -7,7 +7,7 @@ Cosign is a command line utility that can sign and verify software artifact, suc
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/cosign:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/cosign:1": {}
 }
 ```
 

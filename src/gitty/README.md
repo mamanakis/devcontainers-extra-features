@@ -7,7 +7,7 @@ gitty is a smart little CLI helper for git projects, that shows you all the rele
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/gitty:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/gitty:1": {}
 }
 ```
 

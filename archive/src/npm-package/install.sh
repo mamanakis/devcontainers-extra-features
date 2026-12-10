@@ -21,7 +21,7 @@ fi
 
 install_via_npm() {
 	# This is part of devcontainers-extra script library
-	# source: https://github.com/devcontainers-extra/features/tree/v1.1.8/script-library
+	# source: https://github.com/mamanakis/devcontainers-extra-features/tree/v1.1.8/script-library
 	PACKAGE=$1
 
 	# install node+npm if does not exists

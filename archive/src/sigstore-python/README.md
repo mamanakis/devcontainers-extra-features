@@ -7,7 +7,7 @@ sigstore-python is a Python tool for generating and verifying Sigstore signature
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/sigstore-python:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/sigstore-python:1": {}
 }
 ```
 

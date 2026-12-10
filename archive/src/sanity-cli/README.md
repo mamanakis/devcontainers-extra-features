@@ -7,7 +7,7 @@ The sanity Command Line Interface (CLI) is a collection of tools for managing, d
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/sanity-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/sanity-cli:1": {}
 }
 ```
 

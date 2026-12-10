@@ -8,7 +8,7 @@ GraalVM, crafted from best-of-breed Java libraries and standards.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/quarkus-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/quarkus-sdkman:2": {}
 }
 ```
 

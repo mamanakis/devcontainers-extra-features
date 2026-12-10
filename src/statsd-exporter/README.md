@@ -7,7 +7,7 @@ The StatsD exporter is a drop-in replacement for StatsD. This exporter translate
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/statsd-exporter:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/statsd-exporter:1": {}
 }
 ```
 

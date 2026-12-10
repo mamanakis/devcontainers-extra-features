@@ -7,7 +7,7 @@ Clojure is a dialect of Lisp, and shares with Lisp the code-as-data philosophy a
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/clojure-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/clojure-asdf:2": {}
 }
 ```
 

@@ -2,7 +2,7 @@
     "id": "codebuddy-code",
     "version": "1.0.1",
     "name": "CodeBuddy Code (via npm)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/codebuddy-code",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/codebuddy-code",
     "description": "CodeBuddy Code is an agentic coding tool that lives in your terminal",
     "options": {
         "version": {

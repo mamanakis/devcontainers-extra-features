@@ -7,7 +7,7 @@ gdbgui is a browser-based frontend to gdb (gnu debugger).
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/gdbgui:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/gdbgui:2": {}
 }
 ```
 

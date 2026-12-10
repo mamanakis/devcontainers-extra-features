@@ -14,7 +14,7 @@ design issues with lint.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/schemacrawler-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/schemacrawler-sdkman:2": {}
 }
 ```
 

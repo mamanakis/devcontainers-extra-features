@@ -7,7 +7,7 @@ Pnpm is a fast and disk space efficient package manager.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/pnpm:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/pnpm:2": {}
 }
 ```
 

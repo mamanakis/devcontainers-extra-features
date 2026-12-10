@@ -7,7 +7,7 @@ Vert.x is a tool-kit for building reactive applications on the JVM.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/vertx-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/vertx-sdkman:2": {}
 }
 ```
 

@@ -13,7 +13,7 @@ program analysis.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/joern-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/joern-sdkman:2": {}
 }
 ```
 

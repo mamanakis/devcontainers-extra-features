@@ -2,7 +2,7 @@
     "id": "tox",
     "version": "2.0.19",
     "name": "tox (via pipx)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/tox",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/tox",
     "description": "tox is a generic virtual environment management and test command line tool.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/pipx-package",
+        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package",
         "ghcr.io/devcontainers/features/python"
     ]
 }

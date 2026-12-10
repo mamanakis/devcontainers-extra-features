@@ -7,7 +7,7 @@ Lefthook is the fastest polyglot Git hooks manager out there.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/lefthook-asdf:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/lefthook-asdf:1": {}
 }
 ```
 

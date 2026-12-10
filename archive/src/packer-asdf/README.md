@@ -7,7 +7,7 @@ Packer is a free and open source tool for creating golden images for multiple pl
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/packer-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/packer-asdf:2": {}
 }
 ```
 

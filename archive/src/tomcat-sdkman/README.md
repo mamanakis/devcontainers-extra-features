@@ -9,7 +9,7 @@ technologies.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/tomcat-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/tomcat-sdkman:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Gleam is a friendly language for building type-safe, scalable systems. (Gleam co
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/gleam:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/gleam:1": {}
 }
 ```
 

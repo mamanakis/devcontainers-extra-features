@@ -7,7 +7,7 @@ Prometheus exporter for hardware and OS metrics exposed by *NIX kernels, written
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/node-exporter:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/node-exporter:1": {}
 }
 ```
 

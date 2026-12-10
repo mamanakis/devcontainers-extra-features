@@ -2,7 +2,7 @@
     "id": "terraform-asdf",
     "version": "2.0.17",
     "name": "Terraform (via asdf)",
-    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/terraform-asdf",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/terraform-asdf",
     "description": "Terraform is an open-source infrastructure as code software tool that enables you to safely and predictably create, change, and improve infrastructure.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/devcontainers-extra/features/asdf-package"
+        "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package"
     ]
 }

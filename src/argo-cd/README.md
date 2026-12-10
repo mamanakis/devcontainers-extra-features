@@ -7,7 +7,7 @@ Declarative GitOps CD for Kubernetes
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/argo-cd:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/argo-cd:1": {}
 }
 ```
 

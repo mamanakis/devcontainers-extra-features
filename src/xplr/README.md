@@ -7,7 +7,7 @@ xplr is a terminal UI based file explorer that aims to increase our terminal pro
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/xplr:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/xplr:1": {}
 }
 ```
 

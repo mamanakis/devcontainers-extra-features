@@ -7,7 +7,7 @@ ts-node is a TypeScript execution engine and REPL for Node.js. It JIT transforms
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/ts-node:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/ts-node:1": {}
 }
 ```
 

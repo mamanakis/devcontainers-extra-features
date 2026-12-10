@@ -7,7 +7,7 @@ Chez Scheme is both a programming language and an implementation of that languag
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/chezscheme-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/chezscheme-asdf:2": {}
 }
 ```
 

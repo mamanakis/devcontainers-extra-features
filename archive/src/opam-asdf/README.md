@@ -7,7 +7,7 @@ opam is a source-based package manager for OCaml.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/opam-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/opam-asdf:2": {}
 }
 ```
 

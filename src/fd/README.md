@@ -7,7 +7,7 @@ fd is a simple, fast and user-friendly alternative to 'find'.
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/fd:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/fd:1": {}
 }
 ```
 

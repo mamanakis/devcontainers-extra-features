@@ -7,7 +7,7 @@ Vault secures, stores, and tightly controls access to tokens, passwords, certifi
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/vault-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/vault-asdf:2": {}
 }
 ```
 

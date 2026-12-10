@@ -7,7 +7,7 @@ aztfexport is a tool to bring existing Azure resources under Terraform's managem
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/aztfexport:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/aztfexport:1": {}
 }
 ```
 

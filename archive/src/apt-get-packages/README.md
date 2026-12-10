@@ -7,7 +7,7 @@ apt-get is a command line tool for interacting with the Advanced Package Tool (A
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/apt-get-packages:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1": {}
 }
 ```
 

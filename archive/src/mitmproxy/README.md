@@ -7,7 +7,7 @@ mitmproxy is an interactive TLS-capable intercepting HTTP proxy for penetration 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/mitmproxy:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/mitmproxy:2": {}
 }
 ```
 

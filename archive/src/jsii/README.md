@@ -7,7 +7,7 @@ jsii allows code in any language to naturally interact with JavaScript classes. 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/jsii:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/jsii:1": {}
 }
 ```
 

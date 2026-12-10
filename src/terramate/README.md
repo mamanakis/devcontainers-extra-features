@@ -7,7 +7,7 @@ Terramate adds powerful capabilities such as code generation, stacks, orchestrat
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/terramate:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/terramate:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ spacectl is a utility wrapping Spacelift's GraphQL API for easy programmatic acc
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/spacectl:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/spacectl:1": {}
 }
 ```
 

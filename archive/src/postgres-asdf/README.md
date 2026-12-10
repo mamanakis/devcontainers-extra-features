@@ -7,7 +7,7 @@ PostgreSQL is a powerful, open source object-relational database system with ove
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/postgres-asdf:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/postgres-asdf:1": {}
 }
 ```
 

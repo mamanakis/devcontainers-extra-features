@@ -7,7 +7,7 @@ Atlantis is a self-hosted golang application that listens for Terraform pull req
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/atlantis:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/atlantis:1": {}
 }
 ```
 

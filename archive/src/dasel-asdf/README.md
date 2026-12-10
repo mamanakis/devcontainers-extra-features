@@ -7,7 +7,7 @@ Dasel (short for data-selector) allows you to query and modify data structures u
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/dasel-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/dasel-asdf:2": {}
 }
 ```
 

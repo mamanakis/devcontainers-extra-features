@@ -7,7 +7,7 @@ http-server is a simple, zero-configuration command-line static HTTP server. It 
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/http-server:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/http-server:1": {}
 }
 ```
 

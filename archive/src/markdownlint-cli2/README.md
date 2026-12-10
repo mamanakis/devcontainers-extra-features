@@ -7,7 +7,7 @@ A fast, flexible, configuration-based command-line interface for linting Markdow
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/markdownlint-cli2:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/markdownlint-cli2:1": {}
 }
 ```
 

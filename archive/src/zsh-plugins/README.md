@@ -7,7 +7,7 @@ Install (Oh-My-)ZSH plugins
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/zsh-plugins:0": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/zsh-plugins:0": {}
 }
 ```
 

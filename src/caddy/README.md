@@ -7,7 +7,7 @@ Caddy is a powerful, enterprise-ready, open source web server with automatic HTT
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/caddy:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/caddy:1": {}
 }
 ```
 

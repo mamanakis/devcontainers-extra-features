@@ -13,7 +13,7 @@ Java/Scala projects
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/sbt-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/sbt-sdkman:2": {}
 }
 ```
 
