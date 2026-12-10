@@ -1,3 +1,4 @@
+#!/bin/sh
 
 set -e
 
@@ -20,4 +21,3 @@ $nanolayer_location \
 
 
 echo 'In order to enable autoenv , execute `source $(npm root -g)/@hyperupcall/autoenv/activate.sh` in your shell'
-

@@ -1,3 +1,4 @@
+#!/bin/sh
 #!/usr/bin/env bash
 
 DENO_VERSION="${VERSION:-"latest"}"

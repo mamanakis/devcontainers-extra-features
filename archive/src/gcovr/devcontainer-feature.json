@@ -1,6 +1,6 @@
 {
     "id": "gcovr",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "gcovr (via pipx)",
     "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/gcovr",
     "description": "Generate code coverage reports with gcc/gcov",

@@ -1,3 +1,4 @@
+#!/bin/sh
 
 set -e
 
@@ -19,4 +20,3 @@ $nanolayer_location \
     --option injections="$INJECTIONS"
 
 echo 'Done!'
-

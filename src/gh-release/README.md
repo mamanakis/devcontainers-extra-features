@@ -7,7 +7,7 @@ Github Release feature will download, extract and add to path a release binary f
 
 ```json
 "features": {
-    "ghcr.io/devcontainers-extra/features/gh-release:1": {}
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1": {}
 }
 ```
 

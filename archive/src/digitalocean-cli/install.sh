@@ -1,3 +1,4 @@
+#!/bin/sh
 #!/usr/bin/env bash
 
 DIGITALOCEAN_CLI_VERSION="${VERSION:-"latest"}"

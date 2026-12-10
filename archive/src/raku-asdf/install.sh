@@ -1,3 +1,4 @@
+#!/bin/sh
 #!/usr/bin/env bash
 
 set -e
@@ -29,4 +30,3 @@ $nanolayer_location \
 
 
 echo 'Done!'
-

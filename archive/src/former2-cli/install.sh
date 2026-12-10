@@ -1,3 +1,4 @@
+#!/bin/sh
 
 set -e
 
@@ -28,4 +29,3 @@ $nanolayer_location \
 
 
 echo 'Done!'
-

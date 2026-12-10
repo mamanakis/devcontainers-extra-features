@@ -1,3 +1,4 @@
+#!/bin/sh
 set -e
 
 . ./library_scripts.sh

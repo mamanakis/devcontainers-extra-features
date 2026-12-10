@@ -1,3 +1,4 @@
+#!/bin/sh
 #!/usr/bin/env bash
 # This is part of devcontainers-extra script library
 # source: https://github.com/devcontainers-extra/features

@@ -1,3 +1,4 @@
+#!/bin/sh
 set -xe
 
 . ./library_scripts.sh

@@ -1,3 +1,4 @@
+#!/bin/sh
 #!/usr/bin/env bash
 
 set -e
@@ -41,4 +42,3 @@ $nanolayer_location \
 
 
 export JDK_JAVA_OPTIONS="--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED"
-

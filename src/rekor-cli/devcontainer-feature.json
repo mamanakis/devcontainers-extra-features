@@ -1,0 +1,20 @@
+{
+    "id": "rekor-cli",
+    "version": "1.0.11",
+    "name": "Rekor CLI (via Github Releases)",
+    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/rekor-cli",
+    "description": "Rekor provide an immutable, tamper-resistant ledger of metadata generated within a software project supply chain.",
+    "options": {
+        "version": {
+            "default": "latest",
+            "description": "Select the version to install.",
+            "proposals": [
+                "latest"
+            ],
+            "type": "string"
+        }
+    },
+    "installsAfter": [
+        "ghcr.io/devcontainers-extra/features/gh-release"
+    ]
+}

@@ -1,3 +1,4 @@
+#!/bin/sh
 #!/usr/bin/env bash
 # This is a modified version of heroku official script (https://cli-assets.heroku.com/install.sh)
 # Differences:

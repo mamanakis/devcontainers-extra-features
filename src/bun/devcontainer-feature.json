@@ -1,0 +1,20 @@
+{
+    "id": "bun",
+    "version": "1.1.1",
+    "name": "Bun",
+    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/bun",
+    "description": "Bun is an all-in-one toolkit for JavaScript and TypeScript apps.",
+    "options": {
+        "version": {
+            "default": "latest",
+            "description": "Select the version to install.",
+            "proposals": [
+                "latest"
+            ],
+            "type": "string"
+        }
+    },
+    "installsAfter": [
+        "ghcr.io/devcontainers-extra/features/gh-release"
+    ]
+}

@@ -1,3 +1,4 @@
+#!/bin/sh
 
 set -e
 
@@ -16,8 +17,3 @@ $nanolayer_location \
     devcontainer-feature \
     "ghcr.io/devcontainers-extra/features/pipx-package:1.1.8" \
     --option package='checkov' --option version="$VERSION"
-
-
-
-
-

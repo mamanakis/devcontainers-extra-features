@@ -8,8 +8,6 @@ fi
 
 . ./library_scripts.sh
 
-# nanolayer installs features/binaries with minimal container layer overhead.
-# Source: https://github.com/devcontainers-extra/nanolayer
 ensure_nanolayer nanolayer_location "v0.6.0rc4"
 
 if [ -z "${nanolayer_location:-}" ] || [ ! -x "$nanolayer_location" ]; then

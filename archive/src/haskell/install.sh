@@ -1,3 +1,4 @@
+#!/bin/sh
 #!/usr/bin/env bash
 
 GHC_VERSION="${GHCVERSION:-"latest"}"

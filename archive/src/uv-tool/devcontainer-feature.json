@@ -1,6 +1,6 @@
 {
     "id": "uv-tool",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "Python tool (via uv)",
     "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/uv-tool",
     "description": "Installs a Python tool using uv.",

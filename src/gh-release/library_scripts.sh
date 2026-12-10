@@ -1,3 +1,5 @@
+#!/bin/sh
+
 clean_download() {
     url=$1
     output_location=$2

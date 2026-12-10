@@ -1,3 +1,4 @@
+#!/bin/sh
 #!/usr/bin/env bash
 
 set -e
@@ -24,5 +25,3 @@ $nanolayer_location install apt "$PACKAGES" \
    $force_ppas_cmd \
    $clean_ppas_cmd \
    $preserve_apt_list_cmd \
-
-
