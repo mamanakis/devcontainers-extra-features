@@ -2,7 +2,7 @@
     "id": "localstack",
     "version": "2.0.24",
     "name": "Localstack (via pipx)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/localstack",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/localstack",
     "description": "Localstack is a fully functional local AWS cloud stack.",
     "options": {
         "version": {

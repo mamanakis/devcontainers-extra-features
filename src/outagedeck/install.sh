@@ -1,9 +1,9 @@
 #!/bin/sh
-#!/usr/bin/env bash
+
 
 set -e
 
-source ./library_scripts.sh
+. ./library_scripts.sh
 
 # nanolayer is a CLI utility which keeps container layers as small as possible.
 

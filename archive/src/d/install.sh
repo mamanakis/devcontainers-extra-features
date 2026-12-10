@@ -1,5 +1,5 @@
 #!/bin/sh
-#!/usr/bin/env bash
+
 COMPILER_TYPE="${COMPILER:-"dmd"}"
 COMPILER_VERSION="${VERSION:-"latest"}"
 

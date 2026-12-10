@@ -1,5 +1,5 @@
 #!/bin/sh
-#!/usr/bin/env bash
+
 
 KUBIE_VERSION="${VERSION:-"latest"}"
 

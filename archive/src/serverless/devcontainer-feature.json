@@ -2,7 +2,7 @@
     "id": "serverless",
     "version": "2.0.17",
     "name": "Serverless Framework (via npm)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/serverless",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/serverless",
     "description": "Serverless Framework is a widely used open-source IaC tool that allows you to build, and deploy serverless applications on multiple cloud providers.",
     "options": {
         "version": {

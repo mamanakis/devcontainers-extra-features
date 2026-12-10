@@ -2,7 +2,7 @@
     "id": "neofetch",
     "version": "1.0.8",
     "name": "Neofetch (via apt-get)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/neofetch",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/neofetch",
     "description": "Neofetch displays information about your operating system, software and hardware in an aesthetic and visually pleasing way.",
     "options": {},
     "installsAfter": [

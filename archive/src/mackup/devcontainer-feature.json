@@ -2,7 +2,7 @@
     "id": "mackup",
     "version": "1.0.6",
     "name": "Mackup (via pipx)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/mackup",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/mackup",
     "description": "Mackup keeps your application settings in sync (OS X/Linux).",
     "options": {
         "version": {

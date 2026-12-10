@@ -1,5 +1,5 @@
 #!/bin/sh
-#!/usr/bin/env bash
+
 set -x
 PLUGINS=${PLUGINS:-""}
 OMZSH_PLUGINS=${OMZPLUGINS:-""}

@@ -2,7 +2,7 @@
     "id": "bazel-compile-commands",
     "version": "1.0.1",
     "name": "bazel-compile-commands (via Github Releases)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/bazel-compile-commands",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/bazel-compile-commands",
     "description": "Generates compile_commands.json from Bazel builds.",
     "options": {
         "version": {

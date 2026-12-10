@@ -2,7 +2,7 @@
     "id": "cue-asdf",
     "version": "2.0.17",
     "name": "CUE (via asdf)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/cue-asdf",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/cue-asdf",
     "description": "CUE is an open source data constraint language which aims to simplify tasks involving defining and using data.",
     "options": {
         "version": {

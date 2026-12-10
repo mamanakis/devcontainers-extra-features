@@ -1,5 +1,5 @@
 #!/bin/sh
-#!/usr/bin/env bash
+
 
 PULUMI_VERSION="${VERSION:-"latest"}"
 BASH_COMPLETION="${BASHCOMPLETION:-"true"}"

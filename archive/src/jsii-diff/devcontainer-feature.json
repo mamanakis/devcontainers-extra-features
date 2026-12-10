@@ -2,7 +2,7 @@
     "id": "jsii-diff",
     "version": "1.0.4",
     "name": "jsii-diff (via npm)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/jsii-diff",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/jsii-diff",
     "description": "jsii-diff compares two jsii assemblies for compatibility.",
     "options": {
         "version": {

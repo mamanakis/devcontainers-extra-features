@@ -1,5 +1,5 @@
 #!/bin/sh
-#!/usr/bin/env bash
+
 
 TERRASCAN_VERSION="${VERSION:-"latest"}"
 

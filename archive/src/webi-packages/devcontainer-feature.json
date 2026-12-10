@@ -2,7 +2,7 @@
     "id": "webi-packages",
     "version": "1.0.1",
     "name": "webi packages",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/webi-packages",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/webi-packages",
     "description": "Install webi and use it to install specified packages",
     "options": {
         "packages": {

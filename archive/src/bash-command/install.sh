@@ -1,5 +1,5 @@
 #!/bin/sh
-#!/usr/bin/env bash
+
 
 COMMAND="${COMMAND:-""}"
 

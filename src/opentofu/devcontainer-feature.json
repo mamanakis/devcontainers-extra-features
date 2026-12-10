@@ -2,7 +2,7 @@
     "id": "opentofu",
     "version": "1.0.1",
     "name": "opentofu (via Github Releases)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/opentofu",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/opentofu",
     "description": "OpenTofu is an OSS tool for building, changing, and versioning infrastructure safely and efficiently.",
     "options": {
         "version": {

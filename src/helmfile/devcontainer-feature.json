@@ -2,7 +2,7 @@
     "id": "helmfile",
     "version": "1.0.1",
     "name": "helmfile (via Github Releases)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/helmfile",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/helmfile",
     "description": "Declaratively deploy your Kubernetes manifests, Kustomize configs, and Charts as Helm releases. Generate all-in-one manifests for use with ArgoCD.",
     "options": {
         "version": {

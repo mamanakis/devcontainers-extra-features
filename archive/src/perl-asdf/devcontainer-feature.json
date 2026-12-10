@@ -2,7 +2,7 @@
     "id": "perl-asdf",
     "version": "2.0.17",
     "name": "Perl (via asdf)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/perl-asdf",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/perl-asdf",
     "description": "Perl is a general-purpose, interpreted, dynamic programming language.",
     "options": {
         "version": {

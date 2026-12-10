@@ -2,7 +2,7 @@
     "id": "podman-homebrew",
     "version": "1.0.22",
     "name": "Podman (via Homebrew)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/podman-homebrew",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/podman-homebrew",
     "description": "Podman is a tool for managing containers and images, volumes mounted into those containers, and pods made from groups of containers.",
     "options": {
         "version": {

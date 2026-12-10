@@ -2,7 +2,7 @@
     "id": "exa",
     "version": "1.0.17",
     "name": "exa (via Github Releases)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/exa",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/exa",
     "description": "exa is a modern replacement for ls. No longer maintained; use eza instead",
     "options": {
         "version": {

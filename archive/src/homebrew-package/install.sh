@@ -1,8 +1,8 @@
 #!/bin/sh
-#!/usr/bin/env bash
+
 set -ex
 
-source ./library_scripts.sh
+. ./library_scripts.sh
 
 PACKAGE=${PACKAGE:-""}
 VERSION=${VERSION:-"latest"}

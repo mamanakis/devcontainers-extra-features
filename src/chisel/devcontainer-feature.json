@@ -2,7 +2,7 @@
     "id": "chisel",
     "version": "1.0.5",
     "name": "Chisel (via Github Releases)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/chisel",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/chisel",
     "description": "Chisel is a fast TCP/UDP tunnel, transported over HTTP, secured via SSH.",
     "options": {
         "version": {

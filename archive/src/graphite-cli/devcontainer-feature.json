@@ -2,7 +2,7 @@
     "id": "graphite-cli",
     "version": "1.0.1",
     "name": "Graphite.dev CLI (via npm)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/graphite-cli",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/graphite-cli",
     "description": "The Graphite.dev command-line interface (CLI) is the CLI utility for working with stacked branches in graphite.",
     "options": {
         "version": {

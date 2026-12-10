@@ -1,5 +1,5 @@
 #!/bin/sh
-#!/usr/bin/env bash
+
 
 ARGO_WORKFLOWS_VERSION="${VERSION:-"latest"}"
 

@@ -2,7 +2,7 @@
     "id": "gitmux",
     "version": "1.0.11",
     "name": "Gitmux (via Github Releases)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/gitmux",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gitmux",
     "description": "Gitmux shows git status in your tmux status bar.",
     "options": {
         "version": {

@@ -2,7 +2,7 @@
     "id": "salesforce-sfdx",
     "version": "1.0.4",
     "name": "Salesforce sfdx (via npm)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/salesforce-sfdx",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/salesforce-sfdx",
     "description": "sfdx provide you with the ability to develop and test your apps more easily on Salesforce Platform.",
     "options": {
         "version": {

@@ -2,7 +2,7 @@
     "id": "micronaut-sdkman",
     "version": "2.0.18",
     "name": "Micronaut (via SDKMAN)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/micronaut-sdkman",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/micronaut-sdkman",
     "description": "Micronaut is an open source microservice framework for the JVM",
     "options": {
         "version": {

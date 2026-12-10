@@ -2,7 +2,7 @@
     "id": "ionic-cli",
     "version": "2.0.17",
     "name": "Ionic CLI (via npm)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/ionic-cli",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ionic-cli",
     "description": "The Ionic command-line interface (CLI) is the go-to tool for developing Ionic apps.",
     "options": {
         "version": {

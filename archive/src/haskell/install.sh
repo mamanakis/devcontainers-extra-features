@@ -1,5 +1,5 @@
 #!/bin/sh
-#!/usr/bin/env bash
+
 
 GHC_VERSION="${GHCVERSION:-"latest"}"
 CABAL_VERSION="${CABALVERSION:-"latest"}"

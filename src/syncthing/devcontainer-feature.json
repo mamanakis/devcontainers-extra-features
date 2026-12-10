@@ -2,7 +2,7 @@
     "id": "syncthing",
     "version": "1.0.4",
     "name": "Syncthing (via Github Releases)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/syncthing",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/syncthing",
     "description": "Syncthing is a continuous file synchronization program. It synchronizes files between two or more computers.",
     "options": {
         "version": {

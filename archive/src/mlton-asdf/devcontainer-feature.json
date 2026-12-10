@@ -2,7 +2,7 @@
     "id": "mlton-asdf",
     "version": "2.0.16",
     "name": "mlton (via asdf)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/mlton-asdf",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/mlton-asdf",
     "description": "MLton is a whole-program optimizing compiler for the Standard ML programming language.",
     "options": {
         "version": {

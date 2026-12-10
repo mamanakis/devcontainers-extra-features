@@ -2,7 +2,7 @@
     "id": "statsd-exporter",
     "version": "1.0.4",
     "name": "Prometheus StatsD Exporter (via Github Releases)",
-    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/statsd-exporter",
+    "documentationURL": "http://github.com/mamanakis/devcontainers-extra-features/tree/main/src/statsd-exporter",
     "description": "The StatsD exporter is a drop-in replacement for StatsD. This exporter translates StatsD metrics to Prometheus metrics via configured mapping rules.",
     "options": {
         "version": {

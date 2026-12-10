@@ -1,9 +1,9 @@
 #!/bin/sh
-#!/usr/bin/env bash
+
 
 set -e
 
-source ./library_scripts.sh
+. ./library_scripts.sh
 
 echo "Starting Bun installation"
 
@@ -243,7 +243,7 @@ echo "Bun installation process completed"
 # Provide a convenient bunx shim
 if [ -x "/usr/local/bin/bun" ] && ! [ -x "/usr/local/bin/bunx" ]; then
     cat >/usr/local/bin/bunx <<'EOF'
-#!/usr/bin/env bash
+
 exec bun x "$@"
 EOF
     chmod +x /usr/local/bin/bunx

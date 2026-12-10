@@ -1,5 +1,5 @@
 #!/bin/sh
-#!/usr/bin/env bash
+
 
 ZIG_VERSION="${VERSION:-"latest"}"
 
