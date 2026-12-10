@@ -27,7 +27,7 @@ fi
     install \
     devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
-    --option repo='aaif-block/goose' \
+    --option repo='aaif-goose/goose' \
     --option binaryNames="${BINARYNAMES:-goose}" \
     --option version="${VERSION:-latest}" \
     --option assetRegex="$RESOLVED_ASSET_REGEX"

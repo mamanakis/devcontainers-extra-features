@@ -5,3 +5,4 @@ actions-runner
 
 might be broken candidate to archive
 dashlane-cli
+ocaml-opam
