@@ -5,6 +5,9 @@ import subprocess
 import json
 import argparse
 
+def parse_version(version_str):
+    """Convert a version string like '1.0.10' into a tuple of ints (1, 0, 10)."""
+    return tuple(int(part) for part in version_str.strip().split('.'))
 
 def get_changed_files(base_branch):
     """Get a list of changed files between the current branch and the base branch."""
@@ -62,7 +65,7 @@ def is_version_bump_required(directory, base_branch):
     bump_required = False
 
     if current_version and base_version:
-        if current_version > base_version:
+        if parse_version(current_version) > parse_version(base_version):
             print(
                 f"✅ Version bump detected for {directory}. Current version: {current_version}, Base version: {base_version}")
         else:
