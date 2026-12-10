@@ -3,6 +3,27 @@ Things that depend on something being commited and available from this cycle.
 actions-runner
 
 
+need some other fixes
+codenotary-cas
+dnote
+dua
+immuadmin-fips
+immuadmin
+immuclient-fips
+immuclient
+immudb-fips
+immudb
+infisical
+infracost
+istioctl
+kubeclarity-cli
+nushell
+protoc
+supabase-cli
+syncthing
+syntaqx-serve
+
+
 might be broken candidate to archive
 dashlane-cli
 ocaml-opam
