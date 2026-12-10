@@ -1,6 +1,6 @@
 {
     "id": "gitsign-credential-cache",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "name": "gitsign-credential-cache (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gitsign-credential-cache",
     "description": "gitsign-credential-cache is a optional helper binary that allows users to cache signing credentials.",

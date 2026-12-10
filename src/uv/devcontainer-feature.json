@@ -1,6 +1,6 @@
 {
     "id": "uv",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "name": "uv (via GitHub Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/uv",
     "description": "An extremely fast Python package and project manager, written in Rust.",

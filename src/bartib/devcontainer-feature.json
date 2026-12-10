@@ -1,6 +1,6 @@
 {
     "id": "bartib",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "name": "Bartib (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/bartib",
     "description": "Bartib is a simple timetracker for the command line. It saves a log of all tracked activities as a plaintext file and allows you to create flexible reports.",

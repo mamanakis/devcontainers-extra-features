@@ -8,7 +8,7 @@ set -eu
 # `ensure_nanolayer` is a bash function that will find any existing nanolayer installations,
 # and if missing - will download a temporary copy that automatically get deleted at the end
 # of the script
-ensure_nanolayer nanolayer_location "v0.6.1"
+ensure_nanolayer nanolayer_location "v0.6.2"
 
 ARCH="$(uname -m)"
 case "$ARCH" in

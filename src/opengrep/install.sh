@@ -3,7 +3,7 @@ set -eu
 
 . ./library_scripts.sh
 
-ensure_nanolayer nanolayer_location "v0.6.1"
+ensure_nanolayer nanolayer_location "v0.6.2"
 
 ARCH="$(uname -m)"
 case "$ARCH" in

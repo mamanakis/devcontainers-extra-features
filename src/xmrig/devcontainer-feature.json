@@ -1,6 +1,6 @@
 {
     "id": "xmrig",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "name": "XMRig (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/xmrig",
     "description": "XMRig is a high performance, open source, cross platform RandomX, KawPow, CryptoNight and GhostRider unified CPU/GPU miner and RandomX benchmark.",

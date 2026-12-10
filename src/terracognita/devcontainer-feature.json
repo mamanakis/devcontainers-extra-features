@@ -1,6 +1,6 @@
 {
     "id": "terracognita",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "name": "TerraCognita (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/terracognita",
     "description": "TerraCognita is open-source software that quickly and automatically creates Terraform from all of your manually-provisioned resources.",

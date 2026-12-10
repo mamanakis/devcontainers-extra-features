@@ -1,6 +1,6 @@
 {
     "id": "codename-goose",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "name": "codename-goose (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/codename-goose",
     "description": "Installs codename-goose from GitHub Releases.",

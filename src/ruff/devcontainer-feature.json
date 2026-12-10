@@ -1,6 +1,6 @@
 {
     "id": "ruff",
-    "version": "2.0.2",
+    "version": "2.0.3",
     "name": "Ruff (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ruff",
     "description": "Ruff is an extremely fast Python linter, written in Rust.",

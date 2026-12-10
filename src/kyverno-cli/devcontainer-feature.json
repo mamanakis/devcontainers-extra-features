@@ -1,6 +1,6 @@
 {
     "id": "kyverno-cli",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "name": "Kyverno CLI (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/kyverno-cli",
     "description": "Kyverno is a policy engine designed for Kubernetes. The Kyverno Command Line Interface (CLI) is designed to validate and test policy behavior to resources prior to adding them to a cluster.",

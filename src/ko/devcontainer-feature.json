@@ -1,6 +1,6 @@
 {
     "id": "ko",
-    "version": "1.0.13",
+    "version": "1.0.14",
     "name": "ko (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ko",
     "description": "ko is a simple, fast container image builder for Go applications.",

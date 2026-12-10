@@ -1,6 +1,6 @@
 {
     "id": "drone-cli",
-    "version": "1.0.10",
+    "version": "1.0.11",
     "name": "Drone CLI (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/drone-cli",
     "description": "Drone CLI is a command line client for the Drone continuous integration server.",

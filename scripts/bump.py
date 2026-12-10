@@ -3,7 +3,8 @@ import pathlib
 import re
 import sys
 
-TARGET_ROOTS = [pathlib.Path("src"), pathlib.Path("archive/src")]
+TARGET_ROOTS = [pathlib.Path("src")]
+#TARGET_ROOTS = [pathlib.Path("src"), pathlib.Path("archive/src")]
 VERSION_PATTERN = re.compile(r'("version"\s*:\s*")(\d+)\.(\d+)\.(\d+)(")')
 
 

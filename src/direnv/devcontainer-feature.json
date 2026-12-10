@@ -1,6 +1,6 @@
 {
     "id": "direnv",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "name": "Direnv (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/direnv",
     "description": "direnv is an extension for your shell. It augments existing shells with a new feature that can load and unload environment variables depending on the current directory.",

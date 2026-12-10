@@ -1,6 +1,6 @@
 {
     "id": "apko",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "name": "apko (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/apko",
     "description": "apko is an apk-based OCI image builder",

@@ -1,6 +1,6 @@
 {
     "id": "caddy",
-    "version": "1.0.13",
+    "version": "1.0.14",
     "name": "Caddy (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/caddy",
     "description": "Caddy is a powerful, enterprise-ready, open source web server with automatic HTTPS.",

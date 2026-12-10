@@ -1,6 +1,6 @@
 {
     "id": "gitomatic",
-    "version": "1.0.17",
+    "version": "1.0.18",
     "name": "git-o-matic (gitomatic) (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gitomatic",
     "description": "gitomatic is a tool to monitor git repositories and automatically pull & push changes.",

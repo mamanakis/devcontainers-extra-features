@@ -1,6 +1,6 @@
 {
     "id": "boilerplate",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "name": "boilerplate (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/boilerplate",
     "description": "A tool for generating files and folders (boilerplate) from a set of templates",

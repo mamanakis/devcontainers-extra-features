@@ -1,6 +1,6 @@
 {
     "id": "youtubeuploader",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "name": "Youtube Uploader (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/youtubeuploader",
     "description": "Scripted uploads to Youtube.",

@@ -1,6 +1,6 @@
 {
     "id": "memcached-exporter",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "name": "Prometheus Memcached Exporter (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/memcached-exporter",
     "description": "The memcached exporter exports metrics from a memcached server for consumption by Prometheus.",

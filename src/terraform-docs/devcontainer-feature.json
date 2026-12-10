@@ -1,6 +1,6 @@
 {
     "id": "terraform-docs",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "name": "terraform-docs (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/terraform-docs",
     "description": "terraform-docs is a utility to generate documentation from Terraform modules in various output formats.",

@@ -1,6 +1,6 @@
 {
     "id": "consul-exporter",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "name": "Prometheus Consul Exporter (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/consul-exporter",
     "description": "Prometheus exporter for Consul metrics.",

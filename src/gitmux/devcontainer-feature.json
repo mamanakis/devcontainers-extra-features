@@ -1,6 +1,6 @@
 {
     "id": "gitmux",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "name": "Gitmux (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gitmux",
     "description": "Gitmux shows git status in your tmux status bar.",

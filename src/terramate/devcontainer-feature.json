@@ -1,6 +1,6 @@
 {
     "id": "terramate",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "name": "Terramate (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/terramate",
     "description": "Terramate adds powerful capabilities such as code generation, stacks, orchestration, change detection, data sharing and more to Terraform.",

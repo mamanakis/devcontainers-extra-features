@@ -1,6 +1,6 @@
 {
     "id": "duf",
-    "version": "1.0.17",
+    "version": "1.0.18",
     "name": "duf (Disk Usage/Free Utility) (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/duf",
     "description": "duf is a better 'df' alternative.",

@@ -1,6 +1,6 @@
 {
     "id": "gh-release",
-    "version": "1.0.28",
+    "version": "1.0.29",
     "name": "Github Release",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gh-release",
     "description": "Github Release feature will download, extract and add to path a release binary from a given repo",

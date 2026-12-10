@@ -1,6 +1,6 @@
 {
     "id": "opencode",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "name": "opencode (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/opencode",
     "description": "The open source coding agent.",

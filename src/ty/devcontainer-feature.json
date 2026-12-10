@@ -1,6 +1,6 @@
 {
     "id": "ty",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "name": "ty (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ty",
     "description": "An extremely fast Python type checker and language server, written in Rust.",

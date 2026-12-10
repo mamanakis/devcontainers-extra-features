@@ -1,6 +1,6 @@
 {
     "id": "shellcheck",
-    "version": "1.1.2",
+    "version": "1.1.3",
     "name": "shellcheck (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/shellcheck",
     "description": "",

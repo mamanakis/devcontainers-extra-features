@@ -1,6 +1,6 @@
 {
     "id": "trivy",
-    "version": "1.0.13",
+    "version": "1.0.14",
     "name": "Trivy (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/trivy",
     "description": "Trivy is a comprehensive and versatile security scanner. It finds vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more.",

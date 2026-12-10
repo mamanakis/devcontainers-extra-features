@@ -1,6 +1,6 @@
 {
     "id": "worktrunk",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "name": "worktrunk (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/worktrunk",
     "description": "Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows",

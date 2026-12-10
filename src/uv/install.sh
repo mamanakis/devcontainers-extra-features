@@ -10,7 +10,7 @@ set -e
 # `ensure_nanolayer` is a bash function that will find any existing nanolayer installations,
 # and if missing - will download a temporary copy that automatically get deleted at the end
 # of the script
-ensure_nanolayer nanolayer_location "v0.6.1"
+ensure_nanolayer nanolayer_location "v0.6.2"
 
 # uv uses uv-`uname -m`-unknown-linux-gnu.tar.gz naming,
 # the default "arm64" filter for aarch64 would match a 32 bit arm binary instead

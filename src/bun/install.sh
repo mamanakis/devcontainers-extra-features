@@ -14,7 +14,7 @@ echo "Starting Bun installation"
 echo "Ensuring nanolayer is available"
 # Initialize variable to suppress shellcheck warning (assigned by ensure_nanolayer function)
 nanolayer_location=""
-ensure_nanolayer nanolayer_location "v0.6.1"
+ensure_nanolayer nanolayer_location "v0.6.2"
 
 # Canonicalize VERSION for Bun's tag scheme when pinning
 canonicalize_version() {

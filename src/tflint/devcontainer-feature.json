@@ -1,6 +1,6 @@
 {
     "id": "tflint",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "name": "tflint (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/tflint",
     "description": "A Pluggable Terraform Linter",

@@ -1,6 +1,6 @@
 {
     "id": "promlens",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "name": "PromLens (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/promlens",
     "description": "PromLens is a web-based PromQL query builder, analyzer, and visualizer.",
