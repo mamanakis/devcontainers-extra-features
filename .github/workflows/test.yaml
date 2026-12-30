@@ -46,6 +46,13 @@ on:
         type: boolean
         description: "Skip features whose version is not higher than the latest published on GHCR"
         default: true
+    outputs:
+      passed_features:
+        description: "JSON array of features that passed both test and lint"
+        value: ${{ jobs.summary.outputs.passed_features }}
+      failed_features:
+        description: "JSON array of features that failed test or lint"
+        value: ${{ jobs.summary.outputs.failed_features }}
 
   pull_request:
     paths-ignore:
@@ -422,6 +429,9 @@ jobs:
     if: always()
     needs: [find-features, prepare-matrix, test, test-global]
     runs-on: ubuntu-latest
+    outputs:
+      passed_features: ${{ steps.collect_results.outputs.passed_features }}
+      failed_features: ${{ steps.collect_results.outputs.failed_features }}
     steps:
       - name: Download all test result rows
         if: needs.test.result != 'skipped' || needs.test-global.result != 'skipped'
@@ -430,6 +440,27 @@ jobs:
           pattern: test-results-*
           merge-multiple: true
           path: all-results
+
+      - name: Collect passed and failed feature lists
+        id: collect_results
+        run: |
+          python3 - << 'EOF' >> "$GITHUB_OUTPUT"
+          import glob, json, os
+
+          passed = []
+          failed = []
+          for path in sorted(glob.glob("all-results/row_*.md")):
+              name = os.path.basename(path).removeprefix("row_").removesuffix(".md")
+              if name == "global-scenarios":
+                  continue
+              text = open(path, encoding="utf-8", errors="replace").read()
+              if "**PASS**" in text:
+                  passed.append(name)
+              elif "**FAIL**" in text:
+                  failed.append(name)
+          print(f"passed_features={json.dumps(passed)}")
+          print(f"failed_features={json.dumps(failed)}")
+          EOF
 
       - name: Upload consolidated failure details
         if: needs.test.result != 'skipped' || needs.test-global.result != 'skipped'
