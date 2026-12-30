@@ -338,16 +338,22 @@ jobs:
           feature, test_ok, lint_ok, test_log, lint_log, out_file = sys.argv[1:7]
           ansi_escape = re.compile(r'\x1b(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])')
           err_pattern = re.compile(
-              r'(traceback|error|err!|exception|fatal|failed|401|403|429|timed out|command failed)',
+              r'(\btraceback\b|\berror\b|err!|\bexception\b|\bfatal\b|\bfailed\b|http[/\s]+(?:401|403|429)|status\s+(?:401|403|429)|timed out|command failed)',
               re.IGNORECASE
           )
+          noise_pattern = re.compile(r'sha256:[0-9a-f]{16,}')
 
-          def slice_from_first_error(path):
+          def read_clean_lines(path):
               try:
                   raw = open(path, encoding='utf-8', errors='replace').read()
               except FileNotFoundError:
+                  return []
+              return [ln for ln in ansi_escape.sub('', raw).splitlines() if ln.strip() and not noise_pattern.search(ln)]
+
+          def slice_from_first_error(path):
+              clean_lines = read_clean_lines(path)
+              if not clean_lines:
                   return ""
-              clean_lines = ansi_escape.sub('', raw).splitlines()
               start_idx = 0
               for idx, line in enumerate(clean_lines):
                   if err_pattern.search(line):
@@ -357,6 +363,16 @@ jobs:
                   start_idx = max(0, len(clean_lines) - 60)
 
               return "\n".join(clean_lines[start_idx:start_idx + 200]).strip()
+
+          def tail_error_excerpt(path):
+              clean_lines = read_clean_lines(path)
+              if not clean_lines:
+                  return ""
+              for idx in range(len(clean_lines) - 1, -1, -1):
+                  if err_pattern.search(clean_lines[idx]):
+                      start_idx = max(0, idx - 6)
+                      return "\n".join(clean_lines[start_idx:idx + 8]).strip()
+              return "\n".join(clean_lines[-12:]).strip()
 
           sections = []
           if test_ok == "false":
@@ -377,9 +393,9 @@ jobs:
           excerpt_lines = []
           for label, ok_flag, log_path in (("Test", test_ok, test_log), ("Lint", lint_ok, lint_log)):
               if ok_flag == "false":
-                  snippet = slice_from_first_error(log_path)
+                  snippet = tail_error_excerpt(log_path)
                   if snippet:
-                      excerpt_lines.append(f"[{label}] " + "\n".join(snippet.splitlines()[:12]))
+                      excerpt_lines.append(f"[{label}] " + snippet)
           excerpt = "\n".join(excerpt_lines).strip()
           if len(excerpt) > 900:
               excerpt = excerpt[:897] + "..."
@@ -569,7 +585,7 @@ jobs:
           from collections import defaultdict
 
           err_re = re.compile(
-              r'(No such file or directory|401|403|429|timed out|Unable to locate package|E: |ERROR:|FATAL|Exception|command not found|SC\d{4})',
+              r'(No such file or directory|http[/\s]+(?:401|403|429)|status\s+(?:401|403|429)|timed out|Unable to locate package|E: |ERROR:|FATAL|Exception|command not found|SC\d{4})',
               re.IGNORECASE
           )
           prefix_re = re.compile(r'^(?:\[[^\]]+\]\s*)?(?:#\d+\s+[\d.]+\s+)?')
