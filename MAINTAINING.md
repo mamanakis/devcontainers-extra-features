@@ -51,6 +51,27 @@ The weekly `.github/workflows/maintenance.yml` workflow also runs this scanner a
 
 ---
 
+## Archived & Deleted Features
+
+Features whose upstream repositories are archived receive one final build and release against their last published upstream version before being archived. Features whose upstream repositories are deleted (HTTP 404) are removed from the repository.
+
+### Deleted Features
+
+| Feature | Upstream Repo | Reason |
+| :--- | :--- | :--- |
+| `codenotary-cas` | `codenotary/cas` | Upstream GitHub repository deleted or inaccessible (HTTP 404). |
+
+### Archived Features
+
+| Feature | Upstream Repo | Status | Reason |
+| :--- | :--- | :--- | :--- |
+| `azure-apiops` | `Azure/apiops` | Pending final release & archive | Upstream GitHub repository is archived. |
+| `kubeclarity-cli` | `openclarity/kubeclarity` | Pending final release & archive | Upstream GitHub repository is archived. |
+| `promlens` | `prometheus/promlens` | Pending final release & archive | Upstream GitHub repository is archived. |
+| `terraformer` | `GoogleCloudPlatform/terraformer` | Pending final release & archive | Upstream GitHub repository is archived. |
+
+---
+
 ## Appendix A: Systematic Issues & Resilience Log
 
 Record recurring failure patterns encountered during batch rollouts here so we can harden both this repository's CI/scripts and upstream `nanolayer` / `gh-release`.
