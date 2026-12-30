@@ -15,7 +15,12 @@ ensure_nanolayer nanolayer_location "v0.7.0"
 
 
 
-set -- install apt-get "$PACKAGES"
+if [ -z "${PACKAGES:-}" ]; then
+    echo "'packages' variable is empty, skipping"
+    exit 0
+fi
+
+set -- install apt-get
 
 if [ -n "${PPAS:-}" ]; then
     set -- "$@" --ppas "${PPAS}"
@@ -23,20 +28,8 @@ fi
 
 if [ "${FORCE_PPAS_ON_NON_UBUNTU:-}" = "true" ]; then
     set -- "$@" --force-ppas-on-non-ubuntu
-else
-    set -- "$@" --no-force-ppas-on-non-ubuntu
 fi
 
-if [ "${CLEAN_PPAS:-}" = "true" ]; then
-    set -- "$@" --clean-ppas
-else
-    set -- "$@" --no-clean-ppas
-fi
-
-if [ "${PRESERVE_APT_LIST:-}" = "true" ]; then
-    set -- "$@" --preserve-apt-list
-else
-    set -- "$@" --no-preserve-apt-list
-fi
+set -- "$@" "$PACKAGES"
 
 "$nanolayer_location" "$@"
