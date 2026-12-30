@@ -74,6 +74,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [[ "$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.has_issues')" != "true" ]]; then
+            echo "::warning::Repository issues are disabled; maintenance digest is available in the workflow step summary."
+            exit 0
+          fi
           TITLE="Maintenance Digest: Upstream Health & Pin Drift"
           EXISTING=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
           if [[ -n "$EXISTING" ]]; then
