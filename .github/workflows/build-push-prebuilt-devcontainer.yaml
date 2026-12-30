@@ -8,6 +8,10 @@ on:
       - '.github/.devcontainer/**'
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,3 +33,4 @@ jobs:
           imageName: ghcr.io/${{ github.repository }}/prebuilt-devcontainer
           cacheFrom: ghcr.io/${{ github.repository }}/prebuilt-devcontainer
           push: always
+          
