@@ -25,6 +25,7 @@ jobs:
     secrets: inherit
     with:
       enabled: ${{ inputs.run_tests }}
+      features: ${{ inputs.features }}
 
   deploy:
     needs: [run-tests]

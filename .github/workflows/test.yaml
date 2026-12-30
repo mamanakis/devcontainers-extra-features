@@ -15,6 +15,10 @@ on:
         type: boolean
         description: "enabled"
         default: true
+      features:
+        type: string
+        description: "Optional comma-separated feature subset to test"
+        default: ""
 
   workflow_call:
     inputs:
@@ -30,6 +34,10 @@ on:
         type: boolean
         description: "enabled"
         default: true
+      features:
+        type: string
+        description: "Optional comma-separated feature subset to test"
+        default: ""
 
   pull_request:
     paths-ignore:
@@ -125,10 +133,14 @@ jobs:
           TEST_MODE: ${{ needs.find-features.outputs.test-mode }}
           EVENT_NAME: ${{ github.event_name }}
           ON_CHANGES_ONLY: ${{ inputs.on_changes_only }}
+          TARGET_FEATURES: ${{ inputs.features }}
           CHANGED_FEATURES: ${{ needs.find-features.outputs.changed-features }}
           ALL_FEATURES: ${{ needs.find-features.outputs.all-features }}
         run: |
-          if [[ "$TEST_MODE" == "all" ]]; then
+          if [[ -n "$TARGET_FEATURES" ]]; then
+            target_json=$(python3 -c 'import json,sys; print(json.dumps([s.strip() for s in sys.argv[1].split(",") if s.strip()]))' "$TARGET_FEATURES")
+            echo "features_to_test=$target_json" >> "$GITHUB_OUTPUT"
+          elif [[ "$TEST_MODE" == "all" ]]; then
             echo "features_to_test=$ALL_FEATURES" >> "$GITHUB_OUTPUT"
           elif [[ "$TEST_MODE" == "changed" ]]; then
             echo "features_to_test=$CHANGED_FEATURES" >> "$GITHUB_OUTPUT"
@@ -507,6 +519,7 @@ jobs:
     if: >-
       needs.find-features.outputs.has-global-tests == 'true' &&
       (inputs.enabled != false) &&
+      (inputs.features == '') &&
       (
         needs.find-features.outputs.test-mode == 'all' ||
         github.event_name == 'schedule' ||
