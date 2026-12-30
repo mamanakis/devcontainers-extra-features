@@ -148,7 +148,7 @@ ensure_nanolayer() {
             fi
 
             tar_filename="nanolayer-$(uname -m)-unknown-linux-$clib_type.tgz"
-            download_url="https://github.com/mamanakis/devcontainers-extra-nanolayer/releases/download/$release_tag/$tar_filename"
+            download_url="https://github.com/mamanakis/nanolayer/releases/download/$release_tag/$tar_filename"
 
             if ! clean_download "$download_url" "$tmp_dir/$tar_filename"; then
                 rm -rf "$tmp_dir"
