@@ -4,8 +4,20 @@ on:
     inputs:
       run_tests:
         type: boolean
-        description: 'run tests'
+        description: "Run test suite before publishing"
         default: true
+      wave:
+        type: string
+        description: "Wave index to publish (e.g. '0', '1', or 'all')"
+        default: "all"
+      features:
+        type: string
+        description: "Optional comma-separated feature subset to publish"
+        default: ""
+      dry_run:
+        type: boolean
+        description: "Validate waves and skip actual OCI push"
+        default: false
 
 jobs:
   run-tests:
@@ -25,12 +37,87 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: "Publish Features"
-        uses: devcontainers/action@v1
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
         with:
-          publish-features: "true"
-          base-path-to-features: "./src"
-          generate-docs: "false"
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Install devcontainer CLI
+        run: npm install -g @devcontainers/cli
+
+      - name: Validate DAG and publish features by wave
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_WAVE: ${{ inputs.wave }}
+          TARGET_FEATURES: ${{ inputs.features }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          REPO_NAMESPACE: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 scripts/dag.py validate
+
+          if [[ -n "$TARGET_FEATURES" ]]; then
+            WAVES_JSON=$(python3 scripts/dag.py waves --json --changed "$TARGET_FEATURES")
+          else
+            WAVES_JSON=$(python3 scripts/dag.py waves --json)
+          fi
+
+          WAVE_COUNT=$(python3 -c 'import json,sys; print(len(json.loads(sys.argv[1])))' "$WAVES_JSON")
+          echo "## DAG Wave Release Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Wave | Feature | Version | Action |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| :---: | :--- | :---: | :--- |" >> "$GITHUB_STEP_SUMMARY"
+
+          for (( idx=0; idx<WAVE_COUNT; idx++ )); do
+            if [[ "$TARGET_WAVE" != "all" && "$TARGET_WAVE" != "$idx" ]]; then
+              continue
+            fi
+
+            WAVE_FEATURES=$(python3 -c 'import json,sys; print(" ".join(json.loads(sys.argv[1])[int(sys.argv[2])]))' "$WAVES_JSON" "$idx")
+            echo "::group::Wave $idx: $WAVE_FEATURES"
+
+            STAGE_DIR="/tmp/wave-${idx}-src"
+            rm -rf "$STAGE_DIR"
+            mkdir -p "$STAGE_DIR"
+            to_publish=()
+
+            for feat in $WAVE_FEATURES; do
+              feat_id=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "src/${feat}/devcontainer-feature.json")
+              ver=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "src/${feat}/devcontainer-feature.json")
+              if python3 scripts/dag.py is-published --feature "$feat_id" --version "$ver" >/dev/null 2>&1; then
+                echo "Skipping ${feat_id}:${ver} (already published on GHCR)"
+                echo "| $idx | \`$feat_id\` | \`$ver\` | Skipped (already published) |" >> "$GITHUB_STEP_SUMMARY"
+              else
+                cp -r "src/${feat}" "${STAGE_DIR}/${feat}"
+                to_publish+=("${feat_id}:${ver}")
+              fi
+            done
+
+            if [ ${#to_publish[@]} -gt 0 ]; then
+              if [[ "$DRY_RUN" == "true" ]]; then
+                for item in "${to_publish[@]}"; do
+                  feat="${item%%:*}"
+                  ver="${item#*:}"
+                  echo "[dry-run] Would publish ${feat}:${ver}"
+                  echo "| $idx | \`$feat\` | \`$ver\` | Dry-run (would publish) |" >> "$GITHUB_STEP_SUMMARY"
+                done
+              else
+                devcontainer features publish \
+                  -r ghcr.io \
+                  -n "$REPO_NAMESPACE" \
+                  "$STAGE_DIR"
+
+                # Verify OCI manifest visibility with exponential backoff before proceeding to Wave N+1
+                for item in "${to_publish[@]}"; do
+                  feat="${item%%:*}"
+                  ver="${item#*:}"
+                  python3 scripts/dag.py wait-oci --feature "$feat" --version "$ver"
+                  echo "| $idx | \`$feat\` | \`$ver\` | Published & verified |" >> "$GITHUB_STEP_SUMMARY"
+                done
+              fi
+            fi
+
+            echo "::endgroup::"
+          done

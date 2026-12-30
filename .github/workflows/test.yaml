@@ -7,6 +7,10 @@ on:
         type: boolean
         description: "on_changes_only"
         default: true
+      include_dependents:
+        type: boolean
+        description: "Also test direct downstream dependents of changed features"
+        default: false
       enabled:
         type: boolean
         description: "enabled"
@@ -17,6 +21,10 @@ on:
       on_changes_only:
         type: boolean
         description: "on_changes_only"
+        default: false
+      include_dependents:
+        type: boolean
+        description: "Also test direct downstream dependents of changed features"
         default: false
       enabled:
         type: boolean
@@ -50,7 +58,7 @@ jobs:
     name: Find feature
     outputs:
       all-features: ${{ steps.list-features.outputs.all_features }}
-      changed-features: ${{ steps.list-features.outputs.changed_features }}
+      changed-features: ${{ steps.expand-changed.outputs.changed_features }}
       test-mode: ${{ steps.parse-commit.outputs.test_mode }}
       has-global-tests: ${{ steps.check-global.outputs.exists }}
     steps:
@@ -81,10 +89,29 @@ jobs:
             echo "test_mode=default" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Validate feature DAG & CI scripts
+        run: |
+          python3 scripts/dag.py validate
+          python3 -m unittest discover -s scripts -p "test_*.py" -v
+
       - id: list-features
         uses: ./.github/actions/list-changed-features-action
         with:
           path: .
+
+      - name: Expand changed features with direct dependents (optional)
+        id: expand-changed
+        env:
+          INCLUDE_DEPENDENTS: ${{ inputs.include_dependents }}
+          CHANGED_FEATURES: ${{ steps.list-features.outputs.changed_features }}
+        run: |
+          if [[ "$INCLUDE_DEPENDENTS" == "true" && -n "$CHANGED_FEATURES" && "$CHANGED_FEATURES" != "[]" ]]; then
+            csv=$(python3 -c 'import json,sys; print(",".join(json.loads(sys.argv[1])))' "$CHANGED_FEATURES")
+            expanded=$(python3 scripts/dag.py waves --json --changed "$csv" --include-dependents | python3 -c 'import json,sys; waves=json.load(sys.stdin); print(json.dumps([f for w in waves for f in w]))')
+            echo "changed_features=$expanded" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed_features=$CHANGED_FEATURES" >> "$GITHUB_OUTPUT"
+          fi
 
   prepare-matrix:
     needs: [find-features]

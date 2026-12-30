@@ -1,0 +1,486 @@
+#!/usr/bin/env python3
+"""DAG wave orchestration, pin validation, version cascading, and OCI checks."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import pathlib
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import defaultdict, deque
+from dataclasses import dataclass
+from typing import Any
+
+DEFAULT_NAMESPACE = "ghcr.io/mamanakis/devcontainers-extra-features"
+SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
+VERSION_FIELD_RE = re.compile(r'("version"\s*:\s*")(\d+)\.(\d+)\.(\d+)(")')
+NANOLAYER_VER_RE = re.compile(r'ensure_nanolayer\s+\S+\s+"?(v\d+\.\d+\.\d+)"?')
+
+
+@dataclass(frozen=True)
+class PinRef:
+    dependency: str
+    pinned_version: str
+    source_file: str
+
+
+@dataclass(frozen=True)
+class FeatureNode:
+    feature_id: str
+    version: str
+    path: pathlib.Path
+    deps: tuple[str, ...]
+    pins: tuple[PinRef, ...]
+    nanolayer_version: str | None
+
+
+def _internal_ref_pattern(namespace: str) -> re.Pattern[str]:
+    escaped = re.escape(namespace)
+    return re.compile(rf"{escaped}/([A-Za-z0-9_-]+)(?::([A-Za-z0-9_.-]+))?")
+
+
+def load_features(
+    src_root: pathlib.Path = pathlib.Path("src"),
+    namespace: str = DEFAULT_NAMESPACE,
+) -> dict[str, FeatureNode]:
+    """Load all features under src_root and extract internal dependencies."""
+    if not src_root.is_dir():
+        raise FileNotFoundError(f"Source directory not found: {src_root}")
+
+    ref_re = _internal_ref_pattern(namespace)
+    feature_dirs = sorted(p for p in src_root.iterdir() if p.is_dir())
+    known_ids = {p.name for p in feature_dirs}
+    nodes: dict[str, FeatureNode] = {}
+
+    for feat_dir in feature_dirs:
+        meta_path = feat_dir / "devcontainer-feature.json"
+        if not meta_path.is_file():
+            raise ValueError(f"Missing devcontainer-feature.json in {feat_dir}")
+
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        feat_id = str(meta.get("id", ""))
+        version = str(meta.get("version", ""))
+
+        deps: set[str] = set()
+        pins: list[PinRef] = []
+        nanolayer_ver: str | None = None
+
+        for key in ("dependsOn", "installsAfter"):
+            raw = meta.get(key)
+            entries = raw.keys() if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
+            for item in entries:
+                if not isinstance(item, str):
+                    continue
+                for dep_id, ver in ref_re.findall(item):
+                    if dep_id == feat_dir.name:
+                        continue
+                    deps.add(dep_id)
+                    if ver:
+                        pins.append(PinRef(dep_id, ver, str(meta_path)))
+
+        install_sh = feat_dir / "install.sh"
+        if install_sh.is_file():
+            sh_text = install_sh.read_text(encoding="utf-8", errors="replace")
+            nl_match = NANOLAYER_VER_RE.search(sh_text)
+            if nl_match:
+                nanolayer_ver = nl_match.group(1)
+            for dep_id, ver in ref_re.findall(sh_text):
+                if dep_id == feat_dir.name:
+                    continue
+                deps.add(dep_id)
+                if ver:
+                    pins.append(PinRef(dep_id, ver, str(install_sh)))
+
+        # Keep unknown internal refs in deps so validate() can catch broken references
+        _ = known_ids
+        nodes[feat_dir.name] = FeatureNode(
+            feature_id=feat_id,
+            version=version,
+            path=feat_dir,
+            deps=tuple(sorted(deps)),
+            pins=tuple(pins),
+            nanolayer_version=nanolayer_ver,
+        )
+
+    return nodes
+
+
+def compute_waves(nodes: dict[str, FeatureNode]) -> list[list[str]]:
+    """Topologically sort features into deterministic dependency waves (Kahn's algorithm)."""
+    in_degree: dict[str, int] = {name: 0 for name in nodes}
+    dependents: dict[str, list[str]] = defaultdict(list)
+
+    for name, node in nodes.items():
+        for dep in node.deps:
+            if dep not in nodes:
+                raise ValueError(f"Feature '{name}' depends on unknown internal feature '{dep}'")
+            in_degree[name] += 1
+            dependents[dep].append(name)
+
+    ready = sorted(name for name, deg in in_degree.items() if deg == 0)
+    waves: list[list[str]] = []
+    visited = 0
+
+    while ready:
+        waves.append(ready)
+        visited += len(ready)
+        next_ready: list[str] = []
+        for current in ready:
+            for child in dependents[current]:
+                in_degree[child] -= 1
+                if in_degree[child] == 0:
+                    next_ready.append(child)
+        ready = sorted(next_ready)
+
+    if visited != len(nodes):
+        cyclic = sorted(name for name, deg in in_degree.items() if deg > 0)
+        raise ValueError(f"Cycle detected in feature dependency graph: {', '.join(cyclic)}")
+
+    return waves
+
+
+def expand_dependents(
+    nodes: dict[str, FeatureNode],
+    seeds: list[str],
+    transitive: bool = False,
+) -> list[str]:
+    """Return seed features plus their direct (or transitive) downstream dependents."""
+    rev: dict[str, list[str]] = defaultdict(list)
+    for name, node in nodes.items():
+        for dep in node.deps:
+            rev[dep].append(name)
+
+    selected = {s for s in seeds if s in nodes}
+    queue = deque(sorted(selected))
+    while queue:
+        curr = queue.popleft()
+        for child in sorted(rev.get(curr, [])):
+            if child not in selected:
+                selected.add(child)
+                if transitive:
+                    queue.append(child)
+    return sorted(selected)
+
+
+def validate_graph(
+    nodes: dict[str, FeatureNode],
+    strict_pins: bool = False,
+) -> tuple[list[str], list[str]]:
+    """Validate metadata, semver, DAG acyclicity, and internal pin alignment."""
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    for dir_name, node in sorted(nodes.items()):
+        if not node.feature_id:
+            errors.append(f"{dir_name}: missing 'id' in devcontainer-feature.json")
+        elif node.feature_id != dir_name:
+            warnings.append(f"{dir_name}: id '{node.feature_id}' does not match directory name")
+        if not SEMVER_RE.match(node.version):
+            errors.append(f"{dir_name}: invalid semver version '{node.version}'")
+        for dep in node.deps:
+            if dep not in nodes:
+                errors.append(f"{dir_name}: references unknown internal feature '{dep}'")
+        for pin in node.pins:
+            if pin.dependency not in nodes:
+                continue
+            upstream_ver = nodes[pin.dependency].version
+            upstream_major = upstream_ver.split(".")[0]
+            if pin.pinned_version == upstream_ver:
+                continue
+            if pin.pinned_version == upstream_major and not strict_pins:
+                warnings.append(
+                    f"{dir_name}: major-only pin {pin.dependency}:{pin.pinned_version} "
+                    f"(upstream is {upstream_ver})"
+                )
+            else:
+                msg = (
+                    f"{dir_name}: pin {pin.dependency}:{pin.pinned_version} "
+                    f"drifted from upstream {upstream_ver} ({pin.source_file})"
+                )
+                if strict_pins:
+                    errors.append(msg)
+                else:
+                    warnings.append(msg)
+
+    if not errors:
+        try:
+            compute_waves(nodes)
+        except ValueError as exc:
+            errors.append(str(exc))
+
+    return errors, warnings
+
+
+def cascade_upstream_pin(
+    src_root: pathlib.Path,
+    upstream_feature: str,
+    namespace: str = DEFAULT_NAMESPACE,
+    dry_run: bool = False,
+) -> list[tuple[str, str, str]]:
+    """Pin all direct dependents of upstream_feature to its exact version and bump their patch version."""
+    nodes = load_features(src_root, namespace)
+    if upstream_feature not in nodes:
+        raise ValueError(f"Unknown upstream feature: {upstream_feature}")
+
+    target_ver = nodes[upstream_feature].version
+    pin_re = re.compile(
+        rf"({re.escape(namespace)}/{re.escape(upstream_feature)}:)[A-Za-z0-9_.-]+"
+    )
+    updated: list[tuple[str, str, str]] = []
+
+    for name, node in sorted(nodes.items()):
+        if upstream_feature not in node.deps:
+            continue
+        install_sh = node.path / "install.sh"
+        if not install_sh.is_file():
+            continue
+        original_sh = install_sh.read_text(encoding="utf-8")
+        new_sh = pin_re.sub(rf"\g<1>{target_ver}", original_sh)
+        if new_sh == original_sh:
+            continue  # Already pinned to exact version (idempotent)
+
+        meta_path = node.path / "devcontainer-feature.json"
+        original_meta = meta_path.read_text(encoding="utf-8")
+
+        def _bump(m: re.Match[str]) -> str:
+            prefix, maj, minor, patch, suffix = m.groups()
+            return f"{prefix}{maj}.{minor}.{int(patch) + 1}{suffix}"
+
+        new_meta, count = VERSION_FIELD_RE.subn(_bump, original_meta, count=1)
+        if count == 0:
+            raise ValueError(f"Could not bump version in {meta_path}")
+
+        old_ver = node.version
+        new_ver = json.loads(new_meta)["version"]
+        updated.append((name, old_ver, new_ver))
+
+        if not dry_run:
+            install_sh.write_text(new_sh, encoding="utf-8")
+            meta_path.write_text(new_meta, encoding="utf-8")
+
+    return updated
+
+
+def _ghcr_bearer_token(repo_path: str) -> str:
+    """Obtain a GHCR registry pull token (using GITHUB_TOKEN if set, else anonymous)."""
+    url = f"https://ghcr.io/token?service=ghcr.io&scope=repository:{urllib.parse.quote(repo_path, safe='/')}:pull"
+    headers = {"Accept": "application/json"}
+    gh_token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if gh_token:
+        creds = base64.b64encode(f"token:{gh_token}".encode("utf-8")).decode("ascii")
+        headers["Authorization"] = f"Basic {creds}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+        return str(data["token"])
+
+
+def oci_tag_exists(
+    feature: str,
+    version: str,
+    namespace: str = DEFAULT_NAMESPACE,
+) -> bool:
+    """Check whether an OCI manifest for <namespace>/<feature>:<version> exists on GHCR."""
+    repo_path = f"{namespace.removeprefix('ghcr.io/')}/{feature}"
+    token = _ghcr_bearer_token(repo_path)
+    manifest_url = f"https://ghcr.io/v2/{repo_path}/manifests/{urllib.parse.quote(version, safe='')}"
+    req = urllib.request.Request(
+        manifest_url,
+        method="HEAD",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": (
+                "application/vnd.oci.image.manifest.v1+json, "
+                "application/vnd.docker.distribution.manifest.v2+json, "
+                "application/vnd.oci.image.index.v1+json"
+            ),
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return 200 <= resp.status < 300
+    except urllib.error.HTTPError as exc:
+        if exc.code in (401, 403, 404):
+            return False
+        raise
+
+
+def wait_for_oci_tag(
+    feature: str,
+    version: str,
+    namespace: str = DEFAULT_NAMESPACE,
+    max_attempts: int = 8,
+    base_delay: float = 2.0,
+) -> bool:
+    """Poll GHCR with exponential backoff until the published OCI manifest is visible."""
+    delay = base_delay
+    for attempt in range(1, max_attempts + 1):
+        try:
+            if oci_tag_exists(feature, version, namespace):
+                return True
+        except urllib.error.URLError as exc:
+            print(f"[attempt {attempt}/{max_attempts}] transient error: {exc}", file=sys.stderr)
+        if attempt < max_attempts:
+            time.sleep(delay)
+            delay = min(delay * 2.0, 30.0)
+    return False
+
+
+def _latest_nanolayer_version() -> str | None:
+    req = urllib.request.Request(
+        "https://api.github.com/repos/mamanakis/nanolayer/releases/latest",
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "devcontainers-dag"},
+    )
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return str(json.loads(resp.read().decode("utf-8")).get("tag_name", "")) or None
+    except Exception:
+        return None
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Devcontainer feature DAG & wave helper")
+    parser.add_argument("--src", type=pathlib.Path, default=pathlib.Path("src"))
+    parser.add_argument("--namespace", default=DEFAULT_NAMESPACE)
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_waves = sub.add_parser("waves", help="Compute topological feature waves")
+    p_waves.add_argument("--json", action="store_true", dest="as_json")
+    p_waves.add_argument("--changed", default="", help="Comma-separated changed features")
+    p_waves.add_argument("--include-dependents", action="store_true")
+    p_waves.add_argument("--transitive", action="store_true")
+
+    p_val = sub.add_parser("validate", help="Validate DAG integrity and metadata")
+    p_val.add_argument("--strict-pins", action="store_true")
+
+    p_drift = sub.add_parser("check-drift", help="Check nanolayer and internal pin drift")
+    p_drift.add_argument("--json", action="store_true", dest="as_json")
+    p_drift.add_argument("--check-nanolayer", action="store_true")
+
+    p_casc = sub.add_parser("cascade", help="Update downstream pins and bump versions")
+    p_casc.add_argument("--upstream", required=True)
+    p_casc.add_argument("--dry-run", action="store_true")
+
+    p_pub = sub.add_parser("is-published", help="Exit 0 if OCI tag exists on GHCR, else 1")
+    p_pub.add_argument("--feature", required=True)
+    p_pub.add_argument("--version", required=True)
+
+    p_wait = sub.add_parser("wait-oci", help="Wait for OCI tag availability on GHCR")
+    p_wait.add_argument("--feature", required=True)
+    p_wait.add_argument("--version", required=True)
+    p_wait.add_argument("--max-attempts", type=int, default=8)
+    p_wait.add_argument("--base-delay", type=float, default=2.0)
+
+    args = parser.parse_args(argv)
+
+    if args.cmd == "waves":
+        nodes = load_features(args.src, args.namespace)
+        waves = compute_waves(nodes)
+        if args.changed.strip():
+            seeds = [s.strip() for s in args.changed.split(",") if s.strip()]
+            keep = set(
+                expand_dependents(nodes, seeds, transitive=args.transitive)
+                if args.include_dependents
+                else [s for s in seeds if s in nodes]
+            )
+            waves = [[f for f in w if f in keep] for w in waves]
+            waves = [w for w in waves if w]
+        if args.as_json:
+            print(json.dumps(waves))
+        else:
+            for idx, wave in enumerate(waves):
+                print(f"Wave {idx} ({len(wave)}): {', '.join(wave)}")
+        return 0
+
+    if args.cmd == "validate":
+        nodes = load_features(args.src, args.namespace)
+        errors, warnings = validate_graph(nodes, strict_pins=args.strict_pins)
+        for w in warnings[:20]:
+            print(f"WARNING: {w}", file=sys.stderr)
+        if len(warnings) > 20:
+            print(f"WARNING: ... and {len(warnings) - 20} more warnings", file=sys.stderr)
+        for e in errors:
+            print(f"ERROR: {e}", file=sys.stderr)
+        if errors:
+            return 1
+        waves = compute_waves(nodes)
+        print(f"DAG valid: {len(nodes)} features across {len(waves)} wave(s).")
+        return 0
+
+    if args.cmd == "check-drift":
+        nodes = load_features(args.src, args.namespace)
+        latest_nl = _latest_nanolayer_version() if args.check_nanolayer else None
+        nl_drift: list[dict[str, str]] = []
+        pin_drift: list[dict[str, str]] = []
+
+        for name, node in sorted(nodes.items()):
+            if latest_nl and node.nanolayer_version and node.nanolayer_version != latest_nl:
+                nl_drift.append({"feature": name, "current": node.nanolayer_version, "latest": latest_nl})
+            for pin in node.pins:
+                if pin.dependency in nodes and pin.pinned_version != nodes[pin.dependency].version:
+                    pin_drift.append(
+                        {
+                            "feature": name,
+                            "dependency": pin.dependency,
+                            "pinned": pin.pinned_version,
+                            "upstream_version": nodes[pin.dependency].version,
+                        }
+                    )
+
+        report: dict[str, Any] = {
+            "latest_nanolayer": latest_nl,
+            "nanolayer_drift_count": len(nl_drift),
+            "pin_drift_count": len(pin_drift),
+            "nanolayer_drift": nl_drift,
+            "pin_drift": pin_drift,
+        }
+        if args.as_json:
+            print(json.dumps(report, indent=2))
+        else:
+            print(f"Latest nanolayer: {latest_nl or 'unchecked'}")
+            print(f"Nanolayer drift: {len(nl_drift)} feature(s)")
+            print(f"Internal pin drift: {len(pin_drift)} reference(s)")
+        return 0
+
+    if args.cmd == "cascade":
+        updated = cascade_upstream_pin(args.src, args.upstream, args.namespace, dry_run=args.dry_run)
+        prefix = "[dry-run] " if args.dry_run else ""
+        for name, old_v, new_v in updated:
+            print(f"{prefix}{name}: {old_v} -> {new_v}")
+        print(f"{prefix}Updated {len(updated)} downstream feature(s).")
+        return 0
+
+    if args.cmd == "is-published":
+        exists = oci_tag_exists(args.feature, args.version, args.namespace)
+        print(f"{args.feature}:{args.version} -> {'published' if exists else 'not-found'}")
+        return 0 if exists else 1
+
+    if args.cmd == "wait-oci":
+        ok = wait_for_oci_tag(
+            args.feature,
+            args.version,
+            args.namespace,
+            max_attempts=args.max_attempts,
+            base_delay=args.base_delay,
+        )
+        if not ok:
+            print(f"ERROR: Timed out waiting for {args.feature}:{args.version} on GHCR", file=sys.stderr)
+            return 1
+        print(f"Verified {args.feature}:{args.version} manifest on GHCR.")
+        return 0
+
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
