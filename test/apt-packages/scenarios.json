@@ -4,7 +4,7 @@
         "features": {
             "apt-packages": {
                 "packages": "neovim",
-                "ppas": "ppa:neovim-ppa/stable"
+                "ppas": "ppa:git-core/ppa"
             }
         }
     }

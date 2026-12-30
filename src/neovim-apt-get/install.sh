@@ -17,7 +17,7 @@ $nanolayer_location \
     install \
     devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.6" \
-    --option packages='neovim' --option ppas='ppa:neovim-ppa/stable'
+    --option packages='neovim'
 
 
 
