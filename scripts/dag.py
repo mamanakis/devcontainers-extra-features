@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import concurrent.futures
 import json
 import os
 import pathlib
@@ -319,6 +320,122 @@ def oci_tag_exists(
         raise
 
 
+def parse_semver(version: str) -> tuple[int, int, int]:
+    """Parse an X.Y.Z semver string into an integer tuple."""
+    match = SEMVER_RE.match(version.strip())
+    if not match:
+        raise ValueError(f"Invalid semver version: {version!r}")
+    return (int(match.group(1)), int(match.group(2)), int(match.group(3)))
+
+
+def get_highest_published_version(
+    feature: str,
+    namespace: str = DEFAULT_NAMESPACE,
+) -> str | None:
+    """Return the highest published X.Y.Z semver tag on GHCR for a feature, or None."""
+    repo_path = f"{namespace.removeprefix('ghcr.io/')}/{feature}"
+    token = _ghcr_bearer_token(repo_path)
+    next_url: str | None = f"https://ghcr.io/v2/{repo_path}/tags/list?n=1000"
+    highest_tuple: tuple[int, int, int] | None = None
+    highest_str: str | None = None
+
+    for _ in range(20):
+        if not next_url:
+            break
+        req = urllib.request.Request(
+            next_url,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                link_header = resp.headers.get("Link", "")
+        except urllib.error.HTTPError as exc:
+            if exc.code in (401, 403, 404):
+                return None
+            raise
+
+        for tag in data.get("tags") or []:
+            if isinstance(tag, str) and SEMVER_RE.match(tag):
+                ver_tuple = parse_semver(tag)
+                if highest_tuple is None or ver_tuple > highest_tuple:
+                    highest_tuple = ver_tuple
+                    highest_str = tag
+
+        next_match = re.search(r'<([^>]+)>;\s*rel="next"', link_header)
+        if next_match:
+            next_url = urllib.parse.urljoin("https://ghcr.io", next_match.group(1))
+        else:
+            next_url = None
+
+    return highest_str
+
+
+def needs_publish(
+    feature: str,
+    version: str,
+    namespace: str = DEFAULT_NAMESPACE,
+) -> tuple[bool, str | None]:
+    """Return (True, highest_published) only if local version is strictly higher than GHCR."""
+    highest = get_highest_published_version(feature, namespace)
+    if highest is not None:
+        if SEMVER_RE.match(version.strip()):
+            return (parse_semver(version) > parse_semver(highest), highest)
+        return (version != highest, highest)
+    if oci_tag_exists(feature, version, namespace):
+        return (False, version)
+    return (True, None)
+
+
+def filter_unpublished_features(
+    nodes: dict[str, FeatureNode],
+    features: list[str],
+    namespace: str = DEFAULT_NAMESPACE,
+    max_workers: int = 8,
+) -> tuple[list[str], list[dict[str, str]]]:
+    """Split features into those needing test/publish (version > GHCR) and skipped ones."""
+    if not features:
+        return [], []
+
+    def _check(feat: str) -> tuple[str, bool, dict[str, str] | None]:
+        node = nodes.get(feat)
+        if node is None:
+            return feat, True, None
+        oci_name = node.feature_id or feat
+        should_publish, highest = needs_publish(oci_name, node.version, namespace)
+        if should_publish:
+            return feat, True, None
+        return (
+            feat,
+            False,
+            {
+                "feature": feat,
+                "id": oci_name,
+                "version": node.version,
+                "published": highest or node.version,
+            },
+        )
+
+    results_by_feat: dict[str, tuple[bool, dict[str, str] | None]] = {}
+    workers = max(1, min(max_workers, len(features)))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        for feat, should_publish, skip_info in pool.map(_check, features):
+            results_by_feat[feat] = (should_publish, skip_info)
+
+    to_test: list[str] = []
+    skipped: list[dict[str, str]] = []
+    for feat in features:
+        should_publish, skip_info = results_by_feat[feat]
+        if should_publish:
+            to_test.append(feat)
+        elif skip_info is not None:
+            skipped.append(skip_info)
+    return to_test, skipped
+
+
 def wait_for_oci_tag(
     feature: str,
     version: str,
@@ -378,9 +495,21 @@ def main(argv: list[str] | None = None) -> int:
     p_casc.add_argument("--upstream", required=True)
     p_casc.add_argument("--dry-run", action="store_true")
 
-    p_pub = sub.add_parser("is-published", help="Exit 0 if OCI tag exists on GHCR, else 1")
+    p_pub = sub.add_parser(
+        "is-published",
+        help="Exit 0 if version is already published or <= highest published on GHCR, else 1",
+    )
     p_pub.add_argument("--feature", required=True)
     p_pub.add_argument("--version", required=True)
+
+    p_filter = sub.add_parser(
+        "filter-unpublished",
+        help="Filter features to only those whose local version exceeds the highest published GHCR version",
+    )
+    p_filter.add_argument("--features", default="", help="Comma-separated feature names")
+    p_filter.add_argument("--features-json", default="", help="JSON array of feature names")
+    p_filter.add_argument("--workers", type=int, default=8)
+    p_filter.add_argument("--json", action="store_true", dest="as_json")
 
     p_wait = sub.add_parser("wait-oci", help="Wait for OCI tag availability on GHCR")
     p_wait.add_argument("--feature", required=True)
@@ -474,9 +603,38 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "is-published":
-        exists = oci_tag_exists(args.feature, args.version, args.namespace)
-        print(f"{args.feature}:{args.version} -> {'published' if exists else 'not-found'}")
-        return 0 if exists else 1
+        should_publish, highest = needs_publish(args.feature, args.version, args.namespace)
+        if not should_publish:
+            if highest and highest != args.version:
+                print(f"{args.feature}:{args.version} -> not-newer (highest published: {highest})")
+            else:
+                print(f"{args.feature}:{args.version} -> published")
+            return 0
+        if highest:
+            print(f"{args.feature}:{args.version} -> unpublished (highest published: {highest})")
+        else:
+            print(f"{args.feature}:{args.version} -> not-found")
+        return 1
+
+    if args.cmd == "filter-unpublished":
+        nodes = load_features(args.src, args.namespace)
+        if args.features_json.strip():
+            candidates = [str(f).strip() for f in json.loads(args.features_json) if str(f).strip()]
+        else:
+            candidates = [s.strip() for s in args.features.split(",") if s.strip()]
+        to_test, skipped = filter_unpublished_features(
+            nodes, candidates, args.namespace, max_workers=args.workers
+        )
+        if args.as_json:
+            print(json.dumps({"to_test": to_test, "skipped": skipped}))
+        else:
+            print(f"To test ({len(to_test)}): {', '.join(to_test) or 'none'}")
+            for item in skipped:
+                print(
+                    f"Skipped {item['feature']} ({item['id']}): "
+                    f"local {item['version']} <= published {item['published']}"
+                )
+        return 0
 
     if args.cmd == "wait-oci":
         ok = wait_for_oci_tag(
@@ -507,11 +665,7 @@ def main(argv: list[str] | None = None) -> int:
         for wave_idx, wave_feats in selected_waves:
             feats = wave_feats
             if args.unpublished:
-                feats = [
-                    f
-                    for f in wave_feats
-                    if not oci_tag_exists(nodes[f].feature_id or f, nodes[f].version, args.namespace)
-                ]
+                feats, _ = filter_unpublished_features(nodes, wave_feats, args.namespace)
             for batch_idx, chunk in enumerate(chunk_features(feats, args.size), start=1):
                 result.append({"wave": wave_idx, "batch": batch_idx, "features": chunk})
 

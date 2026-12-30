@@ -19,6 +19,10 @@ on:
         type: string
         description: "Optional comma-separated feature subset to test"
         default: ""
+      skip_published:
+        type: boolean
+        description: "Skip features whose version is not higher than the latest published on GHCR"
+        default: true
 
   workflow_call:
     inputs:
@@ -38,6 +42,10 @@ on:
         type: string
         description: "Optional comma-separated feature subset to test"
         default: ""
+      skip_published:
+        type: boolean
+        description: "Skip features whose version is not higher than the latest published on GHCR"
+        default: true
 
   pull_request:
     paths-ignore:
@@ -126,7 +134,10 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       features_to_test: ${{ steps.binning.outputs.binned_features }}
+      skipped_published: ${{ steps.filter_published.outputs.skipped_published }}
     steps:
+      - uses: actions/checkout@v7
+
       - name: "Resolving features to test"
         id: resolve_features
         env:
@@ -162,10 +173,29 @@ jobs:
             esac
           fi
 
+      - name: "Filter out already-published features"
+        id: filter_published
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SKIP_PUBLISHED: ${{ inputs.skip_published }}
+          CANDIDATE_FEATURES: ${{ steps.resolve_features.outputs.features_to_test }}
+        run: |
+          skip="${SKIP_PUBLISHED:-true}"
+          if [[ "$skip" == "true" && -n "$CANDIDATE_FEATURES" && "$CANDIDATE_FEATURES" != "[]" ]]; then
+            filtered_json=$(python3 scripts/dag.py filter-unpublished --features-json "$CANDIDATE_FEATURES" --json)
+            to_test=$(python3 -c 'import json,sys; print(json.dumps(json.loads(sys.argv[1])["to_test"]))' "$filtered_json")
+            skipped=$(python3 -c 'import json,sys; print(json.dumps(json.loads(sys.argv[1])["skipped"]))' "$filtered_json")
+            echo "features_to_test=$to_test" >> "$GITHUB_OUTPUT"
+            echo "skipped_published=$skipped" >> "$GITHUB_OUTPUT"
+          else
+            echo "features_to_test=$CANDIDATE_FEATURES" >> "$GITHUB_OUTPUT"
+            echo "skipped_published=[]" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Binning
         id: binning
         env:
-          FEATURES_TO_TEST: ${{ steps.resolve_features.outputs.features_to_test }}
+          FEATURES_TO_TEST: ${{ steps.filter_published.outputs.features_to_test }}
         run: |
           cat > bin_cycle.py << 'EOF'
           import sys
@@ -418,6 +448,7 @@ jobs:
           TEST_MODE: ${{ needs.find-features.outputs.test-mode }}
           FIND_RESULT: ${{ needs.find-features.result }}
           TEST_RESULT: ${{ needs.test.result }}
+          SKIPPED_PUBLISHED: ${{ needs.prepare-matrix.outputs.skipped_published }}
           HAS_GLOBAL_TESTS: ${{ needs.find-features.outputs.has-global-tests }}
           GLOBAL_RESULT: ${{ needs.test-global.result }}
         run: |
@@ -429,7 +460,11 @@ jobs:
             global_reason="Workflow disabled (inputs.enabled=false)"
           else
             if [[ "$TEST_RESULT" == "skipped" ]]; then
-              test_reason="No changed features detected in src/ or test/"
+              if [[ -n "$SKIPPED_PUBLISHED" && "$SKIPPED_PUBLISHED" != "[]" ]]; then
+                test_reason="All candidate features are already published (version <= latest on GHCR); bump version to re-test"
+              else
+                test_reason="No changed features detected in src/ or test/"
+              fi
             else
               test_reason="Executed"
             fi
@@ -455,6 +490,21 @@ jobs:
             echo "| Feature Tests (\`test\`) | \`$TEST_RESULT\` | $test_reason |"
             echo "| Global Scenarios (\`test-global\`) | \`$GLOBAL_RESULT\` | $global_reason |"
           } >> "$GITHUB_STEP_SUMMARY"
+
+          if [[ -n "$SKIPPED_PUBLISHED" && "$SKIPPED_PUBLISHED" != "[]" ]]; then
+            python3 - "$SKIPPED_PUBLISHED" >> "$GITHUB_STEP_SUMMARY" << 'EOF'
+          import json, sys
+
+          items = json.loads(sys.argv[1])
+          if items:
+              print("\n### Skipped (Version Already Published on GHCR)")
+              print("Bump `version` in `devcontainer-feature.json` above the published version to trigger testing and publishing.\n")
+              print("| Feature | Local Version | Highest Published |")
+              print("| :--- | :---: | :---: |")
+              for item in items:
+                  print(f"| `{item['feature']}` | `{item['version']}` | `{item['published']}` |")
+          EOF
+          fi
 
           row_files=(all-results/row_*.md)
           if [ ${#row_files[@]} -gt 0 ]; then

@@ -7,6 +7,7 @@ import json
 import pathlib
 import tempfile
 import unittest
+from unittest import mock
 
 import audit_upstreams
 import dag
@@ -107,6 +108,38 @@ class TestDagTools(unittest.TestCase):
         self.assertEqual(dag.chunk_features([], 5), [])
         with self.assertRaises(ValueError):
             dag.chunk_features(["a"], 0)
+
+    def test_needs_publish_semver_comparison(self) -> None:
+        with mock.patch.object(dag, "get_highest_published_version", return_value="1.0.9"):
+            self.assertEqual(dag.needs_publish("act", "1.0.10"), (True, "1.0.9"))
+            self.assertEqual(dag.needs_publish("act", "1.0.9"), (False, "1.0.9"))
+            self.assertEqual(dag.needs_publish("act", "1.0.8"), (False, "1.0.9"))
+
+        with (
+            mock.patch.object(dag, "get_highest_published_version", return_value=None),
+            mock.patch.object(dag, "oci_tag_exists", return_value=False),
+        ):
+            self.assertEqual(dag.needs_publish("new-feat", "1.0.0"), (True, None))
+
+    def test_filter_unpublished_features(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp)
+            _write_feature(src, "act", "1.0.18")
+            _write_feature(src, "akamai-cli", "1.0.10")
+            nodes = dag.load_features(src)
+
+            def fake_needs_publish(feat: str, ver: str, _ns: str = dag.DEFAULT_NAMESPACE):
+                if feat == "act":
+                    return (False, "1.0.18")
+                return (True, "1.0.9")
+
+            with mock.patch.object(dag, "needs_publish", side_effect=fake_needs_publish):
+                to_test, skipped = dag.filter_unpublished_features(nodes, ["act", "akamai-cli"])
+                self.assertEqual(to_test, ["akamai-cli"])
+                self.assertEqual(
+                    skipped,
+                    [{"feature": "act", "id": "act", "version": "1.0.18", "published": "1.0.18"}],
+                )
 
     def test_extract_upstream_repos(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
