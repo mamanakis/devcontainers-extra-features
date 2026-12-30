@@ -7,10 +7,10 @@ install_webi() {
   check_command curl
 
   su - "${USERNAME}" <<EOF
-    if ! command -v webi &>/dev/null; then
+    if ! command -v webi >/dev/null 2>&1; then
         echo "Installing webinstall.dev for user ${USERNAME}..."
         curl -sS https://webi.sh/webi | sh
-        source ~/.config/envman/PATH.env
+        . ~/.config/envman/PATH.env
         echo "Webinstall.dev installation completed for user ${USERNAME}"
     fi
 
@@ -27,9 +27,8 @@ determine_user() {
     USERNAME=""
     check_command awk >/dev/null 2>&1
     USERNAME_UID_1000="$(awk -v val=1000 -F ":" '$3==val{print $1}' /etc/passwd)"
-    POSSIBLE_USERS=("vscode" "node" "codespace" "${USERNAME_UID_1000}")
-    for CURRENT_USER in "${POSSIBLE_USERS[@]}"; do
-      if id -u "${CURRENT_USER}" >/dev/null 2>&1; then
+    for CURRENT_USER in vscode node codespace "${USERNAME_UID_1000}"; do
+      if [ -n "${CURRENT_USER}" ] && id -u "${CURRENT_USER}" >/dev/null 2>&1; then
         USERNAME=${CURRENT_USER}
         break
       fi
@@ -47,21 +46,21 @@ determine_user() {
 check_command() {
   local cmd=$1
 
-  if command -v "$cmd" &>/dev/null; then
+  if command -v "$cmd" >/dev/null 2>&1; then
     echo "$cmd is already installed"
     return 0
   fi
 
   echo "$cmd not found, attempting to install..."
 
-  if command -v apt &>/dev/null; then
+  if command -v apt >/dev/null 2>&1; then
     echo "Installing using apt..."
     apt update
     apt -y install --no-install-recommends "$cmd"
     return $?
   fi
 
-  if command -v apk &>/dev/null; then
+  if command -v apk >/dev/null 2>&1; then
     echo "Installing using apk..."
     apk update
     apk add --no-cache "$cmd"
@@ -73,7 +72,7 @@ check_command() {
 }
 
 clean() {
-  if command -v apt &>/dev/null; then
+  if command -v apt >/dev/null 2>&1; then
     apt clean
     rm -rf /var/lib/apt/lists/*
   fi

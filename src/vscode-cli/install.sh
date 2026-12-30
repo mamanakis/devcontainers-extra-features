@@ -13,22 +13,22 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 ARCH="$(uname -m)"
-if [ "${ARCH}" == "x86_64" ] ; then
+if [ "${ARCH}" = "x86_64" ] ; then
 	if [ -f "/lib/ld-musl-x86_64.so.1" ] ; then
 		ARCH="alpine-x64"
 	else
 		ARCH="linux-x64"
 	fi
-elif [ "${ARCH}" == "aarch64" ] || [ "${ARCH}" == "arm64" ] ; then
+elif [ "${ARCH}" = "aarch64" ] || [ "${ARCH}" = "arm64" ] ; then
 	if [ -f "/lib/ld-musl-aarch64.so.1" ] ; then
 		ARCH="alpine-arm64"
 	else
 		ARCH="linux-arm64"
 	fi
-elif [ "${ARCH}" == "arm" ]; then
+elif [ "${ARCH}" = "arm" ]; then
 	ARCH="linux-armhf"
 else
-	echo -e "unsupported arch: ${ARCH}"
+	echo "unsupported arch: ${ARCH}"
 	exit 1
 fi
 

@@ -15,13 +15,28 @@ ensure_nanolayer nanolayer_location "v0.7.0"
 
 
 
-ppas_cmd=$(if ! [[ -z $PPAS ]]; then echo --ppas "${PPAS}" ; fi)
-force_ppas_cmd=$(if [[ $FORCE_PPAS_ON_NON_UBUNTU == "true" ]]; then echo --force-ppas-on-non-ubuntu; else echo  --no-force-ppas-on-non-ubuntu ; fi)
-clean_ppas_cmd=$(if [[ $CLEAN_PPAS == "true" ]]; then echo --clean-ppas; else echo  --no-clean-ppas ; fi)
-preserve_apt_list_cmd=$(if [[ $PRESERVE_APT_LIST == "true" ]]; then echo --preserve-apt-list; else echo  --no-preserve-apt-list ; fi)
+set -- install apt "$PACKAGES"
 
-$nanolayer_location install apt "$PACKAGES" \
-   $ppas_cmd \
-   $force_ppas_cmd \
-   $clean_ppas_cmd \
-   $preserve_apt_list_cmd \
+if [ -n "${PPAS:-}" ]; then
+    set -- "$@" --ppas "${PPAS}"
+fi
+
+if [ "${FORCE_PPAS_ON_NON_UBUNTU:-}" = "true" ]; then
+    set -- "$@" --force-ppas-on-non-ubuntu
+else
+    set -- "$@" --no-force-ppas-on-non-ubuntu
+fi
+
+if [ "${CLEAN_PPAS:-}" = "true" ]; then
+    set -- "$@" --clean-ppas
+else
+    set -- "$@" --no-clean-ppas
+fi
+
+if [ "${PRESERVE_APT_LIST:-}" = "true" ]; then
+    set -- "$@" --preserve-apt-list
+else
+    set -- "$@" --no-preserve-apt-list
+fi
+
+"$nanolayer_location" "$@"

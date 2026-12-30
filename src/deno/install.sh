@@ -6,7 +6,7 @@ DENO_VERSION="${VERSION:-"latest"}"
 set -e
 
 if [ "$(id -u)" -ne 0 ]; then
-	echo -e 'Script must be run as root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
+	echo 'Script must be run as root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
 	exit 1
 fi
 
@@ -38,7 +38,7 @@ check_packages() {
 # make sure we have curl
 check_packages ca-certificates curl
 
-if [ "${DENO_VERSION}" == "latest" ]; then
+if [ "${DENO_VERSION}" = "latest" ]; then
 	deno_uri="https://github.com/denoland/deno/releases/latest/download/deno-${target}.zip"
 else
 	deno_uri="https://github.com/denoland/deno/releases/download/v${DENO_VERSION}/deno-${target}.zip"
