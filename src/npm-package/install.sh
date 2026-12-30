@@ -9,12 +9,12 @@ VERSION=${VERSION:-"latest"}
 rm -rf /var/lib/apt/lists/*
 
 if [ -z "$PACKAGE" ]; then
-	echo -e "'package' variable is empty, skipping"
+	echo "'package' variable is empty, skipping"
 	exit 0
 fi
 
 if [ "$(id -u)" -ne 0 ]; then
-	echo -e 'Script must be run as
+	echo 'Script must be run as
     root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
 	exit 1
 fi
@@ -28,7 +28,7 @@ install_via_npm() {
 	if ! type npm >/dev/null 2>&1; then
 		echo "Installing node and npm..."
 		. ./library_scripts.sh
-		local nanolayer_location=""
+		nanolayer_location=""
 		ensure_nanolayer nanolayer_location "v0.7.0"
 		"$nanolayer_location" install devcontainer-feature \
 			"ghcr.io/devcontainers/features/node:2" --option version="lts"

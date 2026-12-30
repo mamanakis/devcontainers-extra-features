@@ -1,7 +1,7 @@
 {
     "name": "asdf package",
     "id": "asdf-package",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "description": "Installs an asdf package.",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/asdf-package",
     "installsAfter": [

@@ -14,7 +14,7 @@ fi
 
 # Require root (global install to /usr/local)
 if [ "$(id -u)" -ne 0 ]; then
-    echo -e 'Script must be run as\n    root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
+    printf 'Script must be run as\n    root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.\n'
     exit 1
 fi
 

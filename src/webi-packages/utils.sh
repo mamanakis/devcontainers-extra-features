@@ -1,8 +1,8 @@
 #!/bin/sh
 
 install_webi() {
-  local USERNAME="$1"
-  local PACKAGES="$2"
+  USERNAME="$1"
+  PACKAGES="$2"
 
   check_command curl
 
@@ -22,7 +22,7 @@ EOF
 }
 
 determine_user() {
-  local USERNAME="${1:-"auto"}"
+  USERNAME="${1:-"auto"}"
   if [ "${USERNAME}" = "auto" ] || [ "${USERNAME}" = "automatic" ]; then
     USERNAME=""
     check_command awk >/dev/null 2>&1
@@ -44,7 +44,7 @@ determine_user() {
 }
 
 check_command() {
-  local cmd=$1
+  cmd=$1
 
   if command -v "$cmd" >/dev/null 2>&1; then
     echo "$cmd is already installed"

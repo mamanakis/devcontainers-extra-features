@@ -364,7 +364,8 @@ jobs:
 
               return "\n".join(clean_lines[start_idx:start_idx + 200]).strip()
 
-          buildkit_header = re.compile(r'(?:^|\]\s*)>\s+\[')
+          buildkit_header = re.compile(r'^\s*(?:\[[^\]]+\]\s*)?>\s+\[')
+          buildkit_divider = re.compile(r'^\s*(?:\[[^\]]+\]\s*)?-{6,}\s*$')
           buildkit_step_err = re.compile(r'#\d+\s+ERROR:')
           generic_trailer = re.compile(r'(ERROR:\s+failed to build|Command failed:\s+docker buildx|Failed to launch container|Exit code \d+)', re.IGNORECASE)
 
@@ -376,7 +377,7 @@ jobs:
                   if buildkit_header.search(clean_lines[idx]):
                       end_idx = len(clean_lines)
                       for j in range(idx + 1, len(clean_lines)):
-                          if clean_lines[j].strip().startswith('------'):
+                          if buildkit_divider.search(clean_lines[j]):
                               end_idx = j
                               break
                       block = clean_lines[idx:end_idx]

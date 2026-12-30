@@ -13,12 +13,12 @@ LATESTVERSIONPATTERN=${LATESTVERSIONPATTERN:-""}
 rm -rf /var/lib/apt/lists/*
 
 if [ -z "$PLUGIN" ]; then
-	echo -e "'plugin' variable is empty, skipping"
+	echo "'plugin' variable is empty, skipping"
 	exit 0
 fi
 
 if [ "$(id -u)" -ne 0 ]; then
-	echo -e 'Script must be run as
+	echo 'Script must be run as
     root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
 	exit 1
 fi

@@ -1,7 +1,7 @@
 {
     "name": "NPM package",
     "id": "npm-package",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "description": "Installs an npm package globally.",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/npm-package",
     "installsAfter": [

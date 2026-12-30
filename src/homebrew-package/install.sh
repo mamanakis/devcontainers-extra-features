@@ -9,12 +9,12 @@ VERSION=${VERSION:-"latest"}
 INSTALLATION_FLAGS=${INSTALLATION_FLAGS:-""}
 
 if [ -z "$PACKAGE" ]; then
-	echo -e "'package' variable is empty, skipping"
+	echo "'package' variable is empty, skipping"
 	exit 0
 fi
 
 if [ "$(id -u)" -ne 0 ]; then
-	echo -e 'Script must be run as
+	echo 'Script must be run as
     root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
 	exit 1
 fi
