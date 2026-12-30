@@ -9,7 +9,9 @@
         "image": "mcr.microsoft.com/devcontainers/base:debian",
         "features": {
             "haskell": {
-                "globalLibraries": "stm"
+                "globalLibraries": "stm",
+                "installHLS": false,
+                "installStack": false
             }
         }
     }
