@@ -8,7 +8,7 @@ fi
 
 . ./library_scripts.sh
 
-ensure_nanolayer nanolayer_location "v0.6.2"
+ensure_nanolayer nanolayer_location "v0.7.0"
 
 if [ -z "${nanolayer_location:-}" ] || [ ! -x "$nanolayer_location" ]; then
     echo "Failed to resolve nanolayer binary" >&2
