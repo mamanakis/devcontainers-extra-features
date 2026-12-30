@@ -169,6 +169,13 @@ def expand_dependents(
     return sorted(selected)
 
 
+def chunk_features(features: list[str], batch_size: int) -> list[list[str]]:
+    """Split a feature list into deterministic fixed-size batches."""
+    if batch_size <= 0:
+        raise ValueError("batch_size must be greater than 0")
+    return [features[i : i + batch_size] for i in range(0, len(features), batch_size)]
+
+
 def validate_graph(
     nodes: dict[str, FeatureNode],
     strict_pins: bool = False,
@@ -381,6 +388,12 @@ def main(argv: list[str] | None = None) -> int:
     p_wait.add_argument("--max-attempts", type=int, default=8)
     p_wait.add_argument("--base-delay", type=float, default=2.0)
 
+    p_batches = sub.add_parser("batches", help="Slice wave features into small rollout batches")
+    p_batches.add_argument("--size", type=int, default=5, help="Features per batch (default: 5)")
+    p_batches.add_argument("--wave", type=int, default=None, help="Filter to a specific wave index")
+    p_batches.add_argument("--unpublished", action="store_true", help="Exclude features already published on GHCR")
+    p_batches.add_argument("--json", action="store_true", dest="as_json")
+
     args = parser.parse_args(argv)
 
     if args.cmd == "waves":
@@ -477,6 +490,37 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: Timed out waiting for {args.feature}:{args.version} on GHCR", file=sys.stderr)
             return 1
         print(f"Verified {args.feature}:{args.version} manifest on GHCR.")
+        return 0
+
+    if args.cmd == "batches":
+        nodes = load_features(args.src, args.namespace)
+        waves = compute_waves(nodes)
+        if args.wave is not None:
+            if not (0 <= args.wave < len(waves)):
+                print(f"ERROR: Wave {args.wave} out of range (0..{len(waves) - 1})", file=sys.stderr)
+                return 1
+            selected_waves = [(args.wave, waves[args.wave])]
+        else:
+            selected_waves = list(enumerate(waves))
+
+        result: list[dict[str, Any]] = []
+        for wave_idx, wave_feats in selected_waves:
+            feats = wave_feats
+            if args.unpublished:
+                feats = [
+                    f
+                    for f in wave_feats
+                    if not oci_tag_exists(nodes[f].feature_id or f, nodes[f].version, args.namespace)
+                ]
+            for batch_idx, chunk in enumerate(chunk_features(feats, args.size), start=1):
+                result.append({"wave": wave_idx, "batch": batch_idx, "features": chunk})
+
+        if args.as_json:
+            print(json.dumps(result, indent=2))
+        else:
+            for item in result:
+                csv = ",".join(item["features"])
+                print(f"Wave {item['wave']} | Batch {item['batch']} ({len(item['features'])}): {csv}")
         return 0
 
     return 2

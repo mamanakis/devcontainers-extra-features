@@ -102,6 +102,12 @@ class TestDagTools(unittest.TestCase):
             self.assertEqual(errors, [])
             self.assertTrue(any("does not match directory name" in w for w in warnings))
 
+    def test_chunk_features(self) -> None:
+        self.assertEqual(dag.chunk_features(["a", "b", "c", "d", "e"], 2), [["a", "b"], ["c", "d"], ["e"]])
+        self.assertEqual(dag.chunk_features([], 5), [])
+        with self.assertRaises(ValueError):
+            dag.chunk_features(["a"], 0)
+
     def test_extract_upstream_repos(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             src = pathlib.Path(tmp)
