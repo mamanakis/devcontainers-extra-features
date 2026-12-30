@@ -7,14 +7,14 @@ set -e
 echo "Starting Bun installation"
 
 # nanolayer is a cli utility which keeps container layers as small as possible
-# source code: https://github.com/mamanakis/devcontainers-extra-nanolayer
+# source code: https://github.com/mamanakis/nanolayer
 # `ensure_nanolayer` is a bash function that will find any existing nanolayer installations,
 # and if missing - will download a temporary copy that automatically get deleted at the end
 # of the script
 echo "Ensuring nanolayer is available"
 # Initialize variable to suppress shellcheck warning (assigned by ensure_nanolayer function)
 nanolayer_location=""
-ensure_nanolayer nanolayer_location "v0.6.0rc4"
+ensure_nanolayer nanolayer_location "v0.7.0"
 
 # Canonicalize VERSION for Bun's tag scheme when pinning
 canonicalize_version() {

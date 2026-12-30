@@ -91,7 +91,7 @@ clean_download() {
     return "$dl_status"
 }
 
-# Normalize inputs like "v0.6.0rc4", "0.6.0rc4", "v0.5.6", or "0.5.6" -> bare version string
+# Normalize inputs like "v0.7.0", "0.6.0rc4", "v0.5.6", or "0.5.6" -> bare version string
 _normalize_version() {
     printf '%s\n' "$1" | sed -e 's/^[[:space:]]*//' \
         -e 's/[[:space:]]*$//' \
@@ -148,7 +148,7 @@ ensure_nanolayer() {
             fi
 
             tar_filename="nanolayer-$(uname -m)-unknown-linux-$clib_type.tgz"
-            download_url="https://github.com/mamanakis/devcontainers-extra-nanolayer/releases/download/$release_tag/$tar_filename"
+            download_url="https://github.com/mamanakis/nanolayer/releases/download/$release_tag/$tar_filename"
 
             if ! clean_download "$download_url" "$tmp_dir/$tar_filename"; then
                 rm -rf "$tmp_dir"

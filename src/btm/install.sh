@@ -6,11 +6,11 @@ set -e
 . ./library_scripts.sh
 
 # nanolayer is a cli utility which keeps container layers as small as possible
-# source code: https://github.com/mamanakis/devcontainers-extra-nanolayer
+# source code: https://github.com/mamanakis/nanolayer
 # `ensure_nanolayer` is a bash function that will find any existing nanolayer installations,
 # and if missing - will download a temporary copy that automatically get deleted at the end
 # of the script
-ensure_nanolayer nanolayer_location "v0.6.0rc4"
+ensure_nanolayer nanolayer_location "v0.7.0"
 
 # Detect C library type
 if [ -f "/lib/ld-musl-x86_64.so.1" ] || [ -f "/lib/ld-musl-aarch64.so.1" ]; then
