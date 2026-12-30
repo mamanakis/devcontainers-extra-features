@@ -372,6 +372,19 @@ jobs:
               f.write(f"<details>\n<summary>❌ <b>{feature}</b> — Click to expand error log</summary>\n\n")
               f.write("\n\n".join(sections))
               f.write("\n\n</details>\n\n")
+
+          # Emit a concise excerpt for the ::error annotation (readable via GitHub API without blob storage)
+          excerpt_lines = []
+          for label, ok_flag, log_path in (("Test", test_ok, test_log), ("Lint", lint_ok, lint_log)):
+              if ok_flag == "false":
+                  snippet = slice_from_first_error(log_path)
+                  if snippet:
+                      excerpt_lines.append(f"[{label}] " + "\n".join(snippet.splitlines()[:12]))
+          excerpt = "\n".join(excerpt_lines).strip()
+          if len(excerpt) > 900:
+              excerpt = excerpt[:897] + "..."
+          excerpt = excerpt.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print(excerpt)
           EOF
 
           for feature in "${feature_array[@]}"; do
@@ -404,9 +417,9 @@ jobs:
             if [ "$test_ok" = true ] && [ "$lint_ok" = true ]; then
               echo "| \`$feature\` | $test_status | $lint_status | **PASS** |" > "results/row_${feature}.md"
             else
-              echo "::error title=Feature Failed: $feature::Feature '$feature' failed (Test: $test_status, Lint:$lint_status)"
               echo "| \`$feature\` | $test_status | $lint_status | **FAIL** |" > "results/row_${feature}.md"
-              python3 /tmp/extract_error.py "$feature" "$test_ok" "$lint_ok" "$test_log" "$lint_log" "results/fail_${feature}.details"
+              err_excerpt=$(python3 /tmp/extract_error.py "$feature" "$test_ok" "$lint_ok" "$test_log" "$lint_log" "results/fail_${feature}.details")
+              echo "::error title=Feature Failed: $feature::Feature '$feature' failed (Test: $test_status, Lint: $lint_status)${err_excerpt:+%0A$err_excerpt}"
               failed_features+=("$feature")
             fi
           done
