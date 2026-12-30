@@ -40,15 +40,15 @@ check_packages() {
 updaterc() {
 	if cat /etc/os-release | grep "ID_LIKE=.*alpine.*\|ID=.*alpine.*" ; then
 		echo "Updating /etc/profile"
-		echo -e "$1" >>/etc/profile
+		printf '%s\n' "$1" >>/etc/profile
 	fi
-	if [[ "$(cat /etc/bash.bashrc)" != *"$1"* ]]; then
+	if [ -f "/etc/bash.bashrc" ] && ! grep -Fq "$1" /etc/bash.bashrc; then
 		echo "Updating /etc/bash.bashrc"
-		echo -e "$1" >>/etc/bash.bashrc
+		printf '%s\n' "$1" >>/etc/bash.bashrc
 	fi
-	if [ -f "/etc/zsh/zshrc" ] && [[ "$(cat /etc/zsh/zshrc)" != *"$1"* ]]; then
+	if [ -f "/etc/zsh/zshrc" ] && ! grep -Fq "$1" /etc/zsh/zshrc; then
 		echo "Updating /etc/zsh/zshrc"
-		echo -e "$1" >>/etc/zsh/zshrc
+		printf '%s\n' "$1" >>/etc/zsh/zshrc
 	fi
 }
 

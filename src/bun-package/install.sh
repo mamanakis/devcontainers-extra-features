@@ -29,9 +29,9 @@ export BUN_INSTALL="/usr/local"
 
 # Normalize optional npm: prefix; Bun defaults to npm registry
 base_pkg="$PACKAGE"
-if [[ "$base_pkg" == npm:* ]]; then
-    base_pkg="${base_pkg#npm:}"
-fi
+case "$base_pkg" in
+    npm:*) base_pkg="${base_pkg#npm:}" ;;
+esac
 
 # Name used for skip checks (helps for git / URL / non-npm registry installs)
 skip_name="$base_pkg"

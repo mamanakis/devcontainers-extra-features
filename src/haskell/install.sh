@@ -51,13 +51,13 @@ sudo -iu "$_REMOTE_USER" <<EOF
 	export BOOTSTRAP_HASKELL_DOWNLOADER='curl'
 	export BOOTSTRAP_HASKELL_INSTALL_HLS='${INCLUDE_HLS}'
 
-	if [[ "${INCLUDE_STACK}" = "false" ]]; then
+	if [ "${INCLUDE_STACK}" = "false" ]; then
 		export BOOTSTRAP_HASKELL_INSTALL_NO_STACK="true"
 	fi
-	if [[ "${ADJUST_BASHRC}" = "true" ]]; then
+	if [ "${ADJUST_BASHRC}" = "true" ]; then
 		export BOOTSTRAP_HASKELL_ADJUST_BASHRC="true"
 	fi
-	if [[ "${INSTALL_STACK_GHCUP_HOOK}" = "false" ]]; then
+	if [ "${INSTALL_STACK_GHCUP_HOOK}" = "false" ]; then
 		export BOOTSTRAP_HASKELL_INSTALL_NO_STACK_HOOK="true"
 	fi
 
@@ -67,13 +67,13 @@ sudo -iu "$_REMOTE_USER" <<EOF
 	# Update PATH so that Cabal is accessible, the same as will be done via ~/.bashrc in the future
 	. "${_REMOTE_USER_HOME}/.local/share/ghcup/env"
 
-	if [[ "${DOWNGRADE_GHC_TO_SUPPORT_HLS}" = "true" ]]; then
-		if [[ "${INCLUDE_HLS}" = "true" ]]; then
+	if [ "${DOWNGRADE_GHC_TO_SUPPORT_HLS}" = "true" ]; then
+		if [ "${INCLUDE_HLS}" = "true" ]; then
 			IS_GHC_POWERED_BY_HLS=\`ghcup list -c set -t ghc -r | grep 'hls-powered'\`
-			if [[ -z "\${IS_GHC_POWERED_BY_HLS}" ]]; then
+			if [ -z "\${IS_GHC_POWERED_BY_HLS}" ]; then
 				echo "This GHC is not HLS-powered..."
 				CLOSEST_POWERED_GHC=\`ghcup list -c available -t ghc -r | grep -m1 "${GHC_VERSION}" -B 10 | tac | grep -m1 'hls-powered'\`
-				if [[ ! -z "\${CLOSEST_POWERED_GHC}" ]]; then
+				if [ -n "\${CLOSEST_POWERED_GHC}" ]; then
 					# Trim down to just the version number
 					CLOSEST_POWERED_GHC="\${CLOSEST_POWERED_GHC#*ghc }"
 					CLOSEST_POWERED_GHC="\${CLOSEST_POWERED_GHC%base*}"
@@ -88,12 +88,12 @@ sudo -iu "$_REMOTE_USER" <<EOF
 	fi
 
 	# Install packages & libraries with Cabal
-	if [[ -n "${CABAL_INSTALLS}${CABAL_INSTALLS_LIBS}" ]]; then
+	if [ -n "${CABAL_INSTALLS}${CABAL_INSTALLS_LIBS}" ]; then
 		cabal update
-		if [[ -n "${CABAL_INSTALLS}" ]]; then
+		if [ -n "${CABAL_INSTALLS}" ]; then
 			echo "${CABAL_INSTALLS}" | xargs cabal install
 		fi
-		if [[ -n "${CABAL_INSTALLS_LIBS}" ]]; then
+		if [ -n "${CABAL_INSTALLS_LIBS}" ]; then
 			echo "${CABAL_INSTALLS_LIBS}" | xargs cabal install --lib
 		fi
 	fi
