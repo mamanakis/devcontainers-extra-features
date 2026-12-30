@@ -26,6 +26,7 @@ esac
     --option repo='opengrep/opengrep' \
     --option binaryNames='opengrep' \
     --option version="${VERSION:-latest}" \
-    --option assetRegex="${ASSETREGEX:-$DEFAULT_ASSET_REGEX}"
+    --option assetRegex="${ASSETREGEX:-$DEFAULT_ASSET_REGEX}" \
+    --option additionalFlags='--no-filter-assets-by-architecture --no-filter-assets-by-bitness'
 
 echo 'Done!'
