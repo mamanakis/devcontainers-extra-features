@@ -48,3 +48,18 @@ python3 scripts/audit_upstreams.py
 ```
 
 The weekly `.github/workflows/maintenance.yml` workflow also runs this scanner along with `nanolayer` and internal pin-drift checks (`scripts/dag.py check-drift --check-nanolayer`), maintaining a single consolidated GitHub issue when action items are found.
+
+---
+
+## Appendix A: Systematic Issues & Resilience Log
+
+Record recurring failure patterns encountered during batch rollouts here so we can harden both this repository's CI/scripts and upstream `nanolayer` / `gh-release`.
+
+| Error Class | Symptom & Example | Repo-Side Solution | Upstream / `nanolayer` Resilience Idea |
+| :--- | :--- | :--- | :--- |
+| **Directory name vs. metadata `id` mismatch** | `devcontainer features publish` fails with `Blob .../devcontainer-feature-<id>.tgz does not exist` when `src/<dir>` differs from `"id"` (e.g., `src/codename-goose-cli` vs. `"id": "codename-goose"`). | Stage features under `${STAGE_DIR}/${feat_id}` in `.github/workflows/release.yaml`; keep `scripts/dag.py validate` warning on mismatches. | Ensure new features match directory name to `"id"`, and always key OCI/staging paths off metadata `"id"`. |
+| **Ambiguous or non-standard GitHub Release asset names** | `gh-release` fails to match a single asset when upstreams use compact arch names (`linuxamd64` in `akamai-cli`), Rust target triples, or `.tar.bz2` archives (`codename-goose-cli`). | Pass an explicit `--option assetRegex=...` (with `uname -m` arch mapping in `install.sh` or a configurable `assetRegex` option). | Expand `nanolayer` / `gh-release` asset heuristics for compact arch suffixes (`linuxamd64`/`linuxarm64`), Rust target triples, and deterministic archive-format tie-breaking. |
+| **GitHub API rate limiting (HTTP 403 / 429)** | Unauthenticated GitHub API requests inside feature test containers fail during parallel CI sweeps. | Transiently inject `GITHUB_TOKEN` / `GH_TOKEN` into `containerEnv` during `test.yaml` runs and restore files afterward. | Add automatic backoff/retry on 429/secondary rate limits in `nanolayer` and emit an explicit warning when running unauthenticated against GitHub APIs. |
+| **GHCR eventual consistency & redundant publishes** | Wave `N+1` features fail to pull a just-published Wave `N` dependency, or CI re-tests unchanged versions. | Poll GHCR with exponential backoff (`scripts/dag.py wait-oci`) between waves and skip features with local version `<=` highest published (`filter-unpublished`). | Keep `wait-oci` verification mandatory between DAG waves and consider caching tag lookups across batch jobs. |
+| **Runner disk exhaustion on heavy toolchains** | Large builds (e.g., `homebrew-package`, `haskell`) run out of space on GitHub-hosted runners. | Conditionally run `jlumbroso/free-disk-space` in `test.yaml` for known heavy features. | Minimize intermediate layer/cache footprint in `nanolayer` install routines and clean temporary download directories immediately after extraction. |
+| **Archived, deleted, or release-less upstreams** | `gh-release` features break silently when upstream repos are archived, return 404, or stop publishing GitHub Releases. | Run `scripts/audit_upstreams.py` weekly via `.github/workflows/maintenance.yml` to surface broken upstreams in a consolidated digest. | Surface clearer upstream 404/no-release diagnostics in `gh-release` so CI failure grouping classifies them automatically. |
