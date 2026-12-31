@@ -1,0 +1,114 @@
+name: "Features - Update Status Badges"
+
+on:
+  workflow_dispatch:
+    inputs:
+      backfill_ghcr:
+        type: boolean
+        description: "Backfill missing published versions and build dates from GHCR"
+        default: true
+      infer_ci_from_published:
+        type: boolean
+        description: "Mark already-published features with unknown CI state as passing"
+        default: true
+
+  workflow_call:
+    inputs:
+      passed_features:
+        type: string
+        description: "JSON array of features that passed tests"
+        default: "[]"
+      failed_features:
+        type: string
+        description: "JSON array of features that failed tests"
+        default: "[]"
+      published_features:
+        type: string
+        description: "JSON array of features published in this run"
+        default: "[]"
+      backfill_ghcr:
+        type: boolean
+        description: "Backfill missing published versions and build dates from GHCR"
+        default: false
+      infer_ci_from_published:
+        type: boolean
+        description: "Mark already-published features with unknown CI state as passing"
+        default: false
+
+concurrency:
+  group: feature-status-badges
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  publish-badges:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Update orphan status branch with SVG badges
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PASSED_JSON: ${{ inputs.passed_features || '[]' }}
+          FAILED_JSON: ${{ inputs.failed_features || '[]' }}
+          PUBLISHED_JSON: ${{ inputs.published_features || '[]' }}
+          BACKFILL_GHCR: ${{ inputs.backfill_ghcr }}
+          INFER_CI: ${{ inputs.infer_ci_from_published }}
+        run: |
+          set -euo pipefail
+          REPO_ROOT="$PWD"
+          WORK_DIR="/tmp/status-branch"
+
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3; do
+            rm -rf "$WORK_DIR"
+            mkdir -p "$WORK_DIR"
+            extra_flags=()
+
+            if git ls-remote --exit-code --heads origin status >/dev/null 2>&1; then
+              git clone --depth 1 --branch status "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$WORK_DIR"
+            else
+              git -C "$WORK_DIR" init
+              git -C "$WORK_DIR" checkout --orphan status
+              git -C "$WORK_DIR" remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+              extra_flags+=(--backfill-ghcr --infer-ci-from-published)
+            fi
+
+            if [[ "$BACKFILL_GHCR" == "true" ]]; then
+              extra_flags+=(--backfill-ghcr)
+            fi
+            if [[ "$INFER_CI" == "true" ]]; then
+              extra_flags+=(--infer-ci-from-published)
+            fi
+
+            python3 "$REPO_ROOT/scripts/feature_status.py" update \
+              --src "$REPO_ROOT/src" \
+              --out-dir "$WORK_DIR" \
+              --passed-json "$PASSED_JSON" \
+              --failed-json "$FAILED_JSON" \
+              --published-json "$PUBLISHED_JSON" \
+              "${extra_flags[@]}"
+
+            git -C "$WORK_DIR" add status.json badges
+            if git -C "$WORK_DIR" diff --cached --quiet; then
+              echo "No status badge changes to publish."
+              exit 0
+            fi
+
+            git -C "$WORK_DIR" commit -m "chore(status): update feature status badges [skip ci]"
+            if git -C "$WORK_DIR" push origin HEAD:refs/heads/status; then
+              echo "Published updated status badges to 'status' branch."
+              exit 0
+            fi
+
+            echo "Push conflict on attempt ${attempt}/3; retrying..."
+            sleep $((attempt * 3))
+          done
+
+          echo "ERROR: Failed to push status branch after 3 attempts" >&2
+          exit 1

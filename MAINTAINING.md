@@ -49,6 +49,20 @@ python3 scripts/audit_upstreams.py
 
 The weekly `.github/workflows/maintenance.yml` workflow also runs this scanner along with `nanolayer` and internal pin-drift checks (`scripts/dag.py check-drift --check-nanolayer`), maintaining a single consolidated GitHub issue when action items are found.
 
+## Maintaining Feature Status Badges
+
+Per-feature **Version**, **CI Status**, and **Build Date** SVG badges in `README.md` are served from the orphan `status` branch (`badges/<feature>/{version,ci,build}.svg` and `status.json`) so automated test/release runs do not create commit noise on `main`.
+
+- **Re-sync `README.md` after adding or archiving features locally:**
+  ```bash
+  python3 scripts/feature_status.py readme
+  python3 scripts/feature_status.py readme --check
+  ```
+- **Backfill or refresh the `status` branch on GitHub:** Trigger `.github/workflows/update-status.yml` (`Features - Update Status Badges`), which initializes the `status` branch if absent and backfills published versions and OCI layer timestamps from GHCR:
+  ```bash
+  gh workflow run update-status.yml -f backfill_ghcr=true -f infer_ci_from_published=true
+  ```
+
 ---
 
 ## Archived & Deleted Features

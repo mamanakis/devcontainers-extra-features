@@ -6,14 +6,25 @@ on:
     - cron: "0 1 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: read
-  packages: read
-
 jobs:
   run-tests:
+    permissions:
+      contents: read
+      packages: read
     uses: ./.github/workflows/test.yaml
     with:
       on_changes_only: false
       enabled: true
+    secrets: inherit
+
+  update-status:
+    needs: [run-tests]
+    if: ${{ always() && !cancelled() }}
+    permissions:
+      contents: write
+      packages: read
+    uses: ./.github/workflows/update-status.yml
+    with:
+      passed_features: ${{ needs.run-tests.outputs.passed_features || '[]' }}
+      failed_features: ${{ needs.run-tests.outputs.failed_features || '[]' }}
     secrets: inherit

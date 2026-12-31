@@ -23,6 +23,7 @@ from unittest import mock
 import audit_upstreams
 import bump
 import dag
+import feature_status
 import sync_library_scripts
 
 
@@ -521,6 +522,102 @@ class TestLibraryScriptsShell(unittest.TestCase):
             )
             self.assertEqual(check.returncode, 0, msg=check.stderr)
             self.assertIn("CLEANED", check.stdout)
+
+
+class TestFeatureStatus(unittest.TestCase):
+    def test_render_badge_svg_escapes_xml(self) -> None:
+        svg = feature_status.render_badge_svg("version", "v1.0.0 <rc&1>", "#007ec6")
+        self.assertIn("<svg ", svg)
+        self.assertIn("v1.0.0 &lt;rc&amp;1&gt;", svg)
+        self.assertIn("#007ec6", svg)
+
+    def test_extract_tar_build_date(self) -> None:
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+            info = tarfile.TarInfo(name="./install.sh")
+            payload = b"#!/bin/sh\n"
+            info.size = len(payload)
+            info.mtime = 1798675200  # 2026-12-31T00:00:00Z
+            tf.addfile(info, io.BytesIO(payload))
+        self.assertEqual(feature_status.extract_tar_build_date(buf.getvalue()), "2026-12-31")
+        self.assertIsNone(feature_status.extract_tar_build_date(b"not-a-tar"))
+
+    def test_update_status_merges_incrementally_and_handles_id_mismatch(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            out_dir = root / "out"
+            _write_feature(src, "act", "1.0.19")
+            feat_dir = src / "codename-goose-cli"
+            feat_dir.mkdir(parents=True)
+            (feat_dir / "devcontainer-feature.json").write_text(
+                json.dumps({"id": "codename-goose", "version": "1.0.2", "name": "goose"}),
+                encoding="utf-8",
+            )
+            nodes = dag.load_features(src)
+
+            prior = {
+                "schema_version": 1,
+                "features": {
+                    "act": {
+                        "id": "act",
+                        "version": "1.0.18",
+                        "published_version": "1.0.18",
+                        "ci_status": "passing",
+                        "ci_updated_at": "2026-12-30",
+                        "build_date": "2026-12-30",
+                    },
+                    "archived-feat": {"id": "archived-feat", "version": "1.0.0"},
+                },
+            }
+
+            state = feature_status.update_status_state(
+                nodes,
+                prior,
+                failed={"codename-goose-cli"},
+                published={"codename-goose"},
+                build_date="2026-12-31",
+            )
+            self.assertNotIn("archived-feat", state["features"])
+            # Unchanged skipped feature preserves prior CI status & build date while showing pending version bump
+            act_entry = state["features"]["act"]
+            self.assertEqual(act_entry["ci_status"], "passing")
+            self.assertEqual(act_entry["build_date"], "2026-12-30")
+            act_specs = feature_status.badge_specs_for_entry(act_entry)
+            self.assertEqual(act_specs["version"][1], "v1.0.19 (pending)")
+
+            # Mismatched dir vs OCI id matches both failed (dir) and published (id)
+            goose_entry = state["features"]["codename-goose-cli"]
+            self.assertEqual(goose_entry["ci_status"], "failing")
+            self.assertEqual(goose_entry["published_version"], "1.0.2")
+            self.assertEqual(goose_entry["build_date"], "2026-12-31")
+
+            feature_status.write_status_artifacts(state, out_dir)
+            self.assertTrue((out_dir / "status.json").is_file())
+            self.assertTrue((out_dir / "badges" / "act" / "version.svg").is_file())
+            self.assertTrue((out_dir / "badges" / "codename-goose-cli" / "ci.svg").is_file())
+
+    def test_sync_readme_replaces_markers_and_checks_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            _write_feature(src, "act", "1.0.18")
+            _write_feature(src, "zig", "1.0.4")
+            nodes = dag.load_features(src)
+
+            readme = root / "README.md"
+            readme.write_text(
+                "# Demo\n\n<!-- BEGIN FEATURE STATUS -->\nold\n<!-- END FEATURE STATUS -->\n",
+                encoding="utf-8",
+            )
+
+            self.assertFalse(feature_status.sync_readme(readme, nodes, check=True))
+            self.assertFalse(feature_status.sync_readme(readme, nodes, check=False))
+            self.assertTrue(feature_status.sync_readme(readme, nodes, check=True))
+
+            text = readme.read_text(encoding="utf-8")
+            self.assertIn("[`act`](./src/act)", text)
+            self.assertIn("badges/zig/build.svg", text)
 
 
 if __name__ == "__main__":

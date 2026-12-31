@@ -45,6 +45,8 @@ jobs:
         )
       }}
     runs-on: ubuntu-latest
+    outputs:
+      published_features: ${{ steps.publish_waves.outputs.published_features }}
     permissions:
       contents: write
       pull-requests: write
@@ -63,6 +65,7 @@ jobs:
         run: npm install -g @devcontainers/cli
 
       - name: Validate DAG and publish features by wave
+        id: publish_waves
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TARGET_WAVE: ${{ inputs.wave }}
@@ -80,6 +83,12 @@ jobs:
           else
             WAVES_JSON=$(python3 scripts/dag.py waves --json)
           fi
+
+          published_all=()
+          emit_published() {
+            python3 -c 'import json,sys; print("published_features=" + json.dumps(sys.argv[1:]))' ${published_all[@]+"${published_all[@]}"} >> "$GITHUB_OUTPUT"
+          }
+          trap emit_published EXIT
 
           WAVE_COUNT=$(python3 -c 'import json,sys; print(len(json.loads(sys.argv[1])))' "$WAVES_JSON")
           echo "## DAG Wave Release Summary" >> "$GITHUB_STEP_SUMMARY"
@@ -149,6 +158,7 @@ jobs:
                   # Verify OCI manifest visibility with exponential backoff before proceeding to Wave N+1
                   if [[ "$published" == "true" ]]; then
                     python3 scripts/dag.py wait-oci --feature "$feat" --version "$ver"
+                    published_all+=("$feat")
                     echo "| $idx | \`$feat\` | \`$ver\` | Published & verified |" >> "$GITHUB_STEP_SUMMARY"
                   else
                     echo "::error title=Publish Failed: ${feat}::Failed to publish ${feat}:${ver} after 3 attempts"
@@ -166,3 +176,16 @@ jobs:
 
             echo "::endgroup::"
           done
+
+  update-status:
+    needs: [run-tests, deploy]
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && !inputs.dry_run }}
+    permissions:
+      contents: write
+      packages: read
+    uses: ./.github/workflows/update-status.yml
+    with:
+      passed_features: ${{ needs.run-tests.outputs.passed_features || '[]' }}
+      failed_features: ${{ needs.run-tests.outputs.failed_features || '[]' }}
+      published_features: ${{ needs.deploy.outputs.published_features || '[]' }}
+    secrets: inherit
