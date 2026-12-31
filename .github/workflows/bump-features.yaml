@@ -1,0 +1,234 @@
+name: "Features - Bump Versions"
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Feature pattern or comma-separated list (e.g. '*-sdkman', 'act,opa', or '^(jbang|kscript)-sdkman$')"
+        required: true
+        type: string
+      match_mode:
+        description: "How to match 'target' against features in src/"
+        required: true
+        type: choice
+        options:
+          - glob
+          - list
+          - regex
+        default: glob
+      bump_level:
+        description: "Semver part to increment ('patch' = fix version)"
+        required: true
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
+      cascade_dependents:
+        description: "Cascade pin updates and patch bumps to direct downstream dependents"
+        required: false
+        type: boolean
+        default: true
+      delivery_mode:
+        description: "Open a PR or push directly to main for the next publish cycle"
+        required: true
+        type: choice
+        options:
+          - pull-request
+          - push-to-main
+        default: pull-request
+      dry_run:
+        description: "Preview matched features and version bumps without committing"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.ARCHIVE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Bump matching features and validate DAG
+        id: run_bump
+        env:
+          TARGET: ${{ inputs.target }}
+          MATCH_MODE: ${{ inputs.match_mode }}
+          BUMP_LEVEL: ${{ inputs.bump_level }}
+          CASCADE: ${{ inputs.cascade_dependents }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          DELIVERY_MODE: ${{ inputs.delivery_mode }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$DELIVERY_MODE" == "push-to-main" && "$DRY_RUN" != "true" && "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::delivery_mode=push-to-main can only be run from the 'main' branch (current ref: $GITHUB_REF)."
+            exit 1
+          fi
+
+          cmd=(
+            python3 scripts/bump.py
+            --level "$BUMP_LEVEL"
+            --require-filter
+            --fail-on-empty
+            --json
+          )
+          case "$MATCH_MODE" in
+            glob)  cmd+=(--glob "$TARGET") ;;
+            list)  cmd+=(--features "$TARGET") ;;
+            regex) cmd+=(--regex "$TARGET") ;;
+            *)
+              echo "::error::Unsupported match_mode: $MATCH_MODE"
+              exit 1
+              ;;
+          esac
+
+          if [[ "$CASCADE" == "true" ]]; then
+            cmd+=(--cascade)
+          fi
+          if [[ "$DRY_RUN" == "true" ]]; then
+            cmd+=(--dry-run)
+          fi
+
+          "${cmd[@]}" > /tmp/bump_result.json
+          python3 scripts/dag.py validate
+
+          python3 - << 'EOF' >> "$GITHUB_OUTPUT"
+          import json, os, re
+
+          data = json.load(open("/tmp/bump_result.json", encoding="utf-8"))
+          target = os.environ["TARGET"]
+          level = data["level"]
+          match_mode = os.environ["MATCH_MODE"]
+          delivery_mode = os.environ["DELIVERY_MODE"]
+          dry_run = data["dry_run"]
+
+          slug = re.sub(r"[^a-zA-Z0-9]+", "-", target).strip("-").lower()[:40] or "features"
+          branch_name = f"bump/{level}-{slug}"
+
+          lines = [
+              "## Feature Version Bump Summary",
+              "",
+              f"- **Match Mode:** `{match_mode}` (`{target}`)",
+              f"- **Bump Level:** `{level}`",
+              f"- **Delivery Mode:** `{'dry-run (no commit)' if dry_run else delivery_mode}`",
+              f"- **Features Bumped:** **{data['bumped_count']}**",
+              f"- **Downstream Dependents Cascaded:** **{data['cascaded_count']}**",
+              "",
+              "| Feature | Previous Version | New Version | Change |",
+              "| :--- | :---: | :---: | :--- |",
+          ]
+          for item in data["bumped"]:
+              lines.append(
+                  f"| `{item['feature']}` | `{item['old_version']}` | `{item['new_version']}` | Direct `{level}` bump |"
+              )
+          for item in data["cascaded"]:
+              lines.append(
+                  f"| `{item['feature']}` | `{item['old_version']}` | `{item['new_version']}` | Cascaded pin `{item['upstream']}:{item['pinned_to']}` |"
+              )
+
+          summary_md = "\n".join(lines) + "\n"
+          open("/tmp/bump_summary.md", "w", encoding="utf-8").write(summary_md)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as sf:
+              sf.write(summary_md)
+
+          print(f"bumped_count={data['bumped_count']}")
+          print(f"cascaded_count={data['cascaded_count']}")
+          print(f"branch_name={branch_name}")
+          EOF
+
+      - name: Commit and push directly to main
+        if: ${{ !inputs.dry_run && inputs.delivery_mode == 'push-to-main' }}
+        env:
+          BUMP_LEVEL: ${{ inputs.bump_level }}
+          TARGET: ${{ inputs.target }}
+          BUMPED_COUNT: ${{ steps.run_bump.outputs.bumped_count }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add src/
+          if git diff --cached --quiet; then
+            echo "No file changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(bump): bump ${BUMPED_COUNT} feature(s) (${BUMP_LEVEL}: ${TARGET})"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:refs/heads/main; then
+              echo "Pushed version bump commit to main."
+              exit 0
+            fi
+            echo "Push conflict on attempt ${attempt}/3; rebasing..."
+            sleep $((attempt * 2))
+            git pull --rebase origin main
+          done
+          echo "::error::Failed to push version bump to main after 3 attempts"
+          exit 1
+
+      - name: Create branch and Pull Request
+        if: ${{ !inputs.dry_run && inputs.delivery_mode == 'pull-request' }}
+        env:
+          GH_TOKEN: ${{ secrets.ARCHIVE_TOKEN || secrets.GITHUB_TOKEN }}
+          BRANCH_NAME: ${{ steps.run_bump.outputs.branch_name }}
+          BUMP_LEVEL: ${{ inputs.bump_level }}
+          TARGET: ${{ inputs.target }}
+          BUMPED_COUNT: ${{ steps.run_bump.outputs.bumped_count }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH_NAME"
+          git add src/
+          if git diff --cached --quiet; then
+            echo "No file changes to commit."
+            exit 0
+          fi
+
+          TITLE="chore(bump): bump ${BUMPED_COUNT} feature(s) (${BUMP_LEVEL}: ${TARGET})"
+          git commit -m "$TITLE"
+
+          if git ls-remote --exit-code --heads origin "$BRANCH_NAME" >/dev/null 2>&1; then
+            git fetch origin "+refs/heads/$BRANCH_NAME:refs/remotes/origin/$BRANCH_NAME"
+          fi
+          git push --force-with-lease origin "$BRANCH_NAME"
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH_NAME" --base main --state open --json url --jq '.[0].url // empty')
+          if [[ -n "$EXISTING_PR" ]]; then
+            gh pr edit "$EXISTING_PR" --title "$TITLE" --body-file /tmp/bump_summary.md
+            echo "Updated existing pull request: $EXISTING_PR"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "Updated pull request: $EXISTING_PR" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          if PR_URL=$(gh pr create \
+            --title "$TITLE" \
+            --body-file /tmp/bump_summary.md \
+            --base main \
+            --head "$BRANCH_NAME" 2>&1); then
+            echo "$PR_URL"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "Created pull request: $PR_URL" >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$PR_URL" == *"not permitted to create or approve pull requests"* ]]; then
+            COMPARE_URL="https://github.com/${GITHUB_REPOSITORY}/compare/main...${BRANCH_NAME}?expand=1"
+            echo "::warning::GitHub Actions is not permitted to create pull requests in this repository. Open PR manually: $COMPARE_URL"
+            {
+              echo ""
+              echo "### Bump Branch Pushed: \`$BRANCH_NAME\`"
+              echo "- **Open Pull Request manually:** [$COMPARE_URL]($COMPARE_URL)"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "$PR_URL" >&2
+            exit 1
+          fi

@@ -452,6 +452,42 @@ def filter_unpublished_features(
     return to_test, skipped
 
 
+def check_version_regressions(
+    nodes: dict[str, FeatureNode],
+    namespace: str = DEFAULT_NAMESPACE,
+    max_workers: int = 8,
+) -> list[dict[str, str]]:
+    """Return features whose local semver is strictly lower than the highest published GHCR tag."""
+    if not nodes:
+        return []
+
+    items = sorted(nodes.items())
+
+    def _inspect(item: tuple[str, FeatureNode]) -> dict[str, str] | None:
+        feat_dir, node = item
+        if not SEMVER_RE.match(node.version):
+            return None
+        oci_name = node.feature_id or feat_dir
+        highest = get_highest_published_version(oci_name, namespace)
+        if highest and SEMVER_RE.match(highest):
+            if parse_semver(node.version) < parse_semver(highest):
+                return {
+                    "feature": feat_dir,
+                    "id": oci_name,
+                    "local_version": node.version,
+                    "published_version": highest,
+                }
+        return None
+
+    regressions: list[dict[str, str]] = []
+    workers = max(1, min(max_workers, len(items)))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        for res in pool.map(_inspect, items):
+            if res is not None:
+                regressions.append(res)
+    return regressions
+
+
 def wait_for_oci_tag(
     feature: str,
     version: str,
@@ -506,6 +542,14 @@ def main(argv: list[str] | None = None) -> int:
     p_drift = sub.add_parser("check-drift", help="Check nanolayer and internal pin drift")
     p_drift.add_argument("--json", action="store_true", dest="as_json")
     p_drift.add_argument("--check-nanolayer", action="store_true")
+
+    p_vers = sub.add_parser(
+        "check-versions",
+        help="Check for features whose local version is lower than the highest published GHCR tag",
+    )
+    p_vers.add_argument("--workers", type=int, default=8)
+    p_vers.add_argument("--json", action="store_true", dest="as_json")
+    p_vers.add_argument("--fail-on-regression", action="store_true")
 
     p_casc = sub.add_parser("cascade", help="Update downstream pins and bump versions")
     p_casc.add_argument("--upstream", required=True)
@@ -609,6 +653,28 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Latest nanolayer: {latest_nl or 'unchecked'}")
             print(f"Nanolayer drift: {len(nl_drift)} feature(s)")
             print(f"Internal pin drift: {len(pin_drift)} reference(s)")
+        return 0
+
+    if args.cmd == "check-versions":
+        nodes = load_features(args.src, args.namespace)
+        regressions = check_version_regressions(nodes, args.namespace, max_workers=args.workers)
+        if args.as_json:
+            print(
+                json.dumps(
+                    {"regression_count": len(regressions), "regressions": regressions},
+                    indent=2,
+                )
+            )
+        elif regressions:
+            for item in regressions:
+                print(
+                    f"REGRESSION: {item['feature']} ({item['id']}) local {item['local_version']} "
+                    f"< published {item['published_version']}"
+                )
+        else:
+            print(f"All {len(nodes)} local feature version(s) are >= highest published GHCR tags.")
+        if args.fail_on_regression and regressions:
+            return 1
         return 0
 
     if args.cmd == "cascade":

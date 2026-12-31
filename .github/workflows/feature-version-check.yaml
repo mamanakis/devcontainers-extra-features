@@ -3,6 +3,13 @@ name: Feature Version Bump Check
 on:
   pull_request:
     types: [opened, synchronize]
+  workflow_dispatch:
+    inputs:
+      base_branch:
+        description: "Base branch to diff against (run from a feature branch to preview PR checks)"
+        required: false
+        type: string
+        default: "main"
 
 jobs:
   check-version:
@@ -17,5 +24,7 @@ jobs:
           python-version: '3.12'
 
       - name: Run feature version check script
+        env:
+          BASE_BRANCH: ${{ inputs.base_branch || github.base_ref || 'main' }}
         run: |
-          python .github/scripts/version-checker.py
+          python .github/scripts/version-checker.py --base-branch "$BASE_BRANCH"

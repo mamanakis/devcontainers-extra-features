@@ -90,8 +90,12 @@ def main():
     changed_files = get_changed_files(base_branch)
 
     # Get unique directories under src/ that have changes
-    changed_dirs = {os.path.dirname(
-        file) for file in changed_files if file.startswith('src/')}
+    changed_dirs = sorted({os.path.dirname(
+        file) for file in changed_files if file.startswith('src/')})
+
+    if not changed_dirs:
+        print(f"ℹ️ No changed feature directories under src/ compared to origin/{base_branch}.")
+        return
 
     bump_required = False
     for directory in changed_dirs:

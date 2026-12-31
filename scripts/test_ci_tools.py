@@ -155,6 +155,37 @@ class TestDagTools(unittest.TestCase):
                     [{"feature": "act", "id": "act", "version": "1.0.18", "published": "1.0.18"}],
                 )
 
+    def test_check_version_regressions(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp)
+            _write_feature(src, "downgraded", "1.0.8")
+            _write_feature(src, "current", "1.0.9")
+            _write_feature(src, "bumped", "1.0.10")
+            nodes = dag.load_features(src)
+
+            published_map = {
+                "downgraded": "1.0.9",
+                "current": "1.0.9",
+                "bumped": "1.0.9",
+            }
+            with mock.patch.object(
+                dag,
+                "get_highest_published_version",
+                side_effect=lambda feat, _ns=dag.DEFAULT_NAMESPACE: published_map.get(feat),
+            ):
+                regs = dag.check_version_regressions(nodes)
+                self.assertEqual(
+                    regs,
+                    [
+                        {
+                            "feature": "downgraded",
+                            "id": "downgraded",
+                            "local_version": "1.0.8",
+                            "published_version": "1.0.9",
+                        }
+                    ],
+                )
+
     def test_extract_upstream_repos(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             src = pathlib.Path(tmp)
@@ -223,6 +254,107 @@ class TestBumpScript(unittest.TestCase):
 
             self.assertEqual(rc, 0)
             self.assertIn("No devcontainer-feature.json files", buf.getvalue())
+
+    def test_bump_levels_glob_regex_and_features(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp)
+            _write_feature(src, "jbang-sdkman", "2.0.19")
+            _write_feature(src, "kscript-sdkman", "1.4.3")
+            _write_feature(src, "act", "1.0.9")
+
+            # Glob minor bump on *-sdkman resets patch to 0 and leaves act untouched
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = bump.main(["--src", str(src), "--glob", "*-sdkman", "--level", "minor"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(
+                json.loads((src / "jbang-sdkman" / "devcontainer-feature.json").read_text(encoding="utf-8"))["version"],
+                "2.1.0",
+            )
+            self.assertEqual(
+                json.loads((src / "kscript-sdkman" / "devcontainer-feature.json").read_text(encoding="utf-8"))["version"],
+                "1.5.0",
+            )
+            self.assertEqual(
+                json.loads((src / "act" / "devcontainer-feature.json").read_text(encoding="utf-8"))["version"],
+                "1.0.9",
+            )
+
+            # Regex major bump resets minor and patch to 0
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = bump.main(["--src", str(src), "--regex", r"^jbang-", "--level", "major"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(
+                json.loads((src / "jbang-sdkman" / "devcontainer-feature.json").read_text(encoding="utf-8"))["version"],
+                "3.0.0",
+            )
+
+            # Explicit feature list with 'fix' alias
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = bump.main(["--src", str(src), "--features", "act", "--level", "fix"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(
+                json.loads((src / "act" / "devcontainer-feature.json").read_text(encoding="utf-8"))["version"],
+                "1.0.10",
+            )
+
+            # Unknown explicit feature, missing required filter, empty match, and invalid regex return non-zero
+            with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(bump.main(["--src", str(src), "--features", "nonexistent"]), 1)
+                self.assertEqual(bump.main(["--src", str(src), "--require-filter"]), 2)
+                self.assertEqual(bump.main(["--src", str(src), "--glob", "no-match-*", "--fail-on-empty"]), 1)
+                self.assertEqual(bump.main(["--src", str(src), "--regex", "*-sdkman"]), 2)
+
+    def test_bump_cascade_updates_pins_without_double_bumping(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp)
+            _write_feature(src, "gh-release", "1.0.30")
+            _write_feature(
+                src,
+                "act",
+                "1.0.18",
+                install_sh=f'"{dag.DEFAULT_NAMESPACE}/gh-release:1.0.30"\n',
+            )
+            _write_feature(
+                src,
+                "opa",
+                "1.0.5",
+                install_sh=f'"{dag.DEFAULT_NAMESPACE}/gh-release:1.0.30"\n',
+            )
+
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = bump.main(
+                    [
+                        "--src",
+                        str(src),
+                        "--features",
+                        "gh-release,act",
+                        "--level",
+                        "minor",
+                        "--cascade",
+                        "--json",
+                    ]
+                )
+            self.assertEqual(rc, 0)
+            payload = json.loads(out.getvalue())
+            self.assertEqual(payload["bumped_count"], 2)
+            self.assertEqual(payload["cascaded_count"], 2)
+
+            # gh-release and act bumped once via --level minor; opa patch-bumped via --cascade
+            self.assertEqual(
+                json.loads((src / "gh-release" / "devcontainer-feature.json").read_text(encoding="utf-8"))["version"],
+                "1.1.0",
+            )
+            self.assertEqual(
+                json.loads((src / "act" / "devcontainer-feature.json").read_text(encoding="utf-8"))["version"],
+                "1.1.0",
+            )
+            self.assertEqual(
+                json.loads((src / "opa" / "devcontainer-feature.json").read_text(encoding="utf-8"))["version"],
+                "1.0.6",
+            )
+            self.assertIn("gh-release:1.1.0", (src / "act" / "install.sh").read_text(encoding="utf-8"))
+            self.assertIn("gh-release:1.1.0", (src / "opa" / "install.sh").read_text(encoding="utf-8"))
 
 
 class TestVersionChecker(unittest.TestCase):

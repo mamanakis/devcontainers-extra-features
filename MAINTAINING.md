@@ -12,7 +12,14 @@ Features can depend on sibling features in this repository (for example, `gh-rel
   python3 scripts/dag.py waves
   ```
 - **Mandatory version bump:** Any modification to `src/<feature>/` must increment `"version"` in `src/<feature>/devcontainer-feature.json`.
-- **Cascading an upstream release:** After publishing an upstream wave (e.g., `gh-release`), update downstream pins and bump downstream patch versions idempotently:
+- **Targeted or bulk version bumps (CLI & CI):** Bump specific feature lists, shell globs (e.g., `*-sdkman`), or regexes by `patch` (`fix`), `minor`, or `major` so they rebuild and publish on the next release cycle:
+  ```bash
+  python3 scripts/bump.py --glob "*-sdkman" --level minor --dry-run
+  python3 scripts/bump.py --features "act,opa" --level patch
+  python3 scripts/bump.py --regex "^(jbang|kscript)-sdkman$" --level major
+  ```
+  You can also trigger `.github/workflows/bump-features.yaml` (`Features - Bump Versions`) from GitHub Actions (`pull-request` for pre-merge CI testing, or `push-to-main` to queue large batches for the next `release.yaml` run without PR test fan-out).
+- **Cascading an upstream release:** After publishing or bumping an upstream wave (e.g., `gh-release`), update downstream pins and bump downstream patch versions idempotently:
   ```bash
   python3 scripts/dag.py cascade --upstream gh-release --dry-run
   python3 scripts/dag.py cascade --upstream gh-release
@@ -47,7 +54,7 @@ Scan all `gh-release`-based features for archived, deleted (404), or release-les
 python3 scripts/audit_upstreams.py
 ```
 
-The weekly `.github/workflows/maintenance.yml` workflow also runs this scanner along with `nanolayer` and internal pin-drift checks (`scripts/dag.py check-drift --check-nanolayer`), maintaining a single consolidated GitHub issue when action items are found.
+The weekly `.github/workflows/maintenance.yml` workflow also runs this scanner along with `nanolayer` / internal pin-drift checks (`scripts/dag.py check-drift --check-nanolayer`) and GHCR version-regression checks (`scripts/dag.py check-versions`), maintaining a single consolidated GitHub issue when action items are found.
 
 ## Maintaining Feature Status Badges
 
