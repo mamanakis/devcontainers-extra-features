@@ -50,7 +50,7 @@ compile things from source code and may take a while!
 ## Feature Status
 
 <!-- BEGIN FEATURE STATUS -->
-Status badges for all **478** features are published to the [`status`](https://github.com/mamanakis/devcontainers-extra-features/tree/status) branch during release and scheduled CI runs.
+Status badges for all **477** features are published to the [`status`](https://github.com/mamanakis/devcontainers-extra-features/tree/status) branch during release and scheduled CI runs.
 
 <details open>
 <summary><b>Features A-C</b> (95)</summary>
@@ -495,7 +495,7 @@ Status badges for all **478** features are published to the [`status`](https://g
 </details>
 
 <details>
-<summary><b>Features T-Z</b> (76)</summary>
+<summary><b>Features T-Z</b> (75)</summary>
 
 | Feature | Version | CI Status | Build Date |
 | :--- | :---: | :---: | :---: |
@@ -512,7 +512,6 @@ Status badges for all **478** features are published to the [`status`](https://g
 | [`terraform-ls-asdf`](./src/terraform-ls-asdf) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/terraform-ls-asdf/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/terraform-ls-asdf/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/terraform-ls-asdf/build.svg) |
 | [`terragrunt`](./src/terragrunt) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/terragrunt/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/terragrunt/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/terragrunt/build.svg) |
 | [`terramate`](./src/terramate) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/terramate/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/terramate/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/terramate/build.svg) |
-| [`terrascan`](./src/terrascan) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/terrascan/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/terrascan/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/terrascan/build.svg) |
 | [`tfc-agent-asdf`](./src/tfc-agent-asdf) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/tfc-agent-asdf/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/tfc-agent-asdf/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/tfc-agent-asdf/build.svg) |
 | [`tfcdk-cli`](./src/tfcdk-cli) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/tfcdk-cli/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/tfcdk-cli/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/tfcdk-cli/build.svg) |
 | [`tfenv-homebrew`](./src/tfenv-homebrew) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/tfenv-homebrew/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/tfenv-homebrew/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/tfenv-homebrew/build.svg) |
