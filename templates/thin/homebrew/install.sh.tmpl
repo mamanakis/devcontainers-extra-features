@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+
+. ./library_scripts.sh
+
+ensure_nanolayer nanolayer_location "{{NANOLAYER_VERSION}}"
+
+"$nanolayer_location" \
+    install \
+    devcontainer-feature \
+    "{{NAMESPACE}}/homebrew-package:{{UPSTREAM_VERSION}}" \
+    --option package='{{PACKAGE}}' \
+    --option version="${{{VERSION_ENV}}:-{{VERSION_DEFAULT}}}"{{EXTRA_OPTIONS}}
+
+echo 'Done!'
