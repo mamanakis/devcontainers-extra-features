@@ -24,7 +24,7 @@ fi
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/npm-package:1.0.3" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/npm-package:1.0.7" \
     --option package='@shopify/cli' --option version="$VERSION"
 
 
@@ -32,7 +32,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/npm-package:1.0.3" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/npm-package:1.0.7" \
     --option package='@shopify/theme' --option version="$VERSION"
 
 

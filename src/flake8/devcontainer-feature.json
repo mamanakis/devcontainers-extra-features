@@ -1,6 +1,6 @@
 {
     "id": "flake8",
-    "version": "2.0.19",
+    "version": "2.0.20",
     "name": "Flake8 (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/flake8",
     "description": "Flake8 is a python tool that glues together pycodestyle, pyflakes, mccabe, and third-party plugins.",

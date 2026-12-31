@@ -15,7 +15,7 @@ ensure_nanolayer nanolayer_location "v0.7.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/curl-apt-get:1.0.16"
+    "ghcr.io/mamanakis/devcontainers-extra-features/curl-apt-get:1.0.20"
 
 curl https://get.netdata.cloud/kickstart.sh >/tmp/netdata-kickstart.sh &&
     sh /tmp/netdata-kickstart.sh --no-updates --stable-channel --disable-telemetry &&

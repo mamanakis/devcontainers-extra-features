@@ -1,6 +1,6 @@
 {
     "id": "n8n",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "name": "n8n (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/n8n",
     "description": "n8n is a free and source-available fair-code licensed workflow automation tool.",

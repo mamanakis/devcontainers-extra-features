@@ -1,6 +1,6 @@
 {
     "id": "tfswitch",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "name": "Terraform Switcher (tfswitch) (via warrensbox/terraform-switcher)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/tfswitch",
     "description": "The tfswitch command line tool lets you switch between different versions of terraform.",

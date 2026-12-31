@@ -1,6 +1,6 @@
 {
     "id": "pyscaffold",
-    "version": "2.0.19",
+    "version": "2.0.20",
     "name": "PyScaffold (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/pyscaffold",
     "description": "PyScaffold is a python project template generator with batteries included.",

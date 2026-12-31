@@ -31,7 +31,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/bash-command:1.0.0" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/bash-command:1.0.4" \
     --option command='rm /home/vscode/.local/bin/run.sh && \
    chown -hR ${_REMOTE_USER}:${_REMOTE_USER} $_REMOTE_USER_HOME/actions-runner'
 

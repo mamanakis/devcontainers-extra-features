@@ -1,6 +1,6 @@
 {
     "id": "ruby-asdf",
-    "version": "0.0.3",
+    "version": "0.0.5",
     "name": "Ruby (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ruby-asdf",
     "description": "Installs Ruby via asdf.",

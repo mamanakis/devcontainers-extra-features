@@ -1,6 +1,6 @@
 {
     "id": "lefthook-asdf",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "name": "Lefthook (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/lefthook-asdf",
     "description": "Lefthook is the fastest polyglot Git hooks manager out there.",

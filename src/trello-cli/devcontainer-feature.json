@@ -1,6 +1,6 @@
 {
     "id": "trello-cli",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "name": "Trello CLI (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/trello-cli",
     "description": "trello-cli is a CLI tool for Trello. Makes sense, right?",

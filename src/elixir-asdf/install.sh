@@ -15,7 +15,7 @@ ensure_nanolayer nanolayer_location "v0.7.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.6" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.10" \
     --option packages='build-essential,autoconf,m4,libncurses5-dev,libwxgtk3.*-dev,libwxgtk-webview3.*-dev,libgl1-mesa-dev,libglu1-mesa-dev,libpng-dev,libssh-dev,unixodbc-dev,xsltproc,fop,libxml2-utils,libncurses-dev,openjdk-1*-jdk,procps'
 
 
@@ -23,7 +23,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package:1.0.8" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package:1.0.13" \
     --option plugin='erlang' --option version="$ERLANGVERSION"
 
 
@@ -31,7 +31,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package:1.0.8" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package:1.0.13" \
     --option plugin='elixir' --option version="$ELIXIRVERSION"
 
 

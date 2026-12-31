@@ -16,7 +16,7 @@ ensure_nanolayer nanolayer_location "v0.7.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.6" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.10" \
     --option packages='build-essential,uuid-dev,libncurses5-dev,libx11-dev'
 
 
@@ -24,7 +24,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package:1.0.8" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package:1.0.13" \
     --option plugin='chezscheme' --option version="$VERSION"
 
 

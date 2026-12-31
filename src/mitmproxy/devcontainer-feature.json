@@ -1,6 +1,6 @@
 {
     "id": "mitmproxy",
-    "version": "2.0.19",
+    "version": "2.0.20",
     "name": "mitmproxy (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/mitmproxy",
     "description": "mitmproxy is an interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers",

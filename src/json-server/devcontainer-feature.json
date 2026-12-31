@@ -1,6 +1,6 @@
 {
     "id": "json-server",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "name": "JSON Server (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/json-server",
     "description": "Get a full fake REST API with zero coding in less than 30 seconds.",

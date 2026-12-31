@@ -1,6 +1,6 @@
 {
     "id": "markdownlint-cli",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "name": "markdownlint-cli (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/markdownlint-cli",
     "description": "Command Line interface for MarkdownLint",

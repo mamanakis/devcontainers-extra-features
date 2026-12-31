@@ -1,6 +1,6 @@
 {
     "id": "protoc-asdf",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "name": "protoc (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/protoc-asdf",
     "description": "protoc is the protocol buffer compiler",

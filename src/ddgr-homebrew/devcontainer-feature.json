@@ -1,6 +1,6 @@
 {
     "id": "ddgr-homebrew",
-    "version": "1.0.22",
+    "version": "1.0.23",
     "name": "ddgr (via Homebrew)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ddgr-homebrew",
     "description": "ddgr is a cmdline utility to search DuckDuckGo from the terminal.",
