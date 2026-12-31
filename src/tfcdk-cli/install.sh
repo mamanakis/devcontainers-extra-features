@@ -11,6 +11,13 @@ set -e
 # of the script
 ensure_nanolayer nanolayer_location "v0.7.0"
 
+if command -v apt-get >/dev/null 2>&1; then
+    $nanolayer_location \
+        install \
+        devcontainer-feature \
+        "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.10" \
+        --option packages='python3,build-essential'
+fi
 
 $nanolayer_location \
     install \

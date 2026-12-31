@@ -1,6 +1,6 @@
 {
     "id": "elasticsearch-asdf",
-    "version": "2.0.18",
+    "version": "2.0.19",
     "name": "Elasticsearch (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/elasticsearch-asdf",
     "description": "Elasticsearch is a search engine based on the Lucene library.",
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package"
+        "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages"
     ]
 }
