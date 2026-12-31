@@ -1,0 +1,38 @@
+name: Bug Report
+description: Report a failing feature installation, broken option, or CI issue.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please confirm you are testing against a supported, non-EOL Linux distribution listed in [SUPPORT.md](../../blob/main/SUPPORT.md).
+  - type: input
+    id: feature-id
+    attributes:
+      label: Feature ID & Version
+      placeholder: "e.g., act (1.0.18)"
+    validations:
+      required: true
+  - type: input
+    id: base-image
+    attributes:
+      label: Base Container Image & Architecture
+      placeholder: "e.g., mcr.microsoft.com/devcontainers/base:debian (linux/amd64)"
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant `devcontainer.json` Snippet
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Logs & Reproduction Steps
+      description: Paste the failing build/install output.
+      render: shell
+    validations:
+      required: true

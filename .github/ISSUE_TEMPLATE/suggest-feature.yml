@@ -1,16 +1,62 @@
-name: 🔥 Suggest a new Feature! 🔥
-description: Missing a feature? Ask and you shall receive!
+name: Suggest a New Feature
+description: Request a new actively maintained, non-EOL devcontainer feature.
 title: "[Feature Request]: "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to suggest this devcontainer feature!
-  - type: textarea
-    id: what-feature
+        Thanks for suggesting a new devcontainer feature! Per [SUPPORT.md](../../blob/main/SUPPORT.md), only actively maintained, non-EOL upstream tools are accepted.
+  - type: input
+    id: feature-name
     attributes:
-      label: Requested Feature
-      description: What did you had in mind?
+      label: Requested Feature Name
+      description: Canonical tool name (or `<tool>-<manager>` if requesting a specific package-manager variant).
+      placeholder: "e.g., ripgrep or btop-homebrew"
     validations:
       required: true
+  - type: input
+    id: upstream-url
+    attributes:
+      label: Upstream Repository / Homepage URL
+      description: Official GitHub repository or vendor download page.
+      placeholder: "https://github.com/owner/repo"
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: Preferred Installer Method
+      options:
+        - "gh-release (GitHub Releases binary — preferred)"
+        - "apt-get-packages"
+        - "homebrew-package"
+        - "npm-package"
+        - "pipx-package"
+        - "asdf-package"
+        - "sdkman-package"
+        - "Official upstream install script / CDN"
+    validations:
+      required: true
+  - type: input
+    id: version-cmd
+    attributes:
+      label: CLI Version Check Command
+      description: Command used in test scripts to verify installation.
+      placeholder: "e.g., mytool --version"
+    validations:
+      required: true
+  - type: checkboxes
+    id: non-eol-confirm
+    attributes:
+      label: Non-EOL & Maintenance Confirmation
+      options:
+        - label: I confirmed the upstream project is actively maintained (not archived/deprecated/EOL).
+          required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional Context
+      description: Any required options, Linux architecture/libc notes, or usage examples.
+    validations:
+      required: false

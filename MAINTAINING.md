@@ -2,6 +2,57 @@
 
 This repository builds and publishes Dev Container Features to `ghcr.io/mamanakis/devcontainers-extra-features` using a dependency-ordered (DAG) wave architecture.
 
+## Support & Non-EOL Policy
+
+This repository enforces a **strict non-EOL policy** for Linux distributions, language runtimes, and upstream tools. See [SUPPORT.md](./SUPPORT.md) for the full lifecycle policy and [SECURITY.md](./SECURITY.md) for vulnerability reporting and supply-chain controls.
+
+## CI/CD Workflow Cohesion
+
+```mermaid
+flowchart TD
+    subgraph PR["PR & Branch Validation (test.yml)"]
+        PF["Preflight Gate<br/>dag.py validate --strict-ids<br/>dag.py check-pr-versions<br/>sync_library_scripts.py --check<br/>feature_status.py readme --check<br/>dag.py mermaid --check"]
+        RES["Resolve Changed Features + Wave-0 Canaries"]
+        FILT["Filter Unpublished Versions<br/>dag.py filter-unpublished"]
+        MAT["Binned Test & ShellCheck Matrix<br/>(Non-EOL Distros Only)"]
+        PF --> RES --> FILT --> MAT
+    end
+
+    subgraph REL["DAG Wave Release (release.yml)"]
+        PLAN["Validate Feature Inputs & Compute Waves<br/>dag.py validate-features + waves"]
+        W0["Publish Wave 0 Base Installers"]
+        WOCI["Verify GHCR Manifest Visibility<br/>dag.py wait-oci"]
+        W1["Publish Wave 1..N Features<br/>(publish_passing=true)"]
+        PLAN --> W0 --> WOCI --> W1
+    end
+
+    subgraph OPS["Scheduled & Dispatch Operations"]
+        BUMP["bump-features.yml<br/>bump.py + dag.py cascade"]
+        GEN["generate-gh-feature.yml<br/>Scaffold gh-release Feature"]
+        PRE["build-push-prebuilt-devcontainer.yml<br/>Contributor Devcontainer Image"]
+        MAINT["maintenance.yml (Weekly Cron)<br/>audit_upstreams.py + audit_eol.py<br/>dag.py check-drift & check-versions"]
+        STAT["update-status.yml<br/>feature_status.py -> orphan status branch"]
+    end
+
+    MAT -->|main branch| STAT
+    W1 --> STAT
+    MAINT --> STAT
+    MAINT -->|Action items > 0| ISS["Consolidated Maintenance Issue"]
+```
+
+### How Scripts Work Together & When to Use Them
+
+| Script | Responsibility | Automated CI Caller | Manual / Maintainer Usage |
+| :--- | :--- | :--- | :--- |
+| `scripts/dag.py` | Topological waves, metadata/schema/pin validation, input typo checks (`validate-features`), PR version-bump checks, GHCR tag/regression queries, `wait-oci`, and zero-tag Mermaid DAG rendering (`mermaid`). | `test.yml`, `release.yml`, `bump-features.yml`, `maintenance.yml` | Validate edits, cascade Wave 0 pins, sync DAG diagram (`dag.py mermaid --sync`). |
+| `scripts/bump.py` | Semver `patch`/`minor`/`major` bumps by feature list, glob, or regex with downstream pin cascading (`--cascade`). | `bump-features.yml` | Targeted or bulk feature version bumps before a release cycle. |
+| `scripts/sync_library_scripts.py` | Syncs or checks LF-normalized `scripts/library_scripts.sh` across `src/*` and `templates/*`. | `test.yml`, `maintenance.yml`, `generate-gh-feature.yml` | Run after editing `scripts/library_scripts.sh` or scaffolding a new feature. |
+| `scripts/feature_status.py` | Renders SVG badges + `status.json` (with GHCR backfill) and syncs alphabetical `README.md` badge tables. | `update-status.yml`, `test.yml`, `generate-gh-feature.yml` | Run `feature_status.py readme` after adding or archiving features. |
+| `scripts/ci_test_helpers.py` | Matrix binning, transient `GITHUB_TOKEN` injection, BuildKit log slicing, and root-cause failure grouping. | `test.yml` | Verified via `python3 -m unittest discover -s scripts -p "test_*.py"`. |
+| `scripts/audit_upstreams.py` | Audits upstream health across `gh-release`, `sdkman`, `homebrew`, `npm`, `pipx`, and `asdf`. | `maintenance.yml` | Run with `--feature <name>` or `--ecosystem <eco>` during triage. |
+| `scripts/audit_eol.py` | Audits Linux distro images (`debian`, `ubuntu`, `alpine`) and runtime defaults against `endoflife.date`. | `maintenance.yml` | Run locally with `--fail-on-eol` to verify non-EOL compliance. |
+| `scripts/archive_feature.py` | Moves retired features to `archive/{src,test}` and syncs `MAINTAINING.md`, `README.md`, and DAG Mermaid. | Maintainer / agent workflow | Run `python3 scripts/archive_feature.py <feature> --reason "<reason>"`. |
+
 ## DAG Wave Architecture & Version-Bump Cascade
 
 Features can depend on sibling features in this repository (for example, `gh-release` is a Wave 0 root feature used by downstream Wave 1 features).
@@ -222,15 +273,26 @@ gh workflow run release.yml -f run_tests=true -f wave=all -f dry_run=false
 - **Registry consistency:** After publishing Wave `N`, the workflow verifies each new OCI manifest on GHCR with exponential backoff (`scripts/dag.py wait-oci`) before advancing to Wave `N+1`.
 - **Partial / single-wave rebuilds:** Pass `-f wave=0` or `-f features=gh-release,act` to target a specific wave or subset.
 
-## Running the Dead-Upstream Scanner
+## Running Upstream, EOL & Archival Audits
 
-Scan all `gh-release`-based features for archived, deleted (404), or release-less GitHub repositories:
+- **Multi-ecosystem upstream health scan (`gh-release`, `sdkman`, `homebrew`, `npm`, `pipx`, `asdf`):**
+  ```bash
+  python3 scripts/audit_upstreams.py
+  python3 scripts/audit_upstreams.py --ecosystem homebrew
+  python3 scripts/audit_upstreams.py --feature act
+  ```
+- **Non-EOL Linux distro & runtime default scan (`endoflife.date`):**
+  ```bash
+  python3 scripts/audit_eol.py
+  python3 scripts/audit_eol.py --feature haskell --fail-on-eol
+  ```
+- **Retire & archive a feature (moves `src/<feat>` & `test/<feat>` to `archive/`, appends to `MAINTAINING.md`, and syncs `README.md` + DAG Mermaid):**
+  ```bash
+  python3 scripts/archive_feature.py <feature-name> --reason "Upstream repository archived." --dry-run
+  python3 scripts/archive_feature.py <feature-name> --reason "Upstream repository archived."
+  ```
 
-```bash
-python3 scripts/audit_upstreams.py
-```
-
-The weekly `.github/workflows/maintenance.yml` workflow also runs this scanner along with `nanolayer` / internal pin-drift checks (`scripts/dag.py check-drift --check-nanolayer`) and GHCR version-regression checks (`scripts/dag.py check-versions`), maintaining a single consolidated GitHub issue when action items are found.
+The weekly `.github/workflows/maintenance.yml` workflow runs `audit_upstreams.py` and `audit_eol.py` alongside `nanolayer` / internal pin-drift checks (`scripts/dag.py check-drift --check-nanolayer`) and GHCR version-regression checks (`scripts/dag.py check-versions`), maintaining a single consolidated GitHub issue when action items are found.
 
 ## Maintaining Feature Status Badges
 

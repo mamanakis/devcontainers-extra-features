@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private Reporting)
+    url: https://github.com/mamanakis/devcontainers-extra-features/security/advisories/new
+    about: Report security vulnerabilities privately instead of opening a public issue.
+  - name: Support & Non-EOL Policy
+    url: https://github.com/mamanakis/devcontainers-extra-features/blob/main/SUPPORT.md
+    about: Review supported Linux distributions, runtimes, and archival lifecycle rules.

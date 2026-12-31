@@ -1,0 +1,34 @@
+name: EOL Distro or Broken Upstream
+description: Report an archived/deleted upstream repository, removed package candidate, or EOL distro/runtime reference.
+title: "[Upstream/EOL]: "
+labels: ["maintenance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to flag features affected by archived/404 upstreams, deprecated formulae/packages, or EOL Linux distros/runtimes per [SUPPORT.md](../../blob/main/SUPPORT.md).
+  - type: input
+    id: feature-id
+    attributes:
+      label: Affected Feature(s)
+      placeholder: "e.g., foo-sdkman"
+    validations:
+      required: true
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: Issue Category
+      options:
+        - "Upstream repository archived"
+        - "Upstream repository deleted (HTTP 404)"
+        - "Package / candidate / formula deprecated or removed"
+        - "EOL Linux distribution or runtime default"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Evidence & Recommended Action
+      description: Link to the upstream status, `audit_upstreams.py` / `audit_eol.py` output, and whether a fallback final build or archival is appropriate.
+    validations:
+      required: true
