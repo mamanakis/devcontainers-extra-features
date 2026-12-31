@@ -5,11 +5,31 @@
             "shellcheck": {}
         }
     },
+    "test_ubuntu": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "shellcheck": {}
+        }
+    },
+    "test_alpine": {
+        "image": "mcr.microsoft.com/devcontainers/base:alpine",
+        "features": {
+            "shellcheck": {}
+        }
+    },
     "test_specific_version": {
         "image": "mcr.microsoft.com/devcontainers/base:debian",
         "features": {
             "shellcheck": {
                 "version": "0.9.0"
+            }
+        }
+    },
+    "test_specific_version_v_prefix": {
+        "image": "mcr.microsoft.com/devcontainers/base:debian",
+        "features": {
+            "shellcheck": {
+                "version": "v0.10.0"
             }
         }
     }
