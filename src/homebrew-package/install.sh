@@ -75,12 +75,11 @@ install_via_homebrew() {
 		set -e
 
 		brew_safe_install() {
-			local installation_flags=$1
-			local package_full=$2
+			local pkg="\$1"
 
 			# The reason for "--overwrite" flag is to not fail when a similarly
 			# named binary is already linked
-			brew install $installation_flags --overwrite "$package_full" --only-dependencies
+			brew install $installation_flags --overwrite "\$pkg" --only-dependencies
 
 			# The reason we first installing dependencies and only then the main
 			# package is that some packages are big enough to reach the linux
@@ -88,29 +87,33 @@ install_via_homebrew() {
 			# devcontainer feature building phase run unprivileged and therfore
 			# cannot change the hard nofile limit from host machine during feature
 			# build time.
-			brew install $installation_flags --overwrite "$package_full"
+			brew install $installation_flags --overwrite "\$pkg"
 		}
 
-
-		if brew desc --eval-all --formulae "$package_full"; then
-			# If a version is exists then install it the regular way
-
-			brew_safe_install $installation_flags  "$package_full"
+		if [ "$version" = "latest" ] || brew info --formula "$package_full" >/dev/null 2>&1; then
+			# If installing latest or the versioned formula exists, install the regular way
+			brew_safe_install "$package_full"
+			brew link --overwrite --force "$package_full"
 		else
-			# unshallow and extract as last resort
-			echo "Unshallowing homebrew-core. This could take a while."
-			git -C "$(brew --prefix)/Homebrew/Library/Taps/homebrew/homebrew-core" fetch --unshallow
-			brew extract --force --version="$version" "$package" homebrew/cask
+			# Unshallow and extract into a temporary local tap as last resort
+			core_tap="\$(brew --prefix)/Homebrew/Library/Taps/homebrew/homebrew-core"
+			if [ ! -d "\$core_tap" ]; then
+				brew tap homebrew/core
+			else
+				echo "Unshallowing homebrew-core. This could take a while."
+				git -C "\$core_tap" fetch --unshallow
+			fi
+			brew tap-new --no-git local/extract
+			brew extract --force --version="$version" "$package" local/extract
 
-			brew_safe_install $installation_flags  "$package_full"
+			brew_safe_install "local/extract/$package_full"
+			brew link --overwrite --force "local/extract/$package_full"
 
-			# attempt to remove tap in order to save disk space
+			# attempt to remove temporary tap in order to save disk space
 			set +e
-			brew untap homebrew/cask --force
+			brew untap local/extract --force
 			set -e
 		fi
-
-		brew link --overwrite --force "$package_full"
 EOF
 }
 

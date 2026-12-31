@@ -1,7 +1,7 @@
 {
     "name": "Homebrew Package",
     "id": "homebrew-package",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "description": "Installs a Homebrew package.",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/homebrew-package",
     "installsAfter": [
