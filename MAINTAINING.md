@@ -51,6 +51,64 @@ The weekly `.github/workflows/maintenance.yml` workflow also runs this scanner a
 
 ---
 
+## Feature Authoring: `nanolayer` vs. Upstream Installers
+
+When authoring a new feature, **default to `nanolayer`** (`gh-release`, `apt-get-packages`, `npm-package`, `pipx-package`, etc.) unless the upstream distribution model makes an official install script or direct CDN download clearly superior.
+
+### Decision Framework
+
+| If the tool... | Recommended Approach | Why |
+| :--- | :--- | :--- |
+| Publishes standard single-binary archives on **GitHub Releases** (e.g., `tfswitch`, `act`) | **Use `nanolayer` (`gh-release`)** | Gives consistent `version` pinning, arch detection, automatic `GITHUB_TOKEN` rate-limit handling, and coverage by `scripts/audit_upstreams.py`. |
+| Is available via a maintained **package manager** (`apt`, `npm`, `pipx`, `homebrew`, etc.) with no extra runtime penalty | **Use `nanolayer` package helper** | Keeps container layers minimal, reuses tested cleanup logic, and integrates cleanly into DAG wave pinning. |
+| Requires a **coordinated multi-tool toolchain**, **signed distro repo + daemon setup**, or **multi-binary plugin bundle** (e.g., `d`, `haskell`, `netdata`, `tailscale`, `pulumi`, `zsh-plugins`) | **Hybrid (`nanolayer` for prerequisites + official upstream script)** | Official scripts handle ABI-matched toolchains, distro/init detection, GPG repo setup, or bundled plugins that `gh-release` or stale distro packages cannot match. |
+| Publishes binaries exclusively on a **vendor CDN / JSON manifest** outside GitHub Releases (e.g., `zig`, `heroku-cli`, `jfrog-cli`, `vscode-cli`, `vscode-server`) | **Hybrid or Direct Download (`clean_download`)** | Avoids unmaintained third-party mirrors while still ensuring `curl`/`ca-certificates`/`jq` cleanly. |
+| Ships a **native standalone installer** that eliminates a heavy runtime dependency (e.g., `claude-code` avoiding Node.js) or is a **non-installer hook / unsupported package manager** (`bash-command`, `bun-package`) | **No `nanolayer` (standalone script)** | Avoids unnecessary dependencies or wrapper overhead when `nanolayer` adds no value. |
+
+### Trade-offs Comparison
+
+| Dimension | `nanolayer` (`gh-release` / package helpers) | Hybrid / Official Upstream Script | Direct CDN Download (`clean_download`) |
+| :--- | :--- | :--- | :--- |
+| **Layer size & cleanup** | Smallest; temporary `nanolayer` binary auto-deletes on exit and caches are pruned. | Varies; upstream scripts may leave caches or require manual cleanup. | Small when using `clean_download` and removing temp archives immediately. |
+| **Version pinning** | Standardized `version` option (`latest` or semver) across features. | Depends on upstream script flags/env vars; some scripts only install latest. | Explicit via URL/JSON manifest parsing, but requires custom shell logic. |
+| **CI resilience & auditing** | Automatically tracked by `scripts/audit_upstreams.py`, `scripts/dag.py`, and CI `GITHUB_TOKEN` injection. | Not covered by `audit_upstreams.py`; vulnerable to upstream script URL or flag changes. | Not covered by `audit_upstreams.py`; must maintain custom arch/libc mapping. |
+| **OS / runtime integration** | Best for standalone binaries and standard packages; limited for daemons or multi-tool toolchains. | Best for distro repo configuration, daemons, shell scaffolding, and bundled runtimes/plugins. | Good for glibc vs. musl/Alpine tarball selection when upstream provides an API/index. |
+
+### Authoring Guardrails for Non-`nanolayer` & Hybrid Features
+
+- **Use `set -e` (not `set -eu`)** whenever sourcing `library_scripts.sh` (see Appendix A).
+- **Use `nanolayer` for prerequisites** (`curl`, `ca-certificates`, `jq`, `git`, `unzip`) in hybrid installers instead of raw `apt-get install` so apt lists are cleaned automatically.
+- **Respect `$_REMOTE_USER`** when an upstream script writes user-scoped directories or rc files (e.g., `claude-code`, `zsh-plugins`).
+- **Prefer `gh-release` over thin GitHub wrapper scripts:** If an upstream `install.sh` simply downloads a single binary from GitHub Releases (as `tfswitch` originally did), use `gh-release` directly instead of piping `curl | sh`.
+
+### Reference Precedents in This Repository
+
+#### 1. Features Not Using `nanolayer` At All
+
+| Feature | Current Install Method & Why | Can Use `nanolayer`? | Official Script Benefits vs. Package Manager / `gh-release` |
+| :--- | :--- | :--- | :--- |
+| `bash-command` | Executes an arbitrary user-supplied shell string (`bash -c "${COMMAND}"`). Not a package or binary installer. | **No** | N/A — generic command-execution hook, not a software installer. |
+| `bun-package` | Runs `bun add -g` with `BUN_INSTALL="/usr/local"`. Acts as the repository's reusable Bun package installer helper; `nanolayer` has no built-in `bun` installer. | **No** *(partial: could ensure `bun` via `devcontainer-feature`)* | N/A — lightweight wrapper around `bun pm` / `bun add -g` directly. |
+| `claude-code` | Runs a vendored copy of Anthropic's official native installer (`bootstrap.sh`) as `$_REMOTE_USER`, downloading from `downloads.claude.ai/claude-code-releases` and copying to `/usr/local/bin/claude`. | **Partial** *(could use `npm-package` for `@anthropic-ai/claude-code`; no GitHub Release binary exists for `gh-release`)* | **Significant:** Installs a standalone native binary with **no Node.js runtime dependency**, uses Anthropic's official release channels (`stable`/`latest`/semver) and checksum verification, sets up proper user-owned `~/.claude/` & `~/.local/share/claude/` directories, and aligns with Anthropic's deprecation of the npm package. |
+| `vscode-cli` | Downloads the VS Code CLI tarball directly from Microsoft's update CDN (`code.visualstudio.com/sha/download`) via `clean_download` in `library_scripts.sh`, detecting glibc vs. musl/Alpine and CPU arch. | **No** *(not published on GitHub Releases; only `curl`/`ca-certificates` could use `nanolayer` `apt`)* | N/A — Microsoft distributes official CLI tarballs exclusively through its own update API/CDN rather than GitHub Releases or standard distro `apt` repos. |
+| `vscode-server` | Downloads the VS Code Server (`vscode-server-${ARCH}-web`) tarball directly from Microsoft's update CDN via `clean_download`, extracts to `/usr/local/lib`, and symlinks `/usr/local/bin/code-server`. | **No** *(not published on GitHub Releases)* | N/A — Microsoft distributes VS Code Server exclusively through its update CDN; keeping direct download guarantees exact official builds for glibc and Alpine/musl. |
+
+#### 2. Hybrid Features (`nanolayer` for Prerequisites + Official Script / Custom CDN Download)
+
+| Feature | Current Install Method & Why | Can Use `nanolayer`? | Official Script Benefits vs. Package Manager / `gh-release` |
+| :--- | :--- | :--- | :--- |
+| `d` | Downloads and runs the official D language installer (`https://dlang.org/install.sh`). | **No** *(multi-compiler toolchain not shipped as a single `gh-release` binary)* | **High:** Supports selecting `dmd`, `ldc`, or `gdc` compilers + `dub`, verifies GPG signatures, generates environment activation scripts, and stays far newer than Debian/Ubuntu `apt` packages. |
+| `haskell` | Pipes the official `ghcup` installer (`https://get-ghcup.haskell.org \| sh`). | **No** *(coordinated multi-tool toolchain)* | **High:** Coordinates ABI-compatible versions of GHC, Cabal, HLS (Haskell Language Server), and Stack; distro `apt` packages lag significantly and `gh-release` cannot manage the inter-dependent toolchain. |
+| `heroku-cli` | Queries Heroku's JSON asset manifest via `curl` + `jq` and extracts the standalone tarball to `/usr/local/lib`. | **No** *(published on Heroku's CDN, not GitHub Releases)* | **Moderate:** Bundles its own Node.js runtime, avoiding conflicts with container Node/npm versions that occur with `npm-package`. |
+| `jfrog-cli` | Pipes the official JFrog CLI installer (`https://install-cli.jfrog.io \| sh`). | **No** *(hosted on `releases.jfrog.io`, not GitHub Releases)* | **Moderate:** Pulls directly from JFrog's official CDN with built-in OS/architecture detection and `jf` binary setup. |
+| `netdata` | Downloads and runs the official Netdata kickstart script (`https://get.netdata.cloud/kickstart.sh`). | **No** *(complex agent, plugins, and repo setup)* | **High:** Auto-detects Linux distro/init system, configures official signed Netdata repositories or static builds, and sets up required plugins/permissions—far more reliable than stale distro `apt` packages. |
+| `pulumi` | Pipes the official Pulumi installer (`https://get.pulumi.com \| $SHELL`). | **Yes** *(via `gh-release` on `pulumi/pulumi`, with extra extraction handling)* | **Moderate:** Official script installs the complete multi-binary bundle (`pulumi` plus all language runtime plugins such as `pulumi-language-python`, `pulumi-language-nodejs`, `pulumi-language-go`) and handles version/PATH resolution automatically. |
+| `tailscale` | Pipes the official Tailscale installer (`https://tailscale.com/install.sh \| sh`). | **Partial** *(requires adding Tailscale's distro-specific GPG key and apt/apk/dnf repo first)* | **High:** Automatically detects distro/codename (including Debian/Ubuntu/Alpine/RHEL), installs the signed official Tailscale package repository, and installs both `tailscale` CLI and `tailscaled` daemon with OS integration. |
+| `zig` | Fetches `ziglang.org/download/index.json` via `curl` + `jq` and extracts the `.tar.xz` archive to `/usr/local/lib/zig`. | **No** *(Zig does not publish release binaries on GitHub Releases)* | **Moderate:** Pulls directly from Zig's authoritative JSON release index with exact arch mapping and avoids outdated distro packages. |
+| `zsh-plugins` | Runs the official Oh My Zsh installer (`install.sh`) via `wget` and clones requested plugins via `git`. | **No** *(shell framework + git plugins, not a binary release)* | **High:** Official Oh My Zsh script scaffolds `~/.oh-my-zsh`, `.zshrc`, themes, and plugin loading hooks—none of which are packaged as a `gh-release` binary. |
+
+---
+
 ## Archived & Deleted Features
 
 Features whose upstream repositories are archived—or whose original package-manager candidate/plugin (e.g., SDKMAN, asdf, apt) has been removed or broken upstream—receive one final build and release (using `apt` and/or direct-download fallback installers where still producible) before being archived. Features whose upstream repositories are completely deleted (HTTP 404) and unproducible are removed from the repository.

@@ -15,6 +15,7 @@ ensure_nanolayer nanolayer_location "v0.7.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/curl-apt-get:1.0.20"
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.29" \
+    --option repo='warrensbox/terraform-switcher' --option binaryNames='tfswitch' --option version="${VERSION:-latest}"
 
-curl -L https://raw.githubusercontent.com/warrensbox/terraform-switcher/release/install.sh | bash
+echo 'Done!'
