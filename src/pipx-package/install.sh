@@ -152,14 +152,25 @@ install_via_pipx() {
 		injections_array=($INJECTIONS)
 		injections_array_length="${#injections_array[@]}"
 
-		# Save the main package info (with version) to a temporary requirements file
-		# Used in inject command to prevent altering the main package version
-		tmp_requirements_file="/tmp/requirements.txt"
-		echo "$pipx_installation" >$tmp_requirements_file
+		if [ "${injections_array_length}" -gt 0 ]; then
+			# Use a pip constraint file (not -r / --force-reinstall) so pipx >= 1.22
+			# does not reject the inject for replacing the managed main package.
+			inject_pip_args="--no-cache-dir"
+			tmp_constraints_file=""
+			if [ "$VERSION" != "latest" ]; then
+				tmp_constraints_file="/tmp/pipx-constraints.txt"
+				echo "$pipx_installation" >"$tmp_constraints_file"
+				inject_pip_args="${inject_pip_args} -c ${tmp_constraints_file}"
+			fi
 
-		for ((i = 0; i < ${injections_array_length}; i++)); do
-			${pipx_bin} inject --pip-args "--no-cache-dir --force-reinstall -r ${tmp_requirements_file}" -f "$PACKAGE" "${injections_array[$i]}"
-		done
+			for ((i = 0; i < ${injections_array_length}; i++)); do
+				${pipx_bin} inject --pip-args "${inject_pip_args}" -f "$PACKAGE" "${injections_array[$i]}"
+			done
+
+			if [ -n "$tmp_constraints_file" ]; then
+				rm -f "$tmp_constraints_file"
+			fi
+		fi
 
 		# cleaning pipx to save disk space
 		rm -rf $PYTHONUSERBASE
