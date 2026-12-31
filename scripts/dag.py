@@ -279,15 +279,31 @@ def cascade_upstream_pin(
 def _ghcr_bearer_token(repo_path: str) -> str:
     """Obtain a GHCR registry pull token (using GITHUB_TOKEN if set, else anonymous)."""
     url = f"https://ghcr.io/token?service=ghcr.io&scope=repository:{urllib.parse.quote(repo_path, safe='/')}:pull"
-    headers = {"Accept": "application/json"}
     gh_token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if gh_token:
-        creds = base64.b64encode(f"token:{gh_token}".encode("utf-8")).decode("ascii")
-        headers["Authorization"] = f"Basic {creds}"
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-        return str(data["token"])
+    use_auth = bool(gh_token)
+    delay = 1.0
+
+    for attempt in range(4):
+        headers = {"Accept": "application/json"}
+        if use_auth and gh_token:
+            creds = base64.b64encode(f"token:{gh_token}".encode("utf-8")).decode("ascii")
+            headers["Authorization"] = f"Basic {creds}"
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                return str(data["token"])
+        except urllib.error.HTTPError as exc:
+            if use_auth and exc.code in (401, 403):
+                use_auth = False
+                continue
+            if exc.code in (403, 429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(delay)
+                delay *= 2.0
+                continue
+            raise
+
+    raise RuntimeError(f"Failed to obtain GHCR bearer token for {repo_path}")
 
 
 def oci_tag_exists(
@@ -521,6 +537,7 @@ def main(argv: list[str] | None = None) -> int:
     p_batches.add_argument("--size", type=int, default=5, help="Features per batch (default: 5)")
     p_batches.add_argument("--wave", type=int, default=None, help="Filter to a specific wave index")
     p_batches.add_argument("--unpublished", action="store_true", help="Exclude features already published on GHCR")
+    p_batches.add_argument("--workers", type=int, default=4, help="Concurrent GHCR lookups (default: 4)")
     p_batches.add_argument("--json", action="store_true", dest="as_json")
 
     args = parser.parse_args(argv)
@@ -665,7 +682,9 @@ def main(argv: list[str] | None = None) -> int:
         for wave_idx, wave_feats in selected_waves:
             feats = wave_feats
             if args.unpublished:
-                feats, _ = filter_unpublished_features(nodes, wave_feats, args.namespace)
+                feats, _ = filter_unpublished_features(
+                    nodes, wave_feats, args.namespace, max_workers=args.workers
+                )
             for batch_idx, chunk in enumerate(chunk_features(feats, args.size), start=1):
                 result.append({"wave": wave_idx, "batch": batch_idx, "features": chunk})
 
