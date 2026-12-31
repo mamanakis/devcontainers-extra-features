@@ -412,6 +412,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_upd = sub.add_parser("update", help="Update status.json and render SVG badges")
+    p_upd.add_argument("--src", type=pathlib.Path, default=argparse.SUPPRESS)
+    p_upd.add_argument("--namespace", default=argparse.SUPPRESS)
     p_upd.add_argument("--state-file", type=pathlib.Path, default=None)
     p_upd.add_argument("--out-dir", type=pathlib.Path, required=True)
     p_upd.add_argument("--passed", default="", help="Comma-separated passed features")
@@ -426,6 +428,8 @@ def main(argv: list[str] | None = None) -> int:
     p_upd.add_argument("--workers", type=int, default=8)
 
     p_rdm = sub.add_parser("readme", help="Sync feature status badge tables into README.md")
+    p_rdm.add_argument("--src", type=pathlib.Path, default=argparse.SUPPRESS)
+    p_rdm.add_argument("--namespace", default=argparse.SUPPRESS)
     p_rdm.add_argument("--readme", type=pathlib.Path, default=pathlib.Path("README.md"))
     p_rdm.add_argument("--repo", default=DEFAULT_REPO)
     p_rdm.add_argument("--status-branch", default=DEFAULT_STATUS_BRANCH)

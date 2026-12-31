@@ -86,8 +86,9 @@ jobs:
               extra_flags+=(--infer-ci-from-published)
             fi
 
-            python3 "$REPO_ROOT/scripts/feature_status.py" update \
+            python3 "$REPO_ROOT/scripts/feature_status.py" \
               --src "$REPO_ROOT/src" \
+              update \
               --out-dir "$WORK_DIR" \
               --passed-json "$PASSED_JSON" \
               --failed-json "$FAILED_JSON" \
