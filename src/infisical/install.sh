@@ -17,6 +17,6 @@ $nanolayer_location \
     install \
     devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
-    --option repo='infisical/cli' --option binaryNames='infisical' --option version="$VERSION"
+    --option repo='infisical/cli' --option binaryNames='infisical' --option version="$VERSION" --option assetRegex='^cli_'
 
 echo 'Done!'

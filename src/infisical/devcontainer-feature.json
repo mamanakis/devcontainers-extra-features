@@ -1,6 +1,6 @@
 {
   "id": "infisical",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "infisical (via Github Releases)",
   "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/infisical",
   "description": "The official Infisical CLI: Inject secrets into applications and manage your Infisical infrastructure.",

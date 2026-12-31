@@ -16,7 +16,7 @@ $nanolayer_location \
     install \
     devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
-    --option repo='codenotary/immudb' --option binaryNames='immudb' --option version="$VERSION" --option assetRegex='^(?!.*(fips))'
+    --option repo='codenotary/immudb' --option binaryNames='immudb' --option version="$VERSION" --option assetRegex='^(?!.*(fips|static))'
 
 
 

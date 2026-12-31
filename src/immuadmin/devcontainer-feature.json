@@ -1,6 +1,6 @@
 {
     "id": "immuadmin",
-    "version": "1.0.11",
+    "version": "1.0.12",
     "name": "immuadmin (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/immuadmin",
     "description": "immuadmin is the admin CLI for immudb and immugw. You can install and manage the service installation for both components and get statistics as well as runtime information.",
