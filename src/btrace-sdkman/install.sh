@@ -40,5 +40,35 @@ $nanolayer_location \
     "ghcr.io/ebaskoro/devcontainer-features/sdkman:1.0.0" \
     --option candidate='btrace' --option version="$VERSION"
 
+# Fallback for SDKMAN btrace releases whose archive unpacks flat (breaking SDKMAN's mv into candidates/btrace/<ver>)
+SDKMAN_DIR="${SDKMAN_DIR:-/usr/local/sdkman}"
+btrace_dir="${SDKMAN_DIR}/candidates/btrace"
+if [ ! -x "${btrace_dir}/current/bin/btrace" ]; then
+    resolved_ver=""
+    if [ -L "${btrace_dir}/current" ]; then
+        resolved_ver=$(basename "$(readlink "${btrace_dir}/current")")
+    elif [ -n "${VERSION:-}" ] && [ "$VERSION" != "latest" ]; then
+        resolved_ver="$VERSION"
+    fi
+    if [ -n "$resolved_ver" ]; then
+        tmp_dir=$(mktemp -d)
+        tar_url="https://github.com/btraceio/btrace/releases/download/v${resolved_ver}/btrace-v${resolved_ver}-bin.tar.gz"
+        if curl -fsSL "$tar_url" -o "${tmp_dir}/btrace.tar.gz"; then
+            mkdir -p "${tmp_dir}/extract"
+            tar -xzf "${tmp_dir}/btrace.tar.gz" -C "${tmp_dir}/extract"
+            btrace_bin=$(find "${tmp_dir}/extract" -type f -path '*/bin/btrace' | head -n 1)
+            if [ -n "$btrace_bin" ]; then
+                btrace_root=$(dirname "$(dirname "$btrace_bin")")
+                rm -rf "${btrace_dir}/${resolved_ver}"
+                mkdir -p "${btrace_dir}/${resolved_ver}"
+                cp -a "${btrace_root}/." "${btrace_dir}/${resolved_ver}/"
+                chmod -R a+rX "${btrace_dir}/${resolved_ver}"
+                chmod +x "${btrace_dir}/${resolved_ver}/bin/"*
+                ln -sfn "${resolved_ver}" "${btrace_dir}/current"
+            fi
+        fi
+        rm -rf "$tmp_dir"
+    fi
+fi
 
 echo 'Done!'

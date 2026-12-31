@@ -18,7 +18,7 @@ ensure_nanolayer nanolayer_location "v0.7.0"
     "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
     --option repo='ocaml/opam' \
     --option binaryNames='opam' \
-    --option version="$VERSION" \
+    --option version='latest' \
     --option releaseTagRegex='^(?!.*(alpha|beta|rc)).*$'
 
 # Initialise opam
@@ -39,7 +39,8 @@ if [ "$INSTALLPLATFORMTOOLS" = "true" ]; then
     pkg_list="ocaml-lsp-server
 odoc
 ocamlformat
-utop"
+utop
+stdune<3.25.0"
 fi
 
 if [ -n "${ADDITIONALPACKAGES:-}" ]; then

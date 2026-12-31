@@ -15,6 +15,6 @@
                 "kubernetesPluginVersion": "latest"
             }
         },
-        "remoteUser": 1000
+        "remoteUser": "1000"
     }
 }

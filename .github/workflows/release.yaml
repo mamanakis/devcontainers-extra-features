@@ -124,18 +124,43 @@ jobs:
                   echo "| $idx | \`$feat\` | \`$ver\` | Dry-run (would publish) |" >> "$GITHUB_STEP_SUMMARY"
                 done
               else
-                devcontainer features publish \
-                  -r ghcr.io \
-                  -n "$REPO_NAMESPACE" \
-                  "$STAGE_DIR"
-
-                # Verify OCI manifest visibility with exponential backoff before proceeding to Wave N+1
+                failed_publish=()
                 for item in "${to_publish[@]}"; do
                   feat="${item%%:*}"
                   ver="${item#*:}"
-                  python3 scripts/dag.py wait-oci --feature "$feat" --version "$ver"
-                  echo "| $idx | \`$feat\` | \`$ver\` | Published & verified |" >> "$GITHUB_STEP_SUMMARY"
+                  SINGLE_STAGE="/tmp/wave-${idx}-single"
+                  rm -rf "$SINGLE_STAGE"
+                  mkdir -p "$SINGLE_STAGE"
+                  cp -r "${STAGE_DIR}/${feat}" "${SINGLE_STAGE}/${feat}"
+
+                  published=false
+                  for attempt in 1 2 3; do
+                    if devcontainer features publish \
+                      -r ghcr.io \
+                      -n "$REPO_NAMESPACE" \
+                      "$SINGLE_STAGE"; then
+                      published=true
+                      break
+                    fi
+                    echo "Publish attempt ${attempt}/3 failed for ${feat}:${ver}; retrying in $((attempt * 5))s..."
+                    sleep $((attempt * 5))
+                  done
+
+                  # Verify OCI manifest visibility with exponential backoff before proceeding to Wave N+1
+                  if [[ "$published" == "true" ]]; then
+                    python3 scripts/dag.py wait-oci --feature "$feat" --version "$ver"
+                    echo "| $idx | \`$feat\` | \`$ver\` | Published & verified |" >> "$GITHUB_STEP_SUMMARY"
+                  else
+                    echo "::error title=Publish Failed: ${feat}::Failed to publish ${feat}:${ver} after 3 attempts"
+                    echo "| $idx | \`$feat\` | \`$ver\` | Failed to publish |" >> "$GITHUB_STEP_SUMMARY"
+                    failed_publish+=("${feat}:${ver}")
+                  fi
                 done
+
+                if [ ${#failed_publish[@]} -gt 0 ]; then
+                  echo "Failed to publish in wave ${idx}: ${failed_publish[*]}"
+                  exit 1
+                fi
               fi
             fi
 
