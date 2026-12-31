@@ -101,9 +101,12 @@ jobs:
             --var-file vars.yml \
             --non-interactive
 
+      - name: Update feature status table in README
+        run: python3 scripts/feature_status.py readme
+
       - name: Commit changes
         run: |
-          git add src/ test/
+          git add src/ test/ README.md
           git commit -m "feat(${{ inputs.ID }}): init
 
           Generated using boilerplate templates."

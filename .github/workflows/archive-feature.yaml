@@ -27,7 +27,9 @@ jobs:
           git checkout -b archive/${{ inputs.feature_name }}
 
       - name: Archive feature
-        run: just archive ${{ inputs.feature_name }}
+        run: |
+          just archive ${{ inputs.feature_name }}
+          python3 scripts/feature_status.py readme
 
       - name:  Commit changes
         run: |
