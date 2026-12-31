@@ -1,4 +1,4 @@
 {
-  "image": "ghcr.io/devcontainers-extra/features/prebuilt-devcontainer:latest",
+  "image": "ghcr.io/mamanakis/devcontainers-extra-features/prebuilt-devcontainer:latest",
   "postCreateCommand": "/bin/bash -ex ./.devcontainer/setup.sh > postCreateCommand.log"
 }
