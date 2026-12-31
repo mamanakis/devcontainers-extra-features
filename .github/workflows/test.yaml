@@ -381,6 +381,11 @@ jobs:
                               end_idx = j
                               break
                       block = clean_lines[idx + 1:end_idx] if end_idx > idx + 1 else clean_lines[idx:end_idx]
+                      tb_idx = next((k for k in range(len(block) - 1, -1, -1) if "Traceback (most recent call last):" in block[k]), None)
+                      if tb_idx is not None:
+                          pre_tb = block[max(0, tb_idx - 14):tb_idx]
+                          inv_line = [ln for ln in block[tb_idx:] if "Exception:" in ln or "Error:" in ln][-1:]
+                          return "\n".join(pre_tb + inv_line).strip()
                       tail = block[-14:]
                       apt_errs = [ln for ln in block[:-14] if re.search(r'(?:^|\s)(?:E:|Err:)', ln)][-4:]
                       return "\n".join(apt_errs + tail).strip()
@@ -416,8 +421,8 @@ jobs:
                   if snippet:
                       excerpt_lines.append(f"[{label}] " + snippet)
           excerpt = "\n".join(excerpt_lines).strip()
-          if len(excerpt) > 900:
-              excerpt = "..." + excerpt[-897:]
+          if len(excerpt) > 1800:
+              excerpt = "..." + excerpt[-1797:]
           excerpt = excerpt.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
           print(excerpt)
           EOF
