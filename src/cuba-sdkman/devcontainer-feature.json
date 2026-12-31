@@ -1,6 +1,6 @@
 {
     "id": "cuba-sdkman",
-    "version": "2.0.18",
+    "version": "2.0.19",
     "name": "CUBA CLI (via SDKMAN)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/cuba-sdkman",
     "description": "CUBA CLI is an open source command line utility that enables you to easily\ncreate projects based on CUBA Platform",
@@ -39,6 +39,7 @@
     },
     "installsAfter": [
         "ghcr.io/ebaskoro/devcontainer-features/sdkman",
-        "ghcr.io/devcontainers/features/java"
+        "ghcr.io/devcontainers/features/java",
+        "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages"
     ]
 }
