@@ -305,18 +305,21 @@ jobs:
           mkdir -p results /tmp/feature-logs
 
           cat > /tmp/inject_token_env.py << 'EOF'
-          import json, os, pathlib, sys
+          import json, os, pathlib, re, sys
 
           token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
           if not token:
               sys.exit(0)
+
+          jsonc_re = re.compile(r'("(?:\\.|[^"\\])*")|//[^\r\n]*|/\*[\s\S]*?\*/')
 
           mode = sys.argv[1]
           for raw_path in sys.argv[2:]:
               path = pathlib.Path(raw_path)
               if not path.is_file():
                   continue
-              data = json.loads(path.read_text(encoding="utf-8"))
+              raw_text = jsonc_re.sub(lambda m: m.group(1) or "", path.read_text(encoding="utf-8"))
+              data = json.loads(raw_text)
               if not isinstance(data, dict):
                   continue
               if mode == "feature":

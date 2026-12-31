@@ -4,6 +4,6 @@ set -e
 
 source dev-container-features-test-lib
 
-check "istioctl version" istioctl version
+check "istioctl version" istioctl version --remote=false
 
 reportResults
