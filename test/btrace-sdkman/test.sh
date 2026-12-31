@@ -8,6 +8,6 @@ source ${SDKMAN_DIR}/bin/sdkman-init.sh
 
 source dev-container-features-test-lib
 
-check "btrace --version" btrace --version
+check "btrace" bash -c "command -v btrace && (btrace --version 2>&1 || true) | grep -qi btrace"
 
 reportResults

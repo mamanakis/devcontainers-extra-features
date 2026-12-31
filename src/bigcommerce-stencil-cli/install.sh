@@ -15,6 +15,18 @@ ensure_nanolayer nanolayer_location "v0.7.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
+    "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.10" \
+    --option packages='python3,make,g++'
+
+$nanolayer_location \
+    install \
+    devcontainer-feature \
+    "ghcr.io/devcontainers/features/node:1" \
+    --option version='20'
+
+$nanolayer_location \
+    install \
+    devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-extra-features/npm-package:1.0.7" \
     --option package='@bigcommerce/stencil-cli' --option version="$VERSION"
 

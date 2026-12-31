@@ -19,13 +19,13 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/devcontainers/features/docker-in-docker:2.1.0" \
-    --option installDockerBuildx='false'
+    "ghcr.io/devcontainers/features/docker-in-docker:2" \
+    --option installDockerBuildx='false' --option moby='false'
 
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/devcontainers/features/python:1.1.0" \
+    "ghcr.io/devcontainers/features/python:1" \
     --option installTools='false' --option OVERRIDEDEFAULTVERSION='false' --option version='3.10.8'
 
 $nanolayer_location \

@@ -23,13 +23,13 @@
             "type": "string"
         },
         "jdkDistro": {
-            "default": "ms",
+            "default": "tem",
             "description": "Select or enter a JDK distribution to install",
             "proposals": [
+                "tem",
                 "ms",
                 "open",
-                "oracle",
-                "tem"
+                "oracle"
             ],
             "type": "string"
         }
