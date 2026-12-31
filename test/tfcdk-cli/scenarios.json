@@ -6,7 +6,7 @@
         }
     },
     "test_specific_version": {
-        "image": "mcr.microsoft.com/devcontainers/base:bullseye",
+        "image": "mcr.microsoft.com/devcontainers/base:debian",
         "features": {
             "tfcdk-cli": {
                 "version": "0.17.0"

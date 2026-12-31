@@ -17,7 +17,7 @@ $nanolayer_location \
     install \
     devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.10" \
-    --option packages='build-essential,libssl-dev,libreadline-dev,zlib1g-dev,libcurl4-openssl-dev,uuid-dev,icu-devtools,libicu-dev,pkg-config'
+    --option packages='build-essential,bison,flex,libssl-dev,libreadline-dev,zlib1g-dev,libcurl4-openssl-dev,uuid-dev,icu-devtools,libicu-dev,pkg-config'
 
 
 

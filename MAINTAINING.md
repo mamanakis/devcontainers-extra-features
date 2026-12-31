@@ -53,7 +53,9 @@ The weekly `.github/workflows/maintenance.yml` workflow also runs this scanner a
 
 ## Archived & Deleted Features
 
-Features whose upstream repositories are archived receive one final build and release against their last published upstream version before being archived. Features whose upstream repositories are deleted (HTTP 404) are removed from the repository.
+Features whose upstream repositories are archived—or whose original package-manager candidate/plugin (e.g., SDKMAN, asdf, apt) has been removed or broken upstream—receive one final build and release (using `apt` and/or direct-download fallback installers where still producible) before being archived. Features whose upstream repositories are completely deleted (HTTP 404) and unproducible are removed from the repository.
+
+> **Planned Future Pass:** In a dedicated future cleanup pass, **all** features listed below under **Features to Archive**—both those with archived upstream repositories and those whose upstream package-manager distribution was deleted or broken but still producible via `apt`/direct-download fallbacks—will be formally archived.
 
 ### Deleted Features
 
@@ -61,14 +63,29 @@ Features whose upstream repositories are archived receive one final build and re
 | :--- | :--- | :--- |
 | `codenotary-cas` | `codenotary/cas` | Upstream GitHub repository deleted or inaccessible (HTTP 404). |
 
-### Archived Features
+### Features to Archive
+
+#### Upstream Repository Archived
 
 | Feature | Upstream Repo | Status | Reason |
 | :--- | :--- | :--- | :--- |
 | `azure-apiops` | `Azure/apiops` | Pending final release & archive | Upstream GitHub repository is archived. |
 | `kubeclarity-cli` | `openclarity/kubeclarity` | Pending final release & archive | Upstream GitHub repository is archived. |
+| `neofetch` | `dylanaraps/neofetch` | Pending final release & archive | Upstream GitHub repository is archived and removed from newer Debian/Ubuntu `apt` repos; final build falls back to `apt-get-packages` (`curl`, `ca-certificates`) + raw GitHub script download (`7.1.0`). |
 | `promlens` | `prometheus/promlens` | Pending final release & archive | Upstream GitHub repository is archived. |
 | `terraformer` | `GoogleCloudPlatform/terraformer` | Pending final release & archive | Upstream GitHub repository is archived. |
+
+#### Upstream Package-Manager Candidate / Plugin Removed or Broken (Fallback Final Build)
+
+| Feature | Upstream Repo | Status | Final Build Method & Reason |
+| :--- | :--- | :--- | :--- |
+| `cuba-sdkman` | `cuba-platform/cuba-cli` | Pending final release & archive | Removed from SDKMAN candidate index; final build provided via `apt-get-packages` (`curl`, `ca-certificates`, `unzip`) + GitHub Releases `.zip` fallback. |
+| `infrastructor-sdkman` | `infrastructor/infrastructor` | Pending final release & archive | Removed from SDKMAN candidate index; final build provided via `apt-get-packages` (`curl`, `ca-certificates`, `unzip`) + GitHub Releases `.zip` fallback. |
+| `cue-asdf` | `cue-lang/cue` | Pending final release & archive | Upstream `asdf-cue` plugin broken; final build provided via `gh-release` fallback. |
+| `peco-asdf` | `peco/peco` | Pending final release & archive | Upstream `asdf-peco` plugin broken; final build provided via `gh-release` fallback. |
+| `graalvm-asdf` | `graalvm/graalvm-ce-builds` | Pending final release & archive | Upstream `asdf` GraalVM install broken; final build provided via `apt-get-packages` (`curl`, `ca-certificates`) + GitHub Releases tarball fallback. |
+| `mlton-asdf` | `MLton/mlton` | Pending final release & archive | Upstream `asdf-mlton` plugin broken; final build provided via `apt-get-packages` (`curl`, `ca-certificates`) + GitHub Releases tarball fallback. |
+| `elasticsearch-asdf` | `elastic/elasticsearch` | Pending final release & archive | Upstream `asdf-elasticsearch` plugin broken; final build provided via `apt-get-packages` (`curl`, `ca-certificates`) + Elastic artifacts tarball fallback. |
 
 ---
 

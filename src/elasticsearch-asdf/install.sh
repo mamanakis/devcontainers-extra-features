@@ -59,7 +59,11 @@ mkdir -p /usr/local/elasticsearch
 tar -zxf "$tmp_tar" -C /usr/local/elasticsearch --strip-components=1
 rm -f "$tmp_tar"
 chmod -R a+rX /usr/local/elasticsearch
-ln -sf /usr/local/elasticsearch/bin/elasticsearch /usr/local/bin/elasticsearch
+cat << 'EOF' > /usr/local/bin/elasticsearch
+#!/bin/sh
+exec /usr/local/elasticsearch/bin/elasticsearch "$@"
+EOF
+chmod +x /usr/local/bin/elasticsearch
 
 
 

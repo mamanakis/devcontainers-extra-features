@@ -25,11 +25,24 @@ if [ "$VERSION" = "latest" ] && command -v curl >/dev/null 2>&1; then
     fi
 fi
 
+case "$(uname -m)" in
+    x86_64|amd64)
+        arch="amd64"
+        ;;
+    aarch64|arm64)
+        arch="arm64"
+        ;;
+    *)
+        echo "Unsupported architecture: $(uname -m)" >&2
+        exit 1
+        ;;
+esac
+
 $nanolayer_location \
     install \
     devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
-    --option repo='supabase/cli' --option binaryNames='supabase' --option version="$VERSION"
+    --option repo='supabase/cli' --option binaryNames='supabase' --option version="$VERSION" --option assetRegex="^supabase_linux_${arch}\.tar\.gz$"
 
 
 
