@@ -94,26 +94,26 @@ the DAG Mermaid graph. | Maintainer / agent workflow | `/feature archive <name>`
 ## Phase 1: Workflow Bug Fixes, Cohesion & Naming Standardization                                                                         
                                                                                                                                           
 ### Milestone 1.1 — Fix Active CI Bugs & Replace `test-global`                                                                            
-- [ ] **Fix commit-flag regex bug in `.github/workflows/test.yaml`:** Change `grep -qi "[test-all]"` and `grep -qi "[test-changed]"` to   
+- [x] **Fix commit-flag regex bug in `.github/workflows/test.yaml`:** Change `grep -qi "[test-all]"` and `grep -qi "[test-changed]"` to   
 fixed-string `grep -Fqi "[test-all]"` and `grep -Fqi "[test-changed]"` so bracket character classes stop matching ordinary commit messages
 and triggering full-repo GHCR scans.                                                                                                      
-- [ ] **Remove dead `test-global` job:** Delete `check-global`, the perpetually skipped `test-global` job, and `GLOBAL_RESULT` summary    
+- [x] **Remove dead `test-global` job:** Delete `check-global`, the perpetually skipped `test-global` job, and `GLOBAL_RESULT` summary    
 branches from `test.yaml` (no `test/_global/scenarios.json` exists in this repo).                                                         
-- [ ] **Add Wave-0 & Shared-Library Canary Smoke Expansion:** Update `test.yaml` so changes to a Wave 0 base installer (`gh-release`,     
+- [x] **Add Wave-0 & Shared-Library Canary Smoke Expansion:** Update `test.yaml` so changes to a Wave 0 base installer (`gh-release`,     
 `apt-get-packages`, `homebrew-package`, `npm-package`, `pipx-package`, `asdf-package`, `sdkman-package`, `bun-package`) or                
 `scripts/library_scripts.sh` automatically schedule 1–2 fast Wave 1 dependent features as integration canaries.                           
-- [ ] **Wire PR Version-Bump Check into CI:** Merge `.github/scripts/version-checker.py` into `scripts/dag.py check-pr-versions --base    
+- [x] **Wire PR Version-Bump Check into CI:** Merge `.github/scripts/version-checker.py` into `scripts/dag.py check-pr-versions --base    
 "${GITHUB_BASE_REF:-main}"`, run it in `test.yaml` `find-features` on `pull_request` (preventing unbumped `src/<feat>/` edits from        
 silently skipping via `filter-unpublished`), migrate its unit tests in `scripts/test_ci_tools.py`, and remove                             
 `.github/scripts/version-checker.py`.                                                                                                     
-- [ ] **Fix `maintenance.yml` & `bump-features.yaml` reporting gaps:**                                                                    
+- [x] **Fix `maintenance.yml` & `bump-features.yaml` reporting gaps:**                                                                    
   - Add `steps.drift.outputs.pin_drift != '0'` to the issue-creation `if:` condition in `maintenance.yml`.                                
   - Include `cascaded_count` in commit and PR titles in `bump-features.yaml` (`chore(bump): bump X feature(s) (+Y cascaded) ...`).        
-- [ ] **Harden `.github/actions/list-changed-features-action`:** Ensure `all_features` filters to directories containing                  
+- [x] **Harden `.github/actions/list-changed-features-action`:** Ensure `all_features` filters to directories containing                  
 `devcontainer-feature.json` (excluding `_global`), remove GNU-specific `find -printf` assumptions, and ensure trailing newline hygiene.   
                                                                                                                                           
 ### Milestone 1.2 — Standardize YAML Filenames, Display Names & CI Security                                                               
-- [ ] **Standardize all workflow & action extensions to `.yml`:**                                                                         
+- [x] **Standardize all workflow & action extensions to `.yml`:**                                                                         
   - `.github/workflows/test.yaml` -> `.github/workflows/test.yml`                                                                         
   - `.github/workflows/release.yaml` -> `.github/workflows/release.yml`                                                                   
   - `.github/workflows/bump-features.yaml` -> `.github/workflows/bump-features.yml`                                                       
@@ -121,7 +121,7 @@ silently skipping via `filter-unpublished`), migrate its unit tests in `scripts/
   - `.github/actions/list-changed-features-action/action.yaml` -> `.github/actions/list-changed-features-action/action.yml`               
   - `.github/ISSUE_TEMPLATE/suggest-feature.yaml` -> `.github/ISSUE_TEMPLATE/suggest-feature.yml`                                         
   - Update all `uses:` paths, `MAINTAINING.md` commands, and `scripts/test_ci_tools.py` path references atomically.                       
-- [ ] **Standardize workflow `name:` headers:**                                                                                           
+- [x] **Standardize workflow `name:` headers:**                                                                                           
   - `CI - Test Features` (`test.yml`)                                                                                                     
   - `CI - Release Waves` (`release.yml`)                                                                                                  
   - `Ops - Bump Versions` (`bump-features.yml`)                                                                                           
@@ -129,7 +129,7 @@ silently skipping via `filter-unpublished`), migrate its unit tests in `scripts/
   - `Ops - Update Status Badges` (`update-status.yml`)                                                                                    
   - `Ops - Generate GH Feature` (`generate-gh-feature.yml`)                                                                               
   - `Ops - Build Prebuilt Devcontainer` (`build-push-prebuilt-devcontainer.yml`)                                                          
-- [ ] **Lock down permissions, concurrency & action pins:**                                                                               
+- [x] **Lock down permissions, concurrency & action pins:**                                                                               
   - Add top-level `permissions: contents: read` and `concurrency: { group: feature-wave-release, cancel-in-progress: false }` to          
 `release.yml`; remove unused `pull-requests: write` from `deploy` and downgrade `run-tests` caller permissions to `contents: read` +      
 `packages: read`.                                                                                                                         
@@ -140,12 +140,12 @@ silently skipping via `filter-unpublished`), migrate its unit tests in `scripts/
 third-party GitHub Actions to commit SHAs, and add `.github/dependabot.yml` for `github-actions`.                                         
                                                                                                                                           
 ### Milestone 1.3 — Feature Naming Policy & OCI ID Stability                                                                              
-- [ ] **Do not break published OCI feature IDs:** Keep existing published feature names stable so downstream `devcontainer.json`          
+- [x] **Do not break published OCI feature IDs:** Keep existing published feature names stable so downstream `devcontainer.json`          
 references, GHCR semver history, and `status` branch URLs never break.                                                                    
-- [ ] **Fix directory vs. metadata `id` mismatches safely:** Align `src/codename-goose-cli` (`"id": "codename-goose"`) using              
+- [x] **Fix directory vs. metadata `id` mismatches safely:** Align `src/codename-goose-cli` (`"id": "codename-goose"`) using              
 `"deprecatedIds": ["codename-goose-cli"]` (or canonical directory alignment) and add `--strict-ids` validation in `scripts/dag.py         
 validate`.                                                                                                                                
-- [ ] **Enforce naming scheme on all new features:**                                                                                      
+- [x] **Enforce naming scheme on all new features:**                                                                                      
   - Bare `<tool>` name for the primary canonical installer (`gh-release` or official upstream binary).                                    
   - Explicit `-<manager>` suffix (`-apt-get`, `-homebrew`, `-npm`, `-pipx`, `-asdf`, `-sdkman`) for alternative package-manager variants. 
                                                                                                                                           
@@ -154,20 +154,20 @@ validate`.
 ## Phase 2: Automation Scripts, Non-EOL Scanner & Zero-Tag DAG Mermaid                                                                    
                                                                                                                                           
 ### Milestone 2.1 — Input Validation & Schema Guards in `scripts/dag.py`                                                                  
-- [ ] Add `python3 scripts/dag.py validate-features --features <csv>` with `difflib.get_close_matches` suggestions so misspelled          
+- [x] Add `python3 scripts/dag.py validate-features --features <csv>` with `difflib.get_close_matches` suggestions so misspelled          
 `workflow_dispatch` inputs in `test.yml` and `release.yml` fail immediately in preflight.                                                 
-- [ ] Extend `scripts/dag.py validate` to type-check `dependsOn`, `installsAfter`, `options` defaults, and `test/*/scenarios.json` option 
+- [x] Extend `scripts/dag.py validate` to type-check `dependsOn`, `installsAfter`, `options` defaults, and `test/*/scenarios.json` option 
 values so malformed JSON never triggers `@devcontainers/cli` runtime crashes (`t.replace is not a function`).                             
                                                                                                                                           
 ### Milestone 2.2 — Auto-Generated Zero-Tag DAG Mermaid Diagram (`scripts/dag.py mermaid`)                                                
-- [ ] Implement `python3 scripts/dag.py mermaid [--sync] [--check] [--doc MAINTAINING.md]` by scanning existing                           
+- [x] Implement `python3 scripts/dag.py mermaid [--sync] [--check] [--doc MAINTAINING.md]` by scanning existing                           
 `devcontainer-feature.json` (`dependsOn`, `installsAfter`) and `install.sh` OCI pins—requiring **zero extra tags** in feature files.      
-- [ ] Synchronize content between `<!-- BEGIN FEATURE DAG -->` and `<!-- END FEATURE DAG -->` markers:                                    
+- [x] Synchronize content between `<!-- BEGIN FEATURE DAG -->` and `<!-- END FEATURE DAG -->` markers:                                    
   - **High-Level Wave Overview Diagram:** Renders all Wave 0 root features, Wave 1+ intermediate nodes, and aggregated consumer counts    
 (keeping total Mermaid edges compact so GitHub renders instantly).                                                                        
   - **Multi-Hop & Multi-Dependency Subgraph:** Explicitly renders every feature with 2+ internal dependencies or Wave 2+ depth, paired    
 with collapsible `<details>` lists of consumers per Wave 0 root.                                                                          
-- [ ] Enforce `python3 scripts/dag.py mermaid --check` and `python3 scripts/feature_status.py readme --check` in `test.yml` preflight.    
+- [x] Enforce `python3 scripts/dag.py mermaid --check` and `python3 scripts/feature_status.py readme --check` in `test.yml` preflight.    
                                                                                                                                           
 ```mermaid                                                                                                                                
 flowchart LR                                                                                                                              
@@ -204,28 +204,28 @@ flowchart LR
 ```                                                                                                                                       
                                                                                                                                           
 ### Milestone 2.3 — Non-EOL Scanner (`audit_eol.py`), Multi-Ecosystem Upstream Auditor & Archiver                                         
-- [ ] Create `scripts/audit_eol.py` (stdlib only, querying `https://endoflife.date/api/v1/products/<product>`):                           
+- [x] Create `scripts/audit_eol.py` (stdlib only, querying `https://endoflife.date/api/v1/products/<product>`):                           
   - Scans `test/*/scenarios.json`, `test/*/*.sh`, `src/*/devcontainer-feature.json`, `src/*/install.sh`, and `.github/workflows/*.yml` for
 Linux distros (`debian`, `ubuntu`, `alpine`) and default language/runtime versions (`java`, `python`, `nodejs`, `go`, `dotnet`, `ruby`,   
 `postgresql`).                                                                                                                            
   - Fails (`--fail-on-eol`) on any EOL distro/runtime and warns on releases within 90 days of EOL.                                        
-- [ ] Extend `scripts/audit_upstreams.py` beyond `gh-release` to audit:                                                                   
+- [x] Extend `scripts/audit_upstreams.py` beyond `gh-release` to audit:                                                                   
   - **SDKMAN (`*-sdkman`):** Candidate availability against `https://api.sdkman.io/2/candidates/all`.                                     
   - **Homebrew (`*-homebrew`):** Formula existence, `deprecated`, and `disabled` flags via                                                
 `https://formulae.brew.sh/api/formula/<name>.json`.                                                                                       
   - **npm (`npm-package` consumers):** Package existence and `deprecated` metadata via `https://registry.npmjs.org/<pkg>/latest`.         
   - **PyPI (`pipx-package` consumers):** Package existence and yanked/inactive releases via `https://pypi.org/pypi/<pkg>/json`.           
   - **asdf (`*-asdf`):** Plugin repository HTTP/archive status.                                                                           
-- [ ] Create `scripts/archive_feature.py <feature> --reason "<reason>"` to move `src/<feature>` and `test/<feature>` into `archive/`,     
+- [x] Create `scripts/archive_feature.py <feature> --reason "<reason>"` to move `src/<feature>` and `test/<feature>` into `archive/`,     
 append the row to `MAINTAINING.md`, and run `feature_status.py readme` + `dag.py mermaid --sync`.                                         
-- [ ] Add unit tests in `scripts/test_ci_tools.py` for all new scripts and subcommands.                                                   
+- [x] Add unit tests in `scripts/test_ci_tools.py` for all new scripts and subcommands.                                                   
                                                                                                                                           
 ---                                                                                                                                       
                                                                                                                                           
 ## Phase 3: Documentation Cohesion, `SUPPORT.md`, `SECURITY.md` & Repo Grooming                                                           
                                                                                                                                           
 ### Milestone 3.1 — Create `SUPPORT.md` (Non-EOL Distro & Package Policy)                                                                 
-- [ ] Create `SUPPORT.md` at the repository root (and summarize + link it in `MAINTAINING.md` and `README.md`):                           
+- [x] Create `SUPPORT.md` at the repository root (and summarize + link it in `MAINTAINING.md` and `README.md`):                           
   - **Supported Linux Distributions:** Strictly non-EOL releases within active upstream standard/security support (Ubuntu LTS in standard 
 5-year window such as `22.04`/`24.04`, Debian `stable`/`oldstable` within official security support such as `bookworm`/`trixie`, and      
 active Alpine branches). Paid Extended LTS/ESM is out of scope.                                                                           
@@ -236,7 +236,7 @@ versions, audited automatically by `scripts/audit_eol.py`.
 moving to `archive/`; deleted (`404`)/unproducible upstreams are removed.                                                                 
                                                                                                                                           
 ### Milestone 3.2 — Align `MAINTAINING.md` With Workflows & Scripts                                                                       
-- [ ] Refactor `MAINTAINING.md` so it mirrors the exact workflow and script architecture:                                                 
+- [x] Refactor `MAINTAINING.md` so it mirrors the exact workflow and script architecture:                                                 
   - Add the **CI/CD Workflow Cohesion Mermaid Diagram** (including `build-push-prebuilt-devcontainer.yml` and `generate-gh-feature.yml`). 
   - Add the **"How Scripts Work Together & When to Use Them"** decision matrix and common command recipes.                                
   - Insert the auto-updated `<!-- BEGIN FEATURE DAG --> ... <!-- END FEATURE DAG -->` section generated by `scripts/dag.py mermaid        
@@ -244,12 +244,12 @@ moving to `archive/`; deleted (`404`)/unproducible upstreams are removed.
   - Add a **Support & Non-EOL Policy** section linking to `SUPPORT.md`.                                                                   
                                                                                                                                           
 ### Milestone 3.3 — GitHub Repo Grooming (`SECURITY.md`, Issue & PR Templates)                                                            
-- [ ] Create `SECURITY.md` defining supported versions (`src/*` latest semver only; `archive/*` unsupported), GitHub Private Vulnerability
+- [x] Create `SECURITY.md` defining supported versions (`src/*` latest semver only; `archive/*` unsupported), GitHub Private Vulnerability
 Reporting instructions, and supply-chain security practices (pinned Wave 0 OCI tags, pinned `nanolayer`, least-privilege `GITHUB_TOKEN`). 
-- [ ] Replace `.github/ISSUE_TEMPLATE/suggest-feature.yaml` with `.github/ISSUE_TEMPLATE/suggest-feature.yml` (fixing the `"What did you  
+- [x] Replace `.github/ISSUE_TEMPLATE/suggest-feature.yaml` with `.github/ISSUE_TEMPLATE/suggest-feature.yml` (fixing the `"What did you  
 had in mind?"` typo and adding structured fields for upstream repo URL, non-EOL confirmation, preferred installer method, and CLI version 
 check command), plus `bug-report.yml`, `eol-or-broken-upstream.yml`, and `config.yml`.                                                    
-- [ ] Create `.github/PULL_REQUEST_TEMPLATE.md` enforcing semver bump, non-EOL distro tests, and `dag.py validate` checks.                
+- [x] Create `.github/PULL_REQUEST_TEMPLATE.md` enforcing semver bump, non-EOL distro tests, and `dag.py validate` checks.                
                                                                                                                                           
 ---                                                                                                                                       
                                                                                                                                           
@@ -262,15 +262,15 @@ installation (`buildDeps`), and cache pruning reside solely in Wave 0.
 - [ ] Ensure thin Wave 1 wrapper features contain zero bespoke OS or package-manager shell logic.                                         
                                                                                                                                           
 ### Milestone 4.2 — Build Declarative Thin-Feature Engine (`scripts/thin_features.py`)                                                    
-- [ ] Store minimal declarative redirect metadata in `devcontainer-feature.json` via an `"x-thin"` key (ignored by `@devcontainers/cli`,  
+- [x] Store minimal declarative redirect metadata in `devcontainer-feature.json` via an `"x-thin"` key (ignored by `@devcontainers/cli`,  
 adding zero extra files), e.g.:                                                                                                           
   - `{"kind": "homebrew", "package": "btop"}`                                                                                             
   - `{"kind": "apt-get", "packages": ["w3m"]}`                                                                                            
   - `{"kind": "gh-release", "repo": "nektos/act", "binaryNames": "act"}`                                                                  
-- [ ] Create canonical family templates under `templates/thin/{gh-release,apt-get,homebrew,npm,pipx,asdf,sdkman}/install.sh.tmpl` that    
+- [x] Create canonical family templates under `templates/thin/{gh-release,apt-get,homebrew,npm,pipx,asdf,sdkman}/install.sh.tmpl` that    
 source `library_scripts.sh`, call `ensure_nanolayer`, and invoke the exact-pinned Wave 0 feature with passthrough options (`version`,     
 etc.).                                                                                                                                    
-- [ ] Implement `python3 scripts/thin_features.py`:                                                                                       
+- [x] Implement `python3 scripts/thin_features.py`:                                                                                       
   - `classify`: Scans `src/*` and buckets features into `wave0-core`, `thin-managed`, `thin-candidate`, `hybrid`, or `standalone`.        
   - `sync [--feature <id>] [--bump patch]`: Renders `install.sh` from the family template, syncs `library_scripts.sh`, updates            
 `installsAfter` + exact Wave 0 pin, and bumps patch version when modified.                                                                
@@ -283,7 +283,7 @@ etc.).
 ## Phase 5: `docs/nanolayer-reference.md` & Upstream Workaround Retirement                                                                
                                                                                                                                           
 ### Milestone 5.1 — Create `docs/nanolayer-reference.md`                                                                                  
-- [ ] Author `docs/nanolayer-reference.md` containing:                                                                                    
+- [x] Author `docs/nanolayer-reference.md` containing:                                                                                    
   - Current repo `nanolayer` version (`v0.7.0`), supported CLI subcommands/flags (`gh-release`, `apt`, `apt-get`, `npm`, `pipx`,          
 `devcontainer-feature`), and deprecated/removed pre-v0.7.0 flags (`--clean-ppas`, `--preserve-apt-list`).                                 
   - `scripts/library_scripts.sh` helper reference (`ensure_nanolayer`, `clean_download`, `detect_arch`, `detect_libc`,                    
@@ -307,7 +307,7 @@ hygiene synced across all copies | Permit `set -eu` safely once all copies pass 
 declarative `buildDeps` |                                                                                                                 
                                                                                                                                           
 ### Milestone 5.2 — Build `scripts/audit_conventions.py`                                                                                  
-- [ ] Implement `python3 scripts/audit_conventions.py [feature ...] [--json]` to audit any single feature or the full repo for:           
+- [x] Implement `python3 scripts/audit_conventions.py [feature ...] [--json]` to audit any single feature or the full repo for:           
   - Directory/ID match, semver validity, Wave 0 exact pin freshness, `nanolayer` version alignment, and `library_scripts.sh` sync.        
   - Feature tier (`wave0-core`, `thin-managed`, `thin-candidate`, `hybrid`, `standalone`).                                                
   - Active `NL-*` workarounds in `install.sh` and automatic **Ready to Retire** alerts once `fixed_in_nanolayer <= current_nanolayer`.    
@@ -318,7 +318,7 @@ declarative `buildDeps` |
 ## Phase 6: Smart Minimum-Runtime Test Generation                                                                                         
                                                                                                                                           
 ### Milestone 6.1 — Build `scripts/generate_scenarios.py`                                                                                 
-- [ ] Enforce four smart scenario rules to maximize option coverage while minimizing container build minutes:                             
+- [x] Enforce four smart scenario rules to maximize option coverage while minimizing container build minutes:                             
   1. **Single Default Baseline:** Test default options once via `test/<feature>/test.sh` on a non-EOL                                     
 `mcr.microsoft.com/devcontainers/base:debian` or `base:ubuntu` image without duplicating defaults in `scenarios.json`.                    
   2. **Orthogonal Option Packing:** Pack independent non-default options (pinned `version` + boolean flags + extra package/plugin list)   
@@ -327,7 +327,7 @@ into **one combined `test_options_packed` scenario** instead of `N` separate con
 explicit Alpine/musl branching (`mcr.microsoft.com/devcontainers/base:alpine`).                                                           
   4. **Heavy Sub-Component Pruning:** Automatically disable heavy optional sub-toolchains (e.g., `installHLS: false`, `installStack:      
 false`) in secondary flag scenarios to avoid 30–60m timeouts.                                                                             
-- [ ] Implement `python3 scripts/generate_scenarios.py <feature> [--write] [--check]` to synthesize or compact                            
+- [x] Implement `python3 scripts/generate_scenarios.py <feature> [--write] [--check]` to synthesize or compact                            
 `test/<feature>/scenarios.json` and `test/<feature>/*.sh` scripts from `devcontainer-feature.json`.                                       
                                                                                                                                           
 ---                                                                                                                                       
@@ -335,7 +335,7 @@ false`) in secondary flag scenarios to avoid 30–60m timeouts.
 ## Phase 7: `AGENTS.md` & `.agents/skills/` Suite                                                                                         
                                                                                                                                           
 ### Milestone 7.1 — Root `AGENTS.md`                                                                                                      
-- [ ] Create `AGENTS.md` at the repository root documenting:                                                                              
+- [x] Create `AGENTS.md` at the repository root documenting:                                                                              
   - Core invariants (mandatory semver bump on `src/<feature>/` edits, non-EOL distros/packages per `SUPPORT.md`, thin-redirect default,   
 exact Wave 0 pins, LF line endings).                                                                                                      
   - Required pre-completion verification commands (`dag.py validate`, `sync_library_scripts.py --check`, `thin_features.py --check`,      
@@ -343,7 +343,7 @@ exact Wave 0 pins, LF line endings).
   - Skill routing table for `.agents/skills/*/SKILL.md`.                                                                                  
                                                                                                                                           
 ### Milestone 7.2 — Single-Feature Skill (`.agents/skills/feature/SKILL.md`)                                                              
-- [ ] Create `.agents/skills/feature/SKILL.md` to operate cleanly on **one feature at a time**:                                           
+- [x] Create `.agents/skills/feature/SKILL.md` to operate cleanly on **one feature at a time**:                                           
   - **`/feature create <name>`**: Verifies non-EOL active upstream -> selects Tier 1 thin redirect (`thin_features.py`) unless            
 hybrid/standalone is justified by `MAINTAINING.md` -> scaffolds `src/<name>` with `<tool>` vs `<tool>-<manager>` naming -> generates      
 minimum-runtime tests (`generate_scenarios.py <name> --write`) -> syncs `README.md` + DAG Mermaid -> runs `dag.py validate`.              
@@ -360,11 +360,11 @@ patch `version`, syncs DAG Mermaid if deps changed, and runs unit/ShellCheck val
 and validate the repo.                                                                                                                    
                                                                                                                                           
 ### Milestone 7.3 — Repository Operations, Quality & Testing Skills                                                                       
-- [ ] Create `.agents/skills/repo-ops/SKILL.md` for wave releases (`release.yml`), bulk bumps (`bump.py`), Wave 0 cascades (`dag.py       
+- [x] Create `.agents/skills/repo-ops/SKILL.md` for wave releases (`release.yml`), bulk bumps (`bump.py`), Wave 0 cascades (`dag.py       
 cascade`), doc/badge syncing, and weekly `maintenance.yml` issue triage.                                                                  
-- [ ] Create `.agents/skills/distro-deps-quality/SKILL.md` for repo-wide `audit_eol.py` & `audit_upstreams.py` sweeps, upgrading          
+- [x] Create `.agents/skills/distro-deps-quality/SKILL.md` for repo-wide `audit_eol.py` & `audit_upstreams.py` sweeps, upgrading          
 `nanolayer` in `scripts/library_scripts.sh`, and updating `docs/nanolayer-reference.md` workaround statuses.                              
-- [ ] Create `.agents/skills/smart-test-gen/SKILL.md` for auditing and generating minimum-runtime, non-EOL `test/<feature>/` suites.      
+- [x] Create `.agents/skills/smart-test-gen/SKILL.md` for auditing and generating minimum-runtime, non-EOL `test/<feature>/` suites.      
                                                                                                                                           
 ---                                                                                                                                       
                                                                                                                                           

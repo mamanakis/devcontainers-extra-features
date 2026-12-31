@@ -22,13 +22,16 @@ from unittest import mock
 import datetime as dt
 
 import archive_feature
+import audit_conventions
 import audit_eol
 import audit_upstreams
 import bump
 import ci_test_helpers
 import dag
 import feature_status
+import generate_scenarios
 import sync_library_scripts
+import thin_features
 
 
 def _write_feature(
@@ -1124,6 +1127,207 @@ class TestPhase2AutomationScripts(unittest.TestCase):
             maint_text = (root / "MAINTAINING.md").read_text(encoding="utf-8")
             self.assertIn("| `old-tool` | `org/old-tool` | Archived | `1.2.3` | Upstream archived. |", maint_text)
             self.assertNotIn("old-tool", (root / "README.md").read_text(encoding="utf-8"))
+
+
+class TestThinFeatures(unittest.TestCase):
+    def _repo_templates(self) -> pathlib.Path:
+        return pathlib.Path(__file__).resolve().parent.parent / "templates" / "thin"
+
+    def test_classify_tiers(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp) / "src"
+            _write_feature(src, "gh-release", "1.0.29")
+            _write_feature(src, "homebrew-package", "1.0.4")
+            _write_feature(
+                src,
+                "thin-cand",
+                "1.0.0",
+                install_sh=(
+                    "#!/bin/sh\nset -e\n"
+                    "# Fail if not root\n"
+                    'if [ "$(id -u)" -ne 0 ]; then\n    echo "run as root"\n    exit 1\nfi\n'
+                    ". ./library_scripts.sh\n"
+                    'ensure_nanolayer nl "v0.7.0"\n'
+                    f'"$nl" install devcontainer-feature "{dag.DEFAULT_NAMESPACE}/gh-release:1.0.29" '
+                    "--option repo='org/tool'\n"
+                ),
+            )
+            _write_feature(
+                src,
+                "hybrid-feat",
+                "1.0.0",
+                install_sh=(
+                    "#!/bin/sh\nset -e\n. ./library_scripts.sh\n"
+                    'ensure_nanolayer nl "v0.7.0"\n'
+                    f'"$nl" install devcontainer-feature "{dag.DEFAULT_NAMESPACE}/gh-release:1.0.29"\n'
+                    "curl -fsSL https://example.com/setup.sh | sh\n"
+                ),
+            )
+            _write_feature(src, "standalone-feat", "1.0.0", install_sh="#!/bin/sh\necho standalone\n")
+            _write_feature(src, "managed-brew", "1.0.0")
+            meta_path = src / "managed-brew" / "devcontainer-feature.json"
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            meta["x-thin"] = {"kind": "homebrew", "package": "btop"}
+            meta_path.write_text(json.dumps(meta, indent=4) + "\n", encoding="utf-8")
+
+            items = {i["feature"]: i["tier"] for i in thin_features.classify_all(src)}
+            self.assertEqual(items["gh-release"], "wave0-core")
+            self.assertEqual(items["managed-brew"], "thin-managed")
+            self.assertEqual(items["thin-cand"], "thin-candidate")
+            self.assertEqual(items["hybrid-feat"], "hybrid")
+            self.assertEqual(items["standalone-feat"], "standalone")
+
+    def test_sync_and_check_all_families_with_bump(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            (root / "scripts").mkdir(parents=True)
+            (root / "scripts" / "library_scripts.sh").write_bytes(b"#!/bin/sh\n# canonical\n")
+
+            for upstream, ver in (
+                ("gh-release", "1.0.29"),
+                ("apt-get-packages", "1.0.7"),
+                ("homebrew-package", "1.0.4"),
+                ("npm-package", "1.0.5"),
+                ("pipx-package", "1.1.15"),
+                ("asdf-package", "1.0.14"),
+                ("sdkman-package", "1.0.0"),
+            ):
+                _write_feature(src, upstream, ver)
+
+            cases = {
+                "demo-gh": {"kind": "gh-release", "repo": "nektos/act", "binaryNames": "act"},
+                "demo-apt": {"kind": "apt-get", "packages": ["w3m", "curl"]},
+                "demo-brew": {"kind": "homebrew", "package": "btop"},
+                "demo-npm": {"kind": "npm", "package": "eslint"},
+                "demo-pipx": {"kind": "pipx", "package": "ruff"},
+                "demo-asdf": {"kind": "asdf", "plugin": "alp", "pluginRepo": "https://github.com/org/asdf-alp"},
+                "demo-sdk": {"kind": "sdkman", "candidate": "jbang"},
+            }
+            for name, x_thin in cases.items():
+                _write_feature(src, name, "1.0.0", install_sh="#!/bin/sh\n# old\n")
+                mp = src / name / "devcontainer-feature.json"
+                m = json.loads(mp.read_text(encoding="utf-8"))
+                m["x-thin"] = x_thin
+                mp.write_text(json.dumps(m, indent=4) + "\n", encoding="utf-8")
+
+            tpl_dir = self._repo_templates()
+            with contextlib.redirect_stderr(io.StringIO()):
+                rc_chk_before = thin_features.main(
+                    ["--root", str(root), "--templates", str(tpl_dir), "--check"]
+                )
+            self.assertEqual(rc_chk_before, 1)
+
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc_sync = thin_features.main(
+                    ["--root", str(root), "--templates", str(tpl_dir), "sync", "--bump", "patch"]
+                )
+                rc_chk_after = thin_features.main(
+                    ["--root", str(root), "--templates", str(tpl_dir), "--check"]
+                )
+            self.assertEqual(rc_sync, 0)
+            self.assertEqual(rc_chk_after, 0)
+
+            gh_sh = (src / "demo-gh" / "install.sh").read_text(encoding="utf-8")
+            self.assertIn("gh-release:1.0.29", gh_sh)
+            self.assertIn("--option repo='nektos/act'", gh_sh)
+            self.assertEqual(
+                json.loads((src / "demo-gh" / "devcontainer-feature.json").read_text(encoding="utf-8"))["version"],
+                "1.0.1",
+            )
+            self.assertTrue((src / "demo-gh" / "library_scripts.sh").is_file())
+
+            asdf_sh = (src / "demo-asdf" / "install.sh").read_text(encoding="utf-8")
+            self.assertIn("--option pluginRepo='https://github.com/org/asdf-alp'", asdf_sh)
+
+            apt_sh = (src / "demo-apt" / "install.sh").read_text(encoding="utf-8")
+            self.assertIn("--option packages='w3m,curl'", apt_sh)
+
+
+class TestPhase5And6Tools(unittest.TestCase):
+    def test_audit_conventions_detects_workarounds_drift_and_eol(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            (root / "scripts").mkdir(parents=True)
+            (root / "scripts" / "library_scripts.sh").write_bytes(b"#!/bin/sh\n# canonical\n")
+            _write_feature(src, "gh-release", "1.0.30")
+            _write_feature(
+                src,
+                "custom-tool",
+                "1.0.0",
+                install_sh=(
+                    "#!/bin/sh\nset -e\n. ./library_scripts.sh\n"
+                    'ensure_nanolayer nl "v0.6.0"\n'
+                    f'"$nl" install devcontainer-feature "{dag.DEFAULT_NAMESPACE}/gh-release:1.0.29" '
+                    "--option additionalFlags='--no-filter-assets-by-architecture' "
+                    "--option assetRegex='tool_linuxamd64'\n"
+                    'case "$(uname -m)" in x86_64) ;; esac\n'
+                ),
+            )
+            (src / "custom-tool" / "library_scripts.sh").write_bytes(b"#!/bin/sh\n# stale\n")
+            meta_p = src / "custom-tool" / "devcontainer-feature.json"
+            meta = json.loads(meta_p.read_text(encoding="utf-8"))
+            meta["options"] = {"version": {"type": "string", "default": "latest"}, "extraFlag": {"type": "boolean", "default": False}}
+            meta_p.write_text(json.dumps(meta, indent=4) + "\n", encoding="utf-8")
+
+            (root / "test" / "custom-tool").mkdir(parents=True)
+            (root / "test" / "custom-tool" / "scenarios.json").write_text(
+                json.dumps({"old": {"image": "mcr.microsoft.com/devcontainers/base:buster"}}),
+                encoding="utf-8",
+            )
+
+            reports = audit_conventions.audit_features(root, features=["custom-tool"])
+            self.assertEqual(len(reports), 1)
+            rep = reports[0]
+            wa_ids = {w["id"] for w in rep.workarounds}
+            self.assertIn("NL-ARCH-X86", wa_ids)
+            self.assertIn("NL-COMPACT-ARCH", wa_ids)
+            self.assertTrue(any("library_scripts.sh out of sync" in i for i in rep.issues))
+            self.assertEqual(rep.eol_images, ["debian:10"])
+            self.assertIn("extraFlag", rep.uncovered_options)
+            self.assertTrue(any("pin drift" in w for w in rep.warnings))
+            self.assertTrue(any("nanolayer drift" in w for w in rep.warnings))
+            self.assertTrue(audit_conventions.is_ready_to_retire("v0.7.0", "v0.7.0"))
+            self.assertFalse(audit_conventions.is_ready_to_retire("unreleased", "v0.7.0"))
+
+    def test_generate_scenarios_orthogonal_packing_alpine_and_heavy_pruning(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            _write_feature(
+                src,
+                "smart-tool",
+                "1.0.0",
+                install_sh="#!/bin/sh\nif [ -x /sbin/apk ]; then echo alpine; fi\n",
+            )
+            meta_p = src / "smart-tool" / "devcontainer-feature.json"
+            meta = json.loads(meta_p.read_text(encoding="utf-8"))
+            meta["options"] = {
+                "version": {"type": "string", "default": "latest", "proposals": ["latest", "2.1.0"]},
+                "enableCache": {"type": "boolean", "default": False},
+                "compiler": {"type": "string", "default": "dmd", "enum": ["dmd", "ldc", "gdc"]},
+                "installHLS": {"type": "boolean", "default": True},
+            }
+            meta_p.write_text(json.dumps(meta, indent=4) + "\n", encoding="utf-8")
+
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc_write = generate_scenarios.main(["smart-tool", "--root", str(root), "--write"])
+                rc_check = generate_scenarios.main(["smart-tool", "--root", str(root), "--check"])
+            self.assertEqual(rc_write, 0)
+            self.assertEqual(rc_check, 0)
+
+            scen = json.loads((root / "test" / "smart-tool" / "scenarios.json").read_text(encoding="utf-8"))
+            self.assertIn("test_options_packed", scen)
+            packed = scen["test_options_packed"]["features"]["smart-tool"]
+            self.assertEqual(packed["version"], "2.1.0")
+            self.assertTrue(packed["enableCache"])
+            self.assertEqual(packed["compiler"], "ldc")
+            self.assertFalse(packed["installHLS"])
+            self.assertIn("test_compiler_gdc", scen)
+            self.assertIn("test_alpine", scen)
+            self.assertTrue((root / "test" / "smart-tool" / "test.sh").is_file())
+            self.assertTrue((root / "test" / "smart-tool" / "test_options_packed.sh").is_file())
 
 
 if __name__ == "__main__":
