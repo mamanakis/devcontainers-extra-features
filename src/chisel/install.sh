@@ -15,7 +15,7 @@ ensure_nanolayer nanolayer_location "v0.7.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
     --option repo='jpillora/chisel' --option binaryNames='chisel' --option version="$VERSION"
 
 

@@ -36,7 +36,7 @@ release_tag_regex='^v[0-9]+\.[0-9]+\.[0-9]+$'
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
     --option repo='typst/typst' --option binaryNames='typst' --option version="$VERSION" --option assetRegex="$asset_regex" --option releaseTagRegex="$release_tag_regex"
 
 

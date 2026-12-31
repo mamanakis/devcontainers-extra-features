@@ -175,7 +175,7 @@ install_bun() {
         if "$nanolayer_location" \
             install \
             devcontainer-feature \
-            "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
+            "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
             --option repo='oven-sh/bun' \
             --option binaryNames='bun' \
             --option version="$version_for_release" \

@@ -30,7 +30,7 @@ esac
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
     --option repo='aquasecurity/trivy' \
     --option binaryNames='trivy' \
     --option assetRegex="$ASSET_REGEX" \

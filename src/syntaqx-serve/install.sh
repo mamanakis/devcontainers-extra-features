@@ -15,7 +15,7 @@ VERSION=${VERSION:-"latest"}
 if [ "$VERSION" = "latest" ]; then
     VERSION="v0.5.0"
 fi
-
+"ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0"
 $nanolayer_location \
     install \
     devcontainer-feature \

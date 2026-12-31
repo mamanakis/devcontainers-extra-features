@@ -22,7 +22,7 @@ esac
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
     --option repo='sigstore/gitsign' \
     --option binaryNames='gitsign' \
     --option version="${VERSION:-latest}" \

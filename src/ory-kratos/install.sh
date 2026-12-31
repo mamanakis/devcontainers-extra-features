@@ -28,7 +28,7 @@ fi
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
     --option repo='ory/kratos' --option binaryNames='kratos' --option version="$VERSION" --option assetRegex="^kratos_.*-linux_${asset_variant}_${asset_arch}\.tar\.gz$"
 
 

@@ -16,7 +16,7 @@ ASSET_REGEX="${ASSETREGEX:-\\.tar\\.gz$}"
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
     --option repo='gleam-lang/gleam' \
     --option binaryNames='gleam' \
     --option assetRegex="$ASSET_REGEX" \

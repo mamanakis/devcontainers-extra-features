@@ -22,7 +22,7 @@ esac
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
     --option repo='open-policy-agent/opa' --option binaryNames='opa' --option version="$VERSION" --option assetRegex="^opa_linux_${asset_arch}_static$"
 
 
