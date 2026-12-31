@@ -4,19 +4,26 @@
 from __future__ import annotations
 
 import contextlib
+import functools
+import http.server
 import importlib.util
 import io
 import json
+import os
 import pathlib
+import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
+import threading
 import unittest
 from unittest import mock
 
 import audit_upstreams
 import bump
 import dag
+import sync_library_scripts
 
 
 def _write_feature(
@@ -275,6 +282,245 @@ class TestVersionChecker(unittest.TestCase):
 
         self.assertEqual(ctx.exception.code, 1)
         mock_check.assert_called_once_with("src/act", "main")
+
+
+class TestSyncLibraryScripts(unittest.TestCase):
+    def _setup_repo(self, root: pathlib.Path, canonical: bytes = b"#!/bin/sh\necho canonical\n") -> None:
+        (root / "scripts").mkdir(parents=True, exist_ok=True)
+        (root / "scripts" / "library_scripts.sh").write_bytes(canonical)
+        (root / "templates" / "gh-release").mkdir(parents=True, exist_ok=True)
+        (root / "templates" / "gh-release" / "library_scripts.sh").write_bytes(canonical)
+        (root / "src" / "act").mkdir(parents=True, exist_ok=True)
+        (root / "src" / "act" / "library_scripts.sh").write_bytes(b"#!/bin/sh\necho drifted\n")
+
+    def test_check_detects_drift_without_modifying_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            self._setup_repo(root)
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rc = sync_library_scripts.main(["--root", str(root), "--check"])
+
+            self.assertEqual(rc, 1)
+            self.assertIn("Drift detected in 1/2", err.getvalue())
+            self.assertEqual(
+                (root / "src" / "act" / "library_scripts.sh").read_bytes(),
+                b"#!/bin/sh\necho drifted\n",
+            )
+
+    def test_sync_updates_drifted_files_and_check_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            canonical = b"#!/bin/sh\necho canonical\n"
+            self._setup_repo(root, canonical=canonical)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc_sync = sync_library_scripts.main(["--root", str(root)])
+                rc_check = sync_library_scripts.main(["--root", str(root), "--check"])
+
+            self.assertEqual(rc_sync, 0)
+            self.assertEqual(rc_check, 0)
+            self.assertIn("Updated 1/2", out.getvalue())
+            self.assertIn("OK: all 2", out.getvalue())
+            self.assertEqual((root / "src" / "act" / "library_scripts.sh").read_bytes(), canonical)
+
+    def test_missing_source_returns_exit_code_2(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rc = sync_library_scripts.main(["--root", str(root), "--check"])
+
+            self.assertEqual(rc, 2)
+            self.assertIn("canonical template not found", err.getvalue())
+
+    def test_creates_missing_library_script_when_install_sources_it(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            canonical = b"#!/bin/sh\necho canonical\n"
+            self._setup_repo(root, canonical=canonical)
+
+            # Feature sourcing library_scripts.sh without an existing copy
+            (root / "src" / "new-feat").mkdir(parents=True)
+            (root / "src" / "new-feat" / "install.sh").write_text(
+                "#!/bin/sh\n. ./library_scripts.sh\n", encoding="utf-8"
+            )
+            # Standalone feature that does NOT source library_scripts.sh
+            (root / "src" / "standalone").mkdir(parents=True)
+            (root / "src" / "standalone" / "install.sh").write_text(
+                "#!/bin/sh\necho standalone\n", encoding="utf-8"
+            )
+
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(sync_library_scripts.main(["--root", str(root), "--check"]), 1)
+
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(sync_library_scripts.main(["--root", str(root)]), 0)
+                self.assertEqual(sync_library_scripts.main(["--root", str(root), "--check"]), 0)
+
+            self.assertEqual((root / "src" / "new-feat" / "library_scripts.sh").read_bytes(), canonical)
+            self.assertFalse((root / "src" / "standalone" / "library_scripts.sh").exists())
+
+    def test_normalizes_crlf_line_endings_to_lf(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            self._setup_repo(root, canonical=b"#!/bin/sh\r\necho canonical\r\n")
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc_sync = sync_library_scripts.main(["--root", str(root)])
+                rc_check = sync_library_scripts.main(["--root", str(root), "--check"])
+
+            self.assertEqual(rc_sync, 0)
+            self.assertEqual(rc_check, 0)
+            self.assertEqual(
+                (root / "scripts" / "library_scripts.sh").read_bytes(),
+                b"#!/bin/sh\necho canonical\n",
+            )
+            self.assertEqual(
+                (root / "src" / "act" / "library_scripts.sh").read_bytes(),
+                b"#!/bin/sh\necho canonical\n",
+            )
+
+
+def _find_posix_sh() -> str | None:
+    return shutil.which("sh") or shutil.which("sh", path=r"C:\Program Files\Git\bin")
+
+
+def _to_sh_path(path: pathlib.Path) -> str:
+    resolved = path.resolve()
+    if os.name == "nt":
+        drive = resolved.drive.rstrip(":").lower()
+        rest = resolved.as_posix().split(":", 1)[-1]
+        return f"/{drive}{rest}"
+    return resolved.as_posix()
+
+
+@contextlib.contextmanager
+def _serve_directory(directory: pathlib.Path):
+    class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, format: str, *args: object) -> None:  # noqa: A002
+            pass
+
+    handler = functools.partial(_QuietHandler, directory=str(directory))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{server.server_port}"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+
+@unittest.skipIf(_find_posix_sh() is None, "POSIX sh not available")
+class TestLibraryScriptsShell(unittest.TestCase):
+    sh_bin: str
+    lib_sh: str
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        sh_bin = _find_posix_sh()
+        assert sh_bin is not None
+        cls.sh_bin = sh_bin
+        repo_root = pathlib.Path(__file__).resolve().parent.parent
+        cls.lib_sh = _to_sh_path(repo_root / "scripts" / "library_scripts.sh")
+
+    def _run_sh(self, script: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+        merged_env = os.environ.copy()
+        for proxy_var in ("HTTP_PROXY", "http_proxy", "HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy"):
+            merged_env.pop(proxy_var, None)
+        merged_env["NO_PROXY"] = "127.0.0.1,localhost"
+        merged_env["no_proxy"] = "127.0.0.1,localhost"
+        if env:
+            merged_env.update(env)
+        full_script = f'. "{self.lib_sh}"\n{script}'
+        return subprocess.run(
+            [self.sh_bin, "-c", full_script],
+            text=True,
+            capture_output=True,
+            env=merged_env,
+        )
+
+    def test_version_and_arch_helpers(self) -> None:
+        proc = self._run_sh(
+            """
+            set -e
+            [ "$(_normalize_version 'v0.7.0')" = "0.7.0" ]
+            [ "$(_normalize_version 'nanolayer 0.7.0')" = "0.7.0" ]
+            [ "$(_normalize_version '  nanolayer v0.6.0rc4 ')" = "0.6.0rc4" ]
+            [ "$(detect_arch amd64)" = "x86_64" ]
+            [ "$(detect_arch arm64)" = "aarch64" ]
+            [ "$(detect_arch armhf)" = "armv7l" ]
+            echo OK
+            """
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+        self.assertIn("OK", proc.stdout)
+
+    def test_validation_and_failed_download_atomicity(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = pathlib.Path(tmp)
+            out_file = _to_sh_path(tmp_path / "out.bin")
+            with _serve_directory(tmp_path) as base_url:
+                proc = self._run_sh(
+                    f"""
+                    if ensure_nanolayer "bad-name" "v0.7.0" 2>/dev/null; then exit 1; fi
+                    if ensure_nanolayer "_nl_reserved" "v0.7.0" 2>/dev/null; then exit 1; fi
+                    if ensure_nanolayer "ok_name" "v0.7.0/../bad" 2>/dev/null; then exit 1; fi
+                    if clean_download "{base_url}/missing.tgz" "{out_file}" 2>/dev/null; then exit 1; fi
+                    [ ! -e "{out_file}" ]
+                    echo VALIDATED
+                    """,
+                    env={"CLEAN_DOWNLOAD_RETRIES": "2", "CLEAN_DOWNLOAD_RETRY_DELAY": "0"},
+                )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            self.assertIn("VALIDATED", proc.stdout)
+
+    def test_ensure_nanolayer_download_and_auto_cleanup_on_exit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = pathlib.Path(tmp)
+            rel_dir = tmp_path / "v0.7.0"
+            rel_dir.mkdir(parents=True)
+            bin_src = tmp_path / "nanolayer"
+            bin_src.write_bytes(b"#!/bin/sh\necho 'nanolayer 0.7.0'\n")
+            tar_path = rel_dir / "nanolayer-aarch64-unknown-linux-musl.tgz"
+            with tarfile.open(tar_path, "w:gz") as tf:
+                info = tarfile.TarInfo(name="nanolayer")
+                data = bin_src.read_bytes()
+                info.size = len(data)
+                info.mode = 0o755
+                tf.addfile(info, io.BytesIO(data))
+
+            record_file = tmp_path / "nl_path.txt"
+            record_sh = _to_sh_path(record_file)
+
+            with _serve_directory(tmp_path) as base_url:
+                proc = self._run_sh(
+                    f"""
+                    set -e
+                    url="prev_url"
+                    ensure_nanolayer nl_bin "v0.7.0"
+                    [ "$url" = "prev_url" ]
+                    [ -x "$nl_bin" ]
+                    [ "$("$nl_bin" --version)" = "nanolayer 0.7.0" ]
+                    printf '%s' "$nl_bin" > "{record_sh}"
+                    """,
+                    env={
+                        "NANOLAYER_FORCE_CLI_INSTALLATION": "1",
+                        "NANOLAYER_OS": "Linux",
+                        "NANOLAYER_ARCH": "arm64",
+                        "NANOLAYER_LIBC": "musl",
+                        "NANOLAYER_RELEASE_URL_BASE": base_url,
+                    },
+                )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            extracted_sh_path = record_file.read_text(encoding="utf-8").strip()
+            # Verify the EXIT trap removed the temporary directory after script completion
+            check = self._run_sh(
+                f'[ -n "{extracted_sh_path}" ] && [ ! -e "{extracted_sh_path}" ] && echo CLEANED'
+            )
+            self.assertEqual(check.returncode, 0, msg=check.stderr)
+            self.assertIn("CLEANED", check.stdout)
 
 
 if __name__ == "__main__":

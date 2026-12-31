@@ -11,8 +11,10 @@ if [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
 
+. ./library_scripts.sh
+
+ensure_nanolayer nanolayer_location "v0.7.0"
+
 . ./utils.sh
 
 install_webi "$(determine_user "$USERNAME")" "$PACKAGES"
-
-clean

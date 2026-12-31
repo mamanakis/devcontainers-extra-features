@@ -6,27 +6,17 @@ BASH_COMPLETION="${BASHCOMPLETION:-"true"}"
 
 set -e
 
-# Clean up
-rm -rf /var/lib/apt/lists/*
+. ./library_scripts.sh
 
 if [ "$(id -u)" -ne 0 ]; then
 	echo -e 'Script must be run as root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
 	exit 1
 fi
 
-# Checks if packages are installed and installs them if not
-check_packages() {
-	if ! dpkg -s "$@" >/dev/null 2>&1; then
-		if [ "$(find /var/lib/apt/lists/* | wc -l)" = "0" ]; then
-			echo "Running apt-get update..."
-			apt-get update -y
-		fi
-		apt-get -y install --no-install-recommends "$@"
-	fi
-}
+ensure_nanolayer nanolayer_location "v0.7.0"
 
 # making sure curl is there, you never know
-check_packages ca-certificates curl
+"$nanolayer_location" install apt-get "ca-certificates,curl"
 
 # We run as the non-root user so to fix https://github.com/mamanakis/devcontainers-extra-features/issues/80
 # Note that we substitute SOME variables before evaluation, and some are
@@ -65,8 +55,5 @@ sudo -iu "$_REMOTE_USER" <<EOF
         pulumi gen-completion bash | sudo tee /etc/bash_completion.d/pulumi > /dev/null
     fi
 EOF
-
-# Clean up
-rm -rf /var/lib/apt/lists/*
 
 echo "Done!"

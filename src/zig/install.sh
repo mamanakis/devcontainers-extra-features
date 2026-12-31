@@ -5,29 +5,19 @@ ZIG_VERSION="${VERSION:-"latest"}"
 
 set -e
 
+. ./library_scripts.sh
+
 if [ "$(id -u)" -ne 0 ]; then
 	echo -e 'Script must be run as root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
 	exit 1
 fi
 
-# Clean up
-rm -rf /var/lib/apt/lists/*
-
 ARCH="$(uname -m)"
 
-# Checks if packages are installed and installs them if not
-check_packages() {
-	if ! dpkg -s "$@" >/dev/null 2>&1; then
-		if [ "$(find /var/lib/apt/lists/* | wc -l)" = "0" ]; then
-			echo "Running apt-get update..."
-			apt-get update -y
-		fi
-		apt-get -y install --no-install-recommends "$@"
-	fi
-}
+ensure_nanolayer nanolayer_location "v0.7.0"
 
 # make sure we have curl and jq
-check_packages ca-certificates curl xz-utils jq
+"$nanolayer_location" install apt-get "ca-certificates,curl,xz-utils,jq"
 
 # remove existing instalations
 rm -rf /usr/local/lib/zig
@@ -49,8 +39,5 @@ fi
 curl -sSL $DOWNLOAD_URL | tar xJ -C /usr/local/lib/zig --strip-components 1
 chmod +x /usr/local/lib/zig/zig
 ln -s /usr/local/lib/zig/zig /usr/local/bin/zig
-
-# Clean up
-rm -rf /var/lib/apt/lists/*
 
 echo "Done!"

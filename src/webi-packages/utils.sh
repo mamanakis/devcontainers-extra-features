@@ -53,10 +53,16 @@ check_command() {
 
   echo "$cmd not found, attempting to install..."
 
-  if command -v apt >/dev/null 2>&1; then
-    echo "Installing using apt..."
-    apt update
-    apt -y install --no-install-recommends "$cmd"
+  if command -v apt-get >/dev/null 2>&1; then
+    echo "Installing using nanolayer (apt-get)..."
+    if [ -z "${nanolayer_location:-}" ]; then
+      ensure_nanolayer nanolayer_location "v0.7.0"
+    fi
+    if [ "$cmd" = "curl" ]; then
+      "$nanolayer_location" install apt-get "ca-certificates,curl"
+    else
+      "$nanolayer_location" install apt-get "$cmd"
+    fi
     return $?
   fi
 
@@ -67,13 +73,6 @@ check_command() {
     return $?
   fi
 
-  echo "Error: No supported package manager found (apt/apk)"
+  echo "Error: No supported package manager found (apt-get/apk)"
   return 1
-}
-
-clean() {
-  if command -v apt >/dev/null 2>&1; then
-    apt clean
-    rm -rf /var/lib/apt/lists/*
-  fi
 }

@@ -2,6 +2,8 @@
 
 set -e
 
+. ./library_scripts.sh
+
 PACKAGE=${PACKAGE:-""}
 VERSION=${VERSION:-"latest"}
 INJECTIONS=${INJECTIONS:-""}
@@ -9,11 +11,7 @@ INCLUDEDEPS=${INCLUDEDEPS:-"false"}
 INTERPRETER=${INTERPRETER:-""}
 
 #  PEP 668  compatibility
-#  PEP 668  compatibility
 export PIP_BREAK_SYSTEM_PACKAGES=1
-
-# Clean up
-rm -rf /var/lib/apt/lists/*
 
 if [ -z "$PACKAGE" ]; then
 	echo -e "'package' variable is empty, skipping"
@@ -61,25 +59,28 @@ install_via_pipx() {
 	if [ -z "$INTERPRETER" ]; then # if interpreter selected manually - it should exists (validated above)
 
 		if [ "$_interpreter" = "python3" ]; then
+			apt_packages=""
 
 			# if no python - install it
 			if ! type python3 >/dev/null 2>&1; then
-				echo "installing python3-minimal libffi-dev"
-				apt-get update -y
-				apt-get -y install python3-minimal
+				echo "installing python3-minimal"
+				apt_packages="${apt_packages:+${apt_packages},}python3-minimal"
 			fi
 
 			# if no pip - install it
 			if ! type pip3 >/dev/null 2>&1; then
-				echo "installing python3-pip"
-				apt-get update -y
-				apt-get -y install libffi-dev python3-pip
+				echo "installing libffi-dev python3-pip"
+				apt_packages="${apt_packages:+${apt_packages},}libffi-dev,python3-pip"
 			fi
 
 			if ! python3 -Im ensurepip --version >/dev/null 2>&1; then
 				echo "installing python3-venv"
-				apt-get update -y
-				apt-get -y install python3-venv
+				apt_packages="${apt_packages:+${apt_packages},}python3-venv"
+			fi
+
+			if [ -n "$apt_packages" ]; then
+				ensure_nanolayer nanolayer_location "v0.7.0"
+				"$nanolayer_location" install apt-get "$apt_packages"
 			fi
 		fi
 	fi

@@ -12,26 +12,15 @@ INSTALL_STACK_GHCUP_HOOK="${INSTALLSTACKGHCUPHOOK:-"true"}"
 CABAL_INSTALLS=`echo "${GLOBALPACKAGES:-""}" | tr ',' ' '`
 CABAL_INSTALLS_LIBS=`echo "${GLOBALLIBRARIES:-""}" | tr ',' ' '`
 
-# Clean up
-rm -rf /var/lib/apt/lists/*
+. ./library_scripts.sh
 
 if [ "$(id -u)" -ne 0 ]; then
 	echo 'Script must be run as root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
 	exit 1
 fi
 
-# Checks if packages are installed and installs them if not
-check_packages() {
-	if ! dpkg -s "$@" >/dev/null 2>&1; then
-		if [ "$(find /var/lib/apt/lists/* | wc -l)" = "0" ]; then
-			echo "Running apt-get update..."
-			apt-get update -y
-		fi
-		apt-get -y install --no-install-recommends "$@"
-	fi
-}
-
-check_packages ca-certificates curl build-essential libffi-dev libffi8ubuntu1 libgmp-dev libgmp10 libncurses-dev libncurses5 libtinfo5
+ensure_nanolayer nanolayer_location "v0.7.0"
+"$nanolayer_location" install apt-get "ca-certificates,curl,build-essential,libffi-dev,libffi8ubuntu1,libgmp-dev,libgmp10,libncurses-dev,libncurses5,libtinfo5"
 
 # The installation script is designed to be run by the non-root user
 # The files need to be in the remote user's ~/ home directory
@@ -101,8 +90,5 @@ EOF
 
 # without restarting the shell, ghci location would not be resolved from the updated PATH
 exec $SHELL
-
-# Clean up
-rm -rf /var/lib/apt/lists/*
 
 echo "Done!"

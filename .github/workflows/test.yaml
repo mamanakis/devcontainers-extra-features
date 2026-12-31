@@ -115,6 +115,8 @@ jobs:
       - name: Validate feature DAG & CI scripts
         run: |
           python3 scripts/dag.py validate
+          python3 scripts/sync_library_scripts.py --check
+          shellcheck --severity=warning scripts/library_scripts.sh
           python3 -m unittest discover -s scripts -p "test_*.py" -v
 
       - id: list-features

@@ -1,29 +1,12 @@
 #!/usr/bin/env bash
 
 set -x
+
+. ./library_scripts.sh
+
 PLUGINS=${PLUGINS:-""}
 OMZSH_PLUGINS=${OMZPLUGINS:-""}
 USERNAME=${USERNAME:-$_REMOTE_USER}
-
-
-# Checks if packages are installed and installs them if not
-check_packages() {
-	if ! dpkg -s "$@" >/dev/null 2>&1; then
-		if [ "$(find /var/lib/apt/lists/* | wc -l)" = "0" ]; then
-			echo "Running apt-get update..."
-			apt-get update -y
-		fi
-		apt-get -y install --no-install-recommends "$@"
-	fi
-}
-
-
-check_packages git ca-certificates
-
-# ensure zsh is installed
-if ! type zsh >/dev/null 2>&1; then
-    check_packages zsh
-fi
 
 if [ "$USERNAME" = "root" ]; then
   USER_LOCATION="/root"
@@ -31,9 +14,23 @@ else
   USER_LOCATION="/home/$USERNAME"
 fi
 
+apt_packages="git,ca-certificates"
+
+# ensure zsh is installed
+if ! type zsh >/dev/null 2>&1; then
+    apt_packages="${apt_packages},zsh"
+fi
+
+# ensure wget is available if oh-my-zsh needs to be installed
+if ! [ -d "$USER_LOCATION/.oh-my-zsh" ]; then
+    apt_packages="${apt_packages},wget"
+fi
+
+ensure_nanolayer nanolayer_location "v0.7.0"
+"$nanolayer_location" install apt-get "$apt_packages"
+
 # ensure oh-my-zsh installed
-if ! [ -d $USER_LOCATION/.oh-my-zsh ]; then
-  check_packages wget
+if ! [ -d "$USER_LOCATION/.oh-my-zsh" ]; then
   sh -c "$(wget https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh -O -)"
 fi
 

@@ -4,14 +4,12 @@
 # source: https://github.com/devcontainers-extra/features
 set -ex
 
+. ./library_scripts.sh
+
 PLUGIN=${PLUGIN:-""}
 VERSION=${VERSION:-"latest"}
 PLUGINREPO=${PLUGINREPO:-""}
 LATESTVERSIONPATTERN=${LATESTVERSIONPATTERN:-""}
-ASDF_GITHUB_TOKEN=${GITHUB_API_TOKEN:-${GITHUB_TOKEN:-${GH_TOKEN:-}}}
-
-# Clean up
-rm -rf /var/lib/apt/lists/*
 
 if [ -z "$PLUGIN" ]; then
 	echo "'plugin' variable is empty, skipping"
@@ -26,16 +24,6 @@ fi
 
 check_alpine_packages() {
     apk add -v --no-cache "$@"
-}
-
-check_packages() {
-	if ! dpkg -s "$@" >/dev/null 2>&1; then
-		if [ "$(find /var/lib/apt/lists/* | wc -l)" = "0" ]; then
-			echo "Running apt-get update..."
-			apt-get update -y
-		fi
-		apt-get -y install --no-install-recommends "$@"
-	fi
 }
 
 updaterc() {
@@ -62,7 +50,8 @@ install_via_asdf() {
 	if cat /etc/os-release | grep "ID_LIKE=.*alpine.*\|ID=.*alpine.*" ; then
         check_alpine_packages curl git ca-certificates
 	elif cat /etc/os-release | grep  "ID_LIKE=.*debian.*\|ID=.*debian.*"; then
-		check_packages curl git ca-certificates
+		ensure_nanolayer nanolayer_location "v0.7.0"
+		"$nanolayer_location" install apt-get "curl,git,ca-certificates"
 	fi
 
 
@@ -81,38 +70,17 @@ EOF
 	if [ "${exit_code}" -eq 2 ]; then
 		# asdf already available to remote user, use it
 		su - "$_REMOTE_USER" <<EOF
-			if [ -n "$ASDF_GITHUB_TOKEN" ]; then
-				export GITHUB_API_TOKEN="$ASDF_GITHUB_TOKEN"
-				export GITHUB_TOKEN="$ASDF_GITHUB_TOKEN"
-				export GH_TOKEN="$ASDF_GITHUB_TOKEN"
-			fi
 
 			if asdf list "$PLUGIN" >/dev/null 2>&1; then
 				echo "$PLUGIN  already exists - skipping adding it"
 			else
 				asdf plugin add "$PLUGIN" "$REPO"
 			fi
-EOF
 
-		resolved_version=$(su - "$_REMOTE_USER" <<EOF
-			if [ -n "$ASDF_GITHUB_TOKEN" ]; then
-				export GITHUB_API_TOKEN="$ASDF_GITHUB_TOKEN"
-				export GITHUB_TOKEN="$ASDF_GITHUB_TOKEN"
-				export GH_TOKEN="$ASDF_GITHUB_TOKEN"
-			fi
-
-			if [ "${VERSION}" = "latest" ] ; then
-				asdf latest "$PLUGIN" "$LATESTVERSIONPATTERN"
+ 			if [ "${VERSION}" = "latest" ] ; then
+				resolved_version=$(asdf latest "$PLUGIN" "$LATESTVERSIONPATTERN")
 			else
-				echo "$VERSION"
-			fi
-EOF
-)
-		su - "$_REMOTE_USER" <<EOF
-			if [ -n "$ASDF_GITHUB_TOKEN" ]; then
-				export GITHUB_API_TOKEN="$ASDF_GITHUB_TOKEN"
-				export GITHUB_TOKEN="$ASDF_GITHUB_TOKEN"
-				export GH_TOKEN="$ASDF_GITHUB_TOKEN"
+				resolved_version=$VERSION
 			fi
 
 			asdf install "$PLUGIN" "$resolved_version"
@@ -147,26 +115,16 @@ EOF
 		# I hate bash.
 		resolved_version=$(su - "$_REMOTE_USER" <<EOF
 			. $_REMOTE_USER_HOME/.asdf/asdf.sh > /dev/null 2>&1
-			if [ -n "$ASDF_GITHUB_TOKEN" ]; then
-				export GITHUB_API_TOKEN="$ASDF_GITHUB_TOKEN"
-				export GITHUB_TOKEN="$ASDF_GITHUB_TOKEN"
-				export GH_TOKEN="$ASDF_GITHUB_TOKEN"
-			fi
 
 			if [ "${VERSION}" = "latest" ] ; then
 				asdf latest "$PLUGIN" "$LATESTVERSIONPATTERN"
 			else
-				echo "$VERSION"
+				echo $VERSION
 			fi
 EOF
 )
 		su - "$_REMOTE_USER" <<EOF
 			. $_REMOTE_USER_HOME/.asdf/asdf.sh
-			if [ -n "$ASDF_GITHUB_TOKEN" ]; then
-				export GITHUB_API_TOKEN="$ASDF_GITHUB_TOKEN"
-				export GITHUB_TOKEN="$ASDF_GITHUB_TOKEN"
-				export GH_TOKEN="$ASDF_GITHUB_TOKEN"
-			fi
 			asdf install "$PLUGIN" "$resolved_version"
 			asdf global "$PLUGIN" "$resolved_version"
 
