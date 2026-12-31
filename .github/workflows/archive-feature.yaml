@@ -61,18 +61,42 @@ jobs:
           git commit -m "chore: archive feature $FEATURE_NAME"
 
       - name: Push changes
-        run: git push --force-with-lease origin "$BRANCH_NAME"
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH_NAME" >/dev/null 2>&1; then
+            git fetch origin "+refs/heads/$BRANCH_NAME:refs/remotes/origin/$BRANCH_NAME"
+          fi
+          git push --force-with-lease origin "$BRANCH_NAME"
 
       - name: Create Pull Request
         env:
           GH_TOKEN: ${{ secrets.ARCHIVE_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
-          if gh pr view "$BRANCH_NAME" >/dev/null 2>&1; then
-            echo "Pull request for $BRANCH_NAME already exists."
+          EXISTING_PR=$(gh pr list --head "$BRANCH_NAME" --base main --state open --json url --jq '.[0].url // empty')
+          if [[ -n "$EXISTING_PR" ]]; then
+            echo "Pull request for $BRANCH_NAME already exists: $EXISTING_PR"
+            echo "Pull request for \`$BRANCH_NAME\` already exists: $EXISTING_PR" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          if PR_URL=$(gh pr create \
+            --title "Archive feature: $FEATURE_NAME" \
+            --body "This PR archives the \`$FEATURE_NAME\` feature by moving it to the archive directory." \
+            --base main \
+            --head "$BRANCH_NAME" 2>&1); then
+            echo "$PR_URL"
+            echo "Created pull request to archive \`$FEATURE_NAME\`: $PR_URL" >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$PR_URL" == *"not permitted to create or approve pull requests"* ]]; then
+            COMPARE_URL="https://github.com/${GITHUB_REPOSITORY}/compare/main...${BRANCH_NAME}?expand=1"
+            echo "::warning::GitHub Actions is not permitted to create pull requests in this repository. Enable 'Allow GitHub Actions to create and approve pull requests' in Settings > Actions > General, or configure secrets.ARCHIVE_TOKEN. Open PR manually: $COMPARE_URL"
+            {
+              echo "### Archive Branch Pushed: \`$BRANCH_NAME\`"
+              echo ""
+              echo "Automatic PR creation was skipped because GitHub Actions is not permitted to create pull requests in this repository."
+              echo ""
+              echo "- **Open Pull Request manually:** [$COMPARE_URL]($COMPARE_URL)"
+              echo "- **To enable automatic PR creation:** Enable *Allow GitHub Actions to create and approve pull requests* under **Settings → Actions → General → Workflow permissions**, or configure \`secrets.ARCHIVE_TOKEN\`."
+            } >> "$GITHUB_STEP_SUMMARY"
           else
-            gh pr create \
-              --title "Archive feature: $FEATURE_NAME" \
-              --body "This PR archives the \`$FEATURE_NAME\` feature by moving it to the archive directory." \
-              --base main \
-              --head "$BRANCH_NAME"
+            echo "$PR_URL" >&2
+            exit 1
           fi
