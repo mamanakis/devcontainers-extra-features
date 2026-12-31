@@ -9,7 +9,7 @@
         "image": "mcr.microsoft.com/devcontainers/base:debian",
         "features": {
             "{{.ID}}": {
-                "version": "{{index (splitList "," .BinaryNonLatestVersions) 0}}"
+                "version": "{{trim (index (splitList `,` .BinaryNonLatestVersions) 0)}}"
             }
         }
     }

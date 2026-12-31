@@ -29,119 +29,194 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   generate:
     runs-on: ubuntu-latest
+    env:
+      FEATURE_ID: ${{ inputs.ID }}
+      FEATURE_DESC: ${{ inputs.Description }}
+      FEATURE_REPO: ${{ inputs.Repository }}
+      BINARY_NAMES: ${{ inputs.BinaryNames }}
+      VERSION_CMDS: ${{ inputs.BinaryVersionCommands }}
+      NON_LATEST_VERSIONS: ${{ inputs.BinaryNonLatestVersions }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          token: ${{ secrets.ARCHIVE_TOKEN }}
+          token: ${{ secrets.ARCHIVE_TOKEN || github.token }}
 
-      - name: Check if feature already exists
+      - name: Validate inputs and check collisions
         run: |
-          if [ -d "src/${{ inputs.ID }}" ] || [ -d "test/${{ inputs.ID }}" ]; then
-            echo "❌ Feature '${{ inputs.ID }}' already exists!"
-            echo "Please use a different feature ID or remove the existing feature first."
-            exit 1
-          fi
-          echo "✅ Feature ID is available"
+          python3 - << 'EOF'
+          import json, os, pathlib, re, subprocess, sys
 
-      - name: Validate GitHub repository exists
+          fid = os.environ["FEATURE_ID"].strip()
+          desc = " ".join(os.environ["FEATURE_DESC"].splitlines()).strip().replace('"', "'")
+          repo = os.environ["FEATURE_REPO"].strip()
+          bins = [b.strip() for b in os.environ["BINARY_NAMES"].split(",") if b.strip()]
+          raw_cmds = os.environ.get("VERSION_CMDS", "").strip()
+          cmds = [c.strip() for c in raw_cmds.split(",") if c.strip()] if raw_cmds else ["--version"]
+          vers = [v.strip() for v in os.environ["NON_LATEST_VERSIONS"].split(",") if v.strip()]
+
+          if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", fid):
+              sys.exit(f"❌ Invalid feature ID '{fid}': use lowercase alphanumeric characters and hyphens.")
+          if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
+              sys.exit(f"❌ Invalid repository '{repo}': expected 'owner/repo'.")
+          if not desc:
+              sys.exit("❌ Description cannot be empty.")
+          if not bins:
+              sys.exit("❌ BinaryNames must specify at least one binary.")
+          if len(cmds) not in (1, len(bins)):
+              sys.exit(f"❌ BinaryVersionCommands count ({len(cmds)}) must be 1 or match BinaryNames ({len(bins)}).")
+          if len(vers) == 1 and len(bins) > 1:
+              vers = vers * len(bins)
+          elif len(vers) != len(bins):
+              sys.exit(f"❌ BinaryNonLatestVersions count ({len(vers)}) must be 1 or match BinaryNames ({len(bins)}).")
+
+          for check_dir in (f"src/{fid}", f"test/{fid}", f"archive/src/{fid}", f"archive/test/{fid}"):
+              if pathlib.Path(check_dir).exists():
+                  sys.exit(f"❌ Feature '{fid}' already exists at '{check_dir}'.")
+
+          branch = f"feature/{fid}-init"
+          ls_remote = subprocess.run(
+              ["git", "ls-remote", "--exit-code", "--heads", "origin", branch],
+              stdout=subprocess.DEVNULL,
+              stderr=subprocess.DEVNULL,
+          )
+          if ls_remote.returncode == 0:
+              sys.exit(f"❌ Remote branch '{branch}' already exists.")
+
+          vars_payload = {
+              "ID": fid,
+              "Description": desc,
+              "Repository": repo,
+              "BinaryNames": ",".join(bins),
+              "BinaryVersionCommands": ",".join(cmds),
+              "BinaryNonLatestVersions": ",".join(vers),
+          }
+          vars_lines = [f"{k}: {json.dumps(v)}" for k, v in vars_payload.items()]
+          pathlib.Path("/tmp/vars.yml").write_text("\n".join(vars_lines) + "\n", encoding="utf-8")
+          pathlib.Path("/tmp/normalized_vars.json").write_text(json.dumps(vars_payload), encoding="utf-8")
+
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as gh_env:
+              gh_env.write(f"FEATURE_ID={fid}\n")
+              gh_env.write(f"FEATURE_REPO={repo}\n")
+
+          print("✅ Inputs validated and /tmp/vars.yml generated:")
+          print("\n".join(vars_lines))
+          EOF
+
+      - name: Validate upstream GitHub repository health
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.ARCHIVE_TOKEN || github.token }}
         run: |
-          if gh api repos/${{ inputs.Repository }} > /dev/null 2>&1; then
-            echo "✅ Repository '${{ inputs.Repository }}' exists and is accessible"
+          if REPO_JSON=$(gh api "repos/${FEATURE_REPO}" 2>/dev/null); then
+            if [ "$(printf '%s' "$REPO_JSON" | jq -r '.archived')" = "true" ]; then
+              echo "❌ Upstream repository '${FEATURE_REPO}' is archived!"
+              exit 1
+            fi
+            echo "✅ Repository '${FEATURE_REPO}' exists and is active"
+            if ! gh api "repos/${FEATURE_REPO}/releases/latest" > /dev/null 2>&1; then
+              echo "::warning::No latest GitHub release found for '${FEATURE_REPO}'. Verify release tags/assets before merging."
+            fi
           else
-            echo "⚠️  Warning: Could not verify repository '${{ inputs.Repository }}'"
-            echo "The repository might be private, not exist, or you don't have access to it."
-            echo "Continuing with feature generation..."
+            echo "::warning::Could not verify repository '${FEATURE_REPO}' (private, missing, or rate-limited). Continuing..."
           fi
 
       - name: Download boilerplate
         run: |
-          wget -q https://github.com/gruntwork-io/boilerplate/releases/download/v0.10.1/boilerplate_linux_amd64
-          chmod +x boilerplate_linux_amd64
-
-      - name: Create vars.yml
-        run: |
-          cat > vars.yml << 'EOF'
-          ID: ${{ inputs.ID }}
-          Description: ${{ inputs.Description }}
-          Repository: ${{ inputs.Repository }}
-          BinaryNames: ${{ inputs.BinaryNames }}
-          BinaryVersionCommands: ${{ inputs.BinaryVersionCommands }}
-          BinaryNonLatestVersions: ${{ inputs.BinaryNonLatestVersions }}
-          EOF
-          echo "📝 Created vars.yml:"
-          cat vars.yml
+          curl -fsSL --retry 3 \
+            https://github.com/gruntwork-io/boilerplate/releases/download/v0.10.1/boilerplate_linux_amd64 \
+            -o /tmp/boilerplate
+          chmod +x /tmp/boilerplate
 
       - name: Create branch for new feature
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -b feature/${{ inputs.ID }}-init
+          git checkout -b "feature/${FEATURE_ID}-init"
 
-      - name: Generate feature files
+      - name: Generate feature and test files
         run: |
           echo "🔧 Generating feature files from templates/gh-release..."
-          ./boilerplate_linux_amd64 \
+          /tmp/boilerplate \
             --template-url templates/gh-release/ \
-            --output-folder src/${{ inputs.ID }} \
-            --var-file vars.yml \
+            --output-folder "src/${FEATURE_ID}" \
+            --var-file /tmp/vars.yml \
             --non-interactive
 
-      - name: Generate test files
-        run: |
           echo "🧪 Generating test files from templates/test..."
-          ./boilerplate_linux_amd64 \
+          /tmp/boilerplate \
             --template-url templates/test/ \
-            --output-folder test/${{ inputs.ID }} \
-            --var-file vars.yml \
+            --output-folder "test/${FEATURE_ID}" \
+            --var-file /tmp/vars.yml \
             --non-interactive
 
-      - name: Update feature status table in README
-        run: python3 scripts/feature_status.py readme
+          chmod +x "src/${FEATURE_ID}/install.sh" "test/${FEATURE_ID}/"*.sh
+
+      - name: Sync pins, library scripts, and README status table
+        run: |
+          python3 - << 'EOF'
+          import json, os, pathlib, re
+
+          fid = os.environ["FEATURE_ID"].strip()
+          gh_ver = json.loads(pathlib.Path("src/gh-release/devcontainer-feature.json").read_text(encoding="utf-8"))["version"]
+          install_sh = pathlib.Path(f"src/{fid}/install.sh")
+          updated = re.sub(
+              r"(ghcr\.io/mamanakis/devcontainers-extra-features/gh-release:)[A-Za-z0-9_.-]+",
+              rf"\g<1>{gh_ver}",
+              install_sh.read_text(encoding="utf-8"),
+          )
+          install_sh.write_text(updated, encoding="utf-8", newline="\n")
+
+          json.loads(pathlib.Path(f"src/{fid}/devcontainer-feature.json").read_text(encoding="utf-8"))
+          json.loads(pathlib.Path(f"test/{fid}/scenarios.json").read_text(encoding="utf-8"))
+          EOF
+          python3 scripts/sync_library_scripts.py
+          python3 scripts/feature_status.py readme
+          python3 scripts/dag.py validate
+          python3 scripts/sync_library_scripts.py --check
+          python3 scripts/feature_status.py readme --check
 
       - name: Commit changes
         run: |
-          git add src/ test/ README.md
-          git commit -m "feat(${{ inputs.ID }}): init
-
-          Generated using boilerplate templates."
+          git add "src/${FEATURE_ID}" "test/${FEATURE_ID}" README.md
+          git commit -m "feat(${FEATURE_ID}): init" -m "Generated using boilerplate templates."
 
       - name: Push changes
-        run: git push origin feature/${{ inputs.ID }}-init
+        run: git push origin "feature/${FEATURE_ID}-init"
 
       - name: Create PR body file
         run: |
-          cat > pr_body.md << 'EOF'
-          ## New Feature: `${{ inputs.ID }}`
+          python3 - << 'EOF'
+          import json, pathlib
 
-          **Description:** ${{ inputs.Description }}
-
-          **Repository:** [${{ inputs.Repository }}](https://github.com/${{ inputs.Repository }})
-
-          **Binaries:** `${{ inputs.BinaryNames }}`
-
-          **Version Commands:** `${{ inputs.BinaryVersionCommands }}`
-
-          **Test Versions:** `${{ inputs.BinaryNonLatestVersions }}`
-
-          ---
-
-          This PR was automatically generated using the boilerplate templates.
+          v = json.loads(pathlib.Path("/tmp/normalized_vars.json").read_text(encoding="utf-8"))
+          body = (
+              f"## New Feature: `{v['ID']}`\n\n"
+              f"**Description:** {v['Description']}\n\n"
+              f"**Repository:** [{v['Repository']}](https://github.com/{v['Repository']})\n\n"
+              f"**Binaries:** `{v['BinaryNames']}`\n\n"
+              f"**Version Commands:** `{v['BinaryVersionCommands']}`\n\n"
+              f"**Test Versions:** `{v['BinaryNonLatestVersions']}`\n\n"
+              "---\n\n"
+              "This PR was automatically generated using the boilerplate templates.\n"
+          )
+          pathlib.Path("/tmp/pr_body.md").write_text(body, encoding="utf-8")
+          print("📝 PR body content:")
+          print(body)
           EOF
-          echo "📝 PR body content:"
-          cat pr_body.md
 
       - name: Create Pull Request
         env:
-          GH_TOKEN: ${{ secrets.ARCHIVE_TOKEN }}
+          GH_TOKEN: ${{ secrets.ARCHIVE_TOKEN || github.token }}
         run: |
           gh pr create \
-            --title "feat(${{ inputs.ID }}): init" \
-            --body-file pr_body.md \
+            --title "feat(${FEATURE_ID}): init" \
+            --body-file /tmp/pr_body.md \
             --base main \
-            --head feature/${{ inputs.ID }}-init
+            --head "feature/${FEATURE_ID}-init"
