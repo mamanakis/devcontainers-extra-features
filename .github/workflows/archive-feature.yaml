@@ -11,11 +11,35 @@ on:
 jobs:
   archive:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      FEATURE_NAME: ${{ inputs.feature_name }}
+      BRANCH_NAME: archive/${{ inputs.feature_name }}
     steps:
+      - name: Validate feature name
+        run: |
+          if [[ ! "$FEATURE_NAME" =~ ^[a-zA-Z0-9._-]+$ ]]; then
+            echo "::error::Invalid feature name: $FEATURE_NAME"
+            exit 1
+          fi
+
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          token: ${{ secrets.ARCHIVE_TOKEN }}
+          token: ${{ secrets.ARCHIVE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Verify feature exists
+        run: |
+          if [[ ! -d "src/$FEATURE_NAME" ]]; then
+            echo "::error::Feature directory src/$FEATURE_NAME does not exist"
+            exit 1
+          fi
+          if [[ -d "archive/src/$FEATURE_NAME" ]]; then
+            echo "::error::Feature $FEATURE_NAME is already archived in archive/src/$FEATURE_NAME"
+            exit 1
+          fi
 
       - name: Install just
         uses: extractions/setup-just@v3
@@ -24,27 +48,31 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -b archive/${{ inputs.feature_name }}
+          git checkout -B "$BRANCH_NAME"
 
       - name: Archive feature
         run: |
-          just archive ${{ inputs.feature_name }}
+          just archive "$FEATURE_NAME"
           python3 scripts/feature_status.py readme
 
-      - name:  Commit changes
+      - name: Commit changes
         run: |
           git add -A
-          git commit -m "chore: archive feature ${{ inputs.feature_name }}"
+          git commit -m "chore: archive feature $FEATURE_NAME"
 
       - name: Push changes
-        run: git push origin archive/${{ inputs.feature_name }}
+        run: git push --force-with-lease origin "$BRANCH_NAME"
 
       - name: Create Pull Request
         env:
-          GH_TOKEN: ${{ secrets.ARCHIVE_TOKEN }}
+          GH_TOKEN: ${{ secrets.ARCHIVE_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
-          gh pr create \
-            --title "Archive feature:  ${{ inputs.feature_name }}" \
-            --body "This PR archives the \`${{ inputs.feature_name }}\` feature by moving it to the archive directory." \
-            --base main \
-            --head archive/${{ inputs.feature_name }}
+          if gh pr view "$BRANCH_NAME" >/dev/null 2>&1; then
+            echo "Pull request for $BRANCH_NAME already exists."
+          else
+            gh pr create \
+              --title "Archive feature: $FEATURE_NAME" \
+              --body "This PR archives the \`$FEATURE_NAME\` feature by moving it to the archive directory." \
+              --base main \
+              --head "$BRANCH_NAME"
+          fi
