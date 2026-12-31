@@ -7,15 +7,17 @@
 🔍 Found a bug? [🐞 Open a bug report! 🐞](https://github.com/mamanakis/devcontainers-extra-features/issues/new?template=feature-bug-report.yaml)
 
 > [!IMPORTANT]
-> This project's maintenance approach is changing - some features may be archived and non-Debian/Ubuntu support may be limited going forward. See [#244](https://github.com/mamanakis/devcontainers-extra-features/issues/244) for details and to share feedback.
-> If you want to make it easier for me to work on this project, you may consider hitting the Sponsor button [here](https://github.com/sponsors/koralowiec).
+> **Maintenance Expectations:** Revitalizing this fork was taken on primarily as a learning experience to get the feature collection and CI/CD pipelines into a clean, stable state. Following this initial push, manual work will be minimal and ongoing upkeep will rely on automation.
 
 ## About This Fork
 
-This repository is a continuation of the [devcontainers-contrib/features](https://github.com/devcontainers-contrib/features) project, initially developed by [danielbraun89](https://github.com/danielbraun89). The fork was created to maintain and enhance the project due to inactivity in the original repository.
+This repository is a fork of [devcontainers-extra/features](https://github.com/devcontainers-extra/features) (itself a continuation of [devcontainers-contrib/features](https://github.com/devcontainers-contrib/features), originally developed by [danielbraun89](https://github.com/danielbraun89)). Because the upstream repositories appear to no longer be maintained, this fork is structured around two core goals:
+
+1. **Minimal Maintenance & Maximal Automation:** Dependency pinning, DAG-ordered build waves, CI testing, GHCR publishing, and status badge updates are automated so the repository can largely maintain itself once stabilized.
+2. **A Template for Self-Hosted Features:** The workflows and tooling in `scripts/` are designed so others can fork or adapt this repository as a template to maintain, test, and publish their own Dev Container Features.
 
 > [!NOTE]
-> This project is not officially associated with or endorsed by the official [Devcontainers](https://containers.dev/) project
+> This project is not officially associated with or endorsed by the official [Devcontainers](https://containers.dev/) project.
 
 ## Usage
 
