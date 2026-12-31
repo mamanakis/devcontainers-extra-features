@@ -40,5 +40,11 @@ $nanolayer_location \
     "ghcr.io/ebaskoro/devcontainer-features/sdkman:1.0.0" \
     --option candidate='vertx' --option version="$VERSION"
 
+sdkman_dir="${SDKMAN_DIR:-/usr/local/sdkman}"
+for vertx_bin in "${sdkman_dir}"/candidates/vertx/*/bin/vertx; do
+    if [ -f "$vertx_bin" ]; then
+        sed -i 's/-XX:+UseBiasedLocking//g' "$vertx_bin"
+    fi
+done
 
 echo 'Done!'

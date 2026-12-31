@@ -11,6 +11,19 @@ set -e
 # of the script
 ensure_nanolayer nanolayer_location "v0.7.0"
 
+VERSION=${VERSION:-"latest"}
+if [ "$VERSION" = "latest" ] && command -v curl >/dev/null 2>&1; then
+    gh_token="${GITHUB_TOKEN:-${GH_TOKEN:-}}"
+    if [ -n "$gh_token" ]; then
+        releases_json=$(curl -fsSL -H "Accept: application/vnd.github+json" -H "Authorization: Bearer ${gh_token}" "https://api.github.com/repos/supabase/cli/releases?per_page=30" || true)
+    else
+        releases_json=$(curl -fsSL -H "Accept: application/vnd.github+json" "https://api.github.com/repos/supabase/cli/releases?per_page=30" || true)
+    fi
+    resolved_tag=$(printf '%s\n' "$releases_json" | grep -Eo '"tag_name"[[:space:]]*:[[:space:]]*"v[0-9]+\.[0-9]+\.[0-9]+"' | head -n 1 | sed -E 's/.*"([^"]+)"$/\1/')
+    if [ -n "$resolved_tag" ]; then
+        VERSION="$resolved_tag"
+    fi
+fi
 
 $nanolayer_location \
     install \

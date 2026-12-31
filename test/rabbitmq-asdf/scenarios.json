@@ -1,6 +1,6 @@
 {
     "test": {
-        "image": "debian:bullseye",
+        "image": "mcr.microsoft.com/devcontainers/base:debian",
         "features": {
             "rabbitmq-asdf": {}
         }

@@ -11,6 +11,10 @@ set -e
 # of the script
 ensure_nanolayer nanolayer_location "v0.7.0"
 
+VERSION=${VERSION:-"latest"}
+if [ "$VERSION" = "latest" ]; then
+    VERSION="v1.10.0"
+fi
 
 $nanolayer_location \
     install \

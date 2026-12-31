@@ -8,6 +8,7 @@ PLUGIN=${PLUGIN:-""}
 VERSION=${VERSION:-"latest"}
 PLUGINREPO=${PLUGINREPO:-""}
 LATESTVERSIONPATTERN=${LATESTVERSIONPATTERN:-""}
+ASDF_GITHUB_TOKEN=${GITHUB_API_TOKEN:-${GITHUB_TOKEN:-${GH_TOKEN:-}}}
 
 # Clean up
 rm -rf /var/lib/apt/lists/*
@@ -80,17 +81,38 @@ EOF
 	if [ "${exit_code}" -eq 2 ]; then
 		# asdf already available to remote user, use it
 		su - "$_REMOTE_USER" <<EOF
+			if [ -n "$ASDF_GITHUB_TOKEN" ]; then
+				export GITHUB_API_TOKEN="$ASDF_GITHUB_TOKEN"
+				export GITHUB_TOKEN="$ASDF_GITHUB_TOKEN"
+				export GH_TOKEN="$ASDF_GITHUB_TOKEN"
+			fi
 
 			if asdf list "$PLUGIN" >/dev/null 2>&1; then
 				echo "$PLUGIN  already exists - skipping adding it"
 			else
 				asdf plugin add "$PLUGIN" "$REPO"
 			fi
+EOF
 
- 			if [ "${VERSION}" = "latest" ] ; then
-				resolved_version=$(asdf latest "$PLUGIN" "$LATESTVERSIONPATTERN")
+		resolved_version=$(su - "$_REMOTE_USER" <<EOF
+			if [ -n "$ASDF_GITHUB_TOKEN" ]; then
+				export GITHUB_API_TOKEN="$ASDF_GITHUB_TOKEN"
+				export GITHUB_TOKEN="$ASDF_GITHUB_TOKEN"
+				export GH_TOKEN="$ASDF_GITHUB_TOKEN"
+			fi
+
+			if [ "${VERSION}" = "latest" ] ; then
+				asdf latest "$PLUGIN" "$LATESTVERSIONPATTERN"
 			else
-				resolved_version=$VERSION
+				echo "$VERSION"
+			fi
+EOF
+)
+		su - "$_REMOTE_USER" <<EOF
+			if [ -n "$ASDF_GITHUB_TOKEN" ]; then
+				export GITHUB_API_TOKEN="$ASDF_GITHUB_TOKEN"
+				export GITHUB_TOKEN="$ASDF_GITHUB_TOKEN"
+				export GH_TOKEN="$ASDF_GITHUB_TOKEN"
 			fi
 
 			asdf install "$PLUGIN" "$resolved_version"
@@ -125,16 +147,26 @@ EOF
 		# I hate bash.
 		resolved_version=$(su - "$_REMOTE_USER" <<EOF
 			. $_REMOTE_USER_HOME/.asdf/asdf.sh > /dev/null 2>&1
+			if [ -n "$ASDF_GITHUB_TOKEN" ]; then
+				export GITHUB_API_TOKEN="$ASDF_GITHUB_TOKEN"
+				export GITHUB_TOKEN="$ASDF_GITHUB_TOKEN"
+				export GH_TOKEN="$ASDF_GITHUB_TOKEN"
+			fi
 
 			if [ "${VERSION}" = "latest" ] ; then
 				asdf latest "$PLUGIN" "$LATESTVERSIONPATTERN"
 			else
-				echo $VERSION
+				echo "$VERSION"
 			fi
 EOF
 )
 		su - "$_REMOTE_USER" <<EOF
 			. $_REMOTE_USER_HOME/.asdf/asdf.sh
+			if [ -n "$ASDF_GITHUB_TOKEN" ]; then
+				export GITHUB_API_TOKEN="$ASDF_GITHUB_TOKEN"
+				export GITHUB_TOKEN="$ASDF_GITHUB_TOKEN"
+				export GH_TOKEN="$ASDF_GITHUB_TOKEN"
+			fi
 			asdf install "$PLUGIN" "$resolved_version"
 			asdf global "$PLUGIN" "$resolved_version"
 

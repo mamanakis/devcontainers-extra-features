@@ -17,7 +17,7 @@ $nanolayer_location \
     install \
     devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.10" \
-    --option packages='openjdk-11-jdk'
+    --option packages='default-jdk'
 
 
 

@@ -1,6 +1,6 @@
 {
     "id": "meson-asdf",
-    "version": "2.0.18",
+    "version": "2.0.19",
     "name": "Meson (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/meson-asdf",
     "description": "Meson is an open source build system meant to be both extremely fast, and, even more importantly, as user friendly as possible.",
@@ -15,6 +15,7 @@
         }
     },
     "installsAfter": [
+        "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages",
         "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package"
     ]
 }

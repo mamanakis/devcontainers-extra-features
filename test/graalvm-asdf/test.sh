@@ -4,6 +4,6 @@ set -e
 
 source dev-container-features-test-lib
 
-check "gu --help" gu --help
+check "java -version" java -version
 
 reportResults
