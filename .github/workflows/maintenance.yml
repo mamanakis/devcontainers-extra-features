@@ -104,6 +104,7 @@ jobs:
       - name: Create or update consolidated maintenance issue
         if: >-
           steps.drift.outputs.nl_drift != '0' ||
+          steps.drift.outputs.pin_drift != '0' ||
           steps.versions.outputs.version_regressions != '0' ||
           steps.upstreams.outputs.upstream_issues != '0'
         env:

@@ -27,4 +27,4 @@ jobs:
         env:
           BASE_BRANCH: ${{ inputs.base_branch || github.base_ref || 'main' }}
         run: |
-          python .github/scripts/version-checker.py --base-branch "$BASE_BRANCH"
+          python scripts/dag.py check-pr-versions --base "$BASE_BRANCH"

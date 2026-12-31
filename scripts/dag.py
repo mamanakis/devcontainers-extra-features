@@ -10,6 +10,7 @@ import json
 import os
 import pathlib
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -20,6 +21,18 @@ from dataclasses import dataclass
 from typing import Any
 
 DEFAULT_NAMESPACE = "ghcr.io/mamanakis/devcontainers-extra-features"
+WAVE0_BASE_FEATURES = frozenset(
+    {
+        "gh-release",
+        "apt-get-packages",
+        "homebrew-package",
+        "npm-package",
+        "pipx-package",
+        "asdf-package",
+        "sdkman-package",
+        "bun-package",
+    }
+)
 SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 VERSION_FIELD_RE = re.compile(r'("version"\s*:\s*")(\d+)\.(\d+)\.(\d+)(")')
 NANOLAYER_VER_RE = re.compile(r'ensure_nanolayer\s+\S+\s+"?(v\d+\.\d+\.\d+)"?')
@@ -168,6 +181,141 @@ def expand_dependents(
                 if transitive:
                     queue.append(child)
     return sorted(selected)
+
+
+def select_canary_dependents(
+    nodes: dict[str, FeatureNode],
+    changed_features: list[str],
+    *,
+    max_per_upstream: int = 2,
+    library_changed: bool = False,
+) -> list[str]:
+    """Select deterministic Wave 1 integration canaries for changed Wave 0 bases or library_scripts.sh."""
+    if max_per_upstream <= 0:
+        return []
+
+    changed_set = {f for f in changed_features if f in nodes}
+    rev: dict[str, list[str]] = defaultdict(list)
+    for name, node in nodes.items():
+        for dep in node.deps:
+            rev[dep].append(name)
+
+    def _pick_for_upstream(upstream: str, limit: int, exclude: set[str]) -> list[str]:
+        candidates = [c for c in sorted(rev.get(upstream, [])) if c not in exclude]
+        # Prefer single-dependency Wave 1 features for fast smoke tests
+        single_dep = [c for c in candidates if len(nodes[c].deps) == 1]
+        multi_dep = [c for c in candidates if len(nodes[c].deps) > 1]
+        return (single_dep + multi_dep)[:limit]
+
+    canaries: list[str] = []
+    seen = set(changed_set)
+
+    for feat in sorted(changed_set):
+        if feat in WAVE0_BASE_FEATURES or (len(nodes[feat].deps) == 0 and rev.get(feat)):
+            picked = _pick_for_upstream(feat, max_per_upstream, seen)
+            canaries.extend(picked)
+            seen.update(picked)
+
+    if library_changed:
+        lib_candidates: list[str] = []
+        for name, node in sorted(nodes.items()):
+            if name in seen:
+                continue
+            install_sh = node.path / "install.sh"
+            if install_sh.is_file():
+                text = install_sh.read_text(encoding="utf-8", errors="replace")
+                if "library_scripts.sh" in text:
+                    lib_candidates.append(name)
+        wave1_lib = [c for c in lib_candidates if len(nodes[c].deps) == 1]
+        other_lib = [c for c in lib_candidates if len(nodes[c].deps) != 1]
+        for picked in (wave1_lib + other_lib)[:max_per_upstream]:
+            canaries.append(picked)
+            seen.add(picked)
+
+    return sorted(canaries)
+
+
+def get_changed_files(base_branch: str) -> list[str]:
+    """Return files changed between origin/<base_branch> and HEAD."""
+    for diff_range in (f"origin/{base_branch}...HEAD", f"origin/{base_branch}"):
+        result = subprocess.run(
+            ["git", "diff", "--name-only", diff_range],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        if result.returncode == 0:
+            return result.stdout.decode("utf-8").splitlines()
+    raise RuntimeError(result.stderr.decode("utf-8").strip())
+
+
+def get_version_from_branch(directory: str, branch: str) -> str | None:
+    """Read 'version' from <directory>/devcontainer-feature.json in HEAD or origin/<branch>."""
+    branch_ref = "HEAD" if branch == "HEAD" else f"origin/{branch}"
+    result = subprocess.run(
+        ["git", "show", f"{branch_ref}:{directory}/devcontainer-feature.json"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    if result.returncode != 0:
+        error_msg = result.stderr.decode("utf-8")
+        if "fatal: path" in error_msg and (
+            "exists on disk, but not in" in error_msg or "does not exist in" in error_msg
+        ):
+            return None
+        raise RuntimeError(error_msg.strip())
+
+    data = json.loads(result.stdout.decode("utf-8"))
+    version = data.get("version")
+    return str(version) if version is not None else None
+
+
+def is_version_bump_required(directory: str, base_branch: str) -> bool:
+    """Return True if a modified feature directory under src/ lacks a semver bump vs base_branch."""
+    current_version = get_version_from_branch(directory, "HEAD")
+    base_version = get_version_from_branch(directory, base_branch)
+
+    if current_version is None:
+        print(f"ℹ️ {directory} was removed, skipping version bump check")
+        return False
+
+    if base_version is None:
+        print(f"ℹ️ {directory} is a new feature, skipping version bump check")
+        return False
+
+    if parse_semver(current_version) > parse_semver(base_version):
+        print(
+            f"✅ Version bump detected for {directory}. "
+            f"Current version: {current_version}, Base version: {base_version}"
+        )
+        return False
+
+    print(
+        f"❗ Version bump required for {directory}. "
+        f"Current version: {current_version}, Base version: {base_version}"
+    )
+    return True
+
+
+def check_pr_version_bumps(base_branch: str) -> bool:
+    """Check all changed src/<feature>/ directories against base_branch. Returns True if all pass."""
+    changed_files = get_changed_files(base_branch)
+    changed_dirs = sorted(
+        {
+            f"src/{parts[1]}"
+            for f in changed_files
+            if (parts := f.split("/")) and len(parts) >= 3 and parts[0] == "src"
+        }
+    )
+
+    if not changed_dirs:
+        print(f"ℹ️ No changed feature directories under src/ compared to origin/{base_branch}.")
+        return True
+
+    bump_required = False
+    for directory in changed_dirs:
+        if is_version_bump_required(directory, base_branch):
+            bump_required = True
+    return not bump_required
 
 
 def chunk_features(features: list[str], batch_size: int) -> list[list[str]]:
@@ -584,6 +732,26 @@ def main(argv: list[str] | None = None) -> int:
     p_batches.add_argument("--workers", type=int, default=4, help="Concurrent GHCR lookups (default: 4)")
     p_batches.add_argument("--json", action="store_true", dest="as_json")
 
+    p_canaries = sub.add_parser(
+        "canaries",
+        help="Select Wave 1 integration canaries for changed Wave 0 features or library_scripts.sh",
+    )
+    p_canaries.add_argument("--changed", default="", help="Comma-separated changed features")
+    p_canaries.add_argument("--changed-json", default="", help="JSON array of changed features")
+    p_canaries.add_argument("--library-changed", action="store_true")
+    p_canaries.add_argument("--max-per-upstream", type=int, default=2)
+    p_canaries.add_argument("--json", action="store_true", dest="as_json")
+
+    p_pr_ver = sub.add_parser(
+        "check-pr-versions",
+        help="Verify that all modified src/<feature>/ directories bumped their semver vs base branch",
+    )
+    p_pr_ver.add_argument(
+        "--base",
+        default=os.environ.get("GITHUB_BASE_REF", "main"),
+        help="Base branch to compare changes against (default: GITHUB_BASE_REF or 'main')",
+    )
+
     args = parser.parse_args(argv)
 
     if args.cmd == "waves":
@@ -761,6 +929,32 @@ def main(argv: list[str] | None = None) -> int:
                 csv = ",".join(item["features"])
                 print(f"Wave {item['wave']} | Batch {item['batch']} ({len(item['features'])}): {csv}")
         return 0
+
+    if args.cmd == "canaries":
+        nodes = load_features(args.src, args.namespace)
+        if args.changed_json.strip():
+            changed = [str(f).strip() for f in json.loads(args.changed_json) if str(f).strip()]
+        else:
+            changed = [s.strip() for s in args.changed.split(",") if s.strip()]
+        canaries = select_canary_dependents(
+            nodes,
+            changed,
+            max_per_upstream=args.max_per_upstream,
+            library_changed=args.library_changed,
+        )
+        if args.as_json:
+            print(json.dumps(canaries))
+        else:
+            print(", ".join(canaries) if canaries else "none")
+        return 0
+
+    if args.cmd == "check-pr-versions":
+        try:
+            ok = check_pr_version_bumps(args.base)
+        except Exception as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 1
+        return 0 if ok else 1
 
     return 2
 

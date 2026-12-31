@@ -151,6 +151,7 @@ jobs:
           BUMP_LEVEL: ${{ inputs.bump_level }}
           TARGET: ${{ inputs.target }}
           BUMPED_COUNT: ${{ steps.run_bump.outputs.bumped_count }}
+          CASCADED_COUNT: ${{ steps.run_bump.outputs.cascaded_count }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -162,7 +163,11 @@ jobs:
             exit 0
           fi
 
-          git commit -m "chore(bump): bump ${BUMPED_COUNT} feature(s) (${BUMP_LEVEL}: ${TARGET})"
+          CASCADE_SUFFIX=""
+          if [[ "${CASCADED_COUNT:-0}" != "0" ]]; then
+            CASCADE_SUFFIX=" (+${CASCADED_COUNT} cascaded)"
+          fi
+          git commit -m "chore(bump): bump ${BUMPED_COUNT} feature(s)${CASCADE_SUFFIX} (${BUMP_LEVEL}: ${TARGET})"
           for attempt in 1 2 3; do
             if git push origin HEAD:refs/heads/main; then
               echo "Pushed version bump commit to main."
@@ -183,6 +188,7 @@ jobs:
           BUMP_LEVEL: ${{ inputs.bump_level }}
           TARGET: ${{ inputs.target }}
           BUMPED_COUNT: ${{ steps.run_bump.outputs.bumped_count }}
+          CASCADED_COUNT: ${{ steps.run_bump.outputs.cascaded_count }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -195,7 +201,11 @@ jobs:
             exit 0
           fi
 
-          TITLE="chore(bump): bump ${BUMPED_COUNT} feature(s) (${BUMP_LEVEL}: ${TARGET})"
+          CASCADE_SUFFIX=""
+          if [[ "${CASCADED_COUNT:-0}" != "0" ]]; then
+            CASCADE_SUFFIX=" (+${CASCADED_COUNT} cascaded)"
+          fi
+          TITLE="chore(bump): bump ${BUMPED_COUNT} feature(s)${CASCADE_SUFFIX} (${BUMP_LEVEL}: ${TARGET})"
           git commit -m "$TITLE"
 
           if git ls-remote --exit-code --heads origin "$BRANCH_NAME" >/dev/null 2>&1; then

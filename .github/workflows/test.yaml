@@ -82,21 +82,12 @@ jobs:
     outputs:
       all-features: ${{ steps.list-features.outputs.all_features }}
       changed-features: ${{ steps.expand-changed.outputs.changed_features }}
+      canary-features: ${{ steps.expand-changed.outputs.canary_features }}
       test-mode: ${{ steps.parse-commit.outputs.test_mode }}
-      has-global-tests: ${{ steps.check-global.outputs.exists }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-
-      - name: Check for global scenarios
-        id: check-global
-        run: |
-          if [[ -f "test/_global/scenarios.json" ]]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
 
       - name: Parse commit flags
         id: parse-commit
@@ -104,9 +95,9 @@ jobs:
           TARGET_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           MSG=$(git log -1 --pretty=%B "$TARGET_SHA")
-          if echo "$MSG" | grep -qi "[test-all]"; then
+          if echo "$MSG" | grep -Fqi "[test-all]"; then
             echo "test_mode=all" >> "$GITHUB_OUTPUT"
-          elif echo "$MSG" | grep -qi "[test-changed]"; then
+          elif echo "$MSG" | grep -Fqi "[test-changed]"; then
             echo "test_mode=changed" >> "$GITHUB_OUTPUT"
           else
             echo "test_mode=default" >> "$GITHUB_OUTPUT"
@@ -119,23 +110,38 @@ jobs:
           shellcheck --severity=warning scripts/library_scripts.sh
           python3 -m unittest discover -s scripts -p "test_*.py" -v
 
+      - name: Check PR feature version bumps
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          BASE_BRANCH: ${{ github.base_ref || 'main' }}
+        run: |
+          python3 scripts/dag.py check-pr-versions --base "$BASE_BRANCH"
+
       - id: list-features
         uses: ./.github/actions/list-changed-features-action
         with:
           path: .
 
-      - name: Expand changed features with direct dependents (optional)
+      - name: Expand changed features with dependents or Wave-0 canaries
         id: expand-changed
         env:
           INCLUDE_DEPENDENTS: ${{ inputs.include_dependents }}
           CHANGED_FEATURES: ${{ steps.list-features.outputs.changed_features }}
+          LIBRARY_CHANGED: ${{ steps.list-features.outputs.library_scripts_changed }}
         run: |
           if [[ "$INCLUDE_DEPENDENTS" == "true" && -n "$CHANGED_FEATURES" && "$CHANGED_FEATURES" != "[]" ]]; then
             csv=$(python3 -c 'import json,sys; print(",".join(json.loads(sys.argv[1])))' "$CHANGED_FEATURES")
             expanded=$(python3 scripts/dag.py waves --json --changed "$csv" --include-dependents | python3 -c 'import json,sys; waves=json.load(sys.stdin); print(json.dumps([f for w in waves for f in w]))')
             echo "changed_features=$expanded" >> "$GITHUB_OUTPUT"
+            echo "canary_features=[]" >> "$GITHUB_OUTPUT"
           else
             echo "changed_features=$CHANGED_FEATURES" >> "$GITHUB_OUTPUT"
+            canary_args=(python3 scripts/dag.py canaries --json --changed-json "${CHANGED_FEATURES:-[]}")
+            if [[ "$LIBRARY_CHANGED" == "true" ]]; then
+              canary_args+=(--library-changed)
+            fi
+            canaries=$("${canary_args[@]}")
+            echo "canary_features=$canaries" >> "$GITHUB_OUTPUT"
           fi
 
   prepare-matrix:
@@ -187,19 +193,26 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SKIP_PUBLISHED: ${{ inputs.skip_published }}
+          TARGET_FEATURES: ${{ inputs.features }}
           CANDIDATE_FEATURES: ${{ steps.resolve_features.outputs.features_to_test }}
+          CANARY_FEATURES: ${{ needs.find-features.outputs.canary-features }}
         run: |
           skip="${SKIP_PUBLISHED:-true}"
           if [[ "$skip" == "true" && -n "$CANDIDATE_FEATURES" && "$CANDIDATE_FEATURES" != "[]" ]]; then
             filtered_json=$(python3 scripts/dag.py filter-unpublished --features-json "$CANDIDATE_FEATURES" --json)
             to_test=$(python3 -c 'import json,sys; print(json.dumps(json.loads(sys.argv[1])["to_test"]))' "$filtered_json")
             skipped=$(python3 -c 'import json,sys; print(json.dumps(json.loads(sys.argv[1])["skipped"]))' "$filtered_json")
-            echo "features_to_test=$to_test" >> "$GITHUB_OUTPUT"
-            echo "skipped_published=$skipped" >> "$GITHUB_OUTPUT"
           else
-            echo "features_to_test=$CANDIDATE_FEATURES" >> "$GITHUB_OUTPUT"
-            echo "skipped_published=[]" >> "$GITHUB_OUTPUT"
+            to_test="${CANDIDATE_FEATURES:-[]}"
+            skipped="[]"
           fi
+
+          if [[ -z "$TARGET_FEATURES" && -n "$CANARY_FEATURES" && "$CANARY_FEATURES" != "[]" ]]; then
+            to_test=$(python3 -c 'import json,sys; base=json.loads(sys.argv[1]); canaries=json.loads(sys.argv[2]); print(json.dumps(sorted(set(base) | set(canaries))))' "$to_test" "$CANARY_FEATURES")
+          fi
+
+          echo "features_to_test=$to_test" >> "$GITHUB_OUTPUT"
+          echo "skipped_published=$skipped" >> "$GITHUB_OUTPUT"
 
       - name: Binning
         id: binning
@@ -490,14 +503,14 @@ jobs:
 
   summary:
     if: always()
-    needs: [find-features, prepare-matrix, test, test-global]
+    needs: [find-features, prepare-matrix, test]
     runs-on: ubuntu-latest
     outputs:
       passed_features: ${{ steps.collect_results.outputs.passed_features }}
       failed_features: ${{ steps.collect_results.outputs.failed_features }}
     steps:
       - name: Download all test result rows
-        if: needs.test.result != 'skipped' || needs.test-global.result != 'skipped'
+        if: needs.test.result != 'skipped'
         uses: actions/download-artifact@v8
         with:
           pattern: test-results-*
@@ -514,8 +527,6 @@ jobs:
           failed = []
           for path in sorted(glob.glob("all-results/row_*.md")):
               name = os.path.basename(path).removeprefix("row_").removesuffix(".md")
-              if name == "global-scenarios":
-                  continue
               text = open(path, encoding="utf-8", errors="replace").read()
               if "**PASS**" in text:
                   passed.append(name)
@@ -526,7 +537,7 @@ jobs:
           EOF
 
       - name: Upload consolidated failure details
-        if: needs.test.result != 'skipped' || needs.test-global.result != 'skipped'
+        if: needs.test.result != 'skipped'
         uses: actions/upload-artifact@v7
         with:
           name: failure-details
@@ -543,15 +554,13 @@ jobs:
           FIND_RESULT: ${{ needs.find-features.result }}
           TEST_RESULT: ${{ needs.test.result }}
           SKIPPED_PUBLISHED: ${{ needs.prepare-matrix.outputs.skipped_published }}
-          HAS_GLOBAL_TESTS: ${{ needs.find-features.outputs.has-global-tests }}
-          GLOBAL_RESULT: ${{ needs.test-global.result }}
+          CANARY_FEATURES: ${{ needs.find-features.outputs.canary-features }}
         run: |
           shopt -s nullglob
 
           # Determine why jobs were skipped
           if [[ "$FIND_RESULT" == "skipped" ]]; then
             test_reason="Workflow disabled (inputs.enabled=false)"
-            global_reason="Workflow disabled (inputs.enabled=false)"
           else
             if [[ "$TEST_RESULT" == "skipped" ]]; then
               if [[ -n "$SKIPPED_PUBLISHED" && "$SKIPPED_PUBLISHED" != "[]" ]]; then
@@ -559,18 +568,10 @@ jobs:
               else
                 test_reason="No changed features detected in src/ or test/"
               fi
+            elif [[ -n "$CANARY_FEATURES" && "$CANARY_FEATURES" != "[]" ]]; then
+              test_reason="Executed (includes Wave-0/library canaries: ${CANARY_FEATURES})"
             else
               test_reason="Executed"
-            fi
-
-            if [[ "$GLOBAL_RESULT" == "skipped" ]]; then
-              if [[ "$HAS_GLOBAL_TESTS" != "true" ]]; then
-                global_reason="No test/_global/scenarios.json found"
-              else
-                global_reason="Only runs on full sweeps (use [test-all] or uncheck on_changes_only)"
-              fi
-            else
-              global_reason="Executed"
             fi
           fi
 
@@ -582,7 +583,6 @@ jobs:
             echo "| Job | Result | Notes |"
             echo "| :--- | :---: | :--- |"
             echo "| Feature Tests (\`test\`) | \`$TEST_RESULT\` | $test_reason |"
-            echo "| Global Scenarios (\`test-global\`) | \`$GLOBAL_RESULT\` | $global_reason |"
           } >> "$GITHUB_STEP_SUMMARY"
 
           if [[ -n "$SKIPPED_PUBLISHED" && "$SKIPPED_PUBLISHED" != "[]" ]]; then
@@ -657,119 +657,6 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-
-  test-global:
-    needs: [find-features]
-    if: >-
-      needs.find-features.outputs.has-global-tests == 'true' &&
-      (inputs.enabled != false) &&
-      (inputs.features == '') &&
-      (
-        needs.find-features.outputs.test-mode == 'all' ||
-        github.event_name == 'schedule' ||
-        ((github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && !inputs.on_changes_only)
-      )
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Log in to Docker Hub
-        env:
-          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-        if: ${{ env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != '' }}
-        uses: docker/login-action@v4
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      - name: "Install latest devcontainer CLI"
-        run: npm install -g @devcontainers/cli
-
-      - name: "Testing global scenarios"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -o pipefail
-          mkdir -p results /tmp/feature-logs
-          test_log="/tmp/feature-logs/global-scenarios_test.log"
-
-          python3 - << 'EOF'
-          import json, os, pathlib
-
-          token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-          if token:
-              for feat_json in pathlib.Path("src").glob("*/devcontainer-feature.json"):
-                  data = json.loads(feat_json.read_text(encoding="utf-8"))
-                  if isinstance(data, dict):
-                      c_env = data.setdefault("containerEnv", {})
-                      c_env.setdefault("GITHUB_TOKEN", token)
-                      c_env.setdefault("GH_TOKEN", token)
-                      feat_json.write_text(json.dumps(data, indent=4) + "\n", encoding="utf-8")
-              scen_path = pathlib.Path("test/_global/scenarios.json")
-              if scen_path.is_file():
-                  data = json.loads(scen_path.read_text(encoding="utf-8"))
-                  if isinstance(data, dict):
-                      for cfg in data.values():
-                          if isinstance(cfg, dict):
-                              c_env = cfg.setdefault("containerEnv", {})
-                              c_env.setdefault("GITHUB_TOKEN", token)
-                              c_env.setdefault("GH_TOKEN", token)
-                      scen_path.write_text(json.dumps(data, indent=4) + "\n", encoding="utf-8")
-          EOF
-
-          if timeout 20m devcontainer features test --global-scenarios-only . 2>&1 | tee "$test_log"; then
-            echo '| `global-scenarios` | ✅ | N/A | **PASS** |' > results/row_global-scenarios.md
-          else
-            echo "::error title=Global Scenarios Failed::Global scenarios test failed"
-            echo '| `global-scenarios` | ❌ | N/A | **FAIL** |' > results/row_global-scenarios.md
-
-            python3 - "$test_log" "results/fail_global-scenarios.details" << 'EOF'
-          import re, sys
-
-          test_log, out_file = sys.argv[1:3]
-          ansi_escape = re.compile(r'\x1b(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])')
-          err_pattern = re.compile(
-              r'(traceback|error|err!|exception|fatal|failed|401|403|429|timed out|command failed)',
-              re.IGNORECASE
-          )
-
-          raw = open(test_log, encoding='utf-8', errors='replace').read()
-          clean_lines = ansi_escape.sub('', raw).splitlines()
-          start_idx = 0
-          for idx, line in enumerate(clean_lines):
-              if err_pattern.search(line):
-                  start_idx = max(0, idx - 5)
-                  break
-          else:
-              start_idx = max(0, len(clean_lines) - 60)
-
-          snippet = "\n".join(clean_lines[start_idx:start_idx + 200]).strip()
-          with open(out_file, "w", encoding="utf-8") as f:
-              f.write("<details>\n<summary>❌ <b>global-scenarios</b> — Click to expand error log</summary>\n\n")
-              f.write(f"#### Global Scenarios Error\n```text\n{snippet}\n```\n\n")
-              f.write("</details>\n\n")
-          EOF
-            exit 1
-          fi
-
-      - name: Upload global test results
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: test-results-global
-          path: results/*
-          if-no-files-found: ignore
-          retention-days: 1
 
   update-status:
     needs: [summary]

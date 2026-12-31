@@ -15,6 +15,10 @@ outputs:
     description: "A JSON-formatted list of all features"
     value: ${{ steps.feature-finder.outputs.all_features }}
 
+  library_scripts_changed:
+    description: "Whether scripts/library_scripts.sh changed"
+    value: ${{ steps.filter.outputs.library }}
+
 runs:
   using: "composite"
   steps:
@@ -27,6 +31,8 @@ runs:
             - 'src/**'
           test:
             - 'test/**'
+          library:
+            - 'scripts/library_scripts.sh'
 
     - id: feature-finder
       shell: bash
@@ -37,7 +43,15 @@ runs:
       run: |
         cd "$BASE_PATH"
 
-        all_features=$(find ./src -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | jq -R -s -c 'split("\n") | map(select(length > 0))')
+        all_features=$(
+          for meta in ./src/*/devcontainer-feature.json; do
+            [ -f "$meta" ] || continue
+            name="${meta#./src/}"
+            name="${name%/devcontainer-feature.json}"
+            [ "$name" = "_global" ] && continue
+            printf '%s\n' "$name"
+          done | sort | jq -R -s -c 'split("\n") | map(select(length > 0))'
+        )
 
         changed_features=$(jq -n -c \
           --argjson src "${SRC_FILES:-[]}" \

@@ -6,7 +6,6 @@ from __future__ import annotations
 import contextlib
 import functools
 import http.server
-import importlib.util
 import io
 import json
 import os
@@ -193,15 +192,41 @@ class TestDagTools(unittest.TestCase):
             _write_feature(src, "bash-command", "1.0.0", install_sh="echo hi")
             self.assertEqual(audit_upstreams.extract_upstream_repos(src), {"act": "nektos/act"})
 
+    def test_select_canary_dependents(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp)
+            _write_feature(src, "gh-release", "1.0.30", install_sh="#!/bin/sh\n. ./library_scripts.sh\n")
+            _write_feature(
+                src,
+                "act",
+                "1.0.18",
+                install_sh=f'#!/bin/sh\n. ./library_scripts.sh\n"{dag.DEFAULT_NAMESPACE}/gh-release:1.0.30"\n',
+            )
+            _write_feature(
+                src,
+                "age",
+                "1.0.5",
+                install_sh=f'#!/bin/sh\n. ./library_scripts.sh\n"{dag.DEFAULT_NAMESPACE}/gh-release:1.0.30"\n',
+            )
+            _write_feature(
+                src,
+                "zig",
+                "1.0.4",
+                install_sh=f'#!/bin/sh\n. ./library_scripts.sh\n"{dag.DEFAULT_NAMESPACE}/gh-release:1.0.30"\n',
+            )
+            nodes = dag.load_features(src)
 
-def _load_version_checker():
-    repo_root = pathlib.Path(__file__).resolve().parent.parent
-    script_path = repo_root / ".github" / "scripts" / "version-checker.py"
-    spec = importlib.util.spec_from_file_location("version_checker", script_path)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+            self.assertEqual(dag.select_canary_dependents(nodes, ["gh-release"]), ["act", "age"])
+            self.assertEqual(dag.select_canary_dependents(nodes, ["zig"]), [])
+            self.assertEqual(
+                dag.select_canary_dependents(nodes, [], library_changed=True),
+                ["act", "age"],
+            )
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = dag.main(["--src", str(src), "canaries", "--changed-json", '["gh-release"]', "--json"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(json.loads(out.getvalue()), ["act", "age"])
 
 
 class TestBumpScript(unittest.TestCase):
@@ -358,18 +383,15 @@ class TestBumpScript(unittest.TestCase):
 
 
 class TestVersionChecker(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        cls.vc = _load_version_checker()
-
-    def test_parse_version_numeric_ordering(self) -> None:
-        self.assertEqual(self.vc.parse_version("1.0.10"), (1, 0, 10))
-        self.assertGreater(self.vc.parse_version("1.0.10"), self.vc.parse_version("1.0.9"))
-        self.assertGreater(self.vc.parse_version("2.0.0"), self.vc.parse_version("1.9.9"))
+    def test_parse_semver_numeric_ordering(self) -> None:
+        self.assertEqual(dag.parse_semver("1.0.10"), (1, 0, 10))
+        self.assertGreater(dag.parse_semver("1.0.10"), dag.parse_semver("1.0.9"))
+        self.assertGreater(dag.parse_semver("2.0.0"), dag.parse_semver("1.9.9"))
 
     def test_is_version_bump_required_cases(self) -> None:
         cases = [
             ("1.0.0", None, False),      # new feature
+            (None, "1.0.9", False),      # removed feature
             ("1.0.10", "1.0.9", False),  # numeric patch bump
             ("1.0.9", "1.0.9", True),    # unchanged
             ("1.0.8", "1.0.9", True),    # downgraded
@@ -378,19 +400,20 @@ class TestVersionChecker(unittest.TestCase):
             with self.subTest(head=head_ver, base=base_ver):
                 buf = io.StringIO()
                 with (
-                    mock.patch.object(self.vc, "get_version_from_branch", side_effect=[head_ver, base_ver]),
+                    mock.patch.object(dag, "get_version_from_branch", side_effect=[head_ver, base_ver]),
                     contextlib.redirect_stdout(buf),
                 ):
-                    self.assertEqual(self.vc.is_version_bump_required("src/act", "main"), expected)
+                    self.assertEqual(dag.is_version_bump_required("src/act", "main"), expected)
 
     def test_get_version_from_branch_missing_file_returns_none(self) -> None:
-        err = subprocess.CalledProcessError(
+        missing = subprocess.CompletedProcess(
+            args=["git", "show"],
             returncode=128,
-            cmd=["git", "show"],
+            stdout=b"",
             stderr=b"fatal: path 'src/new/devcontainer-feature.json' exists on disk, but not in 'origin/main'\n",
         )
-        with mock.patch.object(self.vc.subprocess, "run", side_effect=err):
-            self.assertIsNone(self.vc.get_version_from_branch("src/new", "main"))
+        with mock.patch.object(dag.subprocess, "run", return_value=missing):
+            self.assertIsNone(dag.get_version_from_branch("src/new", "main"))
 
     def test_get_version_from_branch_reads_version(self) -> None:
         completed = subprocess.CompletedProcess(
@@ -399,21 +422,19 @@ class TestVersionChecker(unittest.TestCase):
             stdout=b'{"id": "act", "version": "1.0.18"}\n',
             stderr=b"",
         )
-        with mock.patch.object(self.vc.subprocess, "run", return_value=completed):
-            self.assertEqual(self.vc.get_version_from_branch("src/act", "HEAD"), "1.0.18")
+        with mock.patch.object(dag.subprocess, "run", return_value=completed):
+            self.assertEqual(dag.get_version_from_branch("src/act", "HEAD"), "1.0.18")
 
-    def test_main_exits_nonzero_when_bump_missing(self) -> None:
+    def test_check_pr_versions_cli_exits_nonzero_when_bump_missing(self) -> None:
         buf = io.StringIO()
         with (
-            mock.patch.object(sys, "argv", ["version-checker.py", "--base-branch", "main"]),
-            mock.patch.object(self.vc, "get_changed_files", return_value=["src/act/install.sh", "README.md"]),
-            mock.patch.object(self.vc, "is_version_bump_required", return_value=True) as mock_check,
+            mock.patch.object(dag, "get_changed_files", return_value=["src/act/install.sh", "README.md"]),
+            mock.patch.object(dag, "is_version_bump_required", return_value=True) as mock_check,
             contextlib.redirect_stdout(buf),
-            self.assertRaises(SystemExit) as ctx,
         ):
-            self.vc.main()
+            rc = dag.main(["check-pr-versions", "--base", "main"])
 
-        self.assertEqual(ctx.exception.code, 1)
+        self.assertEqual(rc, 1)
         mock_check.assert_called_once_with("src/act", "main")
 
 
