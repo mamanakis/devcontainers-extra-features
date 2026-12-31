@@ -95,7 +95,7 @@ jobs:
               --published-json "$PUBLISHED_JSON" \
               "${extra_flags[@]}"
 
-            git -C "$WORK_DIR" add -A status.json badges
+            git -C "$WORK_DIR" add -A README.md status.json badges
             if git -C "$WORK_DIR" diff --cached --quiet; then
               echo "No status badge changes to publish."
               exit 0

@@ -732,6 +732,8 @@ class TestFeatureStatus(unittest.TestCase):
             extra_svg.write_text("<svg/>", encoding="utf-8")
 
             feature_status.write_status_artifacts(state, out_dir)
+            self.assertTrue((out_dir / "README.md").is_file())
+            self.assertIn("Do not delete this branch", (out_dir / "README.md").read_text(encoding="utf-8"))
             self.assertTrue((out_dir / "status.json").is_file())
             self.assertTrue((out_dir / "badges" / "act" / "version.svg").is_file())
             self.assertTrue((out_dir / "badges" / "codename-goose-cli" / "ci.svg").is_file())
