@@ -15,7 +15,9 @@
   },
   "features": {
     "ghcr.io/devcontainers/features/node:2.1.2": {},
-    "ghcr.io/devcontainers/features/docker-in-docker:4.1.4": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:4.1.4": {
+      "moby": false
+    },
     "ghcr.io/guiyomh/features/just:0": {},
     "ghcr.io/devcontainers-extra/features/pre-commit:2": {}
   },
