@@ -3320,14 +3320,6 @@
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
-    "terrascan": {
-      "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
-      "id": "terrascan",
-      "published_version": "1.0.5",
-      "version": "1.0.5"
-    },
     "tfc-agent-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
@@ -3826,5 +3818,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-31T19:18:57Z"
+  "updated_at": "2026-12-31T19:43:31Z"
 }
