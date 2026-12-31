@@ -91,6 +91,36 @@ install_via_pipx() {
 	export PIPX_BIN_DIR="${PIPX_HOME}/bin"
 	mkdir -p "${PIPX_HOME}"
 
+	# pipx >= 1.22 refuses to trust a Python interpreter if it or any parent directory is group/other-writable
+	# (e.g. /usr/local/python installed by ghcr.io/devcontainers/features/python has g+w).
+	_harden_interpreter_ancestors() {
+		local target="$1"
+		[ -n "$target" ] || return 0
+		if [ -e "$target" ] && [ ! -L "$target" ]; then
+			chmod g-w,o-w "$target" 2>/dev/null || true
+		fi
+		local dir
+		dir="$(dirname "$target")"
+		while [ -n "$dir" ]; do
+			case "$dir" in
+				/|.|/tmp|/var/tmp) break ;;
+			esac
+			if [ -d "$dir" ] && [ ! -L "$dir" ]; then
+				chmod g-w,o-w "$dir" 2>/dev/null || true
+			fi
+			dir="$(dirname "$dir")"
+		done
+	}
+
+	_interpreter_path="$(command -v "$_interpreter" 2>/dev/null || true)"
+	if [ -n "$_interpreter_path" ]; then
+		_harden_interpreter_ancestors "$_interpreter_path"
+		_interpreter_realpath="$(readlink -f "$_interpreter_path" 2>/dev/null || true)"
+		if [ -n "$_interpreter_realpath" ] && [ "$_interpreter_realpath" != "$_interpreter_path" ]; then
+			_harden_interpreter_ancestors "$_interpreter_realpath"
+		fi
+	fi
+
 	_install_pipx() {
 		PATH="${PATH}:${PIPX_BIN_DIR}"
 
