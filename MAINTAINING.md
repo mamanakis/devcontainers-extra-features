@@ -55,7 +55,7 @@ The weekly `.github/workflows/maintenance.yml` workflow also runs this scanner a
 
 Features whose upstream repositories are archived—or whose original package-manager candidate/plugin (e.g., SDKMAN, asdf, apt) has been removed or broken upstream—receive one final build and release (using `apt` and/or direct-download fallback installers where still producible) before being archived. Features whose upstream repositories are completely deleted (HTTP 404) and unproducible are removed from the repository.
 
-> **Planned Future Pass:** In a dedicated future cleanup pass, **all** features listed below under **Features to Archive**—both those with archived upstream repositories and those whose upstream package-manager distribution was deleted or broken but still producible via `apt`/direct-download fallbacks—will be formally archived.
+> **Archive Location:** All archived features below have been moved out of `src/` and `test/` into `archive/src/` and `archive/test/` after their final release.
 
 ### Deleted Features
 
@@ -63,29 +63,29 @@ Features whose upstream repositories are archived—or whose original package-ma
 | :--- | :--- | :--- |
 | `codenotary-cas` | `codenotary/cas` | Upstream GitHub repository deleted or inaccessible (HTTP 404). |
 
-### Features to Archive
+### Archived Features
 
 #### Upstream Repository Archived
 
-| Feature | Upstream Repo | Status | Reason |
-| :--- | :--- | :--- | :--- |
-| `azure-apiops` | `Azure/apiops` | Pending final release & archive | Upstream GitHub repository is archived. |
-| `kubeclarity-cli` | `openclarity/kubeclarity` | Pending final release & archive | Upstream GitHub repository is archived. |
-| `neofetch` | `dylanaraps/neofetch` | Pending final release & archive | Upstream GitHub repository is archived and removed from newer Debian/Ubuntu `apt` repos; final build falls back to `apt-get-packages` (`curl`, `ca-certificates`) + raw GitHub script download (`7.1.0`). |
-| `promlens` | `prometheus/promlens` | Pending final release & archive | Upstream GitHub repository is archived. |
-| `terraformer` | `GoogleCloudPlatform/terraformer` | Pending final release & archive | Upstream GitHub repository is archived. |
+| Feature | Upstream Repo | Status | Final Published Version | Reason |
+| :--- | :--- | :--- | :--- | :--- |
+| `azure-apiops` | `Azure/apiops` | Archived | `1.0.5` | Upstream GitHub repository is archived. |
+| `kubeclarity-cli` | `openclarity/kubeclarity` | Archived | `1.0.11` | Upstream GitHub repository is archived. |
+| `neofetch` | `dylanaraps/neofetch` | Archived | `1.0.10` | Upstream GitHub repository is archived and removed from newer Debian/Ubuntu `apt` repos; final build falls back to `apt-get-packages` (`curl`, `ca-certificates`) + raw GitHub script download (`7.1.0`). |
+| `promlens` | `prometheus/promlens` | Archived | `1.0.6` | Upstream GitHub repository is archived. |
+| `terraformer` | `GoogleCloudPlatform/terraformer` | Archived | `1.0.9` | Upstream GitHub repository is archived. |
 
 #### Upstream Package-Manager Candidate / Plugin Removed or Broken (Fallback Final Build)
 
-| Feature | Upstream Repo | Status | Final Build Method & Reason |
-| :--- | :--- | :--- | :--- |
-| `cuba-sdkman` | `cuba-platform/cuba-cli` | Pending final release & archive | Removed from SDKMAN candidate index; final build provided via `apt-get-packages` (`curl`, `ca-certificates`, `unzip`) + GitHub Releases `.zip` fallback. |
-| `infrastructor-sdkman` | `infrastructor/infrastructor` | Pending final release & archive | Removed from SDKMAN candidate index; final build provided via `apt-get-packages` (`curl`, `ca-certificates`, `unzip`) + GitHub Releases `.zip` fallback. |
-| `cue-asdf` | `cue-lang/cue` | Pending final release & archive | Upstream `asdf-cue` plugin broken; final build provided via `gh-release` fallback. |
-| `peco-asdf` | `peco/peco` | Pending final release & archive | Upstream `asdf-peco` plugin broken; final build provided via `gh-release` fallback. |
-| `graalvm-asdf` | `graalvm/graalvm-ce-builds` | Pending final release & archive | Upstream `asdf` GraalVM install broken; final build provided via `apt-get-packages` (`curl`, `ca-certificates`) + GitHub Releases tarball fallback. |
-| `mlton-asdf` | `MLton/mlton` | Pending final release & archive | Upstream `asdf-mlton` plugin broken; final build provided via `apt-get-packages` (`curl`, `ca-certificates`) + GitHub Releases tarball fallback. |
-| `elasticsearch-asdf` | `elastic/elasticsearch` | Pending final release & archive | Upstream `asdf-elasticsearch` plugin broken; final build provided via `apt-get-packages` (`curl`, `ca-certificates`) + Elastic artifacts tarball fallback. |
+| Feature | Upstream Repo | Status | Final Published Version | Final Build Method & Reason |
+| :--- | :--- | :--- | :--- | :--- |
+| `cuba-sdkman` | `cuba-platform/cuba-cli` | Archived | `2.0.19` | Removed from SDKMAN candidate index; final build provided via `apt-get-packages` (`curl`, `ca-certificates`, `unzip`) + GitHub Releases `.zip` fallback. |
+| `infrastructor-sdkman` | `infrastructor/infrastructor` | Archived | `2.0.19` | Removed from SDKMAN candidate index; final build provided via `apt-get-packages` (`curl`, `ca-certificates`, `unzip`) + GitHub Releases `.zip` fallback. |
+| `cue-asdf` | `cue-lang/cue` | Archived | `2.0.19` | Upstream `asdf-cue` plugin broken; final build provided via `gh-release` fallback. |
+| `peco-asdf` | `peco/peco` | Archived | `2.0.19` | Upstream `asdf-peco` plugin broken; final build provided via `gh-release` fallback. |
+| `graalvm-asdf` | `graalvm/graalvm-ce-builds` | Archived | `2.0.20` | Upstream `asdf` GraalVM install broken; final build provided via `apt-get-packages` (`curl`, `ca-certificates`) + GitHub Releases tarball fallback. |
+| `mlton-asdf` | `MLton/mlton` | Archived | `2.0.18` | Upstream `asdf-mlton` plugin broken; final build provided via `apt-get-packages` (`curl`, `ca-certificates`) + GitHub Releases tarball fallback. |
+| `elasticsearch-asdf` | `elastic/elasticsearch` | Archived | `2.0.20` | Upstream `asdf-elasticsearch` plugin broken; final build provided via `apt-get-packages` (`curl`, `ca-certificates`) + Elastic artifacts tarball fallback. |
 
 ---
 
