@@ -99,11 +99,10 @@ install_via_pipx() {
 			groupadd -r pipx
 		fi
 		usermod -a -G pipx "${_REMOTE_USER}"
-		umask 0002
+		umask 0022
 		mkdir -p "${PIPX_BIN_DIR}"
-		chown -R "${_REMOTE_USER}:pipx" "${PIPX_HOME}"
+		chown -R root:pipx "${PIPX_HOME}"
 		chmod -R g+r,g-w,o-w "${PIPX_HOME}"
-		find "${PIPX_HOME}" -type d -print0 | xargs -0 -n 1 chmod g+s
 
 		$_interpreter -m pip install --disable-pip-version-check --no-cache-dir --user pipx 2>&1
 		$PYTHONUSERBASE/bin/pipx install --pip-args=--no-cache-dir --force pipx
@@ -130,6 +129,11 @@ install_via_pipx() {
 		_install_pipx
 		pipx_bin=$PYTHONUSERBASE/bin/pipx
 	fi
+
+	# pipx >= 1.22 refuses to write shared libraries if PIPX_HOME is owned by another user or group/other-writable
+	umask 0022
+	chown -R root "${PIPX_HOME}"
+	chmod -R g+r,g-w,o-w "${PIPX_HOME}"
 
 	if [ "$(${pipx_bin} list --short | grep "$PACKAGE")" != "" ]; then
 		echo "$PACKAGE  already exists - skipping installation"
@@ -159,6 +163,15 @@ install_via_pipx() {
 
 		# cleaning pipx to save disk space
 		rm -rf $PYTHONUSERBASE
+	fi
+
+	if [ -n "${_REMOTE_USER:-}" ] && [ "${_REMOTE_USER}" != "root" ]; then
+		if getent group pipx >/dev/null 2>&1; then
+			chown -R "${_REMOTE_USER}:pipx" "${PIPX_HOME}"
+		else
+			chown -R "${_REMOTE_USER}" "${PIPX_HOME}"
+		fi
+		chmod -R g+r,g-w,o-w "${PIPX_HOME}"
 	fi
 }
 
