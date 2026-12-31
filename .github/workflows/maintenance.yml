@@ -1,4 +1,4 @@
-name: "Features - Maintenance & Upstream Health"
+name: Ops - Weekly Maintenance
 
 on:
   schedule:
@@ -62,7 +62,7 @@ jobs:
               open("/tmp/versions.md", "w", encoding="utf-8").write("")
           EOF
 
-      - name: Audit upstream GitHub repositories
+      - name: Audit upstream packages & repositories
         id: upstreams
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -76,6 +76,18 @@ jobs:
           print(f"upstream_issues={len(issues)}")
           EOF
 
+      - name: Audit EOL Linux distros & runtime defaults
+        id: eol
+        run: |
+          python3 scripts/audit_eol.py --json > /tmp/eol.json
+          python3 scripts/audit_eol.py > /tmp/eol.md
+          python3 - << 'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          items = json.load(open("/tmp/eol.json", encoding="utf-8"))
+          eol_items = [i for i in items if i["status"] == "EOL"]
+          print(f"eol_issues={len(eol_items)}")
+          EOF
+
       - name: Build maintenance digest
         env:
           LATEST_NL: ${{ steps.drift.outputs.latest_nl }}
@@ -83,6 +95,7 @@ jobs:
           PIN_DRIFT: ${{ steps.drift.outputs.pin_drift }}
           VERSION_REGRESSIONS: ${{ steps.versions.outputs.version_regressions }}
           UPSTREAM_ISSUES: ${{ steps.upstreams.outputs.upstream_issues }}
+          EOL_ISSUES: ${{ steps.eol.outputs.eol_issues }}
         run: |
           {
             echo "## Weekly Maintenance & Upstream Health Digest"
@@ -93,11 +106,15 @@ jobs:
             echo "| Features with \`nanolayer\` drift | **$NL_DRIFT** |"
             echo "| Internal pin drift references | **$PIN_DRIFT** |"
             echo "| Local versions behind GHCR | **$VERSION_REGRESSIONS** |"
-            echo "| Upstream repo issues | **$UPSTREAM_ISSUES** |"
+            echo "| Upstream package/repo issues | **$UPSTREAM_ISSUES** |"
+            echo "| EOL distro/runtime issues | **$EOL_ISSUES** |"
             cat /tmp/versions.md
             echo ""
             echo "### Upstream Health Details"
             cat /tmp/upstreams.md
+            echo ""
+            echo "### Distro & Runtime EOL Audit"
+            cat /tmp/eol.md
           } > /tmp/maintenance_digest.md
           cat /tmp/maintenance_digest.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -106,7 +123,8 @@ jobs:
           steps.drift.outputs.nl_drift != '0' ||
           steps.drift.outputs.pin_drift != '0' ||
           steps.versions.outputs.version_regressions != '0' ||
-          steps.upstreams.outputs.upstream_issues != '0'
+          steps.upstreams.outputs.upstream_issues != '0' ||
+          steps.eol.outputs.eol_issues != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

@@ -1,4 +1,4 @@
-name: Archive Feature
+name: Ops - Archive Feature
 
 on:
   workflow_dispatch:

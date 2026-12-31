@@ -1,4 +1,4 @@
-name: "Features - Bump Versions"
+name: Ops - Bump Versions
 
 on:
   workflow_dispatch:

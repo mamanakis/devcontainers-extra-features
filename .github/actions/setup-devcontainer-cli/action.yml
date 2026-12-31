@@ -1,0 +1,32 @@
+name: "Setup Devcontainer CLI"
+description: "Install a pinned @devcontainers/cli version with npm caching"
+
+inputs:
+  version:
+    description: "Version of @devcontainers/cli to install"
+    required: false
+    default: "0.76.0"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+
+    - name: Cache global npm packages
+      uses: actions/cache@v4
+      with:
+        path: ~/.npm
+        key: ${{ runner.os }}-devcontainer-cli-${{ inputs.version }}
+        restore-keys: |
+          ${{ runner.os }}-devcontainer-cli-
+
+    - name: Install @devcontainers/cli
+      shell: bash
+      env:
+        CLI_VERSION: ${{ inputs.version }}
+      run: |
+        npm install -g "@devcontainers/cli@${CLI_VERSION}"
+        devcontainer --version

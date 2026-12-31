@@ -1,4 +1,5 @@
-name: "Features - Release"
+name: CI - Release Waves
+
 on:
   workflow_dispatch:
     inputs:
@@ -23,12 +24,19 @@ on:
         description: "Publish features that pass tests even if other features in the batch fail"
         default: true
 
+permissions:
+  contents: read
+
+concurrency:
+  group: feature-wave-release
+  cancel-in-progress: false
+
 jobs:
   run-tests:
     permissions:
-      contents: write
+      contents: read
       packages: read
-    uses: ./.github/workflows/test.yaml
+    uses: ./.github/workflows/test.yml
     secrets: inherit
     with:
       enabled: ${{ inputs.run_tests }}
@@ -52,7 +60,6 @@ jobs:
       published_features: ${{ steps.publish_waves.outputs.published_features }}
     permissions:
       contents: write
-      pull-requests: write
       packages: write
     steps:
       - uses: actions/checkout@v7
@@ -64,8 +71,8 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install devcontainer CLI
-        run: npm install -g @devcontainers/cli
+      - name: Setup devcontainer CLI
+        uses: ./.github/actions/setup-devcontainer-cli
 
       - name: Validate DAG and publish features by wave
         id: publish_waves
@@ -79,9 +86,10 @@ jobs:
           REPO_NAMESPACE: ${{ github.repository }}
         run: |
           set -euo pipefail
-          python3 scripts/dag.py validate
+          python3 scripts/dag.py validate --strict-ids
 
           if [[ -n "$TARGET_FEATURES" ]]; then
+            python3 scripts/dag.py validate-features --features "$TARGET_FEATURES"
             WAVES_JSON=$(python3 scripts/dag.py waves --json --changed "$TARGET_FEATURES")
           else
             WAVES_JSON=$(python3 scripts/dag.py waves --json)

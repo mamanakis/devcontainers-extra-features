@@ -1,4 +1,4 @@
-name: "Features - Scheduled Test"
+name: CI - Scheduled Test
 
 on:
   schedule:
@@ -11,7 +11,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: ./.github/workflows/test.yaml
+    uses: ./.github/workflows/test.yml
     with:
       on_changes_only: false
       enabled: true

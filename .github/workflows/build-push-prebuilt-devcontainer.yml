@@ -1,4 +1,4 @@
-name: Build and Push Prebuilt Devcontainer
+name: Ops - Build Prebuilt Devcontainer
 
 on:
   push:
@@ -7,6 +7,10 @@ on:
     paths:
       - '.github/.devcontainer/**'
   workflow_dispatch: {}
+
+concurrency:
+  group: prebuilt-devcontainer-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

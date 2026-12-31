@@ -18,12 +18,188 @@ Features can depend on sibling features in this repository (for example, `gh-rel
   python3 scripts/bump.py --features "act,opa" --level patch
   python3 scripts/bump.py --regex "^(jbang|kscript)-sdkman$" --level major
   ```
-  You can also trigger `.github/workflows/bump-features.yaml` (`Features - Bump Versions`) from GitHub Actions (`pull-request` for pre-merge CI testing, or `push-to-main` to queue large batches for the next `release.yaml` run without PR test fan-out).
+  You can also trigger `.github/workflows/bump-features.yml` (`Ops - Bump Versions`) from GitHub Actions (`pull-request` for pre-merge CI testing, or `push-to-main` to queue large batches for the next `release.yml` run without PR test fan-out).
 - **Cascading an upstream release:** After publishing or bumping an upstream wave (e.g., `gh-release`), update downstream pins and bump downstream patch versions idempotently:
   ```bash
   python3 scripts/dag.py cascade --upstream gh-release --dry-run
   python3 scripts/dag.py cascade --upstream gh-release
   ```
+
+## Feature Dependency Graph (DAG)
+
+<!-- BEGIN FEATURE DAG -->
+_Auto-generated from `src/*/devcontainer-feature.json` and `src/*/install.sh` (477 features across 3 wave(s)) via `python3 scripts/dag.py mermaid --sync`._
+
+### High-Level Wave Overview
+
+```mermaid
+flowchart LR
+    subgraph Wave0["Wave 0: Core Installer Features"]
+        W0_apt_get_packages["apt-get-packages"]
+        W0_bash_command["bash-command"]
+        W0_gh_release["gh-release"]
+        W0_homebrew_package["homebrew-package"]
+        W0_npm_package["npm-package"]
+        W0_pipx_package["pipx-package"]
+        W0_STANDALONE["Standalone Wave 0 (11 features)"]
+    end
+    subgraph Wave1["Wave 1+: Consumer Features (Auto-Scanned)"]
+        C_apt_get_packages["apt-get-packages: 36 consumers"]
+        C_bash_command["bash-command: 57 consumers"]
+        C_gh_release["gh-release: 167 consumers"]
+        C_homebrew_package["homebrew-package: 21 consumers"]
+        C_npm_package["npm-package: 85 consumers"]
+        C_pipx_package["pipx-package: 59 consumers"]
+        INT_asdf_package["asdf-package (Wave 1, 48 consumers)"]
+        INT_bun["bun (Wave 1, 1 consumer)"]
+        INT_curl_apt_get["curl-apt-get (Wave 1, 3 consumers)"]
+        INT_uv["uv (Wave 1, 1 consumer)"]
+    end
+    W0_apt_get_packages --> C_apt_get_packages
+    W0_bash_command --> C_bash_command
+    W0_gh_release --> C_gh_release
+    W0_homebrew_package --> C_homebrew_package
+    W0_npm_package --> C_npm_package
+    W0_pipx_package --> C_pipx_package
+    W0_apt_get_packages --> INT_asdf_package
+    W0_gh_release --> INT_bun
+    W0_apt_get_packages --> INT_curl_apt_get
+    W0_gh_release --> INT_uv
+```
+
+### Multi-Hop & Multi-Dependency Subgraph
+
+```mermaid
+flowchart LR
+    N_asdf_package["asdf-package"] --> N_act_asdf["act-asdf"]
+    N_bash_command["bash-command"] --> N_actions_runner["actions-runner"]
+    N_gh_release["gh-release"] --> N_actions_runner["actions-runner"]
+    N_asdf_package["asdf-package"] --> N_alp_asdf["alp-asdf"]
+    N_apt_get_packages["apt-get-packages"] --> N_bigcommerce_stencil_cli["bigcommerce-stencil-cli"]
+    N_npm_package["npm-package"] --> N_bigcommerce_stencil_cli["bigcommerce-stencil-cli"]
+    N_asdf_package["asdf-package"] --> N_boundary_asdf["boundary-asdf"]
+    N_bun["bun"] --> N_bun_package["bun-package"]
+    N_apt_get_packages["apt-get-packages"] --> N_ccache_asdf["ccache-asdf"]
+    N_asdf_package["asdf-package"] --> N_ccache_asdf["ccache-asdf"]
+    N_apt_get_packages["apt-get-packages"] --> N_chezscheme_asdf["chezscheme-asdf"]
+    N_asdf_package["asdf-package"] --> N_chezscheme_asdf["chezscheme-asdf"]
+    N_asdf_package["asdf-package"] --> N_clojure_asdf["clojure-asdf"]
+    N_asdf_package["asdf-package"] --> N_cmctl_asdf["cmctl-asdf"]
+    N_asdf_package["asdf-package"] --> N_consul_asdf["consul-asdf"]
+    N_asdf_package["asdf-package"] --> N_crystal_asdf["crystal-asdf"]
+    N_asdf_package["asdf-package"] --> N_dart["dart"]
+    N_asdf_package["asdf-package"] --> N_dasel_asdf["dasel-asdf"]
+    N_asdf_package["asdf-package"] --> N_deno_asdf["deno-asdf"]
+    N_asdf_package["asdf-package"] --> N_direnv_asdf["direnv-asdf"]
+    N_asdf_package["asdf-package"] --> N_dprint_asdf["dprint-asdf"]
+    N_apt_get_packages["apt-get-packages"] --> N_edge_impulse_cli["edge-impulse-cli"]
+    N_npm_package["npm-package"] --> N_edge_impulse_cli["edge-impulse-cli"]
+    N_apt_get_packages["apt-get-packages"] --> N_elixir_asdf["elixir-asdf"]
+    N_asdf_package["asdf-package"] --> N_elixir_asdf["elixir-asdf"]
+    N_asdf_package["asdf-package"] --> N_elm_asdf["elm-asdf"]
+    N_apt_get_packages["apt-get-packages"] --> N_erlang_asdf["erlang-asdf"]
+    N_asdf_package["asdf-package"] --> N_erlang_asdf["erlang-asdf"]
+    N_asdf_package["asdf-package"] --> N_grpcurl_asdf["grpcurl-asdf"]
+    N_asdf_package["asdf-package"] --> N_haxe_asdf["haxe-asdf"]
+    N_curl_apt_get["curl-apt-get"] --> N_jfrog_cli["jfrog-cli"]
+    N_asdf_package["asdf-package"] --> N_kubectl_asdf["kubectl-asdf"]
+    N_asdf_package["asdf-package"] --> N_lean_asdf["lean-asdf"]
+    N_asdf_package["asdf-package"] --> N_lefthook_asdf["lefthook-asdf"]
+    N_asdf_package["asdf-package"] --> N_levant_asdf["levant-asdf"]
+    N_apt_get_packages["apt-get-packages"] --> N_localstack["localstack"]
+    N_bash_command["bash-command"] --> N_localstack["localstack"]
+    N_pipx_package["pipx-package"] --> N_localstack["localstack"]
+    N_apt_get_packages["apt-get-packages"] --> N_meson_asdf["meson-asdf"]
+    N_asdf_package["asdf-package"] --> N_meson_asdf["meson-asdf"]
+    N_apt_get_packages["apt-get-packages"] --> N_n8n["n8n"]
+    N_npm_package["npm-package"] --> N_n8n["n8n"]
+    N_asdf_package["asdf-package"] --> N_neko_asdf["neko-asdf"]
+    N_curl_apt_get["curl-apt-get"] --> N_netdata["netdata"]
+    N_asdf_package["asdf-package"] --> N_nim_asdf["nim-asdf"]
+    N_asdf_package["asdf-package"] --> N_ninja_asdf["ninja-asdf"]
+    N_asdf_package["asdf-package"] --> N_node_asdf["node-asdf"]
+    N_asdf_package["asdf-package"] --> N_nomad_asdf["nomad-asdf"]
+    N_asdf_package["asdf-package"] --> N_ocaml_asdf["ocaml-asdf"]
+    N_asdf_package["asdf-package"] --> N_opam_asdf["opam-asdf"]
+    N_asdf_package["asdf-package"] --> N_packer_asdf["packer-asdf"]
+    N_asdf_package["asdf-package"] --> N_perl_asdf["perl-asdf"]
+    N_apt_get_packages["apt-get-packages"] --> N_porter["porter"]
+    N_bash_command["bash-command"] --> N_porter["porter"]
+    N_apt_get_packages["apt-get-packages"] --> N_postgres_asdf["postgres-asdf"]
+    N_asdf_package["asdf-package"] --> N_postgres_asdf["postgres-asdf"]
+    N_asdf_package["asdf-package"] --> N_protoc_asdf["protoc-asdf"]
+    N_apt_get_packages["apt-get-packages"] --> N_rabbitmq_asdf["rabbitmq-asdf"]
+    N_asdf_package["asdf-package"] --> N_rabbitmq_asdf["rabbitmq-asdf"]
+    N_apt_get_packages["apt-get-packages"] --> N_raku_asdf["raku-asdf"]
+    N_asdf_package["asdf-package"] --> N_raku_asdf["raku-asdf"]
+    N_apt_get_packages["apt-get-packages"] --> N_ruby_asdf["ruby-asdf"]
+    N_asdf_package["asdf-package"] --> N_ruby_asdf["ruby-asdf"]
+    N_apt_get_packages["apt-get-packages"] --> N_scala_asdf["scala-asdf"]
+    N_asdf_package["asdf-package"] --> N_scala_asdf["scala-asdf"]
+    N_asdf_package["asdf-package"] --> N_sentinel_asdf["sentinel-asdf"]
+    N_asdf_package["asdf-package"] --> N_serf_asdf["serf-asdf"]
+    N_asdf_package["asdf-package"] --> N_svu_asdf["svu-asdf"]
+    N_curl_apt_get["curl-apt-get"] --> N_tailscale["tailscale"]
+    N_asdf_package["asdf-package"] --> N_terraform_asdf["terraform-asdf"]
+    N_asdf_package["asdf-package"] --> N_terraform_ls_asdf["terraform-ls-asdf"]
+    N_asdf_package["asdf-package"] --> N_tfc_agent_asdf["tfc-agent-asdf"]
+    N_apt_get_packages["apt-get-packages"] --> N_tfcdk_cli["tfcdk-cli"]
+    N_npm_package["npm-package"] --> N_tfcdk_cli["tfcdk-cli"]
+    N_asdf_package["asdf-package"] --> N_tridentctl_asdf["tridentctl-asdf"]
+    N_uv["uv"] --> N_uv_tool["uv-tool"]
+    N_asdf_package["asdf-package"] --> N_vault_asdf["vault-asdf"]
+    N_asdf_package["asdf-package"] --> N_waypoint_asdf["waypoint-asdf"]
+    N_apt_get_packages["apt-get-packages"] --> N_asdf_package["asdf-package"]
+    N_gh_release["gh-release"] --> N_bun["bun"]
+    N_apt_get_packages["apt-get-packages"] --> N_curl_apt_get["curl-apt-get"]
+    N_gh_release["gh-release"] --> N_uv["uv"]
+```
+
+### Wave 0 Consumer Breakdown
+
+<details>
+<summary><b><code>gh-release</code> consumers</b> (167)</summary>
+
+`act`, `actionlint`, `actions-runner`, `age`, `age-keygen`, `akamai-cli`, `alertmanager`, `apko`, `archon`, `argo-cd`, `argo-workflows`, `atlantis`, `atmos`, `aws-sso-cli`, `aztfexport`, `bartib`, `bazel-compile-commands`, `beehive`, `bin`, `bitwarden-cli`, `blackbox-exporter`, `boilerplate`, `bomber`, `btm`, `bun`, `caddy`, `cert-manager`, `chisel`, `circleci-cli`, `cloud-nuke`, `cloudflared`, `cloudflared-fips`, `cmake`, `codefresh-cli`, `codename-goose`, `composer`, `consul-exporter`, `cosign`, `croc`, `cyclonedx-cli`, `dashlane-cli`, `datadog-ci-cli`, `deno`, `digitalocean-cli`, `direnv`, `dive`, `dnote`, `driftctl`, `drone-cli`, `dua`, `duf`, `dufs`, `eget`, `envoy`, `epinio`, `etcd`, `exa`, `exercism-cli`, `eza`, `fd`, `fulcio`, `fzf`, `gh-cli`, `git-lfs`, `gitmux`, `gitomatic`, `gitsign`, `gitsign-credential-cache`, `gitty`, `gleam`, `go-task`, `gofumpt`, `golangci-lint`, `graphite-exporter`, `grype`, `helmfile`, `how2`, `hyperfine`, `immuadmin`, `immuadmin-fips`, `immuclient`, `immuclient-fips`, `immudb`, `immudb-fips`, `infisical`, `infracost`, `istioctl`, `jenkinsx-cli`, `jira-cli`, `k2tf`, `k6`, `kind`, `ko`, `kops`, `kubectx-kubens`, `kubescape`, `kubie`, `kyverno-cli`, `linkerd2-cli-edge`, `linkerd2-cli-stable`, `mage`, `memcached-exporter`, `mise`, `mkcert`, `mysqld-exporter`, `namespace-cli`, `nancy`, `navi`, `node-exporter`, `nushell`, `ocaml-opam`, `opa`, `opencode`, `opengrep`, `opentofu`, `ory-cli`, `ory-hydra`, `ory-keto`, `ory-kratos`, `ory-oathkeeper`, `outagedeck`, `pandoc`, `powershell`, `prek`, `prometheus`, `protoc`, `pushgateway`, `rclone`, `rekor-cli`, `ripgrep`, `ruff`, `sap-piper`, `shellcheck`, `shfmt`, `sops`, `spacectl`, `spicedb`, `starship`, `statsd-exporter`, `stew`, `supabase-cli`, `sv2v`, `syft`, `syncthing`, `syntaqx-serve`, `talosctl`, `tea`, `tekton-cli`, `tempo`, `temporal-cli`, `terracognita`, `terraform-docs`, `terragrunt`, `terramate`, `tflint`, `tfsec`, `tfswitch`, `trivy`, `ty`, `typst`, `upx`, `uv`, `volta`, `worktrunk`, `xmrig`, `xplr`, `youtubeuploader`
+
+</details>
+
+<details>
+<summary><b><code>npm-package</code> consumers</b> (85)</summary>
+
+`amplify-cli`, `angular-cli`, `assemblyscript`, `auditjs`, `autoenv`, `aws-cdk`, `bigcommerce-stencil-cli`, `bower`, `browserify`, `budibase-cli`, `cloudflare-wrangler`, `codebuddy-code`, `corepack`, `cz-cli`, `devcontainers-cli`, `eas-cli`, `edge-impulse-cli`, `ember-cli`, `expo-cli`, `express-generator`, `firebase-cli`, `fkill`, `former2-cli`, `ganache`, `graphite-cli`, `gulp-cli`, `hotel`, `http-server`, `ionic-cli`, `jest`, `jfrog-cli-npm`, `jshint`, `jsii`, `jsii-diff`, `jsii-pacmak`, `jsii-rosetta`, `json-server`, `lerna-npm`, `less`, `lighthouse-cli`, `lite-server`, `live-server`, `localtunnel-npm`, `markdownlint-cli`, `markdownlint-cli2`, `meteor-cli`, `mocha`, `n8n`, `nestjs-cli`, `netlify-cli`, `npm-packages`, `nx-npm`, `oclif`, `pnpm`, `powerbi-visuals-tools`, `prettier`, `prisma`, `projen`, `quasar-cli`, `renovate-cli`, `rollup`, `salesforce-cli`, `salesforce-sfdx`, `sanity-cli`, `serverless`, `shopify-cli`, `snyk-cli`, `squarespace-server`, `surge-cli`, `tfcdk-cli`, `tldr`, `tooljet-cli`, `trello-cli`, `truffle`, `ts-node`, `tsx`, `turborepo-npm`, `typescript`, `vercel-cli`, `vercel-ncc`, `vercel-pkg`, `vercel-release`, `vercel-serve`, `vtop`, `vue-cli`
+
+</details>
+
+<details>
+<summary><b><code>pipx-package</code> consumers</b> (59)</summary>
+
+`ansible`, `aws-eb-cli`, `bandit`, `bikeshed`, `black`, `brownie`, `buku`, `checkov`, `cloudinary-cli`, `cookiecutter`, `copier`, `coverage-py`, `cve-bin-tool`, `cyclonedx-python`, `datasette`, `dbt-coverage`, `flake8`, `flit`, `gcovr`, `gdbgui`, `glances`, `hatch`, `invoke`, `isort`, `jake`, `jrnl`, `keepercommander`, `lektor`, `linode-cli`, `localstack`, `mackup`, `meltano`, `mitmproxy`, `mkdocs`, `mypy`, `nox`, `pdm`, `pip-audit`, `pipenv`, `poetry`, `pre-commit`, `pyinfra`, `pylint`, `pyoxidizer`, `pyscaffold`, `qrcode`, `scancode-toolkit`, `sigstore-python`, `sqlfluff`, `sqlfmt`, `tox`, `twine`, `ufmt`, `vulture`, `xonsh`, `yamllint`, `yapf`, `youtube-dl`, `yt-dlp`
+
+</details>
+
+<details>
+<summary><b><code>bash-command</code> consumers</b> (57)</summary>
+
+`actions-runner`, `activemq-sdkman`, `ant-sdkman`, `asciidoctorj-sdkman`, `ballerina-sdkman`, `bpipe-sdkman`, `btrace-sdkman`, `concurnas-sdkman`, `connor-sdkman`, `cxf-sdkman`, `doctoolchain-sdkman`, `flink-sdkman`, `gaiden-sdkman`, `gradle-sdkman`, `gradleprofiler-sdkman`, `grails-sdkman`, `groovy-sdkman`, `groovyserv-sdkman`, `hadoop-sdkman`, `http4k-sdkman`, `jbake-sdkman`, `jbang-sdkman`, `jmc-sdkman`, `jmeter-sdkman`, `joern-sdkman`, `jreleaser-sdkman`, `karaf-sdkman`, `ki-sdkman`, `kobweb-sdkman`, `kotlin-sdkman`, `kscript-sdkman`, `layrry-sdkman`, `leiningen-sdkman`, `localstack`, `maven-sdkman`, `micronaut-sdkman`, `mulefd-sdkman`, `mvnd-sdkman`, `mybatis-sdkman`, `neo4jmigrations-sdkman`, `pierrot-sdkman`, `pomchecker-sdkman`, `porter`, `quarkus-sdkman`, `sbt-sdkman`, `scala-sdkman`, `scalacli-sdkman`, `schemacrawler-sdkman`, `spark-sdkman`, `springboot-sdkman`, `sshoogr-sdkman`, `taxi-sdkman`, `tomcat-sdkman`, `toolkit-sdkman`, `vertx-sdkman`, `visualvm-sdkman`, `webtau-sdkman`
+
+</details>
+
+<details>
+<summary><b><code>apt-get-packages</code> consumers</b> (36)</summary>
+
+`asdf-package`, `bigcommerce-stencil-cli`, `ccache-asdf`, `chezscheme-asdf`, `curl-apt-get`, `ddgr-apt-get`, `edge-impulse-cli`, `elixir-asdf`, `erlang-asdf`, `ffmpeg-apt-get`, `fish-apt-get`, `fossil-apt-get`, `localstack`, `meson-asdf`, `micro`, `mlocate-apt-get`, `mosh-apt-get`, `n8n`, `ncdu`, `neovim-apt-get`, `nmap-apt-get`, `nnn-apt-get`, `pass-apt-get`, `poppler-utils-apt-get`, `porter`, `postgres-asdf`, `rabbitmq-asdf`, `raku-asdf`, `ruby-asdf`, `scala-asdf`, `tfcdk-cli`, `tmate`, `tmux-apt-get`, `w3m-apt-get`, `wget-apt-get`, `wireguard-apt-get`
+
+</details>
+
+<details>
+<summary><b><code>homebrew-package</code> consumers</b> (21)</summary>
+
+`btop-homebrew`, `curl-homebrew`, `ddgr-homebrew`, `ffmpeg-homebrew`, `fossil-homebrew`, `jfrog-cli-homebrew`, `lastpass-cli-homebrew`, `mongodb-atlas-cli-homebrew`, `mongosh-homebrew`, `mosh-homebrew`, `mysql-homebrew`, `neovim-homebrew`, `nmap-homebrew`, `nnn-homebrew`, `podman-homebrew`, `redis-homebrew`, `starship-homebrew`, `tfenv-homebrew`, `tmux-homebrew`, `w3m-homebrew`, `wget-homebrew`
+
+</details>
+
+<!-- END FEATURE DAG -->
 
 ## Testing a Single Feature
 
@@ -31,17 +207,17 @@ Features can depend on sibling features in this repository (for example, `gh-rel
   ```bash
   just test <feature-name>
   ```
-- **In CI:** Push changes to a branch or open a PR. `.github/workflows/test.yaml` automatically validates the DAG, runs unit tests for `scripts/`, and tests modified features. To also test direct downstream dependents, trigger `Features - Test` via `workflow_dispatch` with `include_dependents=true`.
+- **In CI:** Push changes to a branch or open a PR. `.github/workflows/test.yml` automatically validates the DAG, runs unit tests for `scripts/`, and tests modified features. To also test direct downstream dependents, trigger `CI - Test Features` via `workflow_dispatch` with `include_dependents=true`.
 
 ## Triggering a Wave Release
 
-Trigger `.github/workflows/release.yaml` (`Features - Release`) on `main` via GitHub Actions UI or `gh`:
+Trigger `.github/workflows/release.yml` (`CI - Release Waves`) on `main` via GitHub Actions UI or `gh`:
 
 ```bash
-gh workflow run release.yaml -f run_tests=true -f wave=all -f dry_run=false
+gh workflow run release.yml -f run_tests=true -f wave=all -f dry_run=false
 ```
 
-- **Idempotency & version enforcement:** Both `test.yaml` and `release.yaml` skip features whose local version is `<=` the highest published version on GHCR (`scripts/dag.py filter-unpublished` / `is-published`). Bump `version` to re-test and re-publish.
+- **Idempotency & version enforcement:** Both `test.yml` and `release.yml` skip features whose local version is `<=` the highest published version on GHCR (`scripts/dag.py filter-unpublished` / `is-published`). Bump `version` to re-test and re-publish.
 - **Iterative partial publishing:** By default (`publish_passing=true`), features that pass tests in a batch are published even if other features in the same batch fail, allowing iterative fixes without re-testing already-working features.
 - **Registry consistency:** After publishing Wave `N`, the workflow verifies each new OCI manifest on GHCR with exponential backoff (`scripts/dag.py wait-oci`) before advancing to Wave `N+1`.
 - **Partial / single-wave rebuilds:** Pass `-f wave=0` or `-f features=gh-release,act` to target a specific wave or subset.
@@ -60,7 +236,7 @@ The weekly `.github/workflows/maintenance.yml` workflow also runs this scanner a
 
 Per-feature **Version**, **CI Status**, and **Build Date** SVG badges in `README.md` are served from the orphan `status` branch (`badges/<feature>/{version,ci,build}.svg` and `status.json`) so automated test/release runs do not create commit noise on `main`.
 
-- **Automatic CI updates on `main`:** `.github/workflows/release.yaml`, standalone `.github/workflows/test.yaml` runs, and the weekly `.github/workflows/maintenance.yml` job automatically invoke `.github/workflows/update-status.yml` to update badges, backfill GHCR metadata, and prune badge directories for archived features.
+- **Automatic CI updates on `main`:** `.github/workflows/release.yml`, standalone `.github/workflows/test.yml` runs, and the weekly `.github/workflows/maintenance.yml` job automatically invoke `.github/workflows/update-status.yml` to update badges, backfill GHCR metadata, and prune badge directories for archived features.
 - **Re-sync `README.md` after adding or archiving features locally:**
   ```bash
   python3 scripts/feature_status.py readme
@@ -175,18 +351,18 @@ Record recurring failure patterns encountered during batch rollouts here so we c
 
 | Error Class | Symptom & Example | Repo-Side Solution | Upstream / `nanolayer` Resilience Idea |
 | :--- | :--- | :--- | :--- |
-| **Directory name vs. metadata `id` mismatch** | `devcontainer features publish` fails with `Blob .../devcontainer-feature-<id>.tgz does not exist` when `src/<dir>` differs from `"id"` (e.g., `src/codename-goose-cli` vs. `"id": "codename-goose"`). | Stage features under `${STAGE_DIR}/${feat_id}` in `.github/workflows/release.yaml`; keep `scripts/dag.py validate` warning on mismatches. | Ensure new features match directory name to `"id"`, and always key OCI/staging paths off metadata `"id"`. |
-| **Ambiguous or non-standard GitHub Release asset names** | `gh-release` fails to match a single asset when upstreams use compact arch names (`linuxamd64` in `akamai-cli`), Rust target triples, `.tar.bz2` archives (`codename-goose-cli`), or multiple variants per arch (`opa_linux_amd64` vs. `opa_linux_amd64_static` in `opa`). | Pass an explicit `--option assetRegex=...` (with `uname -m` arch mapping in `install.sh`, preferring `_static` binaries when available, or a configurable `assetRegex` option). | Expand `nanolayer` / `gh-release` asset heuristics for compact arch suffixes (`linuxamd64`/`linuxarm64`), Rust target triples, `_static` vs. dynamic variant tie-breaking, and deterministic archive-format selection. |
-| **GitHub API rate limiting (HTTP 403 / 429)** | Unauthenticated GitHub API requests inside feature test containers fail during parallel CI sweeps. | Transiently inject `GITHUB_TOKEN` / `GH_TOKEN` into `containerEnv` during `test.yaml` runs and restore files afterward. | Add automatic backoff/retry on 429/secondary rate limits in `nanolayer` and emit an explicit warning when running unauthenticated against GitHub APIs. |
+| **Directory name vs. metadata `id` mismatch** | `devcontainer features publish` fails with `Blob .../devcontainer-feature-<id>.tgz does not exist` when `src/<dir>` differs from `"id"` (e.g., `src/codename-goose-cli` vs. `"id": "codename-goose"`). | Stage features under `${STAGE_DIR}/${feat_id}` in `.github/workflows/release.yml` and enforce `scripts/dag.py validate --strict-ids` in CI. | Ensure new features match directory name to `"id"`, and always key OCI/staging paths off metadata `"id"`. |
+| **Ambiguous or non-standard GitHub Release asset names** | `gh-release` fails to match a single asset when upstreams use compact arch names (`linuxamd64` in `akamai-cli`), Rust target triples, `.tar.bz2` archives (`codename-goose`), or multiple variants per arch (`opa_linux_amd64` vs. `opa_linux_amd64_static` in `opa`). | Pass an explicit `--option assetRegex=...` (with `uname -m` arch mapping in `install.sh`, preferring `_static` binaries when available, or a configurable `assetRegex` option). | Expand `nanolayer` / `gh-release` asset heuristics for compact arch suffixes (`linuxamd64`/`linuxarm64`), Rust target triples, `_static` vs. dynamic variant tie-breaking, and deterministic archive-format selection. |
+| **GitHub API rate limiting (HTTP 403 / 429)** | Unauthenticated GitHub API requests inside feature test containers fail during parallel CI sweeps. | Transiently inject `GITHUB_TOKEN` / `GH_TOKEN` into `containerEnv` during `test.yml` runs and restore files afterward. | Add automatic backoff/retry on 429/secondary rate limits in `nanolayer` and emit an explicit warning when running unauthenticated against GitHub APIs. |
 | **GHCR eventual consistency & redundant publishes** | Wave `N+1` features fail to pull a just-published Wave `N` dependency, or CI re-tests unchanged versions. | Poll GHCR with exponential backoff (`scripts/dag.py wait-oci`) between waves and skip features with local version `<=` highest published (`filter-unpublished`). | Keep `wait-oci` verification mandatory between DAG waves and consider caching tag lookups across batch jobs. |
-| **Runner disk exhaustion on heavy toolchains** | Large builds (e.g., `homebrew-package`, `haskell`) run out of space on GitHub-hosted runners. | Conditionally run `jlumbroso/free-disk-space` in `test.yaml` for known heavy features. | Minimize intermediate layer/cache footprint in `nanolayer` install routines and clean temporary download directories immediately after extraction. |
+| **Runner disk exhaustion on heavy toolchains** | Large builds (e.g., `homebrew-package`, `haskell`) run out of space on GitHub-hosted runners. | Conditionally run `jlumbroso/free-disk-space` in `test.yml` for known heavy features. | Minimize intermediate layer/cache footprint in `nanolayer` install routines and clean temporary download directories immediately after extraction. |
 | **Archived, deleted, or release-less upstreams** | `gh-release` features break silently when upstream repos are archived, return 404, or stop publishing GitHub Releases. | Run `scripts/audit_upstreams.py` weekly via `.github/workflows/maintenance.yml` to surface broken upstreams in a consolidated digest. | Surface clearer upstream 404/no-release diagnostics in `gh-release` so CI failure grouping classifies them automatically. |
 | **`set -u` (`nounset`) incompatibility with `library_scripts.sh`** | Feature installs using `set -eu` fail inside `ensure_nanolayer` on unset variables such as `$__nanolayer_location` or `$downloader` (e.g., `opengrep`). | Use `set -e` in feature `install.sh` scripts, matching the repository convention. | Harden `library_scripts.sh` with POSIX default expansions (`${var:-}`) so scripts work safely under both `set -e` and `set -eu`. |
 | **Bare `x86` 64-bit asset misclassified as `I386`** | Upstreams that name 64-bit Linux binaries `*_x86` (e.g., `opengrep_linux_x86` / `opengrep_manylinux_x86` in `opengrep`) are rejected as `I386` by `nanolayer`'s `AssetResolver` even when `--asset-regex` uniquely selects them. | Pass `--option additionalFlags='--no-filter-assets-by-architecture --no-filter-assets-by-bitness'` alongside an architecture-anchored `--option assetRegex`. | In `nanolayer`, allow a single unambiguous `--asset-regex` match to bypass arch/bitness rejection (or treat bare `x86` as `x86_64` when no `x86_64`/`amd64` asset exists in the release). |
 | **Multi-variant Linux libc & build-flavor assets (`musl` vs. `glibc`, `64bit`)** | Upstreams publish multiple Linux tarballs per architecture split by libc and build flavor, plus `64bit` naming (e.g., `ory-cli`, `ory-hydra`, `ory-kratos`, `ory-oathkeeper` shipping `-linux_sqlite_64bit.tar.gz` and `-linux_sqlite_libmusl_64bit.tar.gz`), causing ambiguous matches or musl/glibc runtime mismatches. | Detect Alpine via `[ -x "/sbin/apk" ]` in `install.sh` to pick `sqlite_libmusl` vs. `sqlite`, map `x86_64` -> `64bit` / `aarch64` -> `arm64`, and pass an anchored `--option assetRegex`. | Teach `nanolayer`'s `AssetResolver` to detect target libc (`musl` vs. `glibc`) for `libmusl`/`musl` tie-breaking, treat `64bit` as an `x86_64` alias, and apply deterministic build-flavor tie-breaking. |
-| **Lexicographical semver comparison failing at patch `.10+`** | String-based version checks treat `"1.0.10"` as lower than `"1.0.9"` once features reach double-digit patch versions (e.g., `ory-*` bumping to `1.0.10`), causing false version-bump failures or skipped publishes. | Parse semver into integer tuples (`parse_version` in `.github/scripts/version-checker.py`, `parse_semver` in `scripts/dag.py`) and enforce regression coverage (`1.0.10 > 1.0.9`) in `scripts/test_ci_tools.py`. | Standardize on numeric semver tuple comparison across all release-tag sorting, OCI tag lookups, and version-guard scripts. |
+| **Lexicographical semver comparison failing at patch `.10+`** | String-based version checks treat `"1.0.10"` as lower than `"1.0.9"` once features reach double-digit patch versions (e.g., `ory-*` bumping to `1.0.10`), causing false version-bump failures or skipped publishes. | Parse semver into integer tuples (`parse_semver` in `scripts/dag.py` and `dag.py check-pr-versions`) and enforce regression coverage (`1.0.10 > 1.0.9`) in `scripts/test_ci_tools.py`. | Standardize on numeric semver tuple comparison across all release-tag sorting, OCI tag lookups, and version-guard scripts. |
 | **Removed `nanolayer` `apt` / `apt-get` CLI flags in `v0.7.0`** | `nanolayer install apt` and `nanolayer install apt-get` fail with a Typer CLI usage error when passed legacy `--clean-ppas`/`--no-clean-ppas` or `--preserve-apt-list`/`--no-preserve-apt-list` flags (e.g., `apt-packages`, `apt-get-packages`). | Pass only supported flags (`--ppas`, `--force-ppas-on-non-ubuntu` when `"true"`) before the positional `PACKAGES` argument in `install.sh`. | Keep backward-compatible no-op flags or clear deprecation warnings in `nanolayer` CLI when installer options are internalized. |
-| **Per-feature test timeout on heavy multi-scenario toolchains** | Multi-scenario toolchain features (e.g., `haskell` installing GHC + Cabal + HLS + Stack twice) exceed the 15-minute `timeout` wrapper even when installation succeeds. | Raise per-feature `timeout` in `.github/workflows/test.yaml` to `30m` and disable redundant optional components (`installHLS`/`installStack`) in secondary scenarios like `test_libraries`. | Keep secondary test scenarios scoped to the option under test while reserving full default installs for the primary scenario. |
+| **Per-feature test timeout on heavy multi-scenario toolchains** | Multi-scenario toolchain features (e.g., `haskell` installing GHC + Cabal + HLS + Stack twice) exceed the 15-minute `timeout` wrapper even when installation succeeds. | Raise per-feature `timeout` in `.github/workflows/test.yml` to `60m` and disable redundant optional components (`installHLS`/`installStack`) in secondary scenarios like `test_libraries`. | Keep secondary test scenarios scoped to the option under test while reserving full default installs for the primary scenario. |
 | **Stale/abandoned Launchpad PPAs on current Ubuntu LTS** | `nanolayer` `add_ppas` fails on `apt-get update -y` with exit code `100` when a PPA lacks a `Release` file for `base:ubuntu` (e.g., `ppa:neovim-ppa/stable` on Ubuntu 24.04+). | Use an actively maintained PPA (`ppa:git-core/ppa`) in `apt-packages` / `apt-get-packages` test scenarios and drop the stale PPA from `neovim-apt-get`. | Surface `apt-get update` stderr lines directly in `nanolayer` `InvokerException` so missing PPA `Release` files are immediately visible in CI annotations. |
 | **Homebrew `brew extract` targeting `homebrew/cask`** | Versioned formula extraction in `homebrew-package` fails across `*-homebrew` features (e.g., `btop-homebrew`, `curl-homebrew`, `ffmpeg-homebrew`, `mosh-homebrew`, `podman-homebrew`) with `Error: Cannot extract formula to homebrew/cask!`. | Repair `homebrew-package` versioned formula extraction to target a dedicated local tap and bypass `brew extract` when installing `latest`. | Validate the target tap before calling `brew extract` and skip extraction altogether for unversioned `latest` installs. |
 | **SDKMAN missing JDK version or distro defaults** | SDKMAN-based features fail with `Version 8/11/17 not found` when their default `jdkVersion` / `jdkDistro` identifier is no longer published by SDKMAN (e.g., `ballerina-sdkman`, `concurnas-sdkman`, `flink-sdkman`, `karaf-sdkman`). | Set `jdkDistro` default to `tem` (Eclipse Temurin), update default JDK versions to active LTS releases, and unpin `ghcr.io/devcontainers/features/java` to major version `:1`. | Surface available `<version>-<distro>` candidates on `Version X not found` and support fallback LTS resolution in SDKMAN wrappers. |

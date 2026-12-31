@@ -19,8 +19,13 @@ import threading
 import unittest
 from unittest import mock
 
+import datetime as dt
+
+import archive_feature
+import audit_eol
 import audit_upstreams
 import bump
+import ci_test_helpers
 import dag
 import feature_status
 import sync_library_scripts
@@ -115,6 +120,10 @@ class TestDagTools(unittest.TestCase):
             errors, warnings = dag.validate_graph(nodes)
             self.assertEqual(errors, [])
             self.assertTrue(any("does not match directory name" in w for w in warnings))
+
+            strict_errors, strict_warnings = dag.validate_graph(nodes, strict_ids=True)
+            self.assertTrue(any("does not match directory name" in e for e in strict_errors))
+            self.assertEqual(strict_warnings, [])
 
     def test_chunk_features(self) -> None:
         self.assertEqual(dag.chunk_features(["a", "b", "c", "d", "e"], 2), [["a", "b"], ["c", "d"], ["e"]])
@@ -879,6 +888,242 @@ class TestFeatureTemplatesAndWorkflow(unittest.TestCase):
         assert match is not None
         self.assertEqual(match.group(1), "owner/demo")
         self.assertIn('--option version="${VERSION:-latest}"', rendered_sh)
+
+
+class TestCiTestHelpers(unittest.TestCase):
+    def test_bin_features(self) -> None:
+        self.assertEqual(ci_test_helpers.bin_features(["a", "b", "c", "d", "e"], max_baskets=2), ["a,c,e", "b,d"])
+        self.assertEqual(ci_test_helpers.bin_features([], max_baskets=4), [])
+
+    def test_inject_token_env_feature_and_scenarios(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            feat = root / "devcontainer-feature.json"
+            feat.write_text('// comment\n{"id": "act", "version": "1.0.0"}\n', encoding="utf-8")
+            scen = root / "scenarios.json"
+            scen.write_text('{"test_defaults": {"image": "mcr.microsoft.com/devcontainers/base:debian"}}\n', encoding="utf-8")
+
+            self.assertEqual(ci_test_helpers.inject_token_env("feature", [feat], "tok123"), 1)
+            self.assertEqual(ci_test_helpers.inject_token_env("scenarios", [scen], "tok123"), 1)
+
+            feat_data = json.loads(feat.read_text(encoding="utf-8"))
+            self.assertEqual(feat_data["containerEnv"]["GITHUB_TOKEN"], "tok123")
+            scen_data = json.loads(scen.read_text(encoding="utf-8"))
+            self.assertEqual(scen_data["test_defaults"]["containerEnv"]["GH_TOKEN"], "tok123")
+
+    def test_extract_error_collect_and_group_failures(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            test_log = root / "act_test.log"
+            lint_log = root / "act_lint.log"
+            test_log.write_text("#12 0.5 ERROR: Unable to locate package foo\n", encoding="utf-8")
+            lint_log.write_text("", encoding="utf-8")
+
+            details_path = root / "fail_act.details"
+            excerpt = ci_test_helpers.extract_error("act", False, True, test_log, lint_log, details_path)
+            self.assertIn("Unable to locate package foo", excerpt)
+            self.assertTrue(details_path.is_file())
+
+            (root / "row_act.md").write_text("| `act` | ❌ | ✅ | **FAIL** |\n", encoding="utf-8")
+            (root / "row_opa.md").write_text("| `opa` | ✅ | ✅ | **PASS** |\n", encoding="utf-8")
+            passed, failed = ci_test_helpers.collect_results(root)
+            self.assertEqual(passed, ["opa"])
+            self.assertEqual(failed, ["act"])
+
+            grouped = ci_test_helpers.group_failures([details_path])
+            self.assertIn("Unable to locate package foo", grouped)
+            self.assertIn("`act`", grouped)
+
+
+class TestPhase2AutomationScripts(unittest.TestCase):
+    def test_validate_feature_names_and_schema_guards(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            test_root = root / "test"
+            _write_feature(src, "act", "1.0.0")
+            _write_feature(src, "cuba-sdkman", "1.0.0")
+            nodes = dag.load_features(src)
+
+            errs = dag.validate_feature_names(nodes, ["act", "cuba-sdkmn", "unknown-xyz"])
+            self.assertEqual(len(errs), 2)
+            self.assertIn("Did you mean: cuba-sdkman", errs[0])
+
+            # Malformed dependsOn + option default + scenarios.json option value
+            bad_meta = {
+                "id": "bad",
+                "version": "1.0.0",
+                "dependsOn": {"ghcr.io/foo/bar": "not-a-dict"},
+                "installsAfter": "not-a-list",
+                "options": {"flag": {"type": "boolean", "default": "true"}},
+            }
+            (src / "bad").mkdir(parents=True)
+            (src / "bad" / "devcontainer-feature.json").write_text(json.dumps(bad_meta), encoding="utf-8")
+            (test_root / "bad").mkdir(parents=True)
+            (test_root / "bad" / "scenarios.json").write_text(
+                json.dumps({"s1": {"features": {"bad": {"flag": ["invalid-list"]}}}}),
+                encoding="utf-8",
+            )
+
+            nodes_with_bad = dag.load_features(src)
+            val_errors, _ = dag.validate_graph(nodes_with_bad, test_root=test_root)
+            self.assertTrue(any("dependsOn" in e for e in val_errors))
+            self.assertTrue(any("installsAfter" in e for e in val_errors))
+            self.assertTrue(any("boolean option 'flag'" in e for e in val_errors))
+            self.assertTrue(any("scenario 's1'" in e for e in val_errors))
+
+    def test_mermaid_generation_and_sync(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            _write_feature(src, "gh-release", "1.0.30")
+            _write_feature(src, "apt-get-packages", "1.0.5")
+            _write_feature(
+                src,
+                "mid-tool",
+                "1.0.0",
+                install_sh=(
+                    f'"{dag.DEFAULT_NAMESPACE}/gh-release:1.0.30"\n'
+                    f'"{dag.DEFAULT_NAMESPACE}/apt-get-packages:1.0.5"\n'
+                ),
+            )
+            _write_feature(
+                src,
+                "leaf-tool",
+                "1.0.0",
+                install_sh=f'"{dag.DEFAULT_NAMESPACE}/mid-tool:1.0.0"\n',
+            )
+            nodes = dag.load_features(src)
+            doc = root / "MAINTAINING.md"
+            doc.write_text("# Doc\n\n<!-- BEGIN FEATURE DAG -->\nold\n<!-- END FEATURE DAG -->\n", encoding="utf-8")
+
+            self.assertFalse(dag.sync_mermaid_doc(doc, nodes, check=True))
+            self.assertFalse(dag.sync_mermaid_doc(doc, nodes, check=False))
+            self.assertTrue(dag.sync_mermaid_doc(doc, nodes, check=True))
+
+            rendered = doc.read_text(encoding="utf-8")
+            self.assertIn("High-Level Wave Overview", rendered)
+            self.assertIn("Multi-Hop & Multi-Dependency Subgraph", rendered)
+            self.assertIn("`mid-tool`", rendered)
+            self.assertIn("leaf-tool", rendered)
+
+    def test_audit_eol_classification_and_discovery(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            _write_feature(src, "demo", "1.0.0")
+            (root / "test" / "demo").mkdir(parents=True)
+            (root / "test" / "demo" / "scenarios.json").write_text(
+                json.dumps(
+                    {
+                        "old_debian": {"image": "mcr.microsoft.com/devcontainers/base:buster"},
+                        "soon_ubuntu": {"image": "mcr.microsoft.com/devcontainers/base:jammy"},
+                        "fresh_debian": {"image": "mcr.microsoft.com/devcontainers/base:trixie"},
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            fake_api = {
+                "debian": [
+                    {"name": "10", "codename": "Buster", "eolFrom": "2024-06-30", "isEol": True},
+                    {"name": "13", "codename": "Trixie", "eolFrom": "2028-06-30", "isEol": False},
+                ],
+                "ubuntu": [
+                    {"name": "22.04", "codename": "Jammy", "eolFrom": "2027-02-15", "isEol": False},
+                ],
+            }
+            findings = audit_eol.audit_eol(
+                root,
+                feature="demo",
+                today=dt.date(2026, 12, 31),
+                warn_days=90,
+                fetcher=lambda prod: fake_api.get(prod, []),
+            )
+            by_release = {(f.product, f.release): f.status for f in findings}
+            self.assertEqual(by_release[("debian", "10")], "EOL")
+            self.assertEqual(by_release[("ubuntu", "22.04")], "WARNING")
+            self.assertEqual(by_release[("debian", "13")], "OK")
+
+    def test_multi_ecosystem_audit_upstreams(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp)
+            _write_feature(src, "btop-homebrew", "1.0.0", install_sh='homebrew-package:1 --option package="btop"')
+            _write_feature(src, "jbang-sdkman", "1.0.0", install_sh='sdkman-package:1 --option candidate="jbang"')
+            _write_feature(src, "eslint-npm", "1.0.0", install_sh='npm-package:1 --option package="eslint"')
+            _write_feature(src, "ruff-pipx", "1.0.0", install_sh='pipx-package:1 --option package="ruff"')
+            _write_feature(
+                src,
+                "alp-asdf",
+                "1.0.0",
+                install_sh='asdf-package:1 --option plugin="alp" --option pluginRepo="https://github.com/org/asdf-alp"',
+            )
+
+            targets = audit_upstreams.extract_upstream_targets(src)
+            ecosystems = {t.feature: t.ecosystem for t in targets}
+            self.assertEqual(
+                ecosystems,
+                {
+                    "btop-homebrew": "homebrew",
+                    "jbang-sdkman": "sdkman",
+                    "eslint-npm": "npm",
+                    "ruff-pipx": "pipx",
+                    "alp-asdf": "asdf",
+                },
+            )
+
+            sdk_res = audit_upstreams.audit_target(
+                audit_upstreams.UpstreamTarget("jbang-sdkman", "sdkman", "jbang"),
+                None,
+                sdkman_candidates={"java", "kotlin"},
+            )
+            self.assertEqual(sdk_res.status, "MISSING")
+
+            with mock.patch.object(
+                audit_upstreams,
+                "_http_get_json",
+                return_value=(200, {"deprecated": True, "disabled": False, "versions": {"stable": "1.2.3"}}),
+            ):
+                brew_res = audit_upstreams.audit_target(
+                    audit_upstreams.UpstreamTarget("btop-homebrew", "homebrew", "btop"), None
+                )
+                self.assertEqual(brew_res.status, "DEPRECATED")
+
+    def test_archive_feature_moves_and_syncs_docs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            _write_feature(src, "gh-release", "1.0.30")
+            _write_feature(
+                src,
+                "old-tool",
+                "1.2.3",
+                install_sh=f'"{dag.DEFAULT_NAMESPACE}/gh-release:1.0.30"\n--option repo=\'org/old-tool\'\n',
+            )
+            (root / "test" / "old-tool").mkdir(parents=True)
+            (root / "test" / "old-tool" / "test.sh").write_text("#!/bin/sh\n", encoding="utf-8")
+            (root / "README.md").write_text(
+                "# Repo\n\n<!-- BEGIN FEATURE STATUS -->\n<!-- END FEATURE STATUS -->\n",
+                encoding="utf-8",
+            )
+            (root / "MAINTAINING.md").write_text(
+                "# Maintaining\n\n"
+                "<!-- BEGIN FEATURE DAG -->\n<!-- END FEATURE DAG -->\n\n"
+                "#### Upstream Repository Archived\n\n"
+                "| Feature | Upstream Repo | Status | Final Published Version | Reason |\n"
+                "| :--- | :--- | :---: | :---: | :--- |\n"
+                "| `existing` | `org/existing` | Archived | `1.0.0` | Done. |\n",
+                encoding="utf-8",
+            )
+
+            info = archive_feature.archive_feature("old-tool", "Upstream archived.", root=root)
+            self.assertEqual(info["upstream"], "org/old-tool")
+            self.assertFalse((root / "src" / "old-tool").exists())
+            self.assertTrue((root / "archive" / "src" / "old-tool" / "devcontainer-feature.json").is_file())
+            self.assertTrue((root / "archive" / "test" / "old-tool" / "test.sh").is_file())
+            maint_text = (root / "MAINTAINING.md").read_text(encoding="utf-8")
+            self.assertIn("| `old-tool` | `org/old-tool` | Archived | `1.2.3` | Upstream archived. |", maint_text)
+            self.assertNotIn("old-tool", (root / "README.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

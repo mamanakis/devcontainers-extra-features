@@ -1,4 +1,4 @@
-name: Feature Version Bump Check
+name: CI - Feature Version Bump Check
 
 on:
   pull_request:

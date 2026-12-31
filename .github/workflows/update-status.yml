@@ -1,4 +1,4 @@
-name: "Features - Update Status Badges"
+name: Ops - Update Status Badges
 
 on:
   workflow_dispatch:

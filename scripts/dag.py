@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import base64
 import concurrent.futures
+import difflib
 import json
 import os
 import pathlib
@@ -36,6 +37,9 @@ WAVE0_BASE_FEATURES = frozenset(
 SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 VERSION_FIELD_RE = re.compile(r'("version"\s*:\s*")(\d+)\.(\d+)\.(\d+)(")')
 NANOLAYER_VER_RE = re.compile(r'ensure_nanolayer\s+\S+\s+"?(v\d+\.\d+\.\d+)"?')
+JSONC_RE = re.compile(r'("(?:\\.|[^"\\])*")|//[^\r\n]*|/\*[\s\S]*?\*/')
+DAG_BEGIN_MARKER = "<!-- BEGIN FEATURE DAG -->"
+DAG_END_MARKER = "<!-- END FEATURE DAG -->"
 
 
 @dataclass(frozen=True)
@@ -325,11 +329,281 @@ def chunk_features(features: list[str], batch_size: int) -> list[list[str]]:
     return [features[i : i + batch_size] for i in range(0, len(features), batch_size)]
 
 
+def validate_feature_names(
+    nodes: dict[str, FeatureNode],
+    requested: list[str],
+) -> list[str]:
+    """Return error messages (with close-match suggestions) for any unknown feature names."""
+    known = sorted(nodes.keys())
+    errors: list[str] = []
+    for name in requested:
+        if name in nodes:
+            continue
+        matches = difflib.get_close_matches(name, known, n=3, cutoff=0.6)
+        if matches:
+            suggestions = ", ".join(matches)
+            errors.append(f"Unknown feature '{name}'. Did you mean: {suggestions}?")
+        else:
+            errors.append(f"Unknown feature '{name}'.")
+    return errors
+
+
+def _validate_feature_schema(
+    dir_name: str,
+    node: FeatureNode,
+    errors: list[str],
+    test_root: pathlib.Path | None = None,
+) -> None:
+    """Type-check devcontainer-feature.json and optional test/<feature>/scenarios.json."""
+    meta_path = node.path / "devcontainer-feature.json"
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"{dir_name}: invalid devcontainer-feature.json ({exc})")
+        return
+
+    if not isinstance(meta, dict):
+        errors.append(f"{dir_name}: devcontainer-feature.json root must be a JSON object")
+        return
+
+    depends_on = meta.get("dependsOn")
+    if depends_on is not None:
+        if not isinstance(depends_on, dict):
+            errors.append(f"{dir_name}: 'dependsOn' must be an object mapping feature IDs to option objects")
+        else:
+            for dep_key, dep_val in depends_on.items():
+                if not isinstance(dep_key, str) or not isinstance(dep_val, dict):
+                    errors.append(
+                        f"{dir_name}: 'dependsOn[{dep_key!r}]' must be an object (found {type(dep_val).__name__})"
+                    )
+                else:
+                    for opt_k, opt_v in dep_val.items():
+                        if not isinstance(opt_v, (str, bool, int, float)):
+                            errors.append(
+                                f"{dir_name}: 'dependsOn[{dep_key!r}].{opt_k}' must be a primitive value "
+                                f"(found {type(opt_v).__name__})"
+                            )
+
+    installs_after = meta.get("installsAfter")
+    if installs_after is not None:
+        if not isinstance(installs_after, list) or not all(isinstance(x, str) for x in installs_after):
+            errors.append(f"{dir_name}: 'installsAfter' must be an array of strings")
+
+    options = meta.get("options")
+    if options is not None:
+        if not isinstance(options, dict):
+            errors.append(f"{dir_name}: 'options' must be an object")
+        else:
+            for opt_name, opt_spec in options.items():
+                if not isinstance(opt_spec, dict):
+                    errors.append(f"{dir_name}: option '{opt_name}' must be an object")
+                    continue
+                opt_type = opt_spec.get("type")
+                if opt_type is not None and opt_type not in ("string", "boolean"):
+                    errors.append(
+                        f"{dir_name}: option '{opt_name}' has invalid type {opt_type!r} (expected 'string' or 'boolean')"
+                    )
+                if "default" in opt_spec:
+                    default_val = opt_spec["default"]
+                    if opt_type == "boolean" and not isinstance(default_val, bool):
+                        errors.append(
+                            f"{dir_name}: boolean option '{opt_name}' default must be a boolean "
+                            f"(found {type(default_val).__name__})"
+                        )
+                    elif opt_type == "string" and not isinstance(default_val, str):
+                        errors.append(
+                            f"{dir_name}: string option '{opt_name}' default must be a string "
+                            f"(found {type(default_val).__name__})"
+                        )
+
+    if test_root is not None:
+        scen_path = test_root / dir_name / "scenarios.json"
+        if scen_path.is_file():
+            raw = JSONC_RE.sub(lambda m: m.group(1) or "", scen_path.read_text(encoding="utf-8"))
+            try:
+                scen_data = json.loads(raw)
+            except json.JSONDecodeError as exc:
+                errors.append(f"{dir_name}: invalid test/{dir_name}/scenarios.json ({exc})")
+                return
+            if not isinstance(scen_data, dict):
+                errors.append(f"{dir_name}: scenarios.json root must be an object")
+                return
+            for scen_name, scen_cfg in scen_data.items():
+                if not isinstance(scen_cfg, dict):
+                    errors.append(f"{dir_name}: scenario '{scen_name}' must be an object")
+                    continue
+                feats = scen_cfg.get("features")
+                if feats is not None:
+                    if not isinstance(feats, dict):
+                        errors.append(f"{dir_name}: scenario '{scen_name}' 'features' must be an object")
+                        continue
+                    for f_ref, f_opts in feats.items():
+                        if isinstance(f_opts, dict):
+                            for opt_k, opt_v in f_opts.items():
+                                if not isinstance(opt_v, (str, bool, int, float)):
+                                    errors.append(
+                                        f"{dir_name}: scenario '{scen_name}' feature '{f_ref}' option "
+                                        f"'{opt_k}' must be a primitive value (found {type(opt_v).__name__})"
+                                    )
+                        elif not isinstance(f_opts, (str, bool)):
+                            errors.append(
+                                f"{dir_name}: scenario '{scen_name}' feature '{f_ref}' config must be "
+                                f"an object, string, or boolean (found {type(f_opts).__name__})"
+                            )
+
+
+def _mermaid_id(prefix: str, name: str) -> str:
+    return f"{prefix}_{re.sub(r'[^A-Za-z0-9_]', '_', name)}"
+
+
+def render_mermaid_section(nodes: dict[str, FeatureNode]) -> str:
+    """Render an auto-generated, zero-tag Mermaid DAG overview and consumer index."""
+    waves = compute_waves(nodes)
+    wave_index: dict[str, int] = {}
+    for idx, wave in enumerate(waves):
+        for feat in wave:
+            wave_index[feat] = idx
+
+    rev: dict[str, list[str]] = defaultdict(list)
+    for name, node in nodes.items():
+        for dep in node.deps:
+            rev[dep].append(name)
+    for dep in rev:
+        rev[dep].sort()
+
+    wave0_roots = [f for f in waves[0] if rev.get(f)] if waves else []
+    wave0_standalone = [f for f in waves[0] if not rev.get(f)] if waves else []
+    intermediate_nodes = [
+        f for idx, wave in enumerate(waves) if idx >= 1 for f in wave if rev.get(f)
+    ]
+
+    lines: list[str] = [
+        DAG_BEGIN_MARKER,
+        f"_Auto-generated from `src/*/devcontainer-feature.json` and `src/*/install.sh` "
+        f"({len(nodes)} features across {len(waves)} wave(s)) via `python3 scripts/dag.py mermaid --sync`._",
+        "",
+        "### High-Level Wave Overview",
+        "",
+        "```mermaid",
+        "flowchart LR",
+        '    subgraph Wave0["Wave 0: Core Installer Features"]',
+    ]
+
+    for root in wave0_roots:
+        nid = _mermaid_id("W0", root)
+        lines.append(f'        {nid}["{root}"]')
+    if wave0_standalone:
+        lines.append(f'        W0_STANDALONE["Standalone Wave 0 ({len(wave0_standalone)} features)"]')
+    lines.append("    end")
+
+    if wave0_roots or intermediate_nodes:
+        lines.append('    subgraph Wave1["Wave 1+: Consumer Features (Auto-Scanned)"]')
+        for root in wave0_roots:
+            cid = _mermaid_id("C", root)
+            count = len(rev[root])
+            suffix = "consumer" if count == 1 else "consumers"
+            lines.append(f'        {cid}["{root}: {count} {suffix}"]')
+        for inter in intermediate_nodes:
+            iid = _mermaid_id("INT", inter)
+            count = len(rev[inter])
+            suffix = "consumer" if count == 1 else "consumers"
+            lines.append(f'        {iid}["{inter} (Wave {wave_index[inter]}, {count} {suffix})"]')
+        lines.append("    end")
+
+        for root in wave0_roots:
+            lines.append(f"    {_mermaid_id('W0', root)} --> {_mermaid_id('C', root)}")
+        for inter in intermediate_nodes:
+            iid = _mermaid_id("INT", inter)
+            for dep in nodes[inter].deps:
+                if dep in wave0_roots:
+                    lines.append(f"    {_mermaid_id('W0', dep)} --> {iid}")
+                elif dep in intermediate_nodes:
+                    lines.append(f"    {_mermaid_id('INT', dep)} --> {iid}")
+
+    lines.extend(["```", ""])
+
+    complex_feats = sorted(
+        name for name, node in nodes.items() if len(node.deps) >= 2 or wave_index.get(name, 0) >= 2
+    )
+    if complex_feats:
+        lines.extend(
+            [
+                "### Multi-Hop & Multi-Dependency Subgraph",
+                "",
+                "```mermaid",
+                "flowchart LR",
+            ]
+        )
+        emitted_edges: set[tuple[str, str]] = set()
+        queue = deque(complex_feats)
+        visited: set[str] = set(complex_feats)
+        while queue:
+            curr = queue.popleft()
+            for dep in nodes[curr].deps:
+                edge = (dep, curr)
+                if edge not in emitted_edges:
+                    emitted_edges.add(edge)
+                    lines.append(
+                        f'    {_mermaid_id("N", dep)}["{dep}"] --> {_mermaid_id("N", curr)}["{curr}"]'
+                    )
+                if wave_index.get(dep, 0) >= 1 and dep not in visited:
+                    visited.add(dep)
+                    queue.append(dep)
+        lines.extend(["```", ""])
+
+    if wave0_roots:
+        lines.append("### Wave 0 Consumer Breakdown")
+        lines.append("")
+        for root in sorted(wave0_roots, key=lambda r: (-len(rev[r]), r)):
+            consumers = rev[root]
+            lines.extend(
+                [
+                    "<details>",
+                    f"<summary><b><code>{root}</code> consumers</b> ({len(consumers)})</summary>",
+                    "",
+                    ", ".join(f"`{c}`" for c in consumers),
+                    "",
+                    "</details>",
+                    "",
+                ]
+            )
+
+    lines.append(DAG_END_MARKER)
+    return "\n".join(lines)
+
+
+def sync_mermaid_doc(
+    doc_path: pathlib.Path,
+    nodes: dict[str, FeatureNode],
+    check: bool = False,
+) -> bool:
+    """Sync the auto-generated DAG Mermaid section in doc_path. Returns True if already in sync."""
+    original = doc_path.read_text(encoding="utf-8")
+    section = render_mermaid_section(nodes)
+
+    if DAG_BEGIN_MARKER in original and DAG_END_MARKER in original:
+        pattern = re.compile(
+            rf"{re.escape(DAG_BEGIN_MARKER)}.*?{re.escape(DAG_END_MARKER)}",
+            re.DOTALL,
+        )
+        updated = pattern.sub(lambda _: section, original, count=1)
+    else:
+        sep = "" if original.endswith("\n") else "\n"
+        updated = f"{original}{sep}\n## Feature Dependency Graph (DAG)\n\n{section}\n"
+
+    in_sync = updated == original
+    if not check and not in_sync:
+        doc_path.write_text(updated, encoding="utf-8", newline="\n")
+    return in_sync
+
+
 def validate_graph(
     nodes: dict[str, FeatureNode],
     strict_pins: bool = False,
+    strict_ids: bool = False,
+    test_root: pathlib.Path | None = None,
 ) -> tuple[list[str], list[str]]:
-    """Validate metadata, semver, DAG acyclicity, and internal pin alignment."""
+    """Validate metadata, schema types, semver, DAG acyclicity, and internal pin alignment."""
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -337,9 +611,14 @@ def validate_graph(
         if not node.feature_id:
             errors.append(f"{dir_name}: missing 'id' in devcontainer-feature.json")
         elif node.feature_id != dir_name:
-            warnings.append(f"{dir_name}: id '{node.feature_id}' does not match directory name")
+            msg = f"{dir_name}: id '{node.feature_id}' does not match directory name"
+            if strict_ids:
+                errors.append(msg)
+            else:
+                warnings.append(msg)
         if not SEMVER_RE.match(node.version):
             errors.append(f"{dir_name}: invalid semver version '{node.version}'")
+        _validate_feature_schema(dir_name, node, errors, test_root=test_root)
         for dep in node.deps:
             if dep not in nodes:
                 errors.append(f"{dir_name}: references unknown internal feature '{dep}'")
@@ -686,6 +965,19 @@ def main(argv: list[str] | None = None) -> int:
 
     p_val = sub.add_parser("validate", help="Validate DAG integrity and metadata")
     p_val.add_argument("--strict-pins", action="store_true")
+    p_val.add_argument("--strict-ids", action="store_true")
+
+    p_val_feats = sub.add_parser(
+        "validate-features",
+        help="Validate a list of feature names against src/ with close-match suggestions",
+    )
+    p_val_feats.add_argument("--features", default="", help="Comma-separated feature names")
+    p_val_feats.add_argument("--features-json", default="", help="JSON array of feature names")
+
+    p_mmd = sub.add_parser("mermaid", help="Generate or sync zero-tag Mermaid DAG diagram")
+    p_mmd.add_argument("--sync", action="store_true", help="Update --doc in place")
+    p_mmd.add_argument("--check", action="store_true", help="Exit 1 if --doc is out of sync")
+    p_mmd.add_argument("--doc", type=pathlib.Path, default=pathlib.Path("MAINTAINING.md"))
 
     p_drift = sub.add_parser("check-drift", help="Check nanolayer and internal pin drift")
     p_drift.add_argument("--json", action="store_true", dest="as_json")
@@ -775,7 +1067,14 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "validate":
         nodes = load_features(args.src, args.namespace)
-        errors, warnings = validate_graph(nodes, strict_pins=args.strict_pins)
+        candidate_test_root = args.src.parent / "test"
+        test_root = candidate_test_root if candidate_test_root.is_dir() else None
+        errors, warnings = validate_graph(
+            nodes,
+            strict_pins=args.strict_pins,
+            strict_ids=args.strict_ids,
+            test_root=test_root,
+        )
         for w in warnings[:20]:
             print(f"WARNING: {w}", file=sys.stderr)
         if len(warnings) > 20:
@@ -786,6 +1085,39 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         waves = compute_waves(nodes)
         print(f"DAG valid: {len(nodes)} features across {len(waves)} wave(s).")
+        return 0
+
+    if args.cmd == "validate-features":
+        nodes = load_features(args.src, args.namespace)
+        if args.features_json.strip():
+            requested = [str(f).strip() for f in json.loads(args.features_json) if str(f).strip()]
+        else:
+            requested = [s.strip() for s in args.features.split(",") if s.strip()]
+        errors = validate_feature_names(nodes, requested)
+        for err in errors:
+            print(f"ERROR: {err}", file=sys.stderr)
+        if errors:
+            return 1
+        print(f"OK: validated {len(requested)} feature name(s).")
+        return 0
+
+    if args.cmd == "mermaid":
+        nodes = load_features(args.src, args.namespace)
+        if args.check:
+            in_sync = sync_mermaid_doc(args.doc, nodes, check=True)
+            if not in_sync:
+                print(f"ERROR: {args.doc} feature DAG section is out of sync.", file=sys.stderr)
+                return 1
+            print(f"OK: {args.doc} feature DAG section is up to date ({len(nodes)} features).")
+            return 0
+        if args.sync:
+            in_sync = sync_mermaid_doc(args.doc, nodes, check=False)
+            print(
+                f"{args.doc} feature DAG section {'is up to date' if in_sync else 'updated'} "
+                f"({len(nodes)} features)."
+            )
+            return 0
+        print(render_mermaid_section(nodes))
         return 0
 
     if args.cmd == "check-drift":

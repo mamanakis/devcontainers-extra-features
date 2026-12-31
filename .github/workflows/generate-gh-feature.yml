@@ -1,4 +1,4 @@
-name: Generate Feature from gh-release Template
+name: Ops - Generate GH Feature
 
 on:
   workflow_dispatch:
