@@ -16,7 +16,7 @@ $nanolayer_location \
     install \
     devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
-    --option repo='dnote/dnote' --option binaryNames='dnote' --option version="$VERSION"
+    --option repo='dnote/dnote' --option binaryNames='dnote' --option version="$VERSION" --option releaseTagRegex='^cli-v'
 
 
 

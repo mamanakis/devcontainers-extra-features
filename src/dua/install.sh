@@ -16,7 +16,7 @@ $nanolayer_location \
     install \
     devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1" \
-    --option repo='Byron/dua-cli' --option binaryNames='dua' --option version="$VERSION"
+    --option repo='Byron/dua-cli' --option binaryNames='dua' --option version="$VERSION" --option releaseTagRegex='^v'
 
 
 

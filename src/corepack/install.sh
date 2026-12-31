@@ -12,11 +12,29 @@ set -e
 ensure_nanolayer nanolayer_location "v0.7.0"
 
 
-$nanolayer_location \
-    install \
-    devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/npm-package:1.0.7" \
-    --option package='corepack' --option version="$VERSION"
+VERSION=${VERSION:-"latest"}
+
+if ! type npm >/dev/null 2>&1 && [ -d /usr/local/share/nvm/current/bin ]; then
+    export PATH="/usr/local/share/nvm/current/bin:$PATH"
+fi
+
+if ! type npm >/dev/null 2>&1; then
+    $nanolayer_location \
+        install \
+        devcontainer-feature \
+        "ghcr.io/devcontainers/features/node:1"
+    if [ -d /usr/local/share/nvm/current/bin ]; then
+        export PATH="/usr/local/share/nvm/current/bin:$PATH"
+    fi
+fi
+
+if [ "$VERSION" = "latest" ]; then
+    pkg="corepack"
+else
+    pkg="corepack@${VERSION}"
+fi
+
+npm install -g --force --omit=dev "$pkg"
 
 
 
