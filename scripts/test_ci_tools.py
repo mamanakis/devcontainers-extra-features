@@ -808,5 +808,55 @@ class TestFeatureStatus(unittest.TestCase):
             self.assertIn("badges/zig/build.svg", text)
 
 
+class TestFeatureTemplatesAndWorkflow(unittest.TestCase):
+    def test_templates_align_with_generator_workflow_and_conventions(self) -> None:
+        import re
+
+        repo_root = pathlib.Path(__file__).resolve().parent.parent
+        wf_text = (repo_root / ".github" / "workflows" / "generate-gh-feature.yml").read_text(encoding="utf-8")
+        tpl_root = repo_root / "templates"
+
+        referenced_vars: set[str] = set()
+        for sub in ("gh-release", "test"):
+            for path in (tpl_root / sub).iterdir():
+                if not path.is_file() or path.name in ("boilerplate.yml", "library_scripts.sh"):
+                    continue
+                content = path.read_text(encoding="utf-8")
+                for expr in re.findall(r"\{\{-?(.*?)-?\}\}", content, flags=re.DOTALL):
+                    referenced_vars.update(re.findall(r"\.([A-Z][A-Za-z0-9_]*)", expr))
+
+        expected_vars = {
+            "ID",
+            "Description",
+            "Repository",
+            "BinaryNames",
+            "BinaryVersionCommands",
+            "BinaryNonLatestVersions",
+        }
+        self.assertEqual(referenced_vars, expected_vars)
+        for var in expected_vars:
+            self.assertRegex(wf_text, rf"(?m)^\s+{re.escape(var)}:")
+            self.assertIn(f'"{var}":', wf_text)
+
+        raw_meta = (tpl_root / "gh-release" / "devcontainer-feature.json").read_text(encoding="utf-8")
+        rendered_meta = json.loads(
+            raw_meta.replace("{{.ID}}", "demo-tool").replace("{{.Description}}", "Demo CLI")
+        )
+        self.assertEqual(rendered_meta["id"], "demo-tool")
+        self.assertEqual(list(rendered_meta["options"].keys()), ["version"])
+        self.assertIn(
+            f"{dag.DEFAULT_NAMESPACE}/gh-release",
+            rendered_meta["installsAfter"],
+        )
+
+        raw_sh = (tpl_root / "gh-release" / "install.sh").read_text(encoding="utf-8")
+        rendered_sh = raw_sh.replace("{{.Repository}}", "owner/demo").replace("{{.BinaryNames}}", "demo")
+        match = audit_upstreams.REPO_OPTION_RE.search(rendered_sh)
+        self.assertIsNotNone(match)
+        assert match is not None
+        self.assertEqual(match.group(1), "owner/demo")
+        self.assertIn('--option version="${VERSION:-latest}"', rendered_sh)
+
+
 if __name__ == "__main__":
     unittest.main()
