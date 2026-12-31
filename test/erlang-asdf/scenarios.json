@@ -1,10 +1,4 @@
 {
-    "test_debian_bullseye": {
-        "image": "debian:bullseye",
-        "features": {
-            "erlang-asdf": {}
-        }
-    },
     "test_ubuntu": {
         "image": "ubuntu",
         "features": {

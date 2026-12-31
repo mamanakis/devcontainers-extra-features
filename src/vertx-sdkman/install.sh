@@ -43,7 +43,7 @@ $nanolayer_location \
 sdkman_dir="${SDKMAN_DIR:-/usr/local/sdkman}"
 for vertx_bin in "${sdkman_dir}"/candidates/vertx/*/bin/vertx; do
     if [ -f "$vertx_bin" ]; then
-        sed -i 's/-XX:+UseBiasedLocking//g' "$vertx_bin"
+        sed -i -E 's/-XX:([+-]UseBiasedLocking|BiasedLockingStartupDelay=[0-9]+)//g' "$vertx_bin"
     fi
 done
 
