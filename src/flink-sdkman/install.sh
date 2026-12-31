@@ -30,7 +30,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/devcontainers/features/java:1.2.1" \
+    "ghcr.io/devcontainers/features/java:1" \
     --option jdkDistro="$JDKDISTRO" --option version="$JDKVERSION"
 
 
