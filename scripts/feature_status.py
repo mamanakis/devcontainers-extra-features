@@ -11,6 +11,7 @@ import io
 import json
 import pathlib
 import re
+import shutil
 import sys
 import tarfile
 import urllib.error
@@ -224,7 +225,7 @@ def update_status_state(
         if keys & published_set:
             pub_ver = node.version
             b_date = today
-            if ci_status == "unknown":
+            if not (keys & failed_set):
                 ci_status = "passing"
                 ci_updated = today
 
@@ -256,9 +257,12 @@ def update_status_state(
                     entry["published_version"] = highest
                 if fetched_date and not entry["build_date"]:
                     entry["build_date"] = fetched_date
-                if infer_ci_from_published and entry["published_version"] and entry["ci_status"] == "unknown":
-                    entry["ci_status"] = "passing"
-                    entry["ci_updated_at"] = entry["build_date"] or today
+
+    if infer_ci_from_published:
+        for entry in merged.values():
+            if entry["published_version"] and entry["ci_status"] == "unknown":
+                entry["ci_status"] = "passing"
+                entry["ci_updated_at"] = entry["build_date"] or today
 
     return {
         "schema_version": 1,
@@ -307,19 +311,37 @@ def badge_specs_for_entry(entry: dict[str, Any]) -> dict[str, tuple[str, str, st
 
 
 def write_status_artifacts(state: dict[str, Any], out_dir: pathlib.Path) -> None:
-    """Write status.json and per-feature SVG badges into out_dir."""
+    """Write status.json and per-feature SVG badges into out_dir, pruning removed features."""
     out_dir.mkdir(parents=True, exist_ok=True)
     status_path = out_dir / "status.json"
     status_path.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
     badges_root = out_dir / "badges"
+    badges_root.mkdir(parents=True, exist_ok=True)
     features: dict[str, Any] = state.get("features") or {}
+
+    for child in badges_root.iterdir():
+        if child.name not in features:
+            if child.is_dir() and not child.is_symlink():
+                shutil.rmtree(child)
+            else:
+                child.unlink()
+
     for feat_dir, entry in sorted(features.items()):
         feat_badge_dir = badges_root / feat_dir
         feat_badge_dir.mkdir(parents=True, exist_ok=True)
+        expected_files: set[str] = set()
         for kind, (label, message, color) in badge_specs_for_entry(entry).items():
+            filename = f"{kind}.svg"
+            expected_files.add(filename)
             svg = render_badge_svg(label, message, color)
-            (feat_badge_dir / f"{kind}.svg").write_text(svg, encoding="utf-8", newline="\n")
+            (feat_badge_dir / filename).write_text(svg, encoding="utf-8", newline="\n")
+        for existing_file in feat_badge_dir.iterdir():
+            if existing_file.name not in expected_files:
+                if existing_file.is_dir() and not existing_file.is_symlink():
+                    shutil.rmtree(existing_file)
+                else:
+                    existing_file.unlink()
 
 
 def _bucket_for_feature(name: str) -> str:

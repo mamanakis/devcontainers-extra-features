@@ -770,3 +770,24 @@ jobs:
           path: results/*
           if-no-files-found: ignore
           retention-days: 1
+
+  update-status:
+    needs: [summary]
+    if: >-
+      always() &&
+      !cancelled() &&
+      github.event_name != 'workflow_call' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.enabled != false &&
+      (
+        (needs.summary.outputs.passed_features != '' && needs.summary.outputs.passed_features != '[]') ||
+        (needs.summary.outputs.failed_features != '' && needs.summary.outputs.failed_features != '[]')
+      )
+    permissions:
+      contents: write
+      packages: read
+    uses: ./.github/workflows/update-status.yml
+    with:
+      passed_features: ${{ needs.summary.outputs.passed_features || '[]' }}
+      failed_features: ${{ needs.summary.outputs.failed_features || '[]' }}
+    secrets: inherit

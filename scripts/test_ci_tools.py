@@ -592,10 +592,66 @@ class TestFeatureStatus(unittest.TestCase):
             self.assertEqual(goose_entry["published_version"], "1.0.2")
             self.assertEqual(goose_entry["build_date"], "2026-12-31")
 
+            stale_dir = out_dir / "badges" / "archived-feat"
+            stale_dir.mkdir(parents=True, exist_ok=True)
+            (stale_dir / "version.svg").write_text("<svg/>", encoding="utf-8")
+            extra_svg = out_dir / "badges" / "act" / "obsolete.svg"
+            extra_svg.parent.mkdir(parents=True, exist_ok=True)
+            extra_svg.write_text("<svg/>", encoding="utf-8")
+
             feature_status.write_status_artifacts(state, out_dir)
             self.assertTrue((out_dir / "status.json").is_file())
             self.assertTrue((out_dir / "badges" / "act" / "version.svg").is_file())
             self.assertTrue((out_dir / "badges" / "codename-goose-cli" / "ci.svg").is_file())
+            self.assertFalse(stale_dir.exists())
+            self.assertFalse(extra_svg.exists())
+
+    def test_published_without_tests_resets_stale_failing_ci_and_infer_ci(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp) / "src"
+            _write_feature(src, "stale-fail", "1.0.2")
+            _write_feature(src, "cached-pub", "1.0.0")
+            nodes = dag.load_features(src)
+
+            prior = {
+                "schema_version": 1,
+                "features": {
+                    "stale-fail": {
+                        "id": "stale-fail",
+                        "version": "1.0.1",
+                        "published_version": "1.0.1",
+                        "ci_status": "failing",
+                        "ci_updated_at": "2026-12-29",
+                        "build_date": "2026-12-29",
+                    },
+                    "cached-pub": {
+                        "id": "cached-pub",
+                        "version": "1.0.0",
+                        "published_version": "1.0.0",
+                        "ci_status": "unknown",
+                        "ci_updated_at": None,
+                        "build_date": "2026-12-28",
+                    },
+                },
+            }
+
+            state = feature_status.update_status_state(
+                nodes,
+                prior,
+                published={"stale-fail"},
+                build_date="2026-12-31",
+                infer_ci_from_published=True,
+            )
+
+            republished = state["features"]["stale-fail"]
+            self.assertEqual(republished["published_version"], "1.0.2")
+            self.assertEqual(republished["ci_status"], "passing")
+            self.assertEqual(republished["ci_updated_at"], "2026-12-31")
+            self.assertEqual(republished["build_date"], "2026-12-31")
+
+            inferred = state["features"]["cached-pub"]
+            self.assertEqual(inferred["ci_status"], "passing")
+            self.assertEqual(inferred["ci_updated_at"], "2026-12-28")
 
     def test_sync_readme_replaces_markers_and_checks_drift(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -25,6 +25,9 @@ on:
 
 jobs:
   run-tests:
+    permissions:
+      contents: write
+      packages: read
     uses: ./.github/workflows/test.yaml
     secrets: inherit
     with:
@@ -188,4 +191,5 @@ jobs:
       passed_features: ${{ needs.run-tests.outputs.passed_features || '[]' }}
       failed_features: ${{ needs.run-tests.outputs.failed_features || '[]' }}
       published_features: ${{ needs.deploy.outputs.published_features || '[]' }}
+      infer_ci_from_published: ${{ !inputs.run_tests }}
     secrets: inherit

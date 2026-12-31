@@ -53,6 +53,7 @@ The weekly `.github/workflows/maintenance.yml` workflow also runs this scanner a
 
 Per-feature **Version**, **CI Status**, and **Build Date** SVG badges in `README.md` are served from the orphan `status` branch (`badges/<feature>/{version,ci,build}.svg` and `status.json`) so automated test/release runs do not create commit noise on `main`.
 
+- **Automatic CI updates on `main`:** `.github/workflows/release.yaml`, standalone `.github/workflows/test.yaml` runs, and the weekly `.github/workflows/maintenance.yml` job automatically invoke `.github/workflows/update-status.yml` to update badges, backfill GHCR metadata, and prune badge directories for archived features.
 - **Re-sync `README.md` after adding or archiving features locally:**
   ```bash
   python3 scripts/feature_status.py readme

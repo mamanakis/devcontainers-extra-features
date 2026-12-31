@@ -8,11 +8,13 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
   maintenance-audit:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v7
 
@@ -86,3 +88,15 @@ jobs:
           else
             gh issue create --title "$TITLE" --body-file /tmp/maintenance_digest.md
           fi
+
+  update-status:
+    needs: [maintenance-audit]
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: write
+      packages: read
+    uses: ./.github/workflows/update-status.yml
+    with:
+      backfill_ghcr: true
+      infer_ci_from_published: true
+    secrets: inherit
