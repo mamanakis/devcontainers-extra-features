@@ -1,6 +1,6 @@
 {
     "id": "deno-asdf",
-    "version": "2.0.21",
+    "version": "2.0.22",
     "name": "Deno (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/deno-asdf",
     "description": "Deno is a simple, modern runtime for JavaScript and TypeScript that uses V8 and is built in Rust.",

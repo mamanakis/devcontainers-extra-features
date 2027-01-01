@@ -101,7 +101,7 @@ flowchart LR
     subgraph Wave1["Wave 1+: Consumer Features (Auto-Scanned)"]
         C_apt_get_packages["apt-get-packages: 24 consumers"]
         C_asdf_package["asdf-package: 48 consumers"]
-        C_bash_command["bash-command: 57 consumers"]
+        C_bash_command["bash-command: 56 consumers"]
         C_gh_release["gh-release: 167 consumers"]
         C_homebrew_package["homebrew-package: 21 consumers"]
         C_npm_package["npm-package: 82 consumers"]
@@ -120,8 +120,6 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    N_bash_command["bash-command"] --> N_actions_runner["actions-runner"]
-    N_gh_release["gh-release"] --> N_actions_runner["actions-runner"]
     N_apt_get_packages["apt-get-packages"] --> N_localstack["localstack"]
     N_bash_command["bash-command"] --> N_localstack["localstack"]
     N_pipx_package["pipx-package"] --> N_localstack["localstack"]
@@ -159,9 +157,9 @@ flowchart LR
 </details>
 
 <details>
-<summary><b><code>bash-command</code> consumers</b> (57)</summary>
+<summary><b><code>bash-command</code> consumers</b> (56)</summary>
 
-`actions-runner`, `activemq-sdkman`, `ant-sdkman`, `asciidoctorj-sdkman`, `ballerina-sdkman`, `bpipe-sdkman`, `btrace-sdkman`, `concurnas-sdkman`, `connor-sdkman`, `cxf-sdkman`, `doctoolchain-sdkman`, `flink-sdkman`, `gaiden-sdkman`, `gradle-sdkman`, `gradleprofiler-sdkman`, `grails-sdkman`, `groovy-sdkman`, `groovyserv-sdkman`, `hadoop-sdkman`, `http4k-sdkman`, `jbake-sdkman`, `jbang-sdkman`, `jmc-sdkman`, `jmeter-sdkman`, `joern-sdkman`, `jreleaser-sdkman`, `karaf-sdkman`, `ki-sdkman`, `kobweb-sdkman`, `kotlin-sdkman`, `kscript-sdkman`, `layrry-sdkman`, `leiningen-sdkman`, `localstack`, `maven-sdkman`, `micronaut-sdkman`, `mulefd-sdkman`, `mvnd-sdkman`, `mybatis-sdkman`, `neo4jmigrations-sdkman`, `pierrot-sdkman`, `pomchecker-sdkman`, `porter`, `quarkus-sdkman`, `sbt-sdkman`, `scala-sdkman`, `scalacli-sdkman`, `schemacrawler-sdkman`, `spark-sdkman`, `springboot-sdkman`, `sshoogr-sdkman`, `taxi-sdkman`, `tomcat-sdkman`, `toolkit-sdkman`, `vertx-sdkman`, `visualvm-sdkman`, `webtau-sdkman`
+`activemq-sdkman`, `ant-sdkman`, `asciidoctorj-sdkman`, `ballerina-sdkman`, `bpipe-sdkman`, `btrace-sdkman`, `concurnas-sdkman`, `connor-sdkman`, `cxf-sdkman`, `doctoolchain-sdkman`, `flink-sdkman`, `gaiden-sdkman`, `gradle-sdkman`, `gradleprofiler-sdkman`, `grails-sdkman`, `groovy-sdkman`, `groovyserv-sdkman`, `hadoop-sdkman`, `http4k-sdkman`, `jbake-sdkman`, `jbang-sdkman`, `jmc-sdkman`, `jmeter-sdkman`, `joern-sdkman`, `jreleaser-sdkman`, `karaf-sdkman`, `ki-sdkman`, `kobweb-sdkman`, `kotlin-sdkman`, `kscript-sdkman`, `layrry-sdkman`, `leiningen-sdkman`, `localstack`, `maven-sdkman`, `micronaut-sdkman`, `mulefd-sdkman`, `mvnd-sdkman`, `mybatis-sdkman`, `neo4jmigrations-sdkman`, `pierrot-sdkman`, `pomchecker-sdkman`, `porter`, `quarkus-sdkman`, `sbt-sdkman`, `scala-sdkman`, `scalacli-sdkman`, `schemacrawler-sdkman`, `spark-sdkman`, `springboot-sdkman`, `sshoogr-sdkman`, `taxi-sdkman`, `tomcat-sdkman`, `toolkit-sdkman`, `vertx-sdkman`, `visualvm-sdkman`, `webtau-sdkman`
 
 </details>
 

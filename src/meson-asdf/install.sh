@@ -24,7 +24,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.4" \
+    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.5" \
     --option plugin='meson' --option version="$VERSION"
 
 

@@ -16,7 +16,7 @@ ensure_nanolayer nanolayer_location "v0.8.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.4" \
+    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.5" \
     --option plugin='act' --option version="$VERSION"
 
 
