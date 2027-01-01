@@ -170,7 +170,7 @@
     },
     "asdf-package": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "asdf-package",
       "published_version": "1.0.14",
@@ -2402,7 +2402,7 @@
     },
     "npm-package": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "npm-package",
       "published_version": "1.0.7",
@@ -3802,5 +3802,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2027-01-01T09:02:14Z"
+  "updated_at": "2027-01-01T09:23:03Z"
 }
