@@ -3174,7 +3174,7 @@
       "ci_updated_at": "2026-12-31",
       "id": "supabase-cli",
       "published_version": "1.0.10",
-      "version": "1.0.11"
+      "version": "1.0.12"
     },
     "surge-cli": {
       "build_date": "2026-12-31",
@@ -3826,5 +3826,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:05:05Z"
+  "updated_at": "2027-01-01T02:20:57Z"
 }
