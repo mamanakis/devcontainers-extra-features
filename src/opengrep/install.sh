@@ -5,6 +5,12 @@ set -eu
 
 ensure_nanolayer nanolayer_location "v0.8.0"
 
+if [ -f /etc/alpine-release ]; then
+    ASSET_REGEX='^opengrep_(linux|musllinux)_(x86|aarch64)$'
+else
+    ASSET_REGEX='^opengrep_(linux|manylinux)_(x86|aarch64)$'
+fi
+
 "$nanolayer_location" \
     install \
     devcontainer-feature \
@@ -12,6 +18,6 @@ ensure_nanolayer nanolayer_location "v0.8.0"
     --option repo='opengrep/opengrep' \
     --option binaryNames='opengrep' \
     --option version="${VERSION:-latest}" \
-    --option assetRegex='^opengrep_linux_(x86|aarch64)$'
+    --option assetRegex="$ASSET_REGEX"
 
 echo 'Done!'
