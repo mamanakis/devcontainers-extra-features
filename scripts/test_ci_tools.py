@@ -178,6 +178,80 @@ class TestDagTools(unittest.TestCase):
         ):
             self.assertEqual(dag.needs_publish("new-feat", "1.0.0"), (True, None))
 
+    def test_ghcr_requests_retry_on_timeouts_and_transient_http_errors(self) -> None:
+        import urllib.error
+
+        class _FakeResp:
+            def __init__(self, body: bytes, status: int = 200, headers: dict[str, str] | None = None) -> None:
+                self._body = body
+                self.status = status
+                self.headers = headers or {}
+
+            def read(self) -> bytes:
+                return self._body
+
+            def __enter__(self) -> _FakeResp:
+                return self
+
+            def __exit__(self, *_args: object) -> None:
+                return None
+
+        token_calls = {"n": 0}
+
+        def fake_token_urlopen(_req: object, timeout: float = 0) -> _FakeResp:
+            token_calls["n"] += 1
+            if token_calls["n"] == 1:
+                raise TimeoutError("The read operation timed out")
+            return _FakeResp(b'{"token": "tok-abc"}')
+
+        with (
+            mock.patch.object(dag.urllib.request, "urlopen", side_effect=fake_token_urlopen),
+            mock.patch.object(dag.time, "sleep"),
+        ):
+            self.assertEqual(dag._ghcr_bearer_token("mamanakis/devcontainers-features/act"), "tok-abc")
+        self.assertEqual(token_calls["n"], 2)
+
+        tag_calls = {"n": 0}
+
+        def fake_tags_urlopen(_req: object, timeout: float = 0) -> _FakeResp:
+            tag_calls["n"] += 1
+            if tag_calls["n"] == 1:
+                raise TimeoutError("The read operation timed out")
+            if tag_calls["n"] == 2:
+                raise urllib.error.HTTPError("https://ghcr.io", 503, "Service Unavailable", {}, None)
+            return _FakeResp(b'{"tags": ["1.0.8", "1.0.10", "latest"]}')
+
+        with (
+            mock.patch.object(dag, "_ghcr_bearer_token", return_value="tok-abc"),
+            mock.patch.object(dag.urllib.request, "urlopen", side_effect=fake_tags_urlopen),
+            mock.patch.object(dag.time, "sleep"),
+        ):
+            self.assertEqual(dag.get_highest_published_version("act"), "1.0.10")
+        self.assertEqual(tag_calls["n"], 3)
+
+        head_calls = {"n": 0}
+
+        def fake_head_urlopen(_req: object, timeout: float = 0) -> _FakeResp:
+            head_calls["n"] += 1
+            if head_calls["n"] == 1:
+                raise TimeoutError("The read operation timed out")
+            return _FakeResp(b"", status=200)
+
+        with (
+            mock.patch.object(dag, "_ghcr_bearer_token", return_value="tok-abc"),
+            mock.patch.object(dag.urllib.request, "urlopen", side_effect=fake_head_urlopen),
+            mock.patch.object(dag.time, "sleep"),
+        ):
+            self.assertTrue(dag.oci_tag_exists("act", "1.0.10"))
+        self.assertEqual(head_calls["n"], 2)
+
+        with (
+            mock.patch.object(dag, "oci_tag_exists", side_effect=[TimeoutError("read timed out"), True]),
+            mock.patch.object(dag.time, "sleep"),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            self.assertTrue(dag.wait_for_oci_tag("act", "1.0.10", max_attempts=3, base_delay=0.0))
+
     def test_filter_unpublished_features(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             src = pathlib.Path(tmp)
@@ -994,6 +1068,41 @@ class TestFeatureStatus(unittest.TestCase):
             text = readme.read_text(encoding="utf-8")
             self.assertIn("[`act`](./src/act)", text)
             self.assertIn("badges/zig/build.svg", text)
+
+    def test_fetch_ghcr_build_date_retries_on_timeout(self) -> None:
+        class _FakeResp:
+            def __init__(self, body: bytes, status: int = 200) -> None:
+                self._body = body
+                self.status = status
+                self.headers: dict[str, str] = {}
+
+            def read(self) -> bytes:
+                return self._body
+
+            def __enter__(self) -> _FakeResp:
+                return self
+
+            def __exit__(self, *_args: object) -> None:
+                return None
+
+        calls = {"n": 0}
+        manifest_body = json.dumps(
+            {"annotations": {"org.opencontainers.image.created": "2026-12-31T12:00:00Z"}}
+        ).encode("utf-8")
+
+        def fake_urlopen(_req: object, timeout: float = 0) -> _FakeResp:
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise TimeoutError("The read operation timed out")
+            return _FakeResp(manifest_body)
+
+        with (
+            mock.patch.object(dag, "_ghcr_bearer_token", return_value="tok-abc"),
+            mock.patch.object(dag.urllib.request, "urlopen", side_effect=fake_urlopen),
+            mock.patch.object(dag.time, "sleep"),
+        ):
+            self.assertEqual(feature_status.fetch_ghcr_build_date("act", "1.0.19"), "2026-12-31")
+        self.assertEqual(calls["n"], 2)
 
 
 class TestFeatureTemplatesAndWorkflow(unittest.TestCase):
