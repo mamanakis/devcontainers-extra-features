@@ -1,6 +1,6 @@
 {
     "id": "n8n",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "name": "n8n (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/n8n",
     "description": "n8n is a free and source-available fair-code licensed workflow automation tool.",
@@ -17,5 +17,11 @@
     "installsAfter": [
         "ghcr.io/mamanakis/devcontainers-extra-features/npm-package",
         "ghcr.io/devcontainers/features/node"
-    ]
+    ],
+    "x-thin": {
+        "kind": "npm",
+        "package": "n8n",
+        "buildDeps": "python3,make,g++",
+        "nodeVersion": "22"
+    }
 }

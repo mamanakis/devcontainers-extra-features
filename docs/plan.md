@@ -257,7 +257,7 @@ check command), plus `bug-report.yml`, `eol-or-broken-upstream.yml`, and `config
                                                                                                                                           
 ### Milestone 4.1 — Consolidate All Installer Logic Into Wave 0
 - [x] Review all Wave 0 features (`gh-release`, `apt-get-packages`, `homebrew-package`, `npm-package`, `pipx-package`, `asdf-package`, `sdkman`, `bun-package`) so retries, architecture/libc mapping, formula extraction, PPA cleanup, optional build-toolchain installation (`buildDeps`), and cache pruning reside solely in Wave 0.
-- [ ] Ensure thin Wave 1 wrapper features contain zero bespoke OS or package-manager shell logic.                                         
+- [x] Ensure thin Wave 1 wrapper features contain zero bespoke OS or package-manager shell logic.
                                                                                                                                           
 ### Milestone 4.2 — Build Declarative Thin-Feature Engine (`scripts/thin_features.py`)                                                    
 - [x] Store minimal declarative redirect metadata in `devcontainer-feature.json` via an `"x-thin"` key (ignored by `@devcontainers/cli`,  
@@ -273,8 +273,8 @@ etc.).
   - `sync [--feature <id>] [--bump patch]`: Renders `install.sh` from the family template, syncs `library_scripts.sh`, updates            
 `installsAfter` + exact Wave 0 pin, and bumps patch version when modified.                                                                
   - `--check`: CI gate in `test.yml` verifying zero drift across all `thin-managed` features.                                             
-- [ ] Migrate `*-homebrew`, `*-apt-get`, `*-npm`, `*-pipx`, `*-sdkman`, `*-asdf`, and pure single-binary `gh-release` features to         
-`thin_features.py` in controlled batches.                                                                                                 
+- [ ] Migrate `*-homebrew`, `*-apt-get`, `*-npm`, `*-pipx`, `*-sdkman`, `*-asdf`, and pure single-binary `gh-release` features to
+`thin_features.py` in controlled batches (`*-npm` and Wave 1 npm `buildDeps`/`corepack` wrappers migrated).
                                                                                                                                           
 ---                                                                                                                                       
                                                                                                                                           

@@ -1,7 +1,7 @@
 {
     "name": "NPM package",
     "id": "npm-package",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "description": "Installs an npm package globally.",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/npm-package",
     "installsAfter": [
@@ -32,7 +32,22 @@
                 "build-essential,python3"
             ],
             "default": "",
-            "description": "Optional comma-separated list of apt packages required to compile native npm/node-gyp dependencies."
+            "description": "Optional comma-separated list of apt/apk packages required to compile native npm/node-gyp dependencies."
+        },
+        "nodeVersion": {
+            "type": "string",
+            "proposals": [
+                "lts",
+                "22",
+                "20"
+            ],
+            "default": "lts",
+            "description": "Node.js version to install when npm is absent or when an explicit major version is required."
+        },
+        "force": {
+            "type": "boolean",
+            "default": false,
+            "description": "Pass --force to npm install -g (for example when replacing bundled shims such as corepack)."
         }
     }
 }

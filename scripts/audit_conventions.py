@@ -113,7 +113,11 @@ def detect_workarounds(install_sh_text: str, current_nanolayer: str) -> list[dic
     if (
         "apt-get-packages" in install_sh_text
         and ("npm-package" in install_sh_text or "asdf-package" in install_sh_text)
-        and ("build-essential" in install_sh_text or "bison" in install_sh_text)
+        and (
+            "build-essential" in install_sh_text
+            or "bison" in install_sh_text
+            or ("make" in install_sh_text and "g++" in install_sh_text)
+        )
     ):
         found_ids.append("NL-BUILD-DEPS")
 
@@ -246,6 +250,8 @@ def audit_features(
             issues.append(f"id '{node.feature_id}' does not match directory '{name}'")
         if not dag.SEMVER_RE.match(node.version):
             issues.append(f"invalid semver '{node.version}'")
+        if cls["tier"] == "thin-managed" and thin_features.has_bespoke_shell_logic(sh_text):
+            issues.append("thin-managed feature contains bespoke OS or package-manager shell logic")
 
         for pin in node.pins:
             if pin.dependency in nodes and pin.pinned_version != nodes[pin.dependency].version:

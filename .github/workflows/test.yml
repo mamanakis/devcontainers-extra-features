@@ -46,6 +46,10 @@ on:
         type: boolean
         description: "Skip features whose version is not higher than the latest published on GHCR"
         default: true
+      artifact_prefix:
+        type: string
+        description: "Optional artifact name prefix to isolate multiple workflow_call runs"
+        default: ""
     outputs:
       passed_features:
         description: "JSON array of features that passed both test and lint"
@@ -67,7 +71,7 @@ on:
       - 'LICENSE'
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && github.run_id || 'branch' }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && github.run_id || 'branch' }}${{ inputs.artifact_prefix && format('-{0}', inputs.artifact_prefix) || '' }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/ci' && github.event_name != 'workflow_dispatch' && github.event_name != 'workflow_call' }}
 
 permissions:
@@ -345,7 +349,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: test-results-${{ strategy.job-index }}
+          name: ${{ inputs.artifact_prefix && format('{0}-test-results-{1}', inputs.artifact_prefix, strategy.job-index) || format('test-results-{0}', strategy.job-index) }}
           path: results/*
           if-no-files-found: ignore
           retention-days: 1
@@ -364,7 +368,7 @@ jobs:
         if: needs.test.result != 'skipped'
         uses: actions/download-artifact@v8
         with:
-          pattern: test-results-*
+          pattern: ${{ inputs.artifact_prefix && format('{0}-test-results-*', inputs.artifact_prefix) || 'test-results-*' }}
           merge-multiple: true
           path: all-results
 
@@ -377,7 +381,7 @@ jobs:
         if: needs.test.result != 'skipped'
         uses: actions/upload-artifact@v7
         with:
-          name: failure-details
+          name: ${{ inputs.artifact_prefix && format('{0}-failure-details', inputs.artifact_prefix) || 'failure-details' }}
           path: all-results/fail_*.details
           if-no-files-found: ignore
           retention-days: 7

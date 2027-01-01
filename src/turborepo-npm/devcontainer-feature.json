@@ -1,6 +1,6 @@
 {
     "id": "turborepo-npm",
-    "version": "1.0.14",
+    "version": "1.0.15",
     "name": "Turborepo (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/turborepo-npm",
     "description": "Turborepo is a high-performance build system for JavaScript and TypeScript codebases.",
@@ -17,5 +17,9 @@
     "installsAfter": [
         "ghcr.io/mamanakis/devcontainers-extra-features/npm-package",
         "ghcr.io/devcontainers/features/node"
-    ]
+    ],
+    "x-thin": {
+        "kind": "npm",
+        "package": "turbo"
+    }
 }
