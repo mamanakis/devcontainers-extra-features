@@ -350,6 +350,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("features_pos", nargs="*", metavar="feature", help="Optional feature name(s)")
     parser.add_argument("--features", default=None, help="Optional comma-separated feature names")
     parser.add_argument("--root", type=pathlib.Path, default=pathlib.Path("."))
+    parser.add_argument("--src", type=pathlib.Path, default=None, help="Optional override for src/ directory")
     parser.add_argument("--scope", choices=("all", "library", "src", "test"), default="all")
     parser.add_argument("--severity", choices=("error", "warning", "info", "style"), default=None)
     parser.add_argument("--changed-base", default=None, help="Only lint .sh files changed vs git base branch")
@@ -367,6 +368,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         report = lint_repository(
             args.root,
+            src_root=args.src,
             features=features,
             scope=args.scope,
             severity=args.severity,

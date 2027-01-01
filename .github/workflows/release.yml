@@ -32,32 +32,67 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  run-tests:
+  plan:
+    runs-on: ubuntu-latest
     permissions:
       contents: read
+      packages: read
+    outputs:
+      wave0_features: ${{ steps.plan_waves.outputs.wave0_features }}
+      wave1_features: ${{ steps.plan_waves.outputs.wave1_features }}
+      wave2_features: ${{ steps.plan_waves.outputs.wave2_features }}
+      total_to_publish: ${{ steps.plan_waves.outputs.total_to_publish }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate DAG and plan release waves
+        id: plan_waves
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_WAVE: ${{ inputs.wave }}
+          TARGET_FEATURES: ${{ inputs.features }}
+        run: |
+          set -euo pipefail
+          python3 scripts/dag.py validate --strict-ids
+          python3 scripts/lint_shell.py --scope library --require-shellcheck
+          python3 scripts/dag.py plan-release \
+            --wave "$TARGET_WAVE" \
+            --features "$TARGET_FEATURES" \
+            --github-output "$GITHUB_OUTPUT" \
+            --summary-file "$GITHUB_STEP_SUMMARY"
+
+  test-wave-0:
+    needs: [plan]
+    if: ${{ inputs.run_tests && needs.plan.outputs.wave0_features != '' }}
+    permissions:
+      contents: write
       packages: read
     uses: ./.github/workflows/test.yml
     secrets: inherit
     with:
       enabled: ${{ inputs.run_tests }}
-      features: ${{ inputs.features }}
+      features: ${{ needs.plan.outputs.wave0_features }}
       skip_published: true
+      artifact_prefix: wave-0
 
-  deploy:
-    needs: [run-tests]
+  publish-wave-0:
+    needs: [plan, test-wave-0]
     if: >-
       ${{
         always() &&
         !cancelled() &&
         github.ref == 'refs/heads/main' &&
+        needs.plan.result == 'success' &&
+        needs.plan.outputs.wave0_features != '' &&
         (
-          needs.run-tests.result == 'success' ||
-          (needs.run-tests.result == 'failure' && inputs.publish_passing)
+          needs.test-wave-0.result == 'success' ||
+          (!inputs.run_tests && needs.test-wave-0.result == 'skipped') ||
+          (needs.test-wave-0.result == 'failure' && inputs.publish_passing)
         )
       }}
     runs-on: ubuntu-latest
     outputs:
-      published_features: ${{ steps.publish_waves.outputs.published_features }}
+      published_features: ${{ steps.publish.outputs.published_features }}
     permissions:
       contents: write
       packages: write
@@ -74,134 +109,232 @@ jobs:
       - name: Setup devcontainer CLI
         uses: ./.github/actions/setup-devcontainer-cli
 
-      - name: Validate DAG and publish features by wave
-        id: publish_waves
+      - name: Publish Wave 0 features
+        id: publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TARGET_WAVE: ${{ inputs.wave }}
-          TARGET_FEATURES: ${{ inputs.features }}
+          WAVE_FEATURES: ${{ needs.plan.outputs.wave0_features }}
           DRY_RUN: ${{ inputs.dry_run }}
           RUN_TESTS: ${{ inputs.run_tests }}
-          PASSED_FEATURES: ${{ needs.run-tests.outputs.passed_features }}
+          PASSED_FEATURES: ${{ needs.test-wave-0.outputs.passed_features || '[]' }}
           REPO_NAMESPACE: ${{ github.repository }}
         run: |
           set -euo pipefail
-          python3 scripts/dag.py validate --strict-ids
-          python3 scripts/lint_shell.py --scope library --require-shellcheck
+          python3 scripts/dag.py publish-wave \
+            --wave 0 \
+            --features "$WAVE_FEATURES" \
+            --repo-namespace "$REPO_NAMESPACE" \
+            --run-tests "$RUN_TESTS" \
+            --passed-features-json "$PASSED_FEATURES" \
+            --dry-run "$DRY_RUN" \
+            --github-output "$GITHUB_OUTPUT" \
+            --summary-file "$GITHUB_STEP_SUMMARY"
 
-          if [[ -n "$TARGET_FEATURES" ]]; then
-            python3 scripts/dag.py validate-features --features "$TARGET_FEATURES"
-            WAVES_JSON=$(python3 scripts/dag.py waves --json --changed "$TARGET_FEATURES")
-          else
-            WAVES_JSON=$(python3 scripts/dag.py waves --json)
-          fi
+  test-wave-1:
+    needs: [plan, publish-wave-0]
+    if: >-
+      ${{
+        always() &&
+        !cancelled() &&
+        needs.plan.result == 'success' &&
+        (needs.publish-wave-0.result == 'success' || needs.publish-wave-0.result == 'skipped') &&
+        inputs.run_tests &&
+        needs.plan.outputs.wave1_features != ''
+      }}
+    permissions:
+      contents: write
+      packages: read
+    uses: ./.github/workflows/test.yml
+    secrets: inherit
+    with:
+      enabled: ${{ inputs.run_tests }}
+      features: ${{ needs.plan.outputs.wave1_features }}
+      skip_published: true
+      artifact_prefix: wave-1
 
-          published_all=()
-          emit_published() {
-            python3 -c 'import json,sys; print("published_features=" + json.dumps(sys.argv[1:]))' ${published_all[@]+"${published_all[@]}"} >> "$GITHUB_OUTPUT"
-          }
-          trap emit_published EXIT
+  publish-wave-1:
+    needs: [plan, publish-wave-0, test-wave-1]
+    if: >-
+      ${{
+        always() &&
+        !cancelled() &&
+        github.ref == 'refs/heads/main' &&
+        needs.plan.result == 'success' &&
+        (needs.publish-wave-0.result == 'success' || needs.publish-wave-0.result == 'skipped') &&
+        needs.plan.outputs.wave1_features != '' &&
+        (
+          needs.test-wave-1.result == 'success' ||
+          (!inputs.run_tests && needs.test-wave-1.result == 'skipped') ||
+          (needs.test-wave-1.result == 'failure' && inputs.publish_passing)
+        )
+      }}
+    runs-on: ubuntu-latest
+    outputs:
+      published_features: ${{ steps.publish.outputs.published_features }}
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
 
-          WAVE_COUNT=$(python3 -c 'import json,sys; print(len(json.loads(sys.argv[1])))' "$WAVES_JSON")
-          echo "## DAG Wave Release Summary" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Wave | Feature | Version | Action |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| :---: | :--- | :---: | :--- |" >> "$GITHUB_STEP_SUMMARY"
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-          for (( idx=0; idx<WAVE_COUNT; idx++ )); do
-            if [[ "$TARGET_WAVE" != "all" && "$TARGET_WAVE" != "$idx" ]]; then
-              continue
-            fi
+      - name: Setup devcontainer CLI
+        uses: ./.github/actions/setup-devcontainer-cli
 
-            WAVE_FEATURES=$(python3 -c 'import json,sys; print(" ".join(json.loads(sys.argv[1])[int(sys.argv[2])]))' "$WAVES_JSON" "$idx")
-            echo "::group::Wave $idx: $WAVE_FEATURES"
+      - name: Publish Wave 1 features
+        id: publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WAVE_FEATURES: ${{ needs.plan.outputs.wave1_features }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          RUN_TESTS: ${{ inputs.run_tests }}
+          PASSED_FEATURES: ${{ needs.test-wave-1.outputs.passed_features || '[]' }}
+          REPO_NAMESPACE: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 scripts/dag.py publish-wave \
+            --wave 1 \
+            --features "$WAVE_FEATURES" \
+            --repo-namespace "$REPO_NAMESPACE" \
+            --run-tests "$RUN_TESTS" \
+            --passed-features-json "$PASSED_FEATURES" \
+            --dry-run "$DRY_RUN" \
+            --github-output "$GITHUB_OUTPUT" \
+            --summary-file "$GITHUB_STEP_SUMMARY"
 
-            STAGE_DIR="/tmp/wave-${idx}-src"
-            rm -rf "$STAGE_DIR"
-            mkdir -p "$STAGE_DIR"
-            to_publish=()
+  test-wave-2:
+    needs: [plan, publish-wave-0, publish-wave-1]
+    if: >-
+      ${{
+        always() &&
+        !cancelled() &&
+        needs.plan.result == 'success' &&
+        (needs.publish-wave-0.result == 'success' || needs.publish-wave-0.result == 'skipped') &&
+        (needs.publish-wave-1.result == 'success' || needs.publish-wave-1.result == 'skipped') &&
+        inputs.run_tests &&
+        needs.plan.outputs.wave2_features != ''
+      }}
+    permissions:
+      contents: write
+      packages: read
+    uses: ./.github/workflows/test.yml
+    secrets: inherit
+    with:
+      enabled: ${{ inputs.run_tests }}
+      features: ${{ needs.plan.outputs.wave2_features }}
+      skip_published: true
+      artifact_prefix: wave-2
 
-            for feat in $WAVE_FEATURES; do
-              feat_id=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "src/${feat}/devcontainer-feature.json")
-              ver=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "src/${feat}/devcontainer-feature.json")
-              if python3 scripts/dag.py is-published --feature "$feat_id" --version "$ver" >/dev/null 2>&1; then
-                echo "Skipping ${feat_id}:${ver} (version <= highest published on GHCR)"
-                echo "| $idx | \`$feat_id\` | \`$ver\` | Skipped (version <= published) |" >> "$GITHUB_STEP_SUMMARY"
-              elif [[ "$RUN_TESTS" == "true" ]] && ! python3 -c 'import json,sys; passed=set(json.loads(sys.argv[1] or "[]")); sys.exit(0 if sys.argv[2] in passed else 1)' "$PASSED_FEATURES" "$feat"; then
-                echo "Skipping ${feat_id}:${ver} (did not pass tests)"
-                echo "| $idx | \`$feat_id\` | \`$ver\` | Skipped (failed tests) |" >> "$GITHUB_STEP_SUMMARY"
-              else
-                if [[ "$RUN_TESTS" != "true" ]]; then
-                  python3 scripts/lint_shell.py --features "$feat" --scope src --require-shellcheck
-                fi
-                cp -r "src/${feat}" "${STAGE_DIR}/${feat_id}"
-                to_publish+=("${feat_id}:${ver}")
-              fi
-            done
+  publish-wave-2:
+    needs: [plan, publish-wave-0, publish-wave-1, test-wave-2]
+    if: >-
+      ${{
+        always() &&
+        !cancelled() &&
+        github.ref == 'refs/heads/main' &&
+        needs.plan.result == 'success' &&
+        (needs.publish-wave-0.result == 'success' || needs.publish-wave-0.result == 'skipped') &&
+        (needs.publish-wave-1.result == 'success' || needs.publish-wave-1.result == 'skipped') &&
+        needs.plan.outputs.wave2_features != '' &&
+        (
+          needs.test-wave-2.result == 'success' ||
+          (!inputs.run_tests && needs.test-wave-2.result == 'skipped') ||
+          (needs.test-wave-2.result == 'failure' && inputs.publish_passing)
+        )
+      }}
+    runs-on: ubuntu-latest
+    outputs:
+      published_features: ${{ steps.publish.outputs.published_features }}
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
 
-            if [ ${#to_publish[@]} -gt 0 ]; then
-              if [[ "$DRY_RUN" == "true" ]]; then
-                for item in "${to_publish[@]}"; do
-                  feat="${item%%:*}"
-                  ver="${item#*:}"
-                  echo "[dry-run] Would publish ${feat}:${ver}"
-                  echo "| $idx | \`$feat\` | \`$ver\` | Dry-run (would publish) |" >> "$GITHUB_STEP_SUMMARY"
-                done
-              else
-                failed_publish=()
-                for item in "${to_publish[@]}"; do
-                  feat="${item%%:*}"
-                  ver="${item#*:}"
-                  SINGLE_STAGE="/tmp/wave-${idx}-single"
-                  rm -rf "$SINGLE_STAGE"
-                  mkdir -p "$SINGLE_STAGE"
-                  cp -r "${STAGE_DIR}/${feat}" "${SINGLE_STAGE}/${feat}"
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-                  published=false
-                  for attempt in 1 2 3; do
-                    if devcontainer features publish \
-                      -r ghcr.io \
-                      -n "$REPO_NAMESPACE" \
-                      "$SINGLE_STAGE"; then
-                      published=true
-                      break
-                    fi
-                    echo "Publish attempt ${attempt}/3 failed for ${feat}:${ver}; retrying in $((attempt * 5))s..."
-                    sleep $((attempt * 5))
-                  done
+      - name: Setup devcontainer CLI
+        uses: ./.github/actions/setup-devcontainer-cli
 
-                  # Verify OCI manifest visibility with exponential backoff before proceeding to Wave N+1
-                  if [[ "$published" == "true" ]]; then
-                    python3 scripts/dag.py wait-oci --feature "$feat" --version "$ver"
-                    published_all+=("$feat")
-                    echo "| $idx | \`$feat\` | \`$ver\` | Published & verified |" >> "$GITHUB_STEP_SUMMARY"
-                  else
-                    echo "::error title=Publish Failed: ${feat}::Failed to publish ${feat}:${ver} after 3 attempts"
-                    echo "| $idx | \`$feat\` | \`$ver\` | Failed to publish |" >> "$GITHUB_STEP_SUMMARY"
-                    failed_publish+=("${feat}:${ver}")
-                  fi
-                done
+      - name: Publish Wave 2 features
+        id: publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WAVE_FEATURES: ${{ needs.plan.outputs.wave2_features }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          RUN_TESTS: ${{ inputs.run_tests }}
+          PASSED_FEATURES: ${{ needs.test-wave-2.outputs.passed_features || '[]' }}
+          REPO_NAMESPACE: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 scripts/dag.py publish-wave \
+            --wave 2 \
+            --features "$WAVE_FEATURES" \
+            --repo-namespace "$REPO_NAMESPACE" \
+            --run-tests "$RUN_TESTS" \
+            --passed-features-json "$PASSED_FEATURES" \
+            --dry-run "$DRY_RUN" \
+            --github-output "$GITHUB_OUTPUT" \
+            --summary-file "$GITHUB_STEP_SUMMARY"
 
-                if [ ${#failed_publish[@]} -gt 0 ]; then
-                  echo "Failed to publish in wave ${idx}: ${failed_publish[*]}"
-                  exit 1
-                fi
-              fi
-            fi
+  collect-status:
+    needs: [test-wave-0, publish-wave-0, test-wave-1, publish-wave-1, test-wave-2, publish-wave-2]
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    outputs:
+      passed_features: ${{ steps.merge.outputs.passed_features }}
+      failed_features: ${{ steps.merge.outputs.failed_features }}
+      published_features: ${{ steps.merge.outputs.published_features }}
+    steps:
+      - id: merge
+        env:
+          P0: ${{ needs.test-wave-0.outputs.passed_features || '[]' }}
+          P1: ${{ needs.test-wave-1.outputs.passed_features || '[]' }}
+          P2: ${{ needs.test-wave-2.outputs.passed_features || '[]' }}
+          F0: ${{ needs.test-wave-0.outputs.failed_features || '[]' }}
+          F1: ${{ needs.test-wave-1.outputs.failed_features || '[]' }}
+          F2: ${{ needs.test-wave-2.outputs.failed_features || '[]' }}
+          PUB0: ${{ needs.publish-wave-0.outputs.published_features || '[]' }}
+          PUB1: ${{ needs.publish-wave-1.outputs.published_features || '[]' }}
+          PUB2: ${{ needs.publish-wave-2.outputs.published_features || '[]' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
 
-            echo "::endgroup::"
-          done
+          def merge(*keys):
+              items = set()
+              for k in keys:
+                  raw = os.environ.get(k, "").strip()
+                  if raw:
+                      items.update(json.loads(raw))
+              return json.dumps(sorted(items))
+
+          print(f"passed_features={merge('P0', 'P1', 'P2')}")
+          print(f"failed_features={merge('F0', 'F1', 'F2')}")
+          print(f"published_features={merge('PUB0', 'PUB1', 'PUB2')}")
+          PY
 
   update-status:
-    needs: [run-tests, deploy]
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && !inputs.dry_run }}
+    needs: [collect-status]
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && !inputs.dry_run && needs.collect-status.result == 'success' }}
     permissions:
       contents: write
       packages: read
     uses: ./.github/workflows/update-status.yml
     with:
-      passed_features: ${{ needs.run-tests.outputs.passed_features || '[]' }}
-      failed_features: ${{ needs.run-tests.outputs.failed_features || '[]' }}
-      published_features: ${{ needs.deploy.outputs.published_features || '[]' }}
+      passed_features: ${{ needs.collect-status.outputs.passed_features || '[]' }}
+      failed_features: ${{ needs.collect-status.outputs.failed_features || '[]' }}
+      published_features: ${{ needs.collect-status.outputs.published_features || '[]' }}
       infer_ci_from_published: ${{ !inputs.run_tests }}
     secrets: inherit
