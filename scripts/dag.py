@@ -22,7 +22,7 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict, deque
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Callable
 
 DEFAULT_NAMESPACE = "ghcr.io/mamanakis/devcontainers-features"
 WAVE0_BASE_FEATURES = frozenset(
@@ -41,6 +41,7 @@ WAVE0_BASE_FEATURES = frozenset(
 SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 VERSION_FIELD_RE = re.compile(r'("version"\s*:\s*")(\d+)\.(\d+)\.(\d+)(")')
 NANOLAYER_VER_RE = re.compile(r'ensure_nanolayer\s+\S+\s+"?(v\d+\.\d+\.\d+)"?')
+NANOLAYER_REPLACE_RE = re.compile(r'(ensure_nanolayer\s+\S+\s+"?)v\d+\.\d+\.\d+("?)')
 JSONC_RE = re.compile(r'("(?:\\.|[^"\\])*")|//[^\r\n]*|/\*[\s\S]*?\*/')
 DAG_BEGIN_MARKER = "<!-- BEGIN FEATURE DAG -->"
 DAG_END_MARKER = "<!-- END FEATURE DAG -->"
@@ -778,6 +779,215 @@ def cascade_all_pins(
     return sorted(updated, key=lambda item: item[0])
 
 
+def bump_nanolayer_version(
+    src_root: pathlib.Path,
+    target_version: str,
+    *,
+    wave: int | None = None,
+    cascade: bool = False,
+    templates_root: pathlib.Path | None = None,
+    namespace: str = DEFAULT_NAMESPACE,
+    dry_run: bool = False,
+) -> list[tuple[str, str, str]]:
+    """Repin ensure_nanolayer to target_version, optionally cascading internal pins in one patch bump."""
+    norm_ver = target_version.strip()
+    if SEMVER_RE.match(norm_ver):
+        norm_ver = f"v{norm_ver}"
+    if not re.fullmatch(r"v\d+\.\d+\.\d+", norm_ver):
+        raise ValueError(f"Invalid nanolayer version {target_version!r}: expected 'vX.Y.Z'")
+
+    nodes = load_features(src_root, namespace)
+    waves = compute_waves(nodes)
+    if wave is not None:
+        if not (0 <= wave < len(waves)):
+            raise ValueError(f"Wave {wave} out of range (0..{len(waves) - 1})")
+        selected_waves = [waves[wave]]
+    else:
+        selected_waves = waves
+
+    effective_versions: dict[str, str] = {name: node.version for name, node in nodes.items()}
+    updated: list[tuple[str, str, str]] = []
+
+    def _bump(m: re.Match[str]) -> str:
+        prefix, maj, minor, patch, suffix = m.groups()
+        return f"{prefix}{maj}.{minor}.{int(patch) + 1}{suffix}"
+
+    for wave_feats in selected_waves:
+        for name in wave_feats:
+            node = nodes[name]
+            install_sh = node.path / "install.sh"
+            original_sh = install_sh.read_text(encoding="utf-8") if install_sh.is_file() else ""
+            new_sh = NANOLAYER_REPLACE_RE.sub(rf"\g<1>{norm_ver}\g<2>", original_sh) if original_sh else ""
+
+            meta_path = node.path / "devcontainer-feature.json"
+            original_meta = meta_path.read_text(encoding="utf-8")
+            new_meta = original_meta
+
+            if cascade and node.deps:
+                for dep in node.deps:
+                    if dep not in effective_versions:
+                        continue
+                    dep_ver = effective_versions[dep]
+                    pin_re = re.compile(
+                        rf"({re.escape(namespace)}/{re.escape(dep)}:)[A-Za-z0-9_.-]+"
+                    )
+                    if new_sh:
+                        new_sh = pin_re.sub(rf"\g<1>{dep_ver}", new_sh)
+                    new_meta = pin_re.sub(rf"\g<1>{dep_ver}", new_meta)
+
+            if new_sh == original_sh and new_meta == original_meta:
+                continue
+
+            bumped_meta, count = VERSION_FIELD_RE.subn(_bump, new_meta, count=1)
+            if count == 0:
+                raise ValueError(f"Could not bump version in {meta_path}")
+
+            old_ver = effective_versions[name]
+            new_ver = str(json.loads(bumped_meta)["version"])
+            effective_versions[name] = new_ver
+            updated.append((name, old_ver, new_ver))
+
+            if not dry_run:
+                if install_sh.is_file() and new_sh != original_sh:
+                    install_sh.write_text(
+                        new_sh.replace("\r\n", "\n"), encoding="utf-8", newline="\n"
+                    )
+                meta_path.write_text(
+                    bumped_meta.replace("\r\n", "\n"), encoding="utf-8", newline="\n"
+                )
+
+    if templates_root is not None and templates_root.is_dir() and not dry_run:
+        for tpl_sh in sorted(templates_root.rglob("install.sh")):
+            if not tpl_sh.is_file():
+                continue
+            orig_tpl = tpl_sh.read_text(encoding="utf-8")
+            new_tpl = NANOLAYER_REPLACE_RE.sub(rf"\g<1>{norm_ver}\g<2>", orig_tpl)
+            if new_tpl != orig_tpl:
+                tpl_sh.write_text(new_tpl.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
+
+    return sorted(updated, key=lambda item: item[0])
+
+
+def _gh_api_json(path: str, token: str | None) -> tuple[int, Any]:
+    req = urllib.request.Request(
+        f"https://api.github.com{path}",
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "devcontainers-dag"},
+    )
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return resp.status, json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        return exc.code, None
+    except _TRANSIENT_NET_ERRORS:
+        return 0, None
+
+
+def check_pr_tests_passed(
+    repo: str,
+    head_sha: str,
+    head_tree: str,
+    nodes: dict[str, FeatureNode],
+    planned_features: list[str],
+    *,
+    token: str | None = None,
+    api_get: Callable[[str, str | None], tuple[int, Any]] | None = None,
+) -> tuple[bool, str]:
+    """Return (True, reason) iff a merged PR passed CI - Test Features for the identical git tree."""
+    if not planned_features:
+        return (True, "No unpublished features planned.")
+
+    planned_set = set(planned_features)
+    cross_deps = [
+        f"{feat}->{dep}"
+        for feat in planned_features
+        if feat in nodes
+        for dep in nodes[feat].deps
+        if dep in planned_set
+    ]
+    if cross_deps:
+        return (
+            False,
+            f"Batch contains intra-batch dependencies ({', '.join(cross_deps[:5])}); per-wave tests required.",
+        )
+
+    getter = api_get or _gh_api_json
+    status, prs = getter(f"/repos/{repo}/commits/{head_sha}/pulls", token)
+    if status != 200 or not isinstance(prs, list):
+        return (False, f"Could not query associated PRs for {head_sha[:7]} (HTTP {status}).")
+
+    merged_prs = [pr for pr in prs if isinstance(pr, dict) and pr.get("merged_at")]
+    if not merged_prs:
+        return (False, f"No merged PR associated with commit {head_sha[:7]}.")
+
+    last_reason = f"No passing 'CI - Test Features' run found for merged PR on {head_sha[:7]}."
+    for pr in merged_prs:
+        pr_num = pr.get("number")
+        pr_head_sha = str((pr.get("head") or {}).get("sha") or "")
+        if not pr_head_sha:
+            continue
+
+        c_status, commit_data = getter(f"/repos/{repo}/git/commits/{pr_head_sha}", token)
+        if c_status != 200 or not isinstance(commit_data, dict):
+            last_reason = f"Could not inspect PR #{pr_num} head commit {pr_head_sha[:7]} (HTTP {c_status})."
+            continue
+
+        pr_tree = str((commit_data.get("tree") or {}).get("sha") or "")
+        if pr_tree != head_tree:
+            last_reason = (
+                f"PR #{pr_num} head tree ({pr_tree[:7]}) differs from main HEAD tree ({head_tree[:7]})."
+            )
+            continue
+
+        r_status, runs_data = getter(
+            f"/repos/{repo}/actions/runs?head_sha={pr_head_sha}&event=pull_request&status=completed&per_page=20",
+            token,
+        )
+        if r_status != 200 or not isinstance(runs_data, dict):
+            last_reason = f"Could not query workflow runs for PR #{pr_num} (HTTP {r_status})."
+            continue
+
+        matching_runs = [
+            run
+            for run in (runs_data.get("workflow_runs") or [])
+            if isinstance(run, dict)
+            and run.get("conclusion") == "success"
+            and (
+                run.get("name") == "CI - Test Features"
+                or str(run.get("path") or "").endswith("/test.yml")
+            )
+        ]
+        if not matching_runs:
+            last_reason = f"PR #{pr_num} has no successful 'CI - Test Features' run on {pr_head_sha[:7]}."
+            continue
+
+        for run in matching_runs:
+            run_id = run.get("id")
+            j_status, jobs_data = getter(f"/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100", token)
+            if j_status != 200 or not isinstance(jobs_data, dict):
+                last_reason = f"Could not inspect jobs for workflow run {run_id} (HTTP {j_status})."
+                continue
+
+            jobs = [j for j in (jobs_data.get("jobs") or []) if isinstance(j, dict)]
+            summary_ok = any(
+                j.get("name") == "summary" and j.get("conclusion") == "success" for j in jobs
+            )
+            test_ran_ok = any(
+                (j.get("name") == "test" or str(j.get("name") or "").startswith("test ("))
+                and j.get("conclusion") == "success"
+                for j in jobs
+            )
+            if summary_ok and test_ran_ok:
+                return (
+                    True,
+                    f"Merged PR #{pr_num} passed 'CI - Test Features' (run {run_id}) for identical tree {head_tree[:7]}.",
+                )
+            last_reason = f"PR #{pr_num} run {run_id} did not execute feature tests (summary_ok={summary_ok}, test_ran_ok={test_ran_ok})."
+
+    return (False, last_reason)
+
+
 def _ghcr_request(
     req: urllib.request.Request,
     *,
@@ -1467,6 +1677,32 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_casc.add_argument("--dry-run", action="store_true")
 
+    p_nl = sub.add_parser("bump-nanolayer", help="Repin ensure_nanolayer across features and bump patch versions")
+    p_nl.add_argument("--version", required=True, help="Target nanolayer version (e.g. v1.0.0)")
+    p_nl.add_argument("--wave", type=int, default=None, help="Limit repin to a single DAG wave (e.g. 0)")
+    p_nl.add_argument(
+        "--cascade",
+        action="store_true",
+        help="Also align internal feature pins in a single version bump",
+    )
+    p_nl.add_argument(
+        "--include-templates",
+        action="store_true",
+        help="Also update ensure_nanolayer pins in templates/*/install.sh",
+    )
+    p_nl.add_argument("--dry-run", action="store_true")
+
+    p_pr_tests = sub.add_parser(
+        "check-pr-tests",
+        help="Check whether a merged PR already passed CI - Test Features for the identical git tree",
+    )
+    p_pr_tests.add_argument("--repo", required=True, help="Repository in owner/name format")
+    p_pr_tests.add_argument("--head-sha", required=True, help="Commit SHA on main")
+    p_pr_tests.add_argument("--head-tree", required=True, help="Git tree SHA of HEAD^{tree}")
+    p_pr_tests.add_argument("--features", default="", help="Comma-separated planned features to publish")
+    p_pr_tests.add_argument("--github-output", type=pathlib.Path, default=None)
+    p_pr_tests.add_argument("--summary-file", type=pathlib.Path, default=None)
+
     p_pub = sub.add_parser(
         "is-published",
         help="Exit 0 if version is already published or <= highest published on GHCR, else 1",
@@ -1631,6 +1867,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "check-drift":
         nodes = load_features(args.src, args.namespace)
+        waves = compute_waves(nodes)
+        wave0_set = set(waves[0]) if waves else set()
         latest_nl = _latest_nanolayer_version() if args.check_nanolayer else None
         nl_drift: list[dict[str, str]] = []
         pin_drift: list[dict[str, str]] = []
@@ -1649,9 +1887,11 @@ def main(argv: list[str] | None = None) -> int:
                         }
                     )
 
+        wave0_nl_drift = [item for item in nl_drift if item["feature"] in wave0_set]
         report: dict[str, Any] = {
             "latest_nanolayer": latest_nl,
             "nanolayer_drift_count": len(nl_drift),
+            "wave0_nanolayer_drift_count": len(wave0_nl_drift),
             "pin_drift_count": len(pin_drift),
             "nanolayer_drift": nl_drift,
             "pin_drift": pin_drift,
@@ -1695,6 +1935,50 @@ def main(argv: list[str] | None = None) -> int:
         for name, old_v, new_v in updated:
             print(f"{prefix}{name}: {old_v} -> {new_v}")
         print(f"{prefix}Updated {len(updated)} downstream feature(s).")
+        return 0
+
+    if args.cmd == "bump-nanolayer":
+        tpl_root = args.src.parent / "templates" if args.include_templates else None
+        try:
+            updated = bump_nanolayer_version(
+                args.src,
+                args.version,
+                wave=args.wave,
+                cascade=args.cascade,
+                templates_root=tpl_root,
+                namespace=args.namespace,
+                dry_run=args.dry_run,
+            )
+        except ValueError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
+        prefix = "[dry-run] " if args.dry_run else ""
+        for name, old_v, new_v in updated:
+            print(f"{prefix}{name}: {old_v} -> {new_v}")
+        print(f"{prefix}Repinned nanolayer to {args.version} in {len(updated)} feature(s).")
+        return 0
+
+    if args.cmd == "check-pr-tests":
+        nodes = load_features(args.src, args.namespace)
+        planned = [s.strip() for s in args.features.split(",") if s.strip()]
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        can_skip, reason = check_pr_tests_passed(
+            args.repo,
+            args.head_sha,
+            args.head_tree,
+            nodes,
+            planned,
+            token=token,
+        )
+        run_tests = "false" if can_skip else "true"
+        print(f"run_tests={run_tests} ({reason})")
+        if args.github_output:
+            with args.github_output.open("a", encoding="utf-8") as fh:
+                fh.write(f"run_tests={run_tests}\n")
+        if args.summary_file:
+            status_label = "Skipped (reusing passing PR checks)" if can_skip else "Required"
+            with args.summary_file.open("a", encoding="utf-8") as fh:
+                fh.write(f"**Release Tests:** {status_label} — {reason}\n\n")
         return 0
 
     if args.cmd == "is-published":

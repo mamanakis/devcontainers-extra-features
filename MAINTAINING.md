@@ -207,6 +207,7 @@ gh workflow run release.yml -f run_tests=true -f wave=all -f dry_run=false
 ```
 
 - **Idempotency & version enforcement:** Both `test.yml` and `release.yml` skip features whose local version is `<=` the highest published version on GHCR (`scripts/dag.py filter-unpublished` / `is-published`). Bump `version` to re-test and re-publish.
+- **Skipping duplicate tests after green PRs:** On `push` to `main`, `release.yml` runs `scripts/dag.py check-pr-tests` to compare `HEAD^{tree}` against the merged PR's head tree SHA. When `CI - Test Features` already passed on the identical tree and there are no intra-batch cross-wave dependencies, `release.yml` publishes directly without re-running `test.yml` (still running ShellCheck and `wait-oci`).
 - **Iterative partial publishing & per-wave status:** By default (`publish_passing=true`), `release-wave.yml` publishes features that pass tests even if other features in the wave fail, updates status badges immediately per wave, and forwards failed upstream IDs (`blocked_features`) so Wave 1 skips only dependents of failed Wave 0 features while continuing for ready features.
 - **Registry consistency:** After publishing Wave `N`, the workflow verifies each new OCI manifest on GHCR with exponential backoff (`scripts/dag.py wait-oci`) before advancing to Wave `N+1`.
 - **Partial / single-wave rebuilds:** Pass `-f wave=0` or `-f features=gh-release,act` to target a specific wave or subset.

@@ -560,6 +560,126 @@ class TestDagTools(unittest.TestCase):
                 [{"feature": "btop-wrapper", "blocked_by": ["homebrew-package"]}],
             )
 
+    def test_bump_nanolayer_wave0_then_wave1_cascade_and_templates(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            tpl = root / "templates" / "gh-release"
+            tpl.mkdir(parents=True)
+            (tpl / "install.sh").write_text(
+                '#!/bin/sh\nensure_nanolayer nanolayer_location "v0.8.0"\n', encoding="utf-8"
+            )
+            _write_feature(
+                src,
+                "gh-release",
+                "1.0.31",
+                install_sh='#!/bin/sh\nensure_nanolayer nanolayer_location "v0.8.0"\n',
+            )
+            _write_feature(
+                src,
+                "act",
+                "1.0.20",
+                install_sh=(
+                    '#!/bin/sh\nensure_nanolayer nanolayer_location "v0.8.0"\n'
+                    f'"{dag.DEFAULT_NAMESPACE}/gh-release:1.0.31"\n'
+                ),
+            )
+
+            # Phase 1: Wave 0 only
+            w0_updated = dag.bump_nanolayer_version(src, "v1.0.0", wave=0)
+            self.assertEqual(w0_updated, [("gh-release", "1.0.31", "1.0.32")])
+            self.assertIn('"v1.0.0"', (src / "gh-release" / "install.sh").read_text(encoding="utf-8"))
+            self.assertIn('"v0.8.0"', (src / "act" / "install.sh").read_text(encoding="utf-8"))
+
+            # Phase 2: Wave 1+ with cascade + templates (single patch bump for act)
+            w1_updated = dag.bump_nanolayer_version(
+                src, "1.0.0", cascade=True, templates_root=root / "templates"
+            )
+            self.assertEqual(w1_updated, [("act", "1.0.20", "1.0.21")])
+            act_sh = (src / "act" / "install.sh").read_text(encoding="utf-8")
+            self.assertIn('"v1.0.0"', act_sh)
+            self.assertIn("gh-release:1.0.32", act_sh)
+            self.assertIn('"v1.0.0"', (tpl / "install.sh").read_text(encoding="utf-8"))
+
+            # Idempotent on re-run
+            self.assertEqual(
+                dag.bump_nanolayer_version(src, "v1.0.0", cascade=True, templates_root=root / "templates"),
+                [],
+            )
+            with self.assertRaises(ValueError):
+                dag.bump_nanolayer_version(src, "not-a-semver")
+
+    def test_check_pr_tests_passed_tree_match_and_safety_guards(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp) / "src"
+            _write_feature(src, "gh-release", "1.0.32")
+            _write_feature(
+                src,
+                "act",
+                "1.0.21",
+                install_sh=f'"{dag.DEFAULT_NAMESPACE}/gh-release:1.0.32"\n',
+            )
+            nodes = dag.load_features(src)
+
+            # Intra-batch dependency (Wave 0 + Wave 1) forces per-wave testing
+            can_skip, reason = dag.check_pr_tests_passed(
+                "o/r", "sha_main", "tree_abc", nodes, ["gh-release", "act"]
+            )
+            self.assertFalse(can_skip)
+            self.assertIn("intra-batch dependencies", reason)
+
+            def fake_api_ok(path: str, _tok: str | None):
+                if path.endswith("/commits/sha_main/pulls"):
+                    return (200, [{"number": 42, "merged_at": "2027-01-01T00:00:00Z", "head": {"sha": "sha_pr"}}])
+                if path.endswith("/git/commits/sha_pr"):
+                    return (200, {"tree": {"sha": "tree_abc"}})
+                if "/actions/runs?head_sha=sha_pr" in path:
+                    return (200, {"workflow_runs": [{"id": 999, "name": "CI - Test Features", "conclusion": "success"}]})
+                if path.endswith("/actions/runs/999/jobs?per_page=100"):
+                    return (
+                        200,
+                        {
+                            "jobs": [
+                                {"name": "test (act)", "conclusion": "success"},
+                                {"name": "summary", "conclusion": "success"},
+                            ]
+                        },
+                    )
+                return (404, None)
+
+            can_skip_ok, reason_ok = dag.check_pr_tests_passed(
+                "o/r", "sha_main", "tree_abc", nodes, ["act"], api_get=fake_api_ok
+            )
+            self.assertTrue(can_skip_ok)
+            self.assertIn("PR #42", reason_ok)
+
+            # Different tree SHA (e.g., merge conflict edit) forces re-testing
+            can_skip_diff, reason_diff = dag.check_pr_tests_passed(
+                "o/r", "sha_main", "tree_different", nodes, ["act"], api_get=fake_api_ok
+            )
+            self.assertFalse(can_skip_diff)
+            self.assertIn("differs from main HEAD tree", reason_diff)
+
+            # Skipped test job forces re-testing
+            def fake_api_skipped(path: str, tok: str | None):
+                if path.endswith("/actions/runs/999/jobs?per_page=100"):
+                    return (
+                        200,
+                        {
+                            "jobs": [
+                                {"name": "test", "conclusion": "skipped"},
+                                {"name": "summary", "conclusion": "success"},
+                            ]
+                        },
+                    )
+                return fake_api_ok(path, tok)
+
+            can_skip_sk, reason_sk = dag.check_pr_tests_passed(
+                "o/r", "sha_main", "tree_abc", nodes, ["act"], api_get=fake_api_skipped
+            )
+            self.assertFalse(can_skip_sk)
+            self.assertIn("did not execute feature tests", reason_sk)
+
 
 class TestBumpScript(unittest.TestCase):
     def test_bump_dry_run_does_not_modify_files(self) -> None:
@@ -1380,7 +1500,8 @@ class TestFeatureTemplatesAndWorkflow(unittest.TestCase):
         dep_cfg = (repo_root / ".github" / "dependabot.yml").read_text(encoding="utf-8")
 
         self.assertIn('paths:\n      - "src/**"', rel_wf)
-        self.assertIn("github.event_name == 'push' || inputs.run_tests", rel_wf)
+        self.assertIn("scripts/dag.py check-pr-tests", rel_wf)
+        self.assertIn("needs.plan.outputs.run_tests == 'true'", rel_wf)
         self.assertIn('cron: "0 2 1 * *"', sched_wf)
         self.assertIn("plan-scheduled", sched_wf)
         self.assertIn("skip_published: false", sched_wf)
@@ -1389,6 +1510,8 @@ class TestFeatureTemplatesAndWorkflow(unittest.TestCase):
         self.assertIn("gh issue close", sched_wf)
         self.assertIn("upstream_versions_json:", status_wf)
         self.assertIn("--upstream-versions-file", status_wf)
+        self.assertIn("nanolayer-repin-pr:", maint_wf)
+        self.assertIn("scripts/dag.py bump-nanolayer", maint_wf)
         self.assertIn("auto-fix-pr:", maint_wf)
         self.assertIn("scripts/dag.py cascade --all", maint_wf)
         self.assertIn("gh issue close", maint_wf)
