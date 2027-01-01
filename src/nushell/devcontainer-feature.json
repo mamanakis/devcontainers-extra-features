@@ -1,6 +1,6 @@
 {
     "id": "nushell",
-    "version": "1.0.13",
+    "version": "1.0.14",
     "name": "Nushell (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/nushell",
     "description": "Nushell is a shell with a focus on operating on structured data in the command line.",

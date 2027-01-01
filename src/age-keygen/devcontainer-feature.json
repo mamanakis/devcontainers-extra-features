@@ -1,6 +1,6 @@
 {
     "id": "age-keygen",
-    "version": "1.0.22",
+    "version": "1.0.23",
     "name": "age-keygen (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/age-keygen",
     "description": "age-keygen generate a key pair for use with age.",

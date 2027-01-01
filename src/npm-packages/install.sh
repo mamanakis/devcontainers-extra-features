@@ -35,7 +35,7 @@ for package in "${PACKAGE_ARRAY[@]}"; do
     $nanolayer_location \
         install \
         devcontainer-feature \
-        "ghcr.io/mamanakis/devcontainers-features/npm-package:1.1.2" \
+        "ghcr.io/mamanakis/devcontainers-features/npm-package:1.1.4" \
         --option package="$name" --option version="$version"
 
 done

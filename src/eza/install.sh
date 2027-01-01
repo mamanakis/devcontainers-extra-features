@@ -16,7 +16,7 @@ ensure_nanolayer nanolayer_location "v0.8.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.30" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.31" \
     --option repo='eza-community/eza' --option binaryNames='eza' --option version="$VERSION" \
     --option assetRegex='.*(\.tar\.gz)$'
 

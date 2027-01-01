@@ -1,6 +1,6 @@
 {
     "id": "bpipe-sdkman",
-    "version": "2.0.19",
+    "version": "2.0.20",
     "name": "Bpipe (via SDKMAN)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/bpipe-sdkman",
     "description": "Bpipe is a framework for running computational pipelines and workflows",

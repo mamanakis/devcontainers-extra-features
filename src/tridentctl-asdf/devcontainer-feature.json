@@ -1,6 +1,6 @@
 {
     "id": "tridentctl-asdf",
-    "version": "2.0.20",
+    "version": "2.0.21",
     "name": "tridentctl (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/tridentctl-asdf",
     "description": "Installs tridentctl",

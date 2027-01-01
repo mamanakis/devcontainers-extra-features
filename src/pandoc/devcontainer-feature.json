@@ -1,6 +1,6 @@
 {
     "id": "pandoc",
-    "version": "1.0.20",
+    "version": "1.0.21",
     "name": "Pandoc (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/pandoc",
     "description": "Pandoc is a Haskell library for converting from one markup format to another, and a command-line tool that uses this library.",

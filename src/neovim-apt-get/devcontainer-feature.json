@@ -1,6 +1,6 @@
 {
     "id": "neovim-apt-get",
-    "version": "1.0.24",
+    "version": "1.0.25",
     "name": "Neovim (via apt-get)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/neovim-apt-get",
     "description": "Neovim is a fork of Vim focused on modern code and features, rather than running in legacy environments.",

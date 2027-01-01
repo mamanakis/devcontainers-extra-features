@@ -1,6 +1,6 @@
 {
     "id": "xonsh",
-    "version": "1.0.9",
+    "version": "1.0.10",
     "name": "Xonsh (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/xonsh",
     "description": "Xonsh is a Python-powered, cross-platform, Unix-gazing shell language and command prompt.",

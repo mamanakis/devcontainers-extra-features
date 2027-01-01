@@ -15,7 +15,7 @@ ensure_nanolayer nanolayer_location "v0.8.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.30" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.31" \
     --option repo='santinic/how2' --option binaryNames='how2' --option version="$VERSION"
 
 

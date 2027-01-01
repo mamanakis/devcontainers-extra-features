@@ -1,6 +1,6 @@
 {
     "id": "cloudflare-wrangler",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "name": "Cloudflare Workers CLI (Wrangler) (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/cloudflare-wrangler",
     "description": "The Workers command-line interface, Wrangler, allows you to create, test, and deploy your Workers projects.",

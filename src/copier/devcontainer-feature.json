@@ -1,6 +1,6 @@
 {
     "id": "copier",
-    "version": "7.0.19",
+    "version": "7.0.20",
     "name": "copier (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/copier",
     "description": "copier creates projects from project templates.",

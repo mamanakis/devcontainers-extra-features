@@ -1,6 +1,6 @@
 {
     "id": "sops",
-    "version": "1.0.20",
+    "version": "1.0.21",
     "name": "sops (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/sops",
     "description": "sops is an editor of encrypted files that supports YAML, JSON, ENV, INI and BINARY formats and encrypts with AWS KMS, GCP KMS, Azure Key Vault, age, and PGP.",

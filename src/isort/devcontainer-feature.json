@@ -1,6 +1,6 @@
 {
     "id": "isort",
-    "version": "2.0.22",
+    "version": "2.0.23",
     "name": "isort (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/isort",
     "description": "isort is a Python utility / library to sort imports alphabetically, and automatically separated into sections and by type.",

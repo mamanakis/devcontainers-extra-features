@@ -1,6 +1,6 @@
 {
     "id": "jmeter-sdkman",
-    "version": "2.0.19",
+    "version": "2.0.20",
     "name": "Apache JMeter (via SDKMAN)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/jmeter-sdkman",
     "description": "The Apache JMeter™ application is open source software, a 100% pure Java\napplication designed to load test functional behavior and measure performance.\nIt was originally designed for testing Web Applications but has since expanded\nto other test functions.",

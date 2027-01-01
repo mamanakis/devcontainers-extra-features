@@ -1,6 +1,6 @@
 {
     "id": "tfc-agent-asdf",
-    "version": "2.0.20",
+    "version": "2.0.21",
     "name": "tfc-agent (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/tfc-agent-asdf",
     "description": "Installs tfc-agent",

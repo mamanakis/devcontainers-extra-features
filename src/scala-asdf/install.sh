@@ -16,7 +16,7 @@ ensure_nanolayer nanolayer_location "v0.8.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/apt-get-packages:1.0.11" \
+    "ghcr.io/mamanakis/devcontainers-features/apt-get-packages:1.0.12" \
     --option packages='default-jdk'
 
 
@@ -24,7 +24,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.1" \
+    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1.1.4" \
     --option plugin='scala' --option version="$VERSION"
 
 

@@ -1,6 +1,6 @@
 {
     "id": "visualvm-sdkman",
-    "version": "2.0.20",
+    "version": "2.0.21",
     "name": "VisualVM (via SDKMAN)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/visualvm-sdkman",
     "description": "VisualVM is a tool that provides a visual interface for viewing detailed\ninformation about Java applications while they are running on a Java Virtual\nMachine.",

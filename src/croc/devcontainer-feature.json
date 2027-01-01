@@ -1,6 +1,6 @@
 {
     "id": "croc",
-    "version": "1.0.11",
+    "version": "1.0.12",
     "name": "croc (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/croc",
     "description": "croc is a tool that allows any two computers to simply and securely transfer files and folders.",

@@ -1,6 +1,6 @@
 {
     "id": "scancode-toolkit",
-    "version": "1.0.9",
+    "version": "1.0.10",
     "name": "Scan (SAST) (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/scancode-toolkit",
     "description": "ScanCode scan code to detect packages and dependencies, licenses, copyrights and more.",

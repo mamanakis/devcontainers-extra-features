@@ -15,5 +15,5 @@ ensure_nanolayer nanolayer_location "v0.8.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/pipx-package:1.1.16" \
+    "ghcr.io/mamanakis/devcontainers-features/pipx-package:1.1.17" \
     --option package='checkov' --option version="$VERSION"

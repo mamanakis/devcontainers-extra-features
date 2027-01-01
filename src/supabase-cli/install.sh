@@ -41,7 +41,7 @@ esac
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.30" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.31" \
     --option repo='supabase/cli' --option binaryNames='supabase' --option version="$VERSION" --option assetRegex="^supabase_linux_${arch}\.tar\.gz$"
 
 

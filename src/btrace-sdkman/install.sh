@@ -23,7 +23,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-features/bash-command:1.0.5" \
+    "ghcr.io/mamanakis/devcontainers-features/bash-command:1.0.6" \
     --option command='echo sdkman_auto_answer=true > ${SDKMAN_DIR}/etc/config'
 
 

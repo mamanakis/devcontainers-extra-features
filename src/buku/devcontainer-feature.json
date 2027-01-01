@@ -1,6 +1,6 @@
 {
     "id": "buku",
-    "version": "1.0.9",
+    "version": "1.0.10",
     "name": "buku (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/buku",
     "description": "buku is a powerful bookmark manager and a personal textual mini-web.",

@@ -1,6 +1,6 @@
 {
     "id": "infracost",
-    "version": "1.0.9",
+    "version": "1.0.10",
     "name": "Infracost (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/infracost",
     "description": "Infracost shows cloud cost estimates for Terraform. It lets engineers see a cost breakdown and understand costs before making changes, either in the terminal, VS Code or pull requests.",

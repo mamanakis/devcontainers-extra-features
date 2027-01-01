@@ -1,6 +1,6 @@
 {
     "id": "bomber",
-    "version": "1.0.15",
+    "version": "1.0.16",
     "name": "bomber (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/bomber",
     "description": "bomber is an application that scans SBOMs for security vulnerabilities.",

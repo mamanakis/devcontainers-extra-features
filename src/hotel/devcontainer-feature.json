@@ -1,6 +1,6 @@
 {
     "id": "hotel",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "name": "hotel (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/hotel",
     "description": "hotel is a simple process manager for developers. Start apps from your browser and access them using local domains.",

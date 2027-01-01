@@ -1,6 +1,6 @@
 {
     "id": "pyoxidizer",
-    "version": "1.0.10",
+    "version": "1.0.11",
     "name": "PyOxidizer (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/pyoxidizer",
     "description": "PyOxidizer is a modern Python application packaging and distribution tool.",

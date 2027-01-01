@@ -1,6 +1,6 @@
 {
     "id": "rabbitmq-asdf",
-    "version": "1.0.13",
+    "version": "1.0.14",
     "name": "Rabbitmq (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/rabbitmq-asdf",
     "description": "RabbitMQ is a feature rich, multi-protocol messaging and streaming broker.",

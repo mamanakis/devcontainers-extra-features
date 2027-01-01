@@ -1,6 +1,6 @@
 {
     "id": "btm",
-    "version": "1.0.22",
+    "version": "1.0.23",
     "name": "bottom (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/btm",
     "description": "bottom is a customizable cross-platform graphical process/system monitor for the terminal.",

@@ -1,6 +1,6 @@
 {
     "id": "ory-cli",
-    "version": "1.0.13",
+    "version": "1.0.14",
     "name": "Ory CLI (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/ory-cli",
     "description": "Ory CLI is a convenient and easy-to-use tool that helps you manage and configure The Ory Network.",

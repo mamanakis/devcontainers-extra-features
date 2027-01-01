@@ -1,6 +1,6 @@
 {
     "id": "nestjs-cli",
-    "version": "2.0.20",
+    "version": "2.0.21",
     "name": "NestJS CLI (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/nestjs-cli",
     "description": "Nestjs is a progressive Node.js framework for building efficient, reliable and scalable server-side applications.",

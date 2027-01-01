@@ -1,6 +1,6 @@
 {
     "id": "pdm",
-    "version": "2.0.22",
+    "version": "2.0.23",
     "name": "PDM (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/pdm",
     "description": "PDM is a modern Python package and dependency manager supporting the latest PEP standards.",

@@ -1,6 +1,6 @@
 {
     "id": "jsii-rosetta",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "name": "jsii-rosetta (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/jsii-rosetta",
     "description": "jsii-rosetta is a utility to transcribe example code snippets from TypeScript to other jsii languages.",

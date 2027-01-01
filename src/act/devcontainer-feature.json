@@ -1,6 +1,6 @@
 {
     "id": "act",
-    "version": "1.0.20",
+    "version": "1.0.21",
     "name": "act (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/act",
     "description": "Act is an open source project that allows you to run your github flow locally.",
