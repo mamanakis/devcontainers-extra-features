@@ -50,7 +50,7 @@ compile things from source code and may take a while!
 ## Feature Status
 
 <!-- BEGIN FEATURE STATUS -->
-Status badges for all **478** features are published to the [`status`](https://github.com/mamanakis/devcontainers-extra-features/tree/status) branch during release and scheduled CI runs.
+Status badges for all **477** features are published to the [`status`](https://github.com/mamanakis/devcontainers-extra-features/tree/status) branch during release and scheduled CI runs.
 
 <details open>
 <summary><b>Features A-C</b> (95)</summary>
@@ -156,7 +156,7 @@ Status badges for all **478** features are published to the [`status`](https://g
 </details>
 
 <details>
-<summary><b>Features D-G</b> (80)</summary>
+<summary><b>Features D-G</b> (79)</summary>
 
 | Feature | Version | CI Status | Build Date |
 | :--- | :---: | :---: | :---: |
@@ -196,7 +196,6 @@ Status badges for all **478** features are published to the [`status`](https://g
 | [`etcd`](./src/etcd) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/etcd/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/etcd/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/etcd/build.svg) |
 | [`exa`](./src/exa) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/exa/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/exa/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/exa/build.svg) |
 | [`exercism-cli`](./src/exercism-cli) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/exercism-cli/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/exercism-cli/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/exercism-cli/build.svg) |
-| [`expo-cli`](./src/expo-cli) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/expo-cli/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/expo-cli/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/expo-cli/build.svg) |
 | [`express-generator`](./src/express-generator) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/express-generator/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/express-generator/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/express-generator/build.svg) |
 | [`eza`](./src/eza) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/eza/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/eza/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/eza/build.svg) |
 | [`fd`](./src/fd) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/fd/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/fd/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/fd/build.svg) |
@@ -436,7 +435,7 @@ Status badges for all **478** features are published to the [`status`](https://g
 </details>
 
 <details>
-<summary><b>Features Q-S</b> (52)</summary>
+<summary><b>Features Q-S</b> (51)</summary>
 
 | Feature | Version | CI Status | Build Date |
 | :--- | :---: | :---: | :---: |
@@ -454,7 +453,6 @@ Status badges for all **478** features are published to the [`status`](https://g
 | [`ruby-asdf`](./src/ruby-asdf) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/ruby-asdf/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/ruby-asdf/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/ruby-asdf/build.svg) |
 | [`ruff`](./src/ruff) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/ruff/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/ruff/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/ruff/build.svg) |
 | [`salesforce-cli`](./src/salesforce-cli) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/salesforce-cli/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/salesforce-cli/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/salesforce-cli/build.svg) |
-| [`salesforce-sfdx`](./src/salesforce-sfdx) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/salesforce-sfdx/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/salesforce-sfdx/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/salesforce-sfdx/build.svg) |
 | [`sanity-cli`](./src/sanity-cli) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sanity-cli/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sanity-cli/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sanity-cli/build.svg) |
 | [`sap-piper`](./src/sap-piper) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sap-piper/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sap-piper/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sap-piper/build.svg) |
 | [`sbt-sdkman`](./src/sbt-sdkman) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sbt-sdkman/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sbt-sdkman/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sbt-sdkman/build.svg) |
@@ -496,7 +494,7 @@ Status badges for all **478** features are published to the [`status`](https://g
 </details>
 
 <details>
-<summary><b>Features T-Z</b> (75)</summary>
+<summary><b>Features T-Z</b> (74)</summary>
 
 | Feature | Version | CI Status | Build Date |
 | :--- | :---: | :---: | :---: |
@@ -546,7 +544,6 @@ Status badges for all **478** features are published to the [`status`](https://g
 | [`vercel-cli`](./src/vercel-cli) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-cli/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-cli/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-cli/build.svg) |
 | [`vercel-ncc`](./src/vercel-ncc) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-ncc/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-ncc/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-ncc/build.svg) |
 | [`vercel-pkg`](./src/vercel-pkg) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-pkg/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-pkg/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-pkg/build.svg) |
-| [`vercel-release`](./src/vercel-release) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-release/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-release/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-release/build.svg) |
 | [`vercel-serve`](./src/vercel-serve) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-serve/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-serve/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-serve/build.svg) |
 | [`vertx-sdkman`](./src/vertx-sdkman) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vertx-sdkman/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vertx-sdkman/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vertx-sdkman/build.svg) |
 | [`visualvm-sdkman`](./src/visualvm-sdkman) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/visualvm-sdkman/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/visualvm-sdkman/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/visualvm-sdkman/build.svg) |
