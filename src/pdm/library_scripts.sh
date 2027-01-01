@@ -277,7 +277,7 @@ clean_download() {
     return "$_cd_status"
 }
 
-# Normalize inputs like "v0.7.0", "0.6.0rc4", "nanolayer 0.7.0", or "0.5.6" -> bare version string.
+# Normalize inputs like "v0.8.0", "0.6.0rc4", "nanolayer 0.7.0", or "0.5.6" -> bare version string.
 _normalize_version() {
     printf '%s\n' "${1:-}" | head -n 1 | sed \
         -e 's/^[[:space:]]*//' \

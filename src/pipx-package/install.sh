@@ -79,7 +79,7 @@ install_via_pipx() {
 			fi
 
 			if [ -n "$apt_packages" ]; then
-				ensure_nanolayer nanolayer_location "v0.7.0"
+				ensure_nanolayer nanolayer_location "v0.8.0"
 				"$nanolayer_location" install apt-get "$apt_packages"
 			fi
 		fi

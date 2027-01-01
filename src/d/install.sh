@@ -23,7 +23,7 @@ if [ "$(id -u)" -ne 0 ]; then
 	exit 1
 fi
 
-ensure_nanolayer nanolayer_location "v0.7.0"
+ensure_nanolayer nanolayer_location "v0.8.0"
 
 # making sure curl is there, you never know
 "$nanolayer_location" install apt-get "ca-certificates,curl,xz-utils"

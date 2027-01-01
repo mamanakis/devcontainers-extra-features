@@ -47,7 +47,7 @@ Cross-check any detected `NL-*` IDs against `docs/nanolayer-reference.md` and re
 
 ### 3. `/feature update <name>`
 
-1. Update stale Wave 0 OCI pins and `nanolayer` pin (`v0.7.0`) in `src/<name>/install.sh`.
+1. Update stale Wave 0 OCI pins and `nanolayer` pin (`v0.8.0`) in `src/<name>/install.sh`.
 2. Run `python3 scripts/sync_library_scripts.py`.
 3. Migrate any EOL base images or runtime defaults flagged by `audit_eol.py --feature <name>`.
 4. Bump version: `python3 scripts/bump.py --features <name> --level patch --cascade`.

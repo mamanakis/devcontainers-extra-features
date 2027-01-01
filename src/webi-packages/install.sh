@@ -13,7 +13,7 @@ fi
 
 . ./library_scripts.sh
 
-ensure_nanolayer nanolayer_location "v0.7.0"
+ensure_nanolayer nanolayer_location "v0.8.0"
 
 . ./utils.sh
 

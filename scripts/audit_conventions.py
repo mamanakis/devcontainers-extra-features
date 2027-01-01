@@ -20,7 +20,7 @@ import dag  # noqa: E402
 import lint_shell  # noqa: E402
 import sync_library_scripts  # noqa: E402
 
-DEFAULT_NANOLAYER_VERSION = "v0.7.0"
+DEFAULT_NANOLAYER_VERSION = "v0.8.0"
 UPSTREAM_TO_FAMILY: dict[str, str] = {
     "gh-release": "gh-release",
     "apt-get-packages": "apt-get",
@@ -81,7 +81,7 @@ WORKAROUND_RULES: tuple[WorkaroundRule, ...] = (
     WorkaroundRule(
         "NL-BUILD-DEPS",
         "Manual apt-get-packages native build toolchain alongside npm/asdf",
-        "v0.7.0",
+        "v0.8.0",
         "Replace manual apt-get-packages block with declarative Wave 0 buildDeps",
     ),
 )

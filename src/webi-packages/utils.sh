@@ -56,7 +56,7 @@ check_command() {
   if command -v apt-get >/dev/null 2>&1; then
     echo "Installing using nanolayer (apt-get)..."
     if [ -z "${nanolayer_location:-}" ]; then
-      ensure_nanolayer nanolayer_location "v0.7.0"
+      ensure_nanolayer nanolayer_location "v0.8.0"
     fi
     if [ "$cmd" = "curl" ]; then
       "$nanolayer_location" install apt-get "ca-certificates,curl"

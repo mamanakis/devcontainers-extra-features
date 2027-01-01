@@ -19,7 +19,7 @@ if [ "$(id -u)" -ne 0 ]; then
 	exit 1
 fi
 
-ensure_nanolayer nanolayer_location "v0.7.0"
+ensure_nanolayer nanolayer_location "v0.8.0"
 "$nanolayer_location" install apt-get "ca-certificates,curl,build-essential,libffi-dev,libffi8ubuntu1,libgmp-dev,libgmp10,libncurses-dev,libncurses5,libtinfo5"
 
 # The installation script is designed to be run by the non-root user

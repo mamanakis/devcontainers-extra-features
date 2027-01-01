@@ -41,7 +41,7 @@ install_via_asdf() {
 		if [ -n "$BUILDDEPS" ]; then
 			apt_pkgs="${apt_pkgs},${BUILDDEPS}"
 		fi
-		ensure_nanolayer nanolayer_location "v0.7.0"
+		ensure_nanolayer nanolayer_location "v0.8.0"
 		"$nanolayer_location" install apt-get "$apt_pkgs"
 	fi
 

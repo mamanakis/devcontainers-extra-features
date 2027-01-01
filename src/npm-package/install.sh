@@ -24,7 +24,7 @@ install_build_deps() {
 	pkg_mgr=$(detect_pkg_manager || true)
 	case "$pkg_mgr" in
 		apt-get)
-			ensure_nanolayer nanolayer_location "v0.7.0"
+			ensure_nanolayer nanolayer_location "v0.8.0"
 			"$nanolayer_location" install apt-get "$BUILDDEPS"
 			;;
 		apk)
@@ -78,7 +78,7 @@ ensure_node_and_npm() {
 
 	if [ "$need_node" -eq 1 ]; then
 		echo "Installing node (${NODEVERSION}) and npm..."
-		ensure_nanolayer nanolayer_location "v0.7.0"
+		ensure_nanolayer nanolayer_location "v0.8.0"
 		"$nanolayer_location" install devcontainer-feature \
 			"ghcr.io/devcontainers/features/node:2" --option version="$NODEVERSION"
 		activate_nvm_path

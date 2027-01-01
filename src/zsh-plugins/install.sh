@@ -26,7 +26,7 @@ if ! [ -d "$USER_LOCATION/.oh-my-zsh" ]; then
     apt_packages="${apt_packages},wget"
 fi
 
-ensure_nanolayer nanolayer_location "v0.7.0"
+ensure_nanolayer nanolayer_location "v0.8.0"
 "$nanolayer_location" install apt-get "$apt_packages"
 
 # ensure oh-my-zsh installed

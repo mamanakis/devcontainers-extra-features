@@ -14,7 +14,7 @@ fi
 
 ARCH="$(uname -m)"
 
-ensure_nanolayer nanolayer_location "v0.7.0"
+ensure_nanolayer nanolayer_location "v0.8.0"
 
 # make sure we have curl and jq
 "$nanolayer_location" install apt-get "ca-certificates,curl,xz-utils,jq"

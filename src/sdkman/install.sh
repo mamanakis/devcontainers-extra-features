@@ -39,7 +39,7 @@ fi
 pkg_mgr=$(detect_pkg_manager || true)
 case "${pkg_mgr}" in
     apt-get)
-        ensure_nanolayer nanolayer_location "v0.7.0"
+        ensure_nanolayer nanolayer_location "v0.8.0"
         "$nanolayer_location" install apt-get "curl,ca-certificates,zip,unzip,sed"
         ;;
     apk)
