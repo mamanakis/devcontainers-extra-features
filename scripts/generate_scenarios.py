@@ -17,7 +17,10 @@ HEAVY_SUBCOMPONENT_RE = re.compile(
     r"^install.*(?:hls|stack|docs|extras|language[-_]?server)",
     re.IGNORECASE,
 )
-ALPINE_BRANCH_RE = re.compile(r"(?:/sbin/apk|\bapk\b|libmusl|alpine-release)", re.IGNORECASE)
+ALPINE_BRANCH_RE = re.compile(
+    r"(?:/sbin/apk|\bapk\b|libmusl|\bmusl\b|detect_libc|alpine-release)",
+    re.IGNORECASE,
+)
 JSONC_RE = re.compile(r'("(?:\\.|[^"\\])*")|//[^\r\n]*|/\*[\s\S]*?\*/')
 
 
@@ -116,13 +119,24 @@ def build_smart_scenarios(
     return scenarios
 
 
-def render_test_script(feat_name: str, binary_name: str | None = None) -> str:
+def render_test_script(
+    feat_name: str,
+    binary_name: str | None = None,
+    scenario_opts: dict[str, Any] | None = None,
+) -> str:
     """Render a minimal POSIX-friendly devcontainer test script."""
     cmd_name = binary_name or feat_name
+    opt_comment = ""
+    if scenario_opts:
+        formatted = ", ".join(
+            f"{k}={json.dumps(v)}" for k, v in sorted(scenario_opts.items())
+        )
+        opt_comment = f"# Options exercised: {formatted}\n\n"
     return (
         "#!/bin/bash\n"
         "set -e\n\n"
         "source dev-container-features-test-lib\n\n"
+        f"{opt_comment}"
         f'check "{cmd_name} is installed" command -v {cmd_name}\n\n'
         "reportResults\n"
     )
@@ -166,6 +180,11 @@ def generate_for_feature(
 
         binary_hint = None
         bin_match = re.search(r"""--option\s+binaryNames=['"]?([^'"\s]+)['"]?""", sh_text)
+        if not bin_match:
+            bin_match = re.search(
+                r"""install\s+gh-release\s+\S+\s+['"]?([^'"\s]+)['"]?""",
+                sh_text,
+            )
         if bin_match:
             binary_hint = bin_match.group(1).split(",")[0].strip()
 
@@ -181,7 +200,13 @@ def generate_for_feature(
         for scen_name in sorted(scenarios):
             sh_path = test_dir / f"{scen_name}.sh"
             if not sh_path.is_file():
-                sh_path.write_bytes(render_test_script(feat_name, binary_hint).encode("utf-8"))
+                feat_opts = (scenarios[scen_name].get("features") or {}).get(feat_name)
+                scen_opts = feat_opts if isinstance(feat_opts, dict) and feat_opts else None
+                sh_path.write_bytes(
+                    render_test_script(feat_name, binary_hint, scenario_opts=scen_opts).encode(
+                        "utf-8"
+                    )
+                )
                 try:
                     sh_path.chmod(0o755)
                 except OSError:

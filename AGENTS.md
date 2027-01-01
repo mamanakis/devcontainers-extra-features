@@ -22,7 +22,7 @@ python3 scripts/dag.py mermaid --check
 python3 -m unittest discover -s scripts -p "test_*.py" -v
 ```
 
-For shell script edits, also lint with `shellcheck --severity=error -e SC2148 src/<feature>/*.sh` (and `shellcheck --severity=warning scripts/library_scripts.sh` if the canonical helper changed).
+For shell script edits, also lint with `python3 scripts/lint_shell.py <feature>` (or `python3 scripts/lint_shell.py --scope library` if `scripts/library_scripts.sh` changed).
 
 ## Skill Routing Table
 
@@ -32,6 +32,7 @@ For shell script edits, also lint with `shellcheck --severity=error -e SC2148 sr
 | `/repo-ops` | `.agents/skills/repo-ops/SKILL.md` | Wave releases (`release.yml`), bulk version bumps (`bump.py`), Wave 0 pin cascades (`dag.py cascade`), doc/badge sync, and weekly `maintenance.yml` triage. |
 | `/distro-deps-quality` | `.agents/skills/distro-deps-quality/SKILL.md` | Repo-wide `audit_eol.py` and `audit_upstreams.py` sweeps, `nanolayer` upgrades, and `docs/nanolayer-reference.md` workaround retirement. |
 | `/smart-test-gen` | `.agents/skills/smart-test-gen/SKILL.md` | Auditing and generating minimum-runtime, non-EOL `test/<feature>/` suites via `scripts/generate_scenarios.py`. |
+| `/nanolayer` | `.agents/skills/nanolayer/SKILL.md` | `nanolayer` `v0.8.0` authoring decisions, `gh-release` troubleshooting (`--dry-run --json`), security/hygiene guardrails, and `NL-*` workaround retirement. |
 
 ## Key Reference Documents
 

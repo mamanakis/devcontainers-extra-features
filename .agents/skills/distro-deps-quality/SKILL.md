@@ -33,10 +33,12 @@ python3 scripts/audit_upstreams.py --ecosystem sdkman
 
 ## 3. Upgrading `nanolayer` & Retiring `NL-*` Workarounds
 
-1. Update `DEFAULT_NANOLAYER_VERSION` and `WORKAROUND_RULES` in `scripts/audit_conventions.py`, and update `docs/nanolayer-reference.md` (current version + `Fixed In` column for any resolved `NL-*` workarounds).
-2. Verify `scripts/library_scripts.sh` with `shellcheck --severity=warning scripts/library_scripts.sh` and `python3 -m unittest discover -s scripts -p "test_*.py" -v`, then run `python3 scripts/sync_library_scripts.py`.
+Follow `.agents/skills/nanolayer/SKILL.md` for `nanolayer` guardrails and `gh-release` troubleshooting:
+
+1. Update `DEFAULT_NANOLAYER_VERSION` and `WORKAROUND_RULES` in `scripts/audit_conventions.py`, and keep `docs/nanolayer-reference.md` and `.agents/skills/nanolayer/SKILL.md` in sync (current version, CLI flags, and `Fixed In` column for any resolved `NL-*` workarounds).
+2. Verify `scripts/library_scripts.sh` with `python3 scripts/lint_shell.py --scope library --require-shellcheck` and `python3 -m unittest discover -s scripts -p "test_*.py" -v`, then run `python3 scripts/sync_library_scripts.py`.
 3. Surface newly retirable workarounds across features:
    ```bash
    python3 scripts/audit_conventions.py
    ```
-4. Refactor each flagged feature individually via `/feature refactor <name>`.
+4. Refactor each flagged feature individually via `/feature refactor <name>` (verifying `gh-release` asset resolution rootlessly via `nanolayer install gh-release <owner>/<repo> <binary_name> --dry-run --json` before removing custom regex or filter overrides).

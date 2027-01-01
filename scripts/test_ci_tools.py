@@ -1496,7 +1496,33 @@ class TestPhase5And6Tools(unittest.TestCase):
             self.assertIn("test_compiler_gdc", scen)
             self.assertIn("test_alpine", scen)
             self.assertTrue((root / "test" / "smart-tool" / "test.sh").is_file())
-            self.assertTrue((root / "test" / "smart-tool" / "test_options_packed.sh").is_file())
+            packed_sh = (root / "test" / "smart-tool" / "test_options_packed.sh").read_text(encoding="utf-8")
+            self.assertIn('# Options exercised:', packed_sh)
+            self.assertIn('version="2.1.0"', packed_sh)
+            self.assertIn("enableCache=true", packed_sh)
+
+    def test_generate_scenarios_detects_musl_libc_and_direct_gh_release_binary(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            _write_feature(
+                src,
+                "musl-tool",
+                "1.0.0",
+                install_sh=(
+                    "#!/bin/sh\n"
+                    'libc=$(detect_libc)\n'
+                    '"$nl" install gh-release org/musl-tool mycli,mycli-aux --version "$VERSION"\n'
+                ),
+            )
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = generate_scenarios.main(["musl-tool", "--root", str(root), "--write"])
+            self.assertEqual(rc, 0)
+            scen = json.loads((root / "test" / "musl-tool" / "scenarios.json").read_text(encoding="utf-8"))
+            self.assertIn("test_alpine", scen)
+            self.assertEqual(scen["test_alpine"]["image"], generate_scenarios.ALPINE_BASE_IMAGE)
+            test_sh = (root / "test" / "musl-tool" / "test.sh").read_text(encoding="utf-8")
+            self.assertIn("command -v mycli", test_sh)
 
 
 class TestLintShell(unittest.TestCase):

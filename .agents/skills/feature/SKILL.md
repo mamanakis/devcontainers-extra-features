@@ -5,7 +5,7 @@ description: Single-feature lifecycle skill for creating, analyzing, updating, r
 
 # `/feature` — Single-Feature Lifecycle Skill
 
-Operate strictly on **one feature at a time** (`src/<name>` and `test/<name>`). Always enforce `AGENTS.md`, `SUPPORT.md`, and `docs/nanolayer-reference.md`.
+Operate strictly on **one feature at a time** (`src/<name>` and `test/<name>`). Always enforce `AGENTS.md`, `SUPPORT.md`, `docs/nanolayer-reference.md`, and `.agents/skills/nanolayer/SKILL.md`.
 
 ## Commands
 
@@ -17,8 +17,8 @@ Operate strictly on **one feature at a time** (`src/<name>` and `test/<name>`). 
    - Default to a **Wave 1 `wrapper`** calling an exact-pinned Wave 0 installer (`gh-release`, `apt-get-packages`, `homebrew-package`, `npm-package`, `pipx-package`, `asdf-package`, `sdkman`) via `ensure_nanolayer`. Use `hybrid` or `standalone` only when justified by `MAINTAINING.md`.
 3. **Scaffold:**
    - Create `src/<name>/devcontainer-feature.json` at `"version": "1.0.0"` with `installsAfter` pointing to the upstream Wave 0 feature.
-   - Author `src/<name>/install.sh` sourcing `./library_scripts.sh` (if using `nanolayer`), then run `python3 scripts/sync_library_scripts.py`.
-4. **Generate Minimum-Runtime Tests:** Run `python3 scripts/generate_scenarios.py <name> --write` (passing `--pinned-version <ver>` when a concrete non-latest version should be tested), then refine assertions in `test/<name>/*.sh`.
+   - Author `src/<name>/install.sh` following `.agents/skills/nanolayer/SKILL.md` (sourcing `./library_scripts.sh` when using `nanolayer`, probing `gh-release` asset resolution rootlessly via `nanolayer install gh-release <owner>/<repo> <binary_name> --dry-run --json`, and preferring `install pkg` + `|` fallbacks / `--ephemeral` over bespoke distro branching), then run `python3 scripts/sync_library_scripts.py`.
+4. **Generate Minimum-Runtime Tests:** Follow `/smart-test-gen` (`.agents/skills/smart-test-gen/SKILL.md`) by running `python3 scripts/generate_scenarios.py <name> --write` (passing `--pinned-version <ver>` when a concrete non-latest version should be tested), then refine assertions in `test/<name>/*.sh`.
 5. **Sync Docs & Validate:**
    ```bash
    python3 scripts/feature_status.py readme
@@ -32,12 +32,12 @@ Operate strictly on **one feature at a time** (`src/<name>` and `test/<name>`). 
 Run all three auditors without modifying files:
 
 ```bash
-python3 scripts/audit_conventions.py <name> --json
+python3 scripts/audit_conventions.py <name> --shellcheck --json
 python3 scripts/audit_eol.py --feature <name> --json
 python3 scripts/audit_upstreams.py --feature <name> --json
 ```
 
-Cross-check any detected `NL-*` IDs against `docs/nanolayer-reference.md` and report a concise scorecard:
+Cross-check any detected `NL-*` IDs against `docs/nanolayer-reference.md` and `.agents/skills/nanolayer/SKILL.md`, and report a concise scorecard:
 - Architecture tier (`wave0-core`, `wrapper`, `hybrid`, `standalone`)
 - Pin & `nanolayer` drift + `library_scripts.sh` sync status
 - Upstream health & EOL distro/runtime findings
@@ -55,10 +55,10 @@ Cross-check any detected `NL-*` IDs against `docs/nanolayer-reference.md` and re
 
 ### 4. `/feature refactor <name>`
 
-1. Run `python3 scripts/audit_conventions.py <name>` and consult `docs/nanolayer-reference.md`.
-2. **Simplify Wrapper Scripts:** Remove bespoke OS/package-manager shell logic in favor of Wave 0 installer options (such as `buildDeps`, `nodeVersion`, `force`).
-3. **Retire Fixed Workarounds:** Remove `NL-*` regexes, `uname -m` blocks, or `--no-filter-assets-*` flags whose `Fixed In` version in `docs/nanolayer-reference.md` is `<=` the current `nanolayer` version.
-4. **Compact Tests:** Run `python3 scripts/generate_scenarios.py <name> --write` to pack orthogonal flags into minimal non-EOL container builds.
+1. Run `python3 scripts/audit_conventions.py <name> --shellcheck` and consult `docs/nanolayer-reference.md` and `.agents/skills/nanolayer/SKILL.md`.
+2. **Simplify Wrapper Scripts:** Remove bespoke OS/package-manager shell logic in favor of `nanolayer install pkg ... --ephemeral ...` or Wave 0 installer options (such as `buildDeps`, `nodeVersion`, `force`).
+3. **Retire Fixed Workarounds:** For `NL-*` workarounds whose `Fixed In` version in `docs/nanolayer-reference.md` is `<=` the current `nanolayer` version, probe native `gh-release` resolution rootlessly with `nanolayer install gh-release <owner>/<repo> <binary_name> --dry-run --json`, then remove redundant `assetRegex`, `uname -m`, or `--no-filter-assets-*` overrides.
+4. **Compact Tests:** Follow `/smart-test-gen` and run `python3 scripts/generate_scenarios.py <name> --write` to pack orthogonal flags into minimal non-EOL container builds.
 5. Bump patch version (`python3 scripts/bump.py --features <name> --level patch`), sync DAG Mermaid if dependencies changed (`python3 scripts/dag.py mermaid --sync`), and verify with `dag.py validate --strict-ids`, `sync_library_scripts.py --check`, and `lint_shell.py`.
 
 ### 5. `/feature archive <name>`
