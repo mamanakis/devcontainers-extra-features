@@ -1,6 +1,6 @@
 {
     "id": "gh-release",
-    "version": "1.0.30",
+    "version": "1.0.31",
     "name": "Github Release",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/gh-release",
     "description": "Github Release feature will download, extract and add to path a release binary from a given repo",
@@ -66,11 +66,11 @@
         },
         "additionalFlags": {
             "default": "",
-            "description": "(Optional) Any additional flags for the 'nanolayer install gh-release' command ",
+            "description": "(Optional) Any additional flags for the 'nanolayer install gh-release' command",
             "proposals": [
                 "--no-filter-assets-by-platform",
                 "--no-filter-assets-by-architecture",
-                "--no-filter-assets-by-distro",
+                "--no-filter-assets-by-bitness",
                 "--no-filter-assets-by-misc"
             ],
             "type": "string"

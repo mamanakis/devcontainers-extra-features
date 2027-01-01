@@ -1,64 +1,63 @@
 #!/bin/sh
-
-set -ex
+# shellcheck shell=sh
+set -eu
 
 . ./library_scripts.sh
 
-PACKAGE=${PACKAGE:-""}
-VERSION=${VERSION:-"latest"}
-INSTALLATION_FLAGS=${INSTALLATION_FLAGS:-""}
+PACKAGE="${PACKAGE:-}"
+VERSION="${VERSION:-latest}"
+INSTALLATION_FLAGS="${INSTALLATION_FLAGS:-}"
 
 if [ -z "$PACKAGE" ]; then
 	echo "'package' variable is empty, skipping"
 	exit 0
 fi
 
-if [ "$(id -u)" -ne 0 ]; then
-	echo 'Script must be run as
-    root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
-	exit 1
-fi
+require_root
+resolve_remote_user_home
 
-check_packages() {
-	if ! dpkg -s "$@" >/dev/null 2>&1; then
-		if [ "$(find /var/lib/apt/lists/* | wc -l)" = "0" ]; then
-			echo "Running apt-get update..."
-			apt-get update -y
-		fi
-		apt-get -y install --no-install-recommends "$@"
-	fi
-}
+case "$PACKAGE" in
+	-* | *[[:space:]]* )
+		echo "(!) Invalid package value: ${PACKAGE}" >&2
+		exit 1
+		;;
+esac
 
-ensure_curl () {
-    if ! type curl >/dev/null 2>&1; then
-        apt-get update -y && apt-get -y install --no-install-recommends curl ca-certificates
-    fi
-}
-
-
+case "$VERSION" in
+	"" | -* | *[[:space:]]* )
+		echo "(!) Invalid version value: ${VERSION}" >&2
+		exit 1
+		;;
+esac
 
 install_via_homebrew() {
 	package=$1
 	version=$2
 	installation_flags=$3
 
-	# install Homebrew if does not exists
-	if ! type brew >/dev/null 2>&1; then
+	# install Homebrew if it does not exist
+	if ! command -v brew >/dev/null 2>&1; then
 		echo "Installing Homebrew..."
 
 		# nanolayer is a cli utility which keeps container layers as small as possible
 		# source code: https://github.com/mamanakis/nanolayer
-		# `ensure_nanolayer` is a bash function that will find any existing nanolayer installations,
-		# and if missing - will download a temporary copy that automatically get deleted at the end
-		# of the script
+		# `ensure_nanolayer` finds any existing nanolayer installation, and if missing,
+		# downloads a temporary copy that is automatically deleted when the script exits.
 		ensure_nanolayer nanolayer_location "v0.8.0"
 
-		$nanolayer_location \
+		if ! command -v bash >/dev/null 2>&1; then
+			"$nanolayer_location" install pkg bash
+		fi
+
+		"$nanolayer_location" \
 			install \
 			devcontainer-feature \
 			"ghcr.io/meaningful-ooo/devcontainer-features/homebrew:2.0.3" \
 			--option shallow_clone='true' --option update="true"
-		. /etc/profile.d/nanolayer-homebrew.sh
+		if [ -s /etc/profile.d/nanolayer-homebrew.sh ]; then
+			# shellcheck disable=SC1091
+			. /etc/profile.d/nanolayer-homebrew.sh
+		fi
 	fi
 
 
@@ -72,7 +71,7 @@ install_via_homebrew() {
 	git config --system --add safe.directory "$(brew --prefix)/Homebrew/Library/Taps/homebrew/homebrew-core"
 
 	su - "$_REMOTE_USER" <<EOF
-		set -e
+		set -eu
 
 		brew_safe_install() {
 			local pkg="\$1"

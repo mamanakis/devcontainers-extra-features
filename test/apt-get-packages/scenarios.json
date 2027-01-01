@@ -7,5 +7,16 @@
                 "ppas": "ppa:git-core/ppa"
             }
         }
+    },
+    "test_options_and_fallback": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+        "features": {
+            "apt-get-packages": {
+                "packages": "htop,nonexistent-pkg-placeholder|tree",
+                "ppas": "ppa:git-core/ppa",
+                "clean_ppas": false,
+                "preserve_apt_list": false
+            }
+        }
     }
 }

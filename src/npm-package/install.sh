@@ -1,14 +1,14 @@
 #!/bin/sh
-
-set -e
+# shellcheck shell=sh
+set -eu
 
 . ./library_scripts.sh
 
-PACKAGE=${PACKAGE:-""}
-VERSION=${VERSION:-"latest"}
-BUILDDEPS=${BUILDDEPS:-""}
-NODEVERSION=${NODEVERSION:-"lts"}
-FORCE=${FORCE:-"false"}
+PACKAGE="${PACKAGE:-}"
+VERSION="${VERSION:-latest}"
+BUILDDEPS="${BUILDDEPS:-}"
+NODEVERSION="${NODEVERSION:-lts}"
+FORCE="${FORCE:-false}"
 
 if [ -z "$PACKAGE" ]; then
 	echo "'package' variable is empty, skipping"
@@ -17,32 +17,61 @@ fi
 
 require_root
 
+case "$PACKAGE" in
+	-* | *[[:space:]]* )
+		echo "(!) Invalid package value: ${PACKAGE}" >&2
+		exit 1
+		;;
+esac
+
+case "$VERSION" in
+	"" | -* | *[[:space:]]* )
+		echo "(!) Invalid version value: ${VERSION}" >&2
+		exit 1
+		;;
+esac
+
+case "$NODEVERSION" in
+	"" | -* | *[[:space:]]* )
+		echo "(!) Invalid nodeVersion value: ${NODEVERSION}" >&2
+		exit 1
+		;;
+esac
+
+normalize_build_deps() {
+	_rest="$1"
+	_out=""
+	while [ -n "$_rest" ]; do
+		case "$_rest" in
+			*,*)
+				_group="${_rest%%,*}"
+				_rest="${_rest#*,}"
+				;;
+			*)
+				_group="$_rest"
+				_rest=""
+				;;
+		esac
+		if [ "$_group" = "build-essential" ]; then
+			_group="build-essential|build-base"
+		fi
+		if [ -z "$_out" ]; then
+			_out="$_group"
+		else
+			_out="${_out},${_group}"
+		fi
+	done
+	printf '%s\n' "$_out"
+}
+
 install_build_deps() {
 	if [ -z "$BUILDDEPS" ]; then
 		return 0
 	fi
-	pkg_mgr=$(detect_pkg_manager || true)
-	case "$pkg_mgr" in
-		apt-get)
-			ensure_nanolayer nanolayer_location "v0.8.0"
-			"$nanolayer_location" install apt-get "$BUILDDEPS"
-			;;
-		apk)
-			apk_deps=$(printf '%s' "$BUILDDEPS" | tr ',' ' ')
-			set --
-			# shellcheck disable=SC2086 # Intentional word-splitting of space-converted package list
-			for dep in $apk_deps; do
-				if [ "$dep" = "build-essential" ]; then
-					set -- "$@" build-base
-				else
-					set -- "$@" "$dep"
-				fi
-			done
-			if [ "$#" -gt 0 ]; then
-				apk add --no-cache "$@"
-			fi
-			;;
-	esac
+	validate_csv_tokens "buildDeps" "$BUILDDEPS" "true"
+	normalized_deps=$(normalize_build_deps "$BUILDDEPS")
+	ensure_nanolayer nanolayer_location "v0.8.0"
+	"$nanolayer_location" install pkg "$normalized_deps"
 }
 
 activate_nvm_path() {
@@ -53,20 +82,28 @@ activate_nvm_path() {
 		esac
 	fi
 	export NVM_DIR=/usr/local/share/nvm
-	# shellcheck disable=SC1091
-	[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-	# shellcheck disable=SC1091
-	[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+	if [ -s "$NVM_DIR/nvm.sh" ]; then
+		set +u
+		# shellcheck disable=SC1091
+		. "$NVM_DIR/nvm.sh"
+		set -u
+	fi
+	if [ -s "$NVM_DIR/bash_completion" ]; then
+		set +u
+		# shellcheck disable=SC1091
+		. "$NVM_DIR/bash_completion"
+		set -u
+	fi
 	return 0
 }
 
 ensure_node_and_npm() {
-	if ! type npm >/dev/null 2>&1; then
+	if ! command -v npm >/dev/null 2>&1; then
 		activate_nvm_path
 	fi
 
 	need_node=0
-	if ! type npm >/dev/null 2>&1; then
+	if ! command -v npm >/dev/null 2>&1; then
 		need_node=1
 	elif [ -n "$NODEVERSION" ] && [ "$NODEVERSION" != "lts" ] && [ "$NODEVERSION" != "latest" ]; then
 		current_node=$(node -v 2>/dev/null || true)
@@ -79,6 +116,9 @@ ensure_node_and_npm() {
 	if [ "$need_node" -eq 1 ]; then
 		echo "Installing node (${NODEVERSION}) and npm..."
 		ensure_nanolayer nanolayer_location "v0.8.0"
+		if ! command -v bash >/dev/null 2>&1; then
+			"$nanolayer_location" install pkg bash
+		fi
 		"$nanolayer_location" install devcontainer-feature \
 			"ghcr.io/devcontainers/features/node:2" --option version="$NODEVERSION"
 		activate_nvm_path

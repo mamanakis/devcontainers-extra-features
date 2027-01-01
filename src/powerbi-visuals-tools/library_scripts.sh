@@ -111,6 +111,76 @@ updaterc() {
     done
 }
 
+# Validate a comma-separated token list (and optional '|' fallback candidates).
+# Rejects empty tokens and flag-like tokens starting with '-'.
+validate_csv_tokens() {
+    _nl_label="${1:-}"
+    _nl_raw="${2:-}"
+    _nl_allow_pipe="${3:-false}"
+
+    if [ -z "$_nl_label" ]; then
+        echo "validate_csv_tokens requires <label> <value> [allow_pipe]" >&2
+        return 1
+    fi
+
+    case "$_nl_raw" in
+        "" | ,* | *,,* | *,)
+            echo "ERROR: '${_nl_label}' contains an empty token" >&2
+            return 1
+            ;;
+    esac
+
+    _nl_rest="$_nl_raw"
+    while [ -n "$_nl_rest" ]; do
+        case "$_nl_rest" in
+            *,*)
+                _nl_token="${_nl_rest%%,*}"
+                _nl_rest="${_nl_rest#*,}"
+                ;;
+            *)
+                _nl_token="$_nl_rest"
+                _nl_rest=""
+                ;;
+        esac
+
+        case "$_nl_token" in
+            "" | -*)
+                echo "ERROR: '${_nl_label}' contains an invalid token: '${_nl_token}'" >&2
+                return 1
+                ;;
+        esac
+
+        if [ "$_nl_allow_pipe" = "true" ]; then
+            case "$_nl_token" in
+                '|'* | *'||'* | *'|')
+                    echo "ERROR: '${_nl_label}' contains an empty fallback candidate in '${_nl_token}'" >&2
+                    return 1
+                    ;;
+            esac
+            _nl_cand_rest="$_nl_token"
+            while [ -n "$_nl_cand_rest" ]; do
+                case "$_nl_cand_rest" in
+                    *'|'*)
+                        _nl_cand="${_nl_cand_rest%%|*}"
+                        _nl_cand_rest="${_nl_cand_rest#*|}"
+                        ;;
+                    *)
+                        _nl_cand="$_nl_cand_rest"
+                        _nl_cand_rest=""
+                        ;;
+                esac
+                case "$_nl_cand" in
+                    "" | -*)
+                        echo "ERROR: '${_nl_label}' contains an invalid fallback candidate: '${_nl_cand}'" >&2
+                        return 1
+                        ;;
+                esac
+            done
+        fi
+    done
+    return 0
+}
+
 _cd_install_temp_wget() {
     _cd_pm=$1
     _cd_state_dir=$2

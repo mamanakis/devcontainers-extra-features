@@ -64,6 +64,7 @@ All feature scripts sourcing `. ./library_scripts.sh` receive POSIX `sh`-compati
 | `require_root` | `require_root` | Exits non-zero with guidance if `id -u` is not `0`. |
 | `resolve_remote_user_home` | `resolve_remote_user_home` | Resolves and exports `_REMOTE_USER` and `_REMOTE_USER_HOME`. |
 | `updaterc` | `updaterc <snippet>` | Idempotently appends shell init lines to `/etc/profile` (Alpine), `/etc/bash.bashrc`, `/etc/bashrc`, and `/etc/zsh/zshrc`. |
+| `validate_csv_tokens` | `validate_csv_tokens <label> <value> [allow_pipe]` | Validates comma-separated token lists (and optional `\|` fallback candidates when `allow_pipe=true`), rejecting empty or `-`-prefixed flag-injection tokens. |
 
 ## Workaround Retirement Ledger (`fixed_in_nanolayer`)
 

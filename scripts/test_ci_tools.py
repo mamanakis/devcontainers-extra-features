@@ -776,6 +776,30 @@ class TestLibraryScriptsShell(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
         self.assertIn("OK", proc.stdout)
 
+    def test_validate_csv_tokens(self) -> None:
+        proc = self._run_sh(
+            """
+            set -eu
+            validate_csv_tokens "packages" "htop" "true"
+            validate_csv_tokens "packages" "htop,nonexistent-pkg|tree,curl" "true"
+            validate_csv_tokens "ppas" "ppa:git-core/ppa,ppa:deadsnakes/ppa" "false"
+            if validate_csv_tokens "packages" "" "true" 2>/dev/null; then exit 1; fi
+            if validate_csv_tokens "packages" ",htop" "true" 2>/dev/null; then exit 1; fi
+            if validate_csv_tokens "packages" "htop," "true" 2>/dev/null; then exit 1; fi
+            if validate_csv_tokens "packages" "htop,,tree" "true" 2>/dev/null; then exit 1; fi
+            if validate_csv_tokens "packages" "-y" "true" 2>/dev/null; then exit 1; fi
+            if validate_csv_tokens "packages" "htop,-y" "true" 2>/dev/null; then exit 1; fi
+            if validate_csv_tokens "packages" "|tree" "true" 2>/dev/null; then exit 1; fi
+            if validate_csv_tokens "packages" "htop|" "true" 2>/dev/null; then exit 1; fi
+            if validate_csv_tokens "packages" "htop||tree" "true" 2>/dev/null; then exit 1; fi
+            if validate_csv_tokens "packages" "htop|-y" "true" 2>/dev/null; then exit 1; fi
+            if validate_csv_tokens "ppas" "-o" "false" 2>/dev/null; then exit 1; fi
+            echo VALID_CSV_OK
+            """
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+        self.assertIn("VALID_CSV_OK", proc.stdout)
+
     def test_validation_and_failed_download_atomicity(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = pathlib.Path(tmp)

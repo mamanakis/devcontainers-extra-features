@@ -49,39 +49,28 @@ if [ -n "${LATESTVERSIONPATTERN}" ]; then
     esac
 fi
 
-validate_pkg_group() {
-    _grp=$1
-    _saved_ifs=$IFS
-    IFS='|'
-    # shellcheck disable=SC2086 # Safe: pre-validated against glob chars and whitespace
-    set -- ${_grp}
-    IFS=$_saved_ifs
-    for _cand in "$@"; do
-        case "${_cand}" in
-            "" | -* )
-                echo "(!) Invalid package token in buildDeps: ${_cand}" >&2
-                exit 1
-                ;;
-        esac
-    done
-}
-
 normalize_pkg_spec() {
     _spec=$1
     case "${_spec}" in
-        *[!A-Za-z0-9._+,|-]* | ,* | *, | *,,* | [|]* | *[|] | *[|][|]* | *,[|]* | *[|],* )
+        *[!A-Za-z0-9._+,|-]* )
             echo "(!) Invalid buildDeps value: ${_spec}" >&2
             exit 1
             ;;
     esac
-    _old_ifs=$IFS
-    IFS=','
-    # shellcheck disable=SC2086 # Safe: _spec contains no glob chars or whitespace
-    set -- ${_spec}
-    IFS=$_old_ifs
+    validate_csv_tokens "buildDeps" "${_spec}" "true"
+    _rest="${_spec}"
     _out=""
-    for _group in "$@"; do
-        validate_pkg_group "${_group}"
+    while [ -n "${_rest}" ]; do
+        case "${_rest}" in
+            *,*)
+                _group="${_rest%%,*}"
+                _rest="${_rest#*,}"
+                ;;
+            *)
+                _group="${_rest}"
+                _rest=""
+                ;;
+        esac
         if [ "${_group}" = "build-essential" ]; then
             _group="build-essential|build-base"
         fi
