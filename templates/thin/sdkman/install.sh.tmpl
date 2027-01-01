@@ -8,7 +8,7 @@ ensure_nanolayer nanolayer_location "{{NANOLAYER_VERSION}}"
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "{{NAMESPACE}}/sdkman-package:{{UPSTREAM_VERSION}}" \
+    "{{NAMESPACE}}/sdkman:{{UPSTREAM_VERSION}}" \
     --option candidate='{{CANDIDATE}}' \
     --option version="${{{VERSION_ENV}}:-{{VERSION_DEFAULT}}}"{{EXTRA_OPTIONS}}
 

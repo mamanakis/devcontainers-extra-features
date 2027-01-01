@@ -50,7 +50,7 @@ compile things from source code and may take a while!
 ## Feature Status
 
 <!-- BEGIN FEATURE STATUS -->
-Status badges for all **477** features are published to the [`status`](https://github.com/mamanakis/devcontainers-extra-features/tree/status) branch during release and scheduled CI runs.
+Status badges for all **478** features are published to the [`status`](https://github.com/mamanakis/devcontainers-extra-features/tree/status) branch during release and scheduled CI runs.
 
 <details open>
 <summary><b>Features A-C</b> (95)</summary>
@@ -436,7 +436,7 @@ Status badges for all **477** features are published to the [`status`](https://g
 </details>
 
 <details>
-<summary><b>Features Q-S</b> (51)</summary>
+<summary><b>Features Q-S</b> (52)</summary>
 
 | Feature | Version | CI Status | Build Date |
 | :--- | :---: | :---: | :---: |
@@ -463,6 +463,7 @@ Status badges for all **477** features are published to the [`status`](https://g
 | [`scalacli-sdkman`](./src/scalacli-sdkman) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/scalacli-sdkman/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/scalacli-sdkman/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/scalacli-sdkman/build.svg) |
 | [`scancode-toolkit`](./src/scancode-toolkit) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/scancode-toolkit/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/scancode-toolkit/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/scancode-toolkit/build.svg) |
 | [`schemacrawler-sdkman`](./src/schemacrawler-sdkman) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/schemacrawler-sdkman/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/schemacrawler-sdkman/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/schemacrawler-sdkman/build.svg) |
+| [`sdkman`](./src/sdkman) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sdkman/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sdkman/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sdkman/build.svg) |
 | [`sentinel-asdf`](./src/sentinel-asdf) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sentinel-asdf/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sentinel-asdf/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sentinel-asdf/build.svg) |
 | [`serf-asdf`](./src/serf-asdf) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/serf-asdf/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/serf-asdf/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/serf-asdf/build.svg) |
 | [`serverless`](./src/serverless) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/serverless/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/serverless/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/serverless/build.svg) |

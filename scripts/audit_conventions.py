@@ -59,7 +59,7 @@ WORKAROUND_RULES: tuple[WorkaroundRule, ...] = (
     WorkaroundRule(
         "NL-BUILD-DEPS",
         "Manual apt-get-packages native build toolchain alongside npm/asdf",
-        "unreleased",
+        "v0.7.0",
         "Replace manual apt-get-packages block with declarative Wave 0 buildDeps",
     ),
 )

@@ -1191,7 +1191,7 @@ class TestThinFeatures(unittest.TestCase):
                 ("npm-package", "1.0.5"),
                 ("pipx-package", "1.1.15"),
                 ("asdf-package", "1.0.14"),
-                ("sdkman-package", "1.0.0"),
+                ("sdkman", "1.0.0"),
             ):
                 _write_feature(src, upstream, ver)
 

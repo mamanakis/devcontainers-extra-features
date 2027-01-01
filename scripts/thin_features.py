@@ -28,7 +28,7 @@ FAMILY_UPSTREAM: dict[str, str] = {
     "npm": "npm-package",
     "pipx": "pipx-package",
     "asdf": "asdf-package",
-    "sdkman": "sdkman-package",
+    "sdkman": "sdkman",
 }
 UPSTREAM_TO_FAMILY: dict[str, str] = {v: k for k, v in FAMILY_UPSTREAM.items()}
 WAVE0_CORE_FEATURES: frozenset[str] = dag.WAVE0_BASE_FEATURES | frozenset({"bash-command"})
@@ -92,7 +92,7 @@ BUILTIN_TEMPLATES: dict[str, str] = {
         "#!/bin/sh\nset -e\n\n. ./library_scripts.sh\n\n"
         'ensure_nanolayer nanolayer_location "{{NANOLAYER_VERSION}}"\n\n'
         '"$nanolayer_location" \\\n    install \\\n    devcontainer-feature \\\n'
-        '    "{{NAMESPACE}}/sdkman-package:{{UPSTREAM_VERSION}}" \\\n'
+        '    "{{NAMESPACE}}/sdkman:{{UPSTREAM_VERSION}}" \\\n'
         "    --option candidate='{{CANDIDATE}}' \\\n"
         '    --option version="${{{VERSION_ENV}}:-{{VERSION_DEFAULT}}}"{{EXTRA_OPTIONS}}\n\n'
         "echo 'Done!'\n"

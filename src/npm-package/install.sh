@@ -2,33 +2,44 @@
 
 set -e
 
+. ./library_scripts.sh
+
 PACKAGE=${PACKAGE:-""}
 VERSION=${VERSION:-"latest"}
-
-# Clean up
-rm -rf /var/lib/apt/lists/*
+BUILDDEPS=${BUILDDEPS:-""}
 
 if [ -z "$PACKAGE" ]; then
 	echo "'package' variable is empty, skipping"
 	exit 0
 fi
 
-if [ "$(id -u)" -ne 0 ]; then
-	echo 'Script must be run as
-    root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
-	exit 1
-fi
+require_root
+
+install_build_deps() {
+	if [ -z "$BUILDDEPS" ]; then
+		return 0
+	fi
+	pkg_mgr=$(detect_pkg_manager || true)
+	case "$pkg_mgr" in
+		apt-get)
+			ensure_nanolayer nanolayer_location "v0.7.0"
+			"$nanolayer_location" install apt-get "$BUILDDEPS"
+			;;
+		apk)
+			# shellcheck disable=SC2046 # Intentional word-splitting of space-converted package list
+			apk add --no-cache $(printf '%s' "$BUILDDEPS" | tr ',' ' ')
+			;;
+	esac
+}
 
 install_via_npm() {
-	# This is part of devcontainers-extra script library
-	# source: https://github.com/mamanakis/devcontainers-extra-features/tree/v1.1.8/script-library
 	PACKAGE=$1
 
-	# install node+npm if does not exists
+	install_build_deps
+
+	# install node+npm if does not exist
 	if ! type npm >/dev/null 2>&1; then
 		echo "Installing node and npm..."
-		. ./library_scripts.sh
-		nanolayer_location=""
 		ensure_nanolayer nanolayer_location "v0.7.0"
 		"$nanolayer_location" install devcontainer-feature \
 			"ghcr.io/devcontainers/features/node:2" --option version="lts"
@@ -43,12 +54,10 @@ install_via_npm() {
 		npm_installation="${PACKAGE}@${VERSION}"
 	fi
 
-	if [ "$(npm list --global --depth 0 --omit dev | grep "$npm_installation")" != "" ]; then
-		echo "$PACKAGE  already exists - skipping installation"
+	if npm list --global --depth 0 --omit dev 2>/dev/null | grep -Fq "$npm_installation"; then
+		echo "$PACKAGE already exists - skipping installation"
 		exit 0
 	fi
-
-
 
 	npm install -g --omit=dev "$npm_installation"
 }

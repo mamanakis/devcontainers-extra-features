@@ -82,7 +82,7 @@ Features can depend on sibling features in this repository (for example, `gh-rel
 ## Feature Dependency Graph (DAG)
 
 <!-- BEGIN FEATURE DAG -->
-_Auto-generated from `src/*/devcontainer-feature.json` and `src/*/install.sh` (477 features across 3 wave(s)) via `python3 scripts/dag.py mermaid --sync`._
+_Auto-generated from `src/*/devcontainer-feature.json` and `src/*/install.sh` (478 features across 3 wave(s)) via `python3 scripts/dag.py mermaid --sync`._
 
 ### High-Level Wave Overview
 
@@ -95,7 +95,7 @@ flowchart LR
         W0_homebrew_package["homebrew-package"]
         W0_npm_package["npm-package"]
         W0_pipx_package["pipx-package"]
-        W0_STANDALONE["Standalone Wave 0 (11 features)"]
+        W0_STANDALONE["Standalone Wave 0 (12 features)"]
     end
     subgraph Wave1["Wave 1+: Consumer Features (Auto-Scanned)"]
         C_apt_get_packages["apt-get-packages: 36 consumers"]
