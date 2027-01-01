@@ -9,7 +9,7 @@ on:
         default: true
       wave:
         type: string
-        description: "Wave index to publish (e.g. '0', '1', or 'all')"
+        description: "Wave index to publish (e.g. '0', '1', '2', or 'all')"
         default: "all"
       features:
         type: string
@@ -58,283 +58,92 @@ jobs:
           python3 scripts/dag.py plan-release \
             --wave "$TARGET_WAVE" \
             --features "$TARGET_FEATURES" \
+            --max-wave-slots 3 \
             --github-output "$GITHUB_OUTPUT" \
             --summary-file "$GITHUB_STEP_SUMMARY"
 
-  test-wave-0:
+  wave-0:
     needs: [plan]
-    if: ${{ inputs.run_tests && needs.plan.outputs.wave0_features != '' }}
-    permissions:
-      contents: write
-      packages: read
-    uses: ./.github/workflows/test.yml
-    secrets: inherit
-    with:
-      enabled: ${{ inputs.run_tests }}
-      features: ${{ needs.plan.outputs.wave0_features }}
-      skip_published: true
-      artifact_prefix: wave-0
-
-  publish-wave-0:
-    needs: [plan, test-wave-0]
-    if: >-
-      ${{
-        always() &&
-        !cancelled() &&
-        github.ref == 'refs/heads/main' &&
-        needs.plan.result == 'success' &&
-        needs.plan.outputs.wave0_features != '' &&
-        (
-          needs.test-wave-0.result == 'success' ||
-          (!inputs.run_tests && needs.test-wave-0.result == 'skipped') ||
-          (needs.test-wave-0.result == 'failure' && inputs.publish_passing)
-        )
-      }}
-    runs-on: ubuntu-latest
-    outputs:
-      published_features: ${{ steps.publish.outputs.published_features }}
+    if: ${{ needs.plan.outputs.wave0_features != '' }}
     permissions:
       contents: write
       packages: write
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Setup devcontainer CLI
-        uses: ./.github/actions/setup-devcontainer-cli
-
-      - name: Publish Wave 0 features
-        id: publish
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          WAVE_FEATURES: ${{ needs.plan.outputs.wave0_features }}
-          DRY_RUN: ${{ inputs.dry_run }}
-          RUN_TESTS: ${{ inputs.run_tests }}
-          PASSED_FEATURES: ${{ needs.test-wave-0.outputs.passed_features || '[]' }}
-          REPO_NAMESPACE: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          python3 scripts/dag.py publish-wave \
-            --wave 0 \
-            --features "$WAVE_FEATURES" \
-            --repo-namespace "$REPO_NAMESPACE" \
-            --run-tests "$RUN_TESTS" \
-            --passed-features-json "$PASSED_FEATURES" \
-            --dry-run "$DRY_RUN" \
-            --github-output "$GITHUB_OUTPUT" \
-            --summary-file "$GITHUB_STEP_SUMMARY"
-
-  test-wave-1:
-    needs: [plan, publish-wave-0]
-    if: >-
-      ${{
-        always() &&
-        !cancelled() &&
-        needs.plan.result == 'success' &&
-        (needs.publish-wave-0.result == 'success' || needs.publish-wave-0.result == 'skipped') &&
-        inputs.run_tests &&
-        needs.plan.outputs.wave1_features != ''
-      }}
-    permissions:
-      contents: write
-      packages: read
-    uses: ./.github/workflows/test.yml
+    uses: ./.github/workflows/release-wave.yml
     secrets: inherit
     with:
-      enabled: ${{ inputs.run_tests }}
-      features: ${{ needs.plan.outputs.wave1_features }}
-      skip_published: true
-      artifact_prefix: wave-1
+      wave: 0
+      features: ${{ needs.plan.outputs.wave0_features }}
+      run_tests: ${{ inputs.run_tests }}
+      dry_run: ${{ inputs.dry_run }}
+      publish_passing: ${{ inputs.publish_passing }}
 
-  publish-wave-1:
-    needs: [plan, publish-wave-0, test-wave-1]
+  wave-1:
+    needs: [plan, wave-0]
     if: >-
       ${{
         always() &&
         !cancelled() &&
-        github.ref == 'refs/heads/main' &&
         needs.plan.result == 'success' &&
-        (needs.publish-wave-0.result == 'success' || needs.publish-wave-0.result == 'skipped') &&
         needs.plan.outputs.wave1_features != '' &&
         (
-          needs.test-wave-1.result == 'success' ||
-          (!inputs.run_tests && needs.test-wave-1.result == 'skipped') ||
-          (needs.test-wave-1.result == 'failure' && inputs.publish_passing)
+          needs.wave-0.result == 'success' ||
+          needs.wave-0.result == 'skipped' ||
+          (
+            needs.wave-0.result == 'failure' &&
+            inputs.publish_passing &&
+            needs.wave-0.outputs.publish_completed == 'true'
+          )
         )
       }}
-    runs-on: ubuntu-latest
-    outputs:
-      published_features: ${{ steps.publish.outputs.published_features }}
     permissions:
       contents: write
       packages: write
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Setup devcontainer CLI
-        uses: ./.github/actions/setup-devcontainer-cli
-
-      - name: Publish Wave 1 features
-        id: publish
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          WAVE_FEATURES: ${{ needs.plan.outputs.wave1_features }}
-          DRY_RUN: ${{ inputs.dry_run }}
-          RUN_TESTS: ${{ inputs.run_tests }}
-          PASSED_FEATURES: ${{ needs.test-wave-1.outputs.passed_features || '[]' }}
-          REPO_NAMESPACE: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          python3 scripts/dag.py publish-wave \
-            --wave 1 \
-            --features "$WAVE_FEATURES" \
-            --repo-namespace "$REPO_NAMESPACE" \
-            --run-tests "$RUN_TESTS" \
-            --passed-features-json "$PASSED_FEATURES" \
-            --dry-run "$DRY_RUN" \
-            --github-output "$GITHUB_OUTPUT" \
-            --summary-file "$GITHUB_STEP_SUMMARY"
-
-  test-wave-2:
-    needs: [plan, publish-wave-0, publish-wave-1]
-    if: >-
-      ${{
-        always() &&
-        !cancelled() &&
-        needs.plan.result == 'success' &&
-        (needs.publish-wave-0.result == 'success' || needs.publish-wave-0.result == 'skipped') &&
-        (needs.publish-wave-1.result == 'success' || needs.publish-wave-1.result == 'skipped') &&
-        inputs.run_tests &&
-        needs.plan.outputs.wave2_features != ''
-      }}
-    permissions:
-      contents: write
-      packages: read
-    uses: ./.github/workflows/test.yml
+    uses: ./.github/workflows/release-wave.yml
     secrets: inherit
     with:
-      enabled: ${{ inputs.run_tests }}
-      features: ${{ needs.plan.outputs.wave2_features }}
-      skip_published: true
-      artifact_prefix: wave-2
+      wave: 1
+      features: ${{ needs.plan.outputs.wave1_features }}
+      blocked_upstream_features: ${{ needs.wave-0.outputs.blocked_features || '[]' }}
+      run_tests: ${{ inputs.run_tests }}
+      dry_run: ${{ inputs.dry_run }}
+      publish_passing: ${{ inputs.publish_passing }}
 
-  publish-wave-2:
-    needs: [plan, publish-wave-0, publish-wave-1, test-wave-2]
+  wave-2:
+    needs: [plan, wave-0, wave-1]
     if: >-
       ${{
         always() &&
         !cancelled() &&
-        github.ref == 'refs/heads/main' &&
         needs.plan.result == 'success' &&
-        (needs.publish-wave-0.result == 'success' || needs.publish-wave-0.result == 'skipped') &&
-        (needs.publish-wave-1.result == 'success' || needs.publish-wave-1.result == 'skipped') &&
         needs.plan.outputs.wave2_features != '' &&
         (
-          needs.test-wave-2.result == 'success' ||
-          (!inputs.run_tests && needs.test-wave-2.result == 'skipped') ||
-          (needs.test-wave-2.result == 'failure' && inputs.publish_passing)
+          needs.wave-0.result == 'success' ||
+          needs.wave-0.result == 'skipped' ||
+          (
+            needs.wave-0.result == 'failure' &&
+            inputs.publish_passing &&
+            needs.wave-0.outputs.publish_completed == 'true'
+          )
+        ) &&
+        (
+          needs.wave-1.result == 'success' ||
+          needs.wave-1.result == 'skipped' ||
+          (
+            needs.wave-1.result == 'failure' &&
+            inputs.publish_passing &&
+            needs.wave-1.outputs.publish_completed == 'true'
+          )
         )
       }}
-    runs-on: ubuntu-latest
-    outputs:
-      published_features: ${{ steps.publish.outputs.published_features }}
     permissions:
       contents: write
       packages: write
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Setup devcontainer CLI
-        uses: ./.github/actions/setup-devcontainer-cli
-
-      - name: Publish Wave 2 features
-        id: publish
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          WAVE_FEATURES: ${{ needs.plan.outputs.wave2_features }}
-          DRY_RUN: ${{ inputs.dry_run }}
-          RUN_TESTS: ${{ inputs.run_tests }}
-          PASSED_FEATURES: ${{ needs.test-wave-2.outputs.passed_features || '[]' }}
-          REPO_NAMESPACE: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          python3 scripts/dag.py publish-wave \
-            --wave 2 \
-            --features "$WAVE_FEATURES" \
-            --repo-namespace "$REPO_NAMESPACE" \
-            --run-tests "$RUN_TESTS" \
-            --passed-features-json "$PASSED_FEATURES" \
-            --dry-run "$DRY_RUN" \
-            --github-output "$GITHUB_OUTPUT" \
-            --summary-file "$GITHUB_STEP_SUMMARY"
-
-  collect-status:
-    needs: [test-wave-0, publish-wave-0, test-wave-1, publish-wave-1, test-wave-2, publish-wave-2]
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && !inputs.dry_run }}
-    runs-on: ubuntu-latest
-    outputs:
-      passed_features: ${{ steps.merge.outputs.passed_features }}
-      failed_features: ${{ steps.merge.outputs.failed_features }}
-      published_features: ${{ steps.merge.outputs.published_features }}
-    steps:
-      - id: merge
-        env:
-          P0: ${{ needs.test-wave-0.outputs.passed_features || '[]' }}
-          P1: ${{ needs.test-wave-1.outputs.passed_features || '[]' }}
-          P2: ${{ needs.test-wave-2.outputs.passed_features || '[]' }}
-          F0: ${{ needs.test-wave-0.outputs.failed_features || '[]' }}
-          F1: ${{ needs.test-wave-1.outputs.failed_features || '[]' }}
-          F2: ${{ needs.test-wave-2.outputs.failed_features || '[]' }}
-          PUB0: ${{ needs.publish-wave-0.outputs.published_features || '[]' }}
-          PUB1: ${{ needs.publish-wave-1.outputs.published_features || '[]' }}
-          PUB2: ${{ needs.publish-wave-2.outputs.published_features || '[]' }}
-        run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os
-
-          def merge(*keys):
-              items = set()
-              for k in keys:
-                  raw = os.environ.get(k, "").strip()
-                  if raw:
-                      items.update(json.loads(raw))
-              return json.dumps(sorted(items))
-
-          print(f"passed_features={merge('P0', 'P1', 'P2')}")
-          print(f"failed_features={merge('F0', 'F1', 'F2')}")
-          print(f"published_features={merge('PUB0', 'PUB1', 'PUB2')}")
-          PY
-
-  update-status:
-    needs: [collect-status]
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && !inputs.dry_run && needs.collect-status.result == 'success' }}
-    permissions:
-      contents: write
-      packages: read
-    uses: ./.github/workflows/update-status.yml
-    with:
-      passed_features: ${{ needs.collect-status.outputs.passed_features || '[]' }}
-      failed_features: ${{ needs.collect-status.outputs.failed_features || '[]' }}
-      published_features: ${{ needs.collect-status.outputs.published_features || '[]' }}
-      infer_ci_from_published: ${{ !inputs.run_tests }}
+    uses: ./.github/workflows/release-wave.yml
     secrets: inherit
+    with:
+      wave: 2
+      features: ${{ needs.plan.outputs.wave2_features }}
+      blocked_upstream_features: ${{ format('[{0},{1}]', needs.wave-0.outputs.blocked_features || '[]', needs.wave-1.outputs.blocked_features || '[]') }}
+      run_tests: ${{ inputs.run_tests }}
+      dry_run: ${{ inputs.dry_run }}
+      publish_passing: ${{ inputs.publish_passing }}

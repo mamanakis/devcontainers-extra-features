@@ -18,11 +18,11 @@ flowchart TD
         PF --> RES --> FILT --> MAT
     end
 
-    subgraph REL["DAG Wave Release (release.yml)"]
+    subgraph REL["DAG Wave Release (release.yml -> release-wave.yml)"]
         PLAN["Validate Inputs & Plan Unpublished Waves<br/>dag.py validate + plan-release"]
-        W0["Test & Publish Wave 0<br/>dag.py publish-wave + wait-oci"]
-        W1["Test & Publish Wave 1<br/>(after Wave 0 on GHCR)"]
-        W2["Test & Publish Wave 2<br/>(publish_passing=true)"]
+        W0["Wave 0 (release-wave.yml)<br/>filter-ready -> test.yml -> publish-wave -> update-status"]
+        W1["Wave 1 (release-wave.yml)<br/>skips dependents of failed Wave 0 features"]
+        W2["Wave 2 (release-wave.yml, when needed)<br/>skips dependents of failed Wave 0/1 features"]
         PLAN --> W0 --> W1 --> W2
     end
 
@@ -31,12 +31,16 @@ flowchart TD
         GEN["generate-gh-feature.yml<br/>Scaffold gh-release Feature"]
         PRE["build-push-prebuilt-devcontainer.yml<br/>Contributor Devcontainer Image"]
         MAINT["maintenance.yml (Weekly Cron)<br/>audit_upstreams.py + audit_eol.py<br/>audit_conventions.py + lint_shell.py<br/>dag.py check-drift & check-versions"]
+        SCHED["test-scheduled.yml (Monthly Cron, <=40)<br/>feature_status.py plan-scheduled<br/>Tiered Canaries + Upstream-Delta -> test.yml"]
         STAT["update-status.yml<br/>feature_status.py -> orphan status branch"]
     end
 
     MAT -->|main branch| STAT
+    W0 --> STAT
+    W1 --> STAT
     W2 --> STAT
     MAINT --> STAT
+    SCHED --> STAT
     MAINT -->|Action items > 0| ISS["Consolidated Maintenance Issue"]
 ```
 
@@ -44,11 +48,11 @@ flowchart TD
 
 | Script | Responsibility | Automated CI Caller | Manual / Maintainer Usage |
 | :--- | :--- | :--- | :--- |
-| `scripts/dag.py` | Topological waves, release wave planning & publishing (`plan-release`, `publish-wave`), metadata/schema/pin validation, input typo checks (`validate-features`), PR version-bump checks, GHCR tag/regression queries, `wait-oci`, and zero-tag Mermaid DAG rendering (`mermaid`). | `test.yml`, `release.yml`, `bump-features.yml`, `maintenance.yml` | Validate edits, cascade Wave 0 pins, sync DAG diagram (`dag.py mermaid --sync`). |
+| `scripts/dag.py` | Topological waves, release wave planning, dependency gating & publishing (`plan-release`, `filter-ready`, `publish-wave`), metadata/schema/pin validation, input typo checks (`validate-features`), PR version-bump checks, GHCR tag/regression queries, `wait-oci`, and zero-tag Mermaid DAG rendering (`mermaid`). | `test.yml`, `release.yml`, `release-wave.yml`, `bump-features.yml`, `maintenance.yml` | Validate edits, cascade Wave 0 pins, sync DAG diagram (`dag.py mermaid --sync`). |
 | `scripts/bump.py` | Semver `patch`/`minor`/`major` bumps by feature list, glob, or regex with downstream pin cascading (`--cascade`). | `bump-features.yml` | Targeted or bulk feature version bumps before a release cycle. |
 | `scripts/sync_library_scripts.py` | Syncs or checks LF-normalized `scripts/library_scripts.sh` across `src/*` and `templates/*`. | `test.yml`, `maintenance.yml`, `generate-gh-feature.yml` | Run after editing `scripts/library_scripts.sh` or scaffolding a new feature. |
 | `scripts/lint_shell.py` | Runs tiered ShellCheck static analysis across `scripts/library_scripts.sh` (`warning`), `src/<feature>/*.sh` (`error`), and `test/<feature>/*.sh` (`error`), skipping unrendered `{{...}}` templates and deduplicating synced `library_scripts.sh` copies. | `test.yml`, `release.yml`, `generate-gh-feature.yml`, `maintenance.yml` | Run `python3 scripts/lint_shell.py` repo-wide or `python3 scripts/lint_shell.py <feature>` before opening a PR. |
-| `scripts/feature_status.py` | Renders SVG badges + `status.json` (with GHCR backfill) and syncs alphabetical `README.md` badge tables. | `update-status.yml`, `test.yml`, `generate-gh-feature.yml` | Run `feature_status.py readme` after adding or archiving features. |
+| `scripts/feature_status.py` | Renders SVG badges + `status.json` (with GHCR backfill & `last_tested_upstream` tracking), plans monthly canary + upstream-delta batches (`plan-scheduled`), and syncs alphabetical `README.md` badge tables. | `update-status.yml`, `test-scheduled.yml`, `test.yml`, `generate-gh-feature.yml` | Run `feature_status.py readme` after adding/archiving features, or `feature_status.py plan-scheduled --max-features 40` to preview the next monthly batch. |
 | `scripts/ci_test_helpers.py` | Matrix binning, transient `GITHUB_TOKEN` injection, BuildKit log slicing, and root-cause failure grouping. | `test.yml` | Verified via `python3 -m unittest discover -s scripts -p "test_*.py"`. |
 | `scripts/audit_upstreams.py` | Audits upstream health across `gh-release`, `sdkman`, `homebrew`, `npm`, `pipx`, and `asdf`. | `maintenance.yml` | Run with `--feature <name>` or `--ecosystem <eco>` during triage. |
 | `scripts/audit_eol.py` | Audits Linux distro images (`debian`, `ubuntu`, `alpine`) and runtime defaults against `endoflife.date`. | `maintenance.yml` | Run locally with `--fail-on-eol` to verify non-EOL compliance. |
@@ -203,7 +207,7 @@ gh workflow run release.yml -f run_tests=true -f wave=all -f dry_run=false
 ```
 
 - **Idempotency & version enforcement:** Both `test.yml` and `release.yml` skip features whose local version is `<=` the highest published version on GHCR (`scripts/dag.py filter-unpublished` / `is-published`). Bump `version` to re-test and re-publish.
-- **Iterative partial publishing:** By default (`publish_passing=true`), features that pass tests in a batch are published even if other features in the same batch fail, allowing iterative fixes without re-testing already-working features.
+- **Iterative partial publishing & per-wave status:** By default (`publish_passing=true`), `release-wave.yml` publishes features that pass tests even if other features in the wave fail, updates status badges immediately per wave, and forwards failed upstream IDs (`blocked_features`) so Wave 1 skips only dependents of failed Wave 0 features while continuing for ready features.
 - **Registry consistency:** After publishing Wave `N`, the workflow verifies each new OCI manifest on GHCR with exponential backoff (`scripts/dag.py wait-oci`) before advancing to Wave `N+1`.
 - **Partial / single-wave rebuilds:** Pass `-f wave=0` or `-f features=gh-release,act` to target a specific wave or subset.
 

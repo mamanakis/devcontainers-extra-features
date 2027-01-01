@@ -461,11 +461,104 @@ class TestDagTools(unittest.TestCase):
             self.assertEqual(published, ["act"])
             self.assertEqual(failed, ["broken:1.0.2"])
             self.assertEqual(attempts["act"], 2)
-            self.assertIn('published_features=["act"]', gh_out.read_text(encoding="utf-8"))
+            out_text = gh_out.read_text(encoding="utf-8")
+            self.assertIn('published_features=["act"]', out_text)
+            self.assertIn('blocked_features=["opa", "broken"]', out_text)
+            self.assertIn("publish_completed=true", out_text)
             summary_text = summary_md.read_text(encoding="utf-8")
             self.assertIn("Skipped (failed tests)", summary_text)
             self.assertIn("Published & verified", summary_text)
             self.assertIn("Failed to publish", summary_text)
+
+    def test_filter_ready_features_skips_blocked_upstream_dependents(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            _write_feature(src, "gh-release", "1.0.32")
+            _write_feature(src, "homebrew-package", "1.0.18")
+            _write_feature(
+                src,
+                "act",
+                "1.0.20",
+                install_sh=f'"{dag.DEFAULT_NAMESPACE}/gh-release:1.0.32"\n',
+            )
+            _write_feature(
+                src,
+                "btop-homebrew",
+                "1.0.5",
+                install_sh=f'"{dag.DEFAULT_NAMESPACE}/homebrew-package:1.0.18"\n',
+            )
+            _write_feature(
+                src,
+                "btop-wrapper",
+                "1.0.1",
+                install_sh=f'"{dag.DEFAULT_NAMESPACE}/btop-homebrew:1.0.5"\n',
+            )
+            nodes = dag.load_features(src)
+
+            ready, skipped = dag.filter_ready_features(
+                nodes,
+                ["act", "btop-homebrew", "btop-wrapper"],
+                {"homebrew-package"},
+            )
+            self.assertEqual(ready, ["act"])
+            self.assertEqual(
+                skipped,
+                [
+                    {"feature": "btop-homebrew", "blocked_by": ["homebrew-package"]},
+                    {"feature": "btop-wrapper", "blocked_by": ["homebrew-package"]},
+                ],
+            )
+
+            gh_out = root / "out.txt"
+            summary_md = root / "summary.md"
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = dag.main(
+                    [
+                        "--src",
+                        str(src),
+                        "filter-ready",
+                        "--wave",
+                        "1",
+                        "--features",
+                        "act,btop-homebrew",
+                        "--blocked-json",
+                        '["homebrew-package"]',
+                        "--github-output",
+                        str(gh_out),
+                        "--summary-file",
+                        str(summary_md),
+                    ]
+                )
+            self.assertEqual(rc, 0)
+            out_text = gh_out.read_text(encoding="utf-8")
+            self.assertIn("ready_features=act\n", out_text)
+            self.assertIn('skipped_blocked_features=["btop-homebrew"]\n', out_text)
+            self.assertIn("Wave 1 Dependency Gate", summary_md.read_text(encoding="utf-8"))
+
+            nested_out = io.StringIO()
+            with contextlib.redirect_stdout(nested_out):
+                rc_nested = dag.main(
+                    [
+                        "--src",
+                        str(src),
+                        "filter-ready",
+                        "--wave",
+                        "2",
+                        "--features",
+                        "act,btop-wrapper",
+                        "--blocked-json",
+                        '[["homebrew-package"],[]]',
+                        "--json",
+                    ]
+                )
+            self.assertEqual(rc_nested, 0)
+            nested_payload = json.loads(nested_out.getvalue())
+            self.assertEqual(nested_payload["ready"], ["act"])
+            self.assertEqual(
+                nested_payload["skipped_blocked"],
+                [{"feature": "btop-wrapper", "blocked_by": ["homebrew-package"]}],
+            )
 
 
 class TestBumpScript(unittest.TestCase):
@@ -1128,6 +1221,83 @@ class TestFeatureStatus(unittest.TestCase):
             self.assertEqual(feature_status.fetch_ghcr_build_date("act", "1.0.19"), "2026-12-31")
         self.assertEqual(calls["n"], 2)
 
+    def test_plan_scheduled_tests_and_upstream_tracking(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp) / "src"
+            _write_feature(src, "gh-release", "1.0.31")
+            _write_feature(
+                src,
+                "act",
+                "1.0.20",
+                install_sh=(
+                    "#!/bin/sh\nset -e\n. ./library_scripts.sh\n"
+                    'ensure_nanolayer nl "v0.8.0"\n'
+                    f'"$nl" install devcontainer-feature "{dag.DEFAULT_NAMESPACE}/gh-release:1.0.31" '
+                    "--option repo='nektos/act'\n"
+                ),
+            )
+            _write_feature(
+                src,
+                "delta-a",
+                "1.0.1",
+                install_sh=(
+                    "#!/bin/sh\nset -e\n. ./library_scripts.sh\n"
+                    'ensure_nanolayer nl "v0.8.0"\n'
+                    f'"$nl" install devcontainer-feature "{dag.DEFAULT_NAMESPACE}/gh-release:1.0.31" '
+                    "--option repo='org/delta-a'\n"
+                ),
+            )
+            _write_feature(
+                src,
+                "delta-b",
+                "1.0.1",
+                install_sh=(
+                    "#!/bin/sh\nset -e\n. ./library_scripts.sh\n"
+                    'ensure_nanolayer nl "v0.8.0"\n'
+                    f'"$nl" install devcontainer-feature "{dag.DEFAULT_NAMESPACE}/gh-release:1.0.31" '
+                    "--option repo='org/delta-b'\n"
+                ),
+            )
+            _write_feature(src, "standalone-tool", "1.0.0", install_sh="#!/bin/sh\necho standalone\n")
+            nodes = dag.load_features(src)
+
+            prior = {
+                "schema_version": 1,
+                "features": {
+                    "act": {"id": "act", "version": "1.0.20", "last_tested_upstream": "v0.2.70"},
+                    "delta-a": {"id": "delta-a", "version": "1.0.1", "last_tested_upstream": "v1.0.0"},
+                    "delta-b": {"id": "delta-b", "version": "1.0.1", "last_tested_upstream": "v2.0.0"},
+                },
+            }
+            upstream_results = [
+                audit_upstreams.UpstreamAuditResult("act", "nektos/act", "OK", "Active", latest_tag="v0.2.70"),
+                audit_upstreams.UpstreamAuditResult("delta-a", "org/delta-a", "OK", "Active", latest_tag="v1.1.0"),
+                audit_upstreams.UpstreamAuditResult("delta-b", "org/delta-b", "OK", "Active", latest_tag="v2.1.0"),
+            ]
+
+            # Hard cap of 3 picks Tier 1 (gh-release + act) + 1 Tier 2 (delta-a), deferring delta-b
+            plan = feature_status.plan_scheduled_tests(
+                nodes, prior, upstream_results, max_features=3, canary_per_wave0=1
+            )
+            self.assertEqual(plan["tier1_core_canaries"], ["gh-release", "act"])
+            self.assertEqual(plan["tier2_upstream_delta"], ["delta-a"])
+            self.assertEqual(plan["tier3_hybrid_standalone"], [])
+            self.assertEqual(plan["deferred_delta"], ["delta-b"])
+            self.assertEqual(plan["selected"], ["gh-release", "act", "delta-a"])
+
+            # Advancing upstream versions only on passed features; failed stays at old tag; missing gets seeded
+            updated = feature_status.update_status_state(
+                nodes,
+                prior,
+                passed={"delta-a"},
+                failed={"delta-b"},
+                upstream_versions={"act": "v0.2.70", "delta-a": "v1.1.0", "delta-b": "v2.1.0"},
+                seed_missing_upstream=True,
+                build_date="2027-01-01",
+            )
+            self.assertEqual(updated["features"]["delta-a"]["last_tested_upstream"], "v1.1.0")
+            self.assertEqual(updated["features"]["delta-b"]["last_tested_upstream"], "v2.0.0")
+
 
 class TestFeatureTemplatesAndWorkflow(unittest.TestCase):
     def test_templates_align_with_generator_workflow_and_conventions(self) -> None:
@@ -1182,16 +1352,35 @@ class TestFeatureTemplatesAndWorkflow(unittest.TestCase):
         repo_root = pathlib.Path(__file__).resolve().parent.parent
         test_wf = (repo_root / ".github" / "workflows" / "test.yml").read_text(encoding="utf-8")
         rel_wf = (repo_root / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+        wave_wf = (repo_root / ".github" / "workflows" / "release-wave.yml").read_text(encoding="utf-8")
 
         self.assertIn("artifact_prefix:", test_wf)
         self.assertIn("format('{0}-test-results-*', inputs.artifact_prefix)", test_wf)
 
         for wave_idx in (0, 1, 2):
-            self.assertIn(f"test-wave-{wave_idx}:", rel_wf)
-            self.assertIn(f"publish-wave-{wave_idx}:", rel_wf)
-            self.assertIn(f"artifact_prefix: wave-{wave_idx}", rel_wf)
-        self.assertLess(rel_wf.index("publish-wave-0:"), rel_wf.index("test-wave-1:"))
-        self.assertLess(rel_wf.index("publish-wave-1:"), rel_wf.index("test-wave-2:"))
+            self.assertIn(f"wave-{wave_idx}:", rel_wf)
+            self.assertIn(f"wave: {wave_idx}", rel_wf)
+        self.assertIn("uses: ./.github/workflows/release-wave.yml", rel_wf)
+        self.assertIn("--max-wave-slots 3", rel_wf)
+        self.assertIn("blocked_upstream_features:", rel_wf)
+        self.assertIn("publish_completed == 'true'", rel_wf)
+        self.assertLess(rel_wf.index("wave-0:"), rel_wf.index("wave-1:"))
+        self.assertLess(rel_wf.index("wave-1:"), rel_wf.index("wave-2:"))
+
+        self.assertIn("scripts/dag.py filter-ready", wave_wf)
+        self.assertIn("uses: ./.github/workflows/test.yml", wave_wf)
+        self.assertIn("artifact_prefix: wave-${{ inputs.wave }}", wave_wf)
+        self.assertIn("scripts/dag.py publish-wave", wave_wf)
+        self.assertIn("uses: ./.github/workflows/update-status.yml", wave_wf)
+
+        sched_wf = (repo_root / ".github" / "workflows" / "test-scheduled.yml").read_text(encoding="utf-8")
+        status_wf = (repo_root / ".github" / "workflows" / "update-status.yml").read_text(encoding="utf-8")
+        self.assertIn('cron: "0 2 1 * *"', sched_wf)
+        self.assertIn("plan-scheduled", sched_wf)
+        self.assertIn("skip_published: false", sched_wf)
+        self.assertIn("seed_missing_upstream: true", sched_wf)
+        self.assertIn("upstream_versions_json:", status_wf)
+        self.assertIn("--upstream-versions-file", status_wf)
 
 
 class TestCiTestHelpers(unittest.TestCase):

@@ -1181,8 +1181,10 @@ def publish_wave(
     effective_ns = namespace or f"ghcr.io/{repo_namespace}"
     nodes = load_features(src_root, effective_ns)
     published_all: list[str] = []
+    blocked_all: list[str] = []
     failed_publish: list[str] = []
     summary_rows: list[str] = []
+    completed = False
 
     try:
         for feat in features:
@@ -1203,6 +1205,7 @@ def publish_wave(
             if run_tests and (passed_features is None or not ({feat, feat_id} & passed_features)):
                 print(f"Skipping {feat_id}:{ver} (did not pass tests)")
                 summary_rows.append(f"| {wave_index} | `{feat_id}` | `{ver}` | Skipped (failed tests) |")
+                blocked_all.append(feat)
                 continue
 
             if not run_tests:
@@ -1265,6 +1268,7 @@ def publish_wave(
                 )
                 summary_rows.append(f"| {wave_index} | `{feat_id}` | `{ver}` | Failed to publish |")
                 failed_publish.append(f"{feat_id}:{ver}")
+                blocked_all.append(feat)
                 continue
 
             if not wait_for_oci_tag(feat_id, ver, namespace=effective_ns):
@@ -1276,10 +1280,12 @@ def publish_wave(
                     f"| {wave_index} | `{feat_id}` | `{ver}` | Failed (OCI visibility timeout) |"
                 )
                 failed_publish.append(f"{feat_id}:{ver}")
+                blocked_all.append(feat)
                 continue
 
             published_all.append(feat_id)
             summary_rows.append(f"| {wave_index} | `{feat_id}` | `{ver}` | Published & verified |")
+        completed = True
     finally:
         if summary_path and summary_rows:
             block = "\n".join(
@@ -1297,8 +1303,102 @@ def publish_wave(
         if github_output_path:
             with github_output_path.open("a", encoding="utf-8") as fh:
                 fh.write(f"published_features={json.dumps(published_all)}\n")
+                fh.write(f"blocked_features={json.dumps(blocked_all)}\n")
+                fh.write(f"publish_completed={'true' if completed else 'false'}\n")
 
     return published_all, failed_publish
+
+
+def _parse_blocked_json(raw: str) -> set[str]:
+    """Parse a JSON array (or nested array of arrays) of blocked feature names."""
+    text = raw.strip()
+    if not text:
+        return set()
+    loaded = json.loads(text)
+    result: set[str] = set()
+
+    def _collect(item: Any) -> None:
+        if isinstance(item, list):
+            for sub in item:
+                _collect(sub)
+        elif item is not None:
+            val = str(item).strip()
+            if val:
+                result.add(val)
+
+    _collect(loaded)
+    return result
+
+
+def filter_ready_features(
+    nodes: dict[str, FeatureNode],
+    features: list[str],
+    blocked_upstream: set[str],
+) -> tuple[list[str], list[dict[str, Any]]]:
+    """Partition wave features into ready vs. skipped based on failed upstream dependencies."""
+    if not features:
+        return [], []
+
+    id_to_dir = {node.feature_id: name for name, node in nodes.items() if node.feature_id}
+    blocked_dirs: set[str] = set()
+    for item in blocked_upstream:
+        if item in nodes:
+            blocked_dirs.add(item)
+        elif item in id_to_dir:
+            blocked_dirs.add(id_to_dir[item])
+
+    if not blocked_dirs:
+        return list(features), []
+
+    ready: list[str] = []
+    skipped_blocked: list[dict[str, Any]] = []
+
+    for feat in features:
+        node = nodes.get(feat)
+        if node is None:
+            ready.append(feat)
+            continue
+        matched_blocked: set[str] = set()
+        seen: set[str] = set()
+        queue = deque(node.deps)
+        while queue:
+            dep = queue.popleft()
+            if dep in seen:
+                continue
+            seen.add(dep)
+            if dep in blocked_dirs:
+                matched_blocked.add(dep)
+            dep_node = nodes.get(dep)
+            if dep_node is not None:
+                queue.extend(dep_node.deps)
+        if matched_blocked:
+            skipped_blocked.append({"feature": feat, "blocked_by": sorted(matched_blocked)})
+        else:
+            ready.append(feat)
+
+    return ready, skipped_blocked
+
+
+def format_blocked_summary(wave_index: int | None, skipped_blocked: list[dict[str, Any]]) -> str:
+    """Render a Markdown summary table for wave features skipped due to failed upstream dependencies."""
+    if not skipped_blocked:
+        return ""
+    heading = (
+        f"### Wave {wave_index} Dependency Gate (Skipped Blocked Features)"
+        if wave_index is not None
+        else "### Dependency Gate (Skipped Blocked Features)"
+    )
+    lines = [
+        heading,
+        "",
+        "| Feature | Blocked By Failed Upstream |",
+        "| :--- | :--- |",
+    ]
+    for item in skipped_blocked:
+        deps_str = ", ".join(f"`{d}`" for d in item["blocked_by"])
+        lines.append(f"| `{item['feature']}` | {deps_str} |")
+    lines.append("")
+    return "\n".join(lines)
 
 
 def _latest_nanolayer_version() -> str | None:
@@ -1428,6 +1528,17 @@ def main(argv: list[str] | None = None) -> int:
     p_plan.add_argument("--github-output", type=pathlib.Path, default=None)
     p_plan.add_argument("--summary-file", type=pathlib.Path, default=None)
     p_plan.add_argument("--json", action="store_true", dest="as_json")
+
+    p_ready = sub.add_parser(
+        "filter-ready",
+        help="Filter a wave's features to exclude dependents of failed upstream features",
+    )
+    p_ready.add_argument("--wave", type=int, default=None)
+    p_ready.add_argument("--features", default="", help="Comma-separated features planned for this wave")
+    p_ready.add_argument("--blocked-json", default="[]", help="JSON array of failed upstream features")
+    p_ready.add_argument("--github-output", type=pathlib.Path, default=None)
+    p_ready.add_argument("--summary-file", type=pathlib.Path, default=None)
+    p_ready.add_argument("--json", action="store_true", dest="as_json")
 
     p_pub_wave = sub.add_parser(
         "publish-wave",
@@ -1721,6 +1832,30 @@ def main(argv: list[str] | None = None) -> int:
             for wave_key, feats in sorted(plan["waves"].items(), key=lambda kv: int(kv[0])):
                 print(f"Wave {wave_key} ({len(feats)}): {', '.join(feats) or 'none'}")
             print(f"Skipped already-published: {len(plan['skipped'])}")
+        return 0
+
+    if args.cmd == "filter-ready":
+        nodes = load_features(args.src, args.namespace)
+        feats = [s.strip() for s in args.features.split(",") if s.strip()]
+        blocked_set = _parse_blocked_json(args.blocked_json)
+        ready, skipped_blocked = filter_ready_features(nodes, feats, blocked_set)
+        skipped_names = [item["feature"] for item in skipped_blocked]
+
+        if args.github_output:
+            with args.github_output.open("a", encoding="utf-8") as fh:
+                fh.write(f"ready_features={','.join(ready)}\n")
+                fh.write(f"skipped_blocked_features={json.dumps(skipped_names)}\n")
+        if args.summary_file and skipped_blocked:
+            with args.summary_file.open("a", encoding="utf-8") as fh:
+                fh.write(format_blocked_summary(args.wave, skipped_blocked) + "\n")
+
+        if args.as_json:
+            print(json.dumps({"ready": ready, "skipped_blocked": skipped_blocked}, indent=2))
+        else:
+            print(f"Ready ({len(ready)}): {', '.join(ready) or 'none'}")
+            if skipped_blocked:
+                for item in skipped_blocked:
+                    print(f"Blocked {item['feature']}: depends on {', '.join(item['blocked_by'])}")
         return 0
 
     if args.cmd == "publish-wave":

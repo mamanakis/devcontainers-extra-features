@@ -34,6 +34,14 @@ on:
         type: boolean
         description: "Mark already-published features with unknown CI state as passing"
         default: false
+      upstream_versions_json:
+        type: string
+        description: "JSON object mapping feature name to observed upstream version/tag"
+        default: "{}"
+      seed_missing_upstream:
+        type: boolean
+        description: "Seed last_tested_upstream baseline for features without a prior value"
+        default: false
 
 concurrency:
   group: feature-status-badges
@@ -57,10 +65,14 @@ jobs:
           PUBLISHED_JSON: ${{ inputs.published_features || '[]' }}
           BACKFILL_GHCR: ${{ inputs.backfill_ghcr }}
           INFER_CI: ${{ inputs.infer_ci_from_published }}
+          UPSTREAM_VERSIONS_JSON: ${{ inputs.upstream_versions_json || '{}' }}
+          SEED_MISSING_UPSTREAM: ${{ inputs.seed_missing_upstream }}
         run: |
           set -euo pipefail
           REPO_ROOT="$PWD"
           WORK_DIR="/tmp/status-branch"
+          UPSTREAM_FILE="/tmp/upstream_versions.json"
+          printf '%s' "$UPSTREAM_VERSIONS_JSON" > "$UPSTREAM_FILE"
 
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
@@ -84,6 +96,12 @@ jobs:
             fi
             if [[ "$INFER_CI" == "true" ]]; then
               extra_flags+=(--infer-ci-from-published)
+            fi
+            if [[ -n "$UPSTREAM_VERSIONS_JSON" && "$UPSTREAM_VERSIONS_JSON" != "{}" ]]; then
+              extra_flags+=(--upstream-versions-file "$UPSTREAM_FILE")
+            fi
+            if [[ "$SEED_MISSING_UPSTREAM" == "true" ]]; then
+              extra_flags+=(--seed-missing-upstream)
             fi
 
             python3 "$REPO_ROOT/scripts/feature_status.py" \

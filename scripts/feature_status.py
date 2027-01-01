@@ -22,6 +22,8 @@ SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import audit_conventions  # noqa: E402
+import audit_upstreams  # noqa: E402
 import dag  # noqa: E402
 
 DEFAULT_REPO = "mamanakis/devcontainers-features"
@@ -186,6 +188,8 @@ def update_status_state(
     passed: set[str] | None = None,
     failed: set[str] | None = None,
     published: set[str] | None = None,
+    upstream_versions: dict[str, str] | None = None,
+    seed_missing_upstream: bool = False,
     build_date: str | None = None,
     backfill_ghcr: bool = False,
     infer_ci_from_published: bool = False,
@@ -193,12 +197,13 @@ def update_status_state(
     max_workers: int = 8,
     now_utc: dt.datetime | None = None,
 ) -> dict[str, Any]:
-    """Merge feature versions, CI test outcomes, and GHCR build dates into status JSON."""
+    """Merge feature versions, CI test outcomes, upstream tags, and GHCR build dates into status JSON."""
     now = now_utc or dt.datetime.now(dt.timezone.utc)
     today = build_date or now.strftime("%Y-%m-%d")
     passed_set = passed or set()
     failed_set = failed or set()
     published_set = published or set()
+    upstream_map = upstream_versions or {}
 
     prior_features: dict[str, Any] = {}
     if isinstance(existing_state, dict) and isinstance(existing_state.get("features"), dict):
@@ -216,22 +221,34 @@ def update_status_state(
         b_date = prev.get("build_date")
         ci_status = str(prev.get("ci_status") or "unknown")
         ci_updated = prev.get("ci_updated_at")
+        last_upstream = prev.get("last_tested_upstream")
 
-        if keys & failed_set:
+        is_failed = bool(keys & failed_set)
+        is_passed = bool(keys & passed_set)
+        is_published = bool(keys & published_set)
+
+        if is_failed:
             ci_status = "failing"
             ci_updated = today
-        elif keys & passed_set:
+        elif is_passed:
             ci_status = "passing"
             ci_updated = today
 
-        if keys & published_set:
+        if is_published:
             pub_ver = node.version
             b_date = today
-            if not (keys & failed_set):
+            if not is_failed:
                 ci_status = "passing"
                 ci_updated = today
 
-        entry = {
+        observed_upstream = str(upstream_map.get(feat_dir) or upstream_map.get(oci_id) or "").strip()
+        if observed_upstream:
+            if is_passed or (is_published and not is_failed):
+                last_upstream = observed_upstream
+            elif seed_missing_upstream and not last_upstream and not is_failed:
+                last_upstream = observed_upstream
+
+        entry: dict[str, Any] = {
             "id": oci_id,
             "version": node.version,
             "published_version": pub_ver,
@@ -239,6 +256,8 @@ def update_status_state(
             "ci_updated_at": ci_updated,
             "build_date": b_date,
         }
+        if last_upstream:
+            entry["last_tested_upstream"] = last_upstream
         merged[feat_dir] = entry
 
         if backfill_ghcr and (not pub_ver or not b_date):
@@ -271,6 +290,111 @@ def update_status_state(
         "updated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "features": merged,
     }
+
+
+def plan_scheduled_tests(
+    nodes: dict[str, dag.FeatureNode],
+    existing_state: dict[str, Any] | None = None,
+    upstream_results: list[audit_upstreams.UpstreamAuditResult] | None = None,
+    *,
+    max_features: int = 40,
+    canary_per_wave0: int = 1,
+) -> dict[str, Any]:
+    """Select monthly canary + upstream-delta features up to max_features."""
+    if max_features < 0:
+        raise ValueError("max_features must be >= 0")
+
+    prior_features: dict[str, Any] = {}
+    if isinstance(existing_state, dict) and isinstance(existing_state.get("features"), dict):
+        prior_features = existing_state["features"]
+
+    upstream_map: dict[str, str] = {}
+    for res in upstream_results or []:
+        if res.status == "OK" and res.latest_tag and res.feature in nodes:
+            upstream_map[res.feature] = res.latest_tag
+
+    wave0_cores: list[str] = []
+    hybrid_standalone: list[str] = []
+    for name, node in sorted(nodes.items()):
+        install_sh = node.path / "install.sh"
+        sh_text = install_sh.read_text(encoding="utf-8", errors="replace") if install_sh.is_file() else ""
+        tier = audit_conventions.classify_feature(name, node, sh_text)["tier"]
+        if tier == "wave0-core":
+            wave0_cores.append(name)
+        elif tier in ("hybrid", "standalone"):
+            hybrid_standalone.append(name)
+
+    wave0_canaries = dag.select_canary_dependents(
+        nodes, wave0_cores, max_per_upstream=canary_per_wave0
+    )
+
+    tier1_all: list[str] = []
+    seen: set[str] = set()
+    for feat in wave0_cores + wave0_canaries:
+        if feat not in seen:
+            tier1_all.append(feat)
+            seen.add(feat)
+
+    tier2_all: list[str] = []
+    for feat in sorted(upstream_map):
+        if feat in seen:
+            continue
+        prev = prior_features.get(feat)
+        prev_tag = prev.get("last_tested_upstream") if isinstance(prev, dict) else None
+        if prev_tag and str(prev_tag) != upstream_map[feat]:
+            tier2_all.append(feat)
+            seen.add(feat)
+
+    tier3_all = [feat for feat in hybrid_standalone if feat not in seen]
+
+    ordered = tier1_all + tier2_all + tier3_all
+    selected = ordered[:max_features] if max_features > 0 else []
+    selected_set = set(selected)
+
+    return {
+        "max_features": max_features,
+        "selected": selected,
+        "selected_csv": ",".join(selected),
+        "tier1_core_canaries": [f for f in tier1_all if f in selected_set],
+        "tier2_upstream_delta": [f for f in tier2_all if f in selected_set],
+        "tier3_hybrid_standalone": [f for f in tier3_all if f in selected_set],
+        "deferred_delta": [f for f in tier2_all if f not in selected_set],
+        "upstream_versions": upstream_map,
+    }
+
+
+def format_scheduled_plan_summary(plan: dict[str, Any]) -> str:
+    """Render a Markdown summary table for plan_scheduled_tests()."""
+    selected = plan["selected"]
+    lines = [
+        "## Monthly Scheduled Test Plan (Tiered Canaries + Upstream-Delta)",
+        "",
+        f"**Selected:** `{len(selected)}` / `{plan['max_features']}` max | "
+        f"**Tracked Upstreams:** `{len(plan['upstream_versions'])}`",
+        "",
+        "| Tier | Count | Features |",
+        "| :--- | :---: | :--- |",
+    ]
+    tiers = (
+        ("Tier 1: Wave 0 Cores & Canaries", plan["tier1_core_canaries"]),
+        ("Tier 2: Upstream-Delta Changed", plan["tier2_upstream_delta"]),
+        ("Tier 3: Hybrid & Standalone Canaries", plan["tier3_hybrid_standalone"]),
+    )
+    for label, feats in tiers:
+        feat_str = ", ".join(f"`{f}`" for f in feats) if feats else "_none_"
+        lines.append(f"| {label} | {len(feats)} | {feat_str} |")
+
+    deferred = plan.get("deferred_delta") or []
+    if deferred:
+        lines.extend(
+            [
+                "",
+                f"_Deferred upstream-delta features due to cap ({len(deferred)}):_ "
+                + ", ".join(f"`{f}`" for f in deferred),
+            ]
+        )
+    lines.append("")
+    return "\n".join(lines)
 
 
 def badge_specs_for_entry(entry: dict[str, Any]) -> dict[str, tuple[str, str, str]]:
@@ -464,10 +588,27 @@ def main(argv: list[str] | None = None) -> int:
     p_upd.add_argument("--failed-json", default="", help="JSON array of failed features")
     p_upd.add_argument("--published", default="", help="Comma-separated newly published features")
     p_upd.add_argument("--published-json", default="", help="JSON array of newly published features")
+    p_upd.add_argument("--upstream-versions-file", type=pathlib.Path, default=None)
+    p_upd.add_argument("--seed-missing-upstream", action="store_true")
     p_upd.add_argument("--build-date", default="", help="Explicit YYYY-MM-DD build date override")
     p_upd.add_argument("--backfill-ghcr", action="store_true")
     p_upd.add_argument("--infer-ci-from-published", action="store_true")
     p_upd.add_argument("--workers", type=int, default=8)
+
+    p_plan = sub.add_parser(
+        "plan-scheduled",
+        help="Plan monthly tiered canary + upstream-delta test batch",
+    )
+    p_plan.add_argument("--src", type=pathlib.Path, default=argparse.SUPPRESS)
+    p_plan.add_argument("--namespace", default=argparse.SUPPRESS)
+    p_plan.add_argument("--state-file", type=pathlib.Path, default=None)
+    p_plan.add_argument("--max-features", type=int, default=40)
+    p_plan.add_argument("--canary-per-wave0", type=int, default=1)
+    p_plan.add_argument("--workers", type=int, default=8)
+    p_plan.add_argument("--github-output", type=pathlib.Path, default=None)
+    p_plan.add_argument("--summary-file", type=pathlib.Path, default=None)
+    p_plan.add_argument("--upstream-versions-out", type=pathlib.Path, default=None)
+    p_plan.add_argument("--json", action="store_true", dest="as_json")
 
     p_rdm = sub.add_parser("readme", help="Sync feature status badge tables into README.md")
     p_rdm.add_argument("--src", type=pathlib.Path, default=argparse.SUPPRESS)
@@ -486,12 +627,22 @@ def main(argv: list[str] | None = None) -> int:
         if state_path.is_file():
             existing = json.loads(state_path.read_text(encoding="utf-8"))
 
+        upstream_versions: dict[str, str] = {}
+        if args.upstream_versions_file and args.upstream_versions_file.is_file():
+            loaded_up = json.loads(args.upstream_versions_file.read_text(encoding="utf-8"))
+            if isinstance(loaded_up, dict):
+                upstream_versions = {
+                    str(k): str(v) for k, v in loaded_up.items() if str(k).strip() and str(v).strip()
+                }
+
         state = update_status_state(
             nodes,
             existing,
             passed=_parse_list_arg(args.passed, args.passed_json),
             failed=_parse_list_arg(args.failed, args.failed_json),
             published=_parse_list_arg(args.published, args.published_json),
+            upstream_versions=upstream_versions,
+            seed_missing_upstream=args.seed_missing_upstream,
             build_date=args.build_date.strip() or None,
             backfill_ghcr=args.backfill_ghcr,
             infer_ci_from_published=args.infer_ci_from_published,
@@ -500,6 +651,44 @@ def main(argv: list[str] | None = None) -> int:
         )
         write_status_artifacts(state, args.out_dir)
         print(f"Wrote status.json and SVG badges for {len(state['features'])} feature(s) to {args.out_dir}")
+        return 0
+
+    if args.cmd == "plan-scheduled":
+        existing_plan_state: dict[str, Any] | None = None
+        if args.state_file and args.state_file.is_file():
+            existing_plan_state = json.loads(args.state_file.read_text(encoding="utf-8"))
+
+        token = audit_upstreams._resolve_token()
+        upstream_results = audit_upstreams.audit_all(
+            args.src, max_workers=args.workers, token=token
+        )
+        plan = plan_scheduled_tests(
+            nodes,
+            existing_plan_state,
+            upstream_results,
+            max_features=args.max_features,
+            canary_per_wave0=args.canary_per_wave0,
+        )
+        if args.upstream_versions_out:
+            args.upstream_versions_out.write_text(
+                json.dumps(plan["upstream_versions"], sort_keys=True),
+                encoding="utf-8",
+            )
+        if args.github_output:
+            with args.github_output.open("a", encoding="utf-8") as fh:
+                fh.write(f"features_csv={plan['selected_csv']}\n")
+                fh.write(f"selected_count={len(plan['selected'])}\n")
+                fh.write(
+                    f"upstream_versions_json={json.dumps(plan['upstream_versions'], separators=(',', ':'), sort_keys=True)}\n"
+                )
+        if args.summary_file:
+            with args.summary_file.open("a", encoding="utf-8") as fh:
+                fh.write(format_scheduled_plan_summary(plan) + "\n")
+
+        if args.as_json:
+            print(json.dumps(plan, indent=2))
+        else:
+            print(format_scheduled_plan_summary(plan))
         return 0
 
     if args.cmd == "readme":

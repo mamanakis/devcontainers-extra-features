@@ -1,0 +1,169 @@
+name: CI - Release Single Wave
+
+on:
+  workflow_call:
+    inputs:
+      wave:
+        type: number
+        required: true
+        description: "DAG wave index (e.g. 0, 1)"
+      features:
+        type: string
+        required: true
+        description: "Comma-separated features planned for this wave"
+      blocked_upstream_features:
+        type: string
+        required: false
+        default: "[]"
+        description: "JSON array of upstream features that failed in earlier waves"
+      run_tests:
+        type: boolean
+        required: false
+        default: true
+      dry_run:
+        type: boolean
+        required: false
+        default: false
+      publish_passing:
+        type: boolean
+        required: false
+        default: true
+    outputs:
+      passed_features:
+        description: "JSON array of features that passed tests in this wave"
+        value: ${{ jobs.test.outputs.passed_features }}
+      failed_features:
+        description: "JSON array of features that failed tests in this wave"
+        value: ${{ jobs.test.outputs.failed_features }}
+      published_features:
+        description: "JSON array of features published to GHCR in this wave"
+        value: ${{ jobs.publish.outputs.published_features }}
+      blocked_features:
+        description: "JSON array of features in this wave that failed tests or publishing"
+        value: ${{ jobs.publish.outputs.blocked_features }}
+      publish_completed:
+        description: "'true' if publish-wave completed and emitted blocked_features"
+        value: ${{ jobs.publish.outputs.publish_completed }}
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      ready_features: ${{ steps.filter.outputs.ready_features }}
+      skipped_blocked_features: ${{ steps.filter.outputs.skipped_blocked_features }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Filter wave features against failed upstream dependencies
+        id: filter
+        env:
+          WAVE_INDEX: ${{ inputs.wave }}
+          WAVE_FEATURES: ${{ inputs.features }}
+          BLOCKED_UPSTREAM: ${{ inputs.blocked_upstream_features }}
+        run: |
+          set -euo pipefail
+          python3 scripts/dag.py filter-ready \
+            --wave "$WAVE_INDEX" \
+            --features "$WAVE_FEATURES" \
+            --blocked-json "$BLOCKED_UPSTREAM" \
+            --github-output "$GITHUB_OUTPUT" \
+            --summary-file "$GITHUB_STEP_SUMMARY"
+
+  test:
+    needs: [prepare]
+    if: ${{ inputs.run_tests && needs.prepare.outputs.ready_features != '' }}
+    permissions:
+      contents: write
+      packages: read
+    uses: ./.github/workflows/test.yml
+    secrets: inherit
+    with:
+      enabled: ${{ inputs.run_tests }}
+      features: ${{ needs.prepare.outputs.ready_features }}
+      skip_published: true
+      artifact_prefix: wave-${{ inputs.wave }}
+
+  publish:
+    needs: [prepare, test]
+    if: >-
+      ${{
+        always() &&
+        !cancelled() &&
+        github.ref == 'refs/heads/main' &&
+        needs.prepare.result == 'success' &&
+        needs.prepare.outputs.ready_features != '' &&
+        (
+          needs.test.result == 'success' ||
+          (!inputs.run_tests && needs.test.result == 'skipped') ||
+          (needs.test.result == 'failure' && inputs.publish_passing)
+        )
+      }}
+    runs-on: ubuntu-latest
+    outputs:
+      published_features: ${{ steps.publish.outputs.published_features }}
+      blocked_features: ${{ steps.publish.outputs.blocked_features }}
+      publish_completed: ${{ steps.publish.outputs.publish_completed }}
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup devcontainer CLI
+        uses: ./.github/actions/setup-devcontainer-cli
+
+      - name: Publish Wave ${{ inputs.wave }} features
+        id: publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WAVE_INDEX: ${{ inputs.wave }}
+          WAVE_FEATURES: ${{ needs.prepare.outputs.ready_features }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          RUN_TESTS: ${{ inputs.run_tests }}
+          PASSED_FEATURES: ${{ needs.test.outputs.passed_features || '[]' }}
+          REPO_NAMESPACE: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 scripts/dag.py publish-wave \
+            --wave "$WAVE_INDEX" \
+            --features "$WAVE_FEATURES" \
+            --repo-namespace "$REPO_NAMESPACE" \
+            --run-tests "$RUN_TESTS" \
+            --passed-features-json "$PASSED_FEATURES" \
+            --dry-run "$DRY_RUN" \
+            --github-output "$GITHUB_OUTPUT" \
+            --summary-file "$GITHUB_STEP_SUMMARY"
+
+  update-status:
+    needs: [prepare, test, publish]
+    if: >-
+      ${{
+        always() &&
+        !cancelled() &&
+        github.ref == 'refs/heads/main' &&
+        !inputs.dry_run &&
+        needs.prepare.result == 'success' &&
+        needs.prepare.outputs.ready_features != ''
+      }}
+    permissions:
+      contents: write
+      packages: read
+    uses: ./.github/workflows/update-status.yml
+    with:
+      passed_features: ${{ needs.test.outputs.passed_features || '[]' }}
+      failed_features: ${{ needs.test.outputs.failed_features || '[]' }}
+      published_features: ${{ needs.publish.outputs.published_features || '[]' }}
+      infer_ci_from_published: ${{ !inputs.run_tests }}
+    secrets: inherit
