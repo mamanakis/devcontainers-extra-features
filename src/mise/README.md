@@ -7,7 +7,7 @@
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/mise:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/mise:1": {}
 }
 ```
 

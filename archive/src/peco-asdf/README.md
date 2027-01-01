@@ -7,7 +7,7 @@ peco is simplistic interactive filtering tool.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/peco-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-features/peco-asdf:2": {}
 }
 ```
 

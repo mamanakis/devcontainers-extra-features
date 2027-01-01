@@ -13,13 +13,13 @@ ensure_nanolayer nanolayer_location "v0.7.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0" \
     --option repo='Azure/apiops' --option binaryNames='extractor' --option assetRegex='^extractor-linux-x64.zip' --option version="$VERSION"
 
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0" \
     --option repo='Azure/apiops' --option binaryNames='publisher' --option assetRegex='^publisher-linux-x64.zip' --option version="$VERSION"
 
 echo 'Done!'

@@ -7,7 +7,7 @@ Installs Node.js via asdf.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/node-asdf:0": {}
+    "ghcr.io/mamanakis/devcontainers-features/node-asdf:0": {}
 }
 ```
 

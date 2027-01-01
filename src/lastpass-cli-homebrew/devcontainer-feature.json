@@ -2,7 +2,7 @@
     "id": "lastpass-cli-homebrew",
     "version": "1.0.13",
     "name": "LastPass CLI (via Homebrew)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/lastpass-cli-homebrew",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/lastpass-cli-homebrew",
     "description": "The LastPass command line application is an open source project that allows you to create, edit, and retrieve passwords in your online LastPass vault.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/homebrew-package"
+        "ghcr.io/mamanakis/devcontainers-features/homebrew-package"
     ]
 }

@@ -2,7 +2,7 @@
     "id": "tea",
     "version": "1.0.15",
     "name": "tea (via Github Releases)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/tea",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/tea",
     "description": "tea is the next-generation, cross-platform package manager from the creator of brew.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-features/gh-release"
     ]
 }

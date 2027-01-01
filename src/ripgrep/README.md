@@ -7,7 +7,7 @@ ripgrep recursively searches directories for a regex pattern while respecting yo
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/ripgrep:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/ripgrep:1": {}
 }
 ```
 

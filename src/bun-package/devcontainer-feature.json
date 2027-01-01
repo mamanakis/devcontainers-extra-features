@@ -2,7 +2,7 @@
     "id": "bun-package",
     "version": "1.0.6",
     "name": "Bun package",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/bun-package",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/bun-package",
     "description": "Installs a Bun package globally using Bun.",
     "options": {
         "package": {

@@ -3,7 +3,7 @@
     "id": "asdf-package",
     "version": "1.1.3",
     "description": "Installs an asdf package.",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/asdf-package",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/asdf-package",
     "installsAfter": [
         "ghcr.io/devcontainers/features/common-utils"
     ],

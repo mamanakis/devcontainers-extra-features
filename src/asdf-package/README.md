@@ -7,7 +7,7 @@ Installs an asdf package.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/asdf-package:1": {}
 }
 ```
 

@@ -11,7 +11,7 @@ much more.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/karaf-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-features/karaf-sdkman:2": {}
 }
 ```
 

@@ -7,7 +7,7 @@ Installs Ruby via asdf.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/ruby-asdf:0": {}
+    "ghcr.io/mamanakis/devcontainers-features/ruby-asdf:0": {}
 }
 ```
 

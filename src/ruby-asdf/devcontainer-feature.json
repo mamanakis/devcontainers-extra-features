@@ -2,7 +2,7 @@
     "id": "ruby-asdf",
     "version": "0.0.10",
     "name": "Ruby (via asdf)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ruby-asdf",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/ruby-asdf",
     "description": "Installs Ruby via asdf.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package"
+        "ghcr.io/mamanakis/devcontainers-features/asdf-package"
     ]
 }

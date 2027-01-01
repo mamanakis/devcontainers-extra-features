@@ -7,7 +7,7 @@ A tool for gathering profiling and benchmarking information for Gradle builds
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/gradleprofiler-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-features/gradleprofiler-sdkman:2": {}
 }
 ```
 

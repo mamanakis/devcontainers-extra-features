@@ -2,7 +2,7 @@
     "id": "netdata",
     "version": "1.0.15",
     "name": "Netdata  (via my-netdata.io)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/netdata",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/netdata",
     "description": "Netdata is a distributed, real-time, performance and health monitoring platform for systems, hardware, containers and applications, collecting thousands of useful metrics with zero configuration needed.",
     "options": {},
     "installsAfter": [

@@ -7,7 +7,7 @@ Xonsh is a Python-powered, cross-platform, Unix-gazing shell language and comman
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/xonsh:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/xonsh:1": {}
 }
 ```
 

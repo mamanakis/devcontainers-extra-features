@@ -7,7 +7,7 @@ Dufs is a distinctive utility file server that supports static serving, uploadin
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/dufs:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/dufs:1": {}
 }
 ```
 

@@ -7,7 +7,7 @@ k6 is an open-source load testing tool that makes performance testing easy and p
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/k6:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/k6:1": {}
 }
 ```
 

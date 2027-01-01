@@ -1,6 +1,6 @@
-# Maintaining `devcontainers-extra-features`
+# Maintaining `devcontainers-features`
 
-This repository builds and publishes Dev Container Features to `ghcr.io/mamanakis/devcontainers-extra-features` using a dependency-ordered (DAG) wave architecture.
+This repository builds and publishes Dev Container Features to `ghcr.io/mamanakis/devcontainers-features` using a dependency-ordered (DAG) wave architecture.
 
 ## Support & Non-EOL Policy
 

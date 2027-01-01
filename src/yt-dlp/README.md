@@ -7,7 +7,7 @@ yt-dlp is a youtube-dl fork with additional features and fixes.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/yt-dlp:2": {}
+    "ghcr.io/mamanakis/devcontainers-features/yt-dlp:2": {}
 }
 ```
 

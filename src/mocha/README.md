@@ -7,7 +7,7 @@ Mocha is a feature-rich JavaScript test framework running on Node.js and in the 
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/mocha:2": {}
+    "ghcr.io/mamanakis/devcontainers-features/mocha:2": {}
 }
 ```
 

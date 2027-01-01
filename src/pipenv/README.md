@@ -7,7 +7,7 @@ Pipenv automatically creates and manages a virtualenv for your projects.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/pipenv:2": {}
+    "ghcr.io/mamanakis/devcontainers-features/pipenv:2": {}
 }
 ```
 

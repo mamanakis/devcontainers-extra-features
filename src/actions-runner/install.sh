@@ -23,7 +23,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.30" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.30" \
     --option repo='actions/runner' --option binaryNames='run.sh' --option binLocation='$_REMOTE_USER_HOME/.local/bin' --option version="$VERSION" --option libLocation='$_REMOTE_USER_HOME' --option libName='actions-runner' --option assetRegex='^(?!.*(noruntime))(?!.*(trimmedpackages))(?!.*(noexternals))'
 
 
@@ -31,7 +31,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/bash-command:1.0.5" \
+    "ghcr.io/mamanakis/devcontainers-features/bash-command:1.0.5" \
     --option command='rm /home/vscode/.local/bin/run.sh && \
    chown -hR ${_REMOTE_USER}:${_REMOTE_USER} $_REMOTE_USER_HOME/actions-runner'
 

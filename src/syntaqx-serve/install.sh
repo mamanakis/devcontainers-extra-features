@@ -15,11 +15,11 @@ VERSION=${VERSION:-"latest"}
 if [ "$VERSION" = "latest" ]; then
     VERSION="v0.5.0"
 fi
-"ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.30"
+"ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.30"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.30" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.30" \
     --option repo='syntaqx/serve' --option binaryNames='serve' --option version="$VERSION"
 
 

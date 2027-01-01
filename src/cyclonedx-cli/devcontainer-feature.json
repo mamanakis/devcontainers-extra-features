@@ -2,7 +2,7 @@
     "id": "cyclonedx-cli",
     "version": "1.0.15",
     "name": "CycloneDX CLI (via Github Releases)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/cyclonedx-cli",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/cyclonedx-cli",
     "description": "CycloneDX CLI is a utility with many functions to view, convert, and perform operations on SBOMs.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-features/gh-release"
     ]
 }

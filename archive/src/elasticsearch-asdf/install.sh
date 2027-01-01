@@ -18,7 +18,7 @@ if command -v apt-get >/dev/null 2>&1; then
     $nanolayer_location \
         install \
         devcontainer-feature \
-        "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.10" \
+        "ghcr.io/mamanakis/devcontainers-features/apt-get-packages:1.0.10" \
         --option packages='curl,ca-certificates'
 fi
 

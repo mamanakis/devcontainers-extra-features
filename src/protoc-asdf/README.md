@@ -7,7 +7,7 @@ protoc is the protocol buffer compiler
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/protoc-asdf:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/protoc-asdf:1": {}
 }
 ```
 

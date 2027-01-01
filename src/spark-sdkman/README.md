@@ -9,7 +9,7 @@ fault-tolerance.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/spark-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-features/spark-sdkman:2": {}
 }
 ```
 

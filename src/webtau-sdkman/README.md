@@ -12,7 +12,7 @@ significantly cut down failure investigation time.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/webtau-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-features/webtau-sdkman:2": {}
 }
 ```
 

@@ -14,7 +14,7 @@ Please **do not** open a public GitHub issue for security vulnerabilities.
 
 Instead, report vulnerabilities privately via **GitHub Private Vulnerability Reporting**:
 
-1. Navigate to **Security -> Advisories -> Report a vulnerability** on this repository (or use `https://github.com/mamanakis/devcontainers-extra-features/security/advisories/new`).
+1. Navigate to **Security -> Advisories -> Report a vulnerability** on this repository (or use `https://github.com/mamanakis/devcontainers-features/security/advisories/new`).
 2. Include the affected feature ID(s), reproduction steps or `devcontainer.json` snippet, and any suggested remediation.
 
 We aim to acknowledge reports within **5 business days** and coordinate fixes via a patched semver release.

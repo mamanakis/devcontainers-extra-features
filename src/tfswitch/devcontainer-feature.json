@@ -2,7 +2,7 @@
     "id": "tfswitch",
     "version": "1.0.15",
     "name": "Terraform Switcher (tfswitch) (via Github Releases)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/tfswitch",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/tfswitch",
     "description": "The tfswitch command line tool lets you switch between different versions of terraform.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-features/gh-release"
     ]
 }

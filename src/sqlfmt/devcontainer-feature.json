@@ -2,7 +2,7 @@
     "id": "sqlfmt",
     "version": "1.0.6",
     "name": "sqlfmt (via pipx)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/sqlfmt",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/sqlfmt",
     "description": "sqlfmt formats your dbt SQL files so you don't have to.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package",
+        "ghcr.io/mamanakis/devcontainers-features/pipx-package",
         "ghcr.io/devcontainers/features/python"
     ]
 }

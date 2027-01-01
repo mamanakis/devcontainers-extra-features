@@ -23,7 +23,7 @@ from collections import defaultdict, deque
 from dataclasses import dataclass
 from typing import Any
 
-DEFAULT_NAMESPACE = "ghcr.io/mamanakis/devcontainers-extra-features"
+DEFAULT_NAMESPACE = "ghcr.io/mamanakis/devcontainers-features"
 WAVE0_BASE_FEATURES = frozenset(
     {
         "gh-release",
@@ -1123,7 +1123,7 @@ def publish_wave(
     wave_index: int,
     features: list[str],
     *,
-    repo_namespace: str = "mamanakis/devcontainers-extra-features",
+    repo_namespace: str = "mamanakis/devcontainers-features",
     namespace: str | None = None,
     run_tests: bool = True,
     passed_features: set[str] | None = None,
@@ -1391,7 +1391,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_pub_wave.add_argument("--wave", type=int, required=True)
     p_pub_wave.add_argument("--features", default="", help="Comma-separated features in this wave")
-    p_pub_wave.add_argument("--repo-namespace", default="mamanakis/devcontainers-extra-features")
+    p_pub_wave.add_argument("--repo-namespace", default="mamanakis/devcontainers-features")
     p_pub_wave.add_argument("--run-tests", default="true", help="'true' or 'false'")
     p_pub_wave.add_argument("--passed-features-json", default="[]")
     p_pub_wave.add_argument("--dry-run", nargs="?", const="true", default="false")

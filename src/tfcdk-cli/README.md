@@ -7,7 +7,7 @@ Cloud Development Kit for Terraform (CDKTF) allows you to use familiar programmi
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/tfcdk-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/tfcdk-cli:1": {}
 }
 ```
 

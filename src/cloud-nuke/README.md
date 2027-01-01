@@ -7,7 +7,7 @@ cloud-nuke is a tool for cleaning up your cloud accounts by nuking (deleting) al
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/cloud-nuke:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/cloud-nuke:1": {}
 }
 ```
 

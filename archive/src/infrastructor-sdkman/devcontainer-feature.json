@@ -2,7 +2,7 @@
     "id": "infrastructor-sdkman",
     "version": "2.0.19",
     "name": "Infrastructor (via SDKMAN)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/infrastructor-sdkman",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/infrastructor-sdkman",
     "description": "Infrastructor is an open source server provisioning tool written in Groovy",
     "options": {
         "version": {
@@ -40,6 +40,6 @@
     "installsAfter": [
         "ghcr.io/ebaskoro/devcontainer-features/sdkman",
         "ghcr.io/devcontainers/features/java",
-        "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages"
+        "ghcr.io/mamanakis/devcontainers-features/apt-get-packages"
     ]
 }

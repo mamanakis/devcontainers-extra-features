@@ -7,7 +7,7 @@ Ory Kratos is the developer-friendly, security-hardened and battle-test Identity
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/ory-kratos:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/ory-kratos:1": {}
 }
 ```
 

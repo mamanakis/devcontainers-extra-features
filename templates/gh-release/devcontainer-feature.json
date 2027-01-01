@@ -2,7 +2,7 @@
     "id": "{{.ID}}",
     "version": "1.0.0",
     "name": "{{.ID}} (via Github Releases)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/{{.ID}}",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/{{.ID}}",
     "description": "{{.Description}}",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-features/gh-release"
     ]
 }

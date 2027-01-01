@@ -2,7 +2,7 @@
     "id": "bitwarden-cli",
     "version": "1.0.9",
     "name": "Bitwarden CLI",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/bitwarden-cli",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/bitwarden-cli",
     "description": "Bitwarden CLI is a command-line interface (CLI) to interact with a Bitwarden vault.",
     "options": {
         "version": {

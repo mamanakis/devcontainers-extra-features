@@ -2,7 +2,7 @@
     "id": "mackup",
     "version": "1.0.9",
     "name": "Mackup (via pipx)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/mackup",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/mackup",
     "description": "Mackup keeps your application settings in sync (OS X/Linux).",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package",
+        "ghcr.io/mamanakis/devcontainers-features/pipx-package",
         "ghcr.io/devcontainers/features/python"
     ]
 }

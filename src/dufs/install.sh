@@ -15,7 +15,7 @@ ensure_nanolayer nanolayer_location "v0.8.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.30" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.30" \
     --option repo='sigoden/dufs' --option binaryNames='dufs' --option version="$VERSION"
 
 

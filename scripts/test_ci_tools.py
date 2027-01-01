@@ -1407,9 +1407,9 @@ class TestFeatureClassificationAndWorkarounds(unittest.TestCase):
     def test_detect_workarounds_catches_make_gpp_build_deps(self) -> None:
         sh = (
             'ensure_nanolayer nl "v0.8.0"\n'
-            '"$nl" install devcontainer-feature "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.10" '
+            '"$nl" install devcontainer-feature "ghcr.io/mamanakis/devcontainers-features/apt-get-packages:1.0.10" '
             "--option packages='python3,make,g++'\n"
-            '"$nl" install devcontainer-feature "ghcr.io/mamanakis/devcontainers-extra-features/npm-package:1.0.7" '
+            '"$nl" install devcontainer-feature "ghcr.io/mamanakis/devcontainers-features/npm-package:1.0.7" '
             "--option package='n8n'\n"
         )
         found = audit_conventions.detect_workarounds(sh, "v0.8.0")

@@ -2,7 +2,7 @@
     "id": "mysqld-exporter",
     "version": "1.0.8",
     "name": "Prometheus MySQL Exporter (via Github Releases)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/mysqld-exporter",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/mysqld-exporter",
     "description": "Prometheus exporter for MySQL server metrics.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-features/gh-release"
     ]
 }

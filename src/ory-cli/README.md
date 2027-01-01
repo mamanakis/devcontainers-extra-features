@@ -7,7 +7,7 @@ Ory CLI is a convenient and easy-to-use tool that helps you manage and configure
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/ory-cli:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/ory-cli:1": {}
 }
 ```
 

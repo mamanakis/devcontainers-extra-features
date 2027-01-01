@@ -2,7 +2,7 @@
     "id": "sap-piper",
     "version": "1.0.15",
     "name": "Project Piper (via Github Releases)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/sap-piper",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/sap-piper",
     "description": "Piper offers default pipelines to easily implement CI/CD processes integrating SAP systems.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-features/gh-release"
     ]
 }

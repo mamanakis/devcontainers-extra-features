@@ -23,7 +23,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/bash-command:1.0.4" \
+    "ghcr.io/mamanakis/devcontainers-features/bash-command:1.0.4" \
     --option command='echo sdkman_auto_answer=true > ${SDKMAN_DIR}/etc/config'
 
 
@@ -40,7 +40,7 @@ if command -v apt-get >/dev/null 2>&1; then
     $nanolayer_location \
         install \
         devcontainer-feature \
-        "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.10" \
+        "ghcr.io/mamanakis/devcontainers-features/apt-get-packages:1.0.10" \
         --option packages='curl,ca-certificates,unzip'
 fi
 

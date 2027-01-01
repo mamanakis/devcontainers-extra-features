@@ -7,7 +7,7 @@ Generate code coverage reports with gcc/gcov
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/gcovr:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/gcovr:1": {}
 }
 ```
 

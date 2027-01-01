@@ -2,7 +2,7 @@
     "id": "apko",
     "version": "1.0.15",
     "name": "apko (via Github Releases)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/apko",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/apko",
     "description": "apko is an apk-based OCI image builder",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/gh-release"
+        "ghcr.io/mamanakis/devcontainers-features/gh-release"
     ]
 }

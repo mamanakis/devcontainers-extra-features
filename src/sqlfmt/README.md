@@ -7,7 +7,7 @@ sqlfmt formats your dbt SQL files so you don't have to.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/sqlfmt:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/sqlfmt:1": {}
 }
 ```
 

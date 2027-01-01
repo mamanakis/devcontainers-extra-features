@@ -2,7 +2,7 @@
     "id": "mlton-asdf",
     "version": "2.0.18",
     "name": "mlton (via asdf)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/mlton-asdf",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/mlton-asdf",
     "description": "MLton is a whole-program optimizing compiler for the Standard ML programming language.",
     "options": {
         "version": {
@@ -15,6 +15,6 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages"
+        "ghcr.io/mamanakis/devcontainers-features/apt-get-packages"
     ]
 }

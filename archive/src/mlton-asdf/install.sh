@@ -18,7 +18,7 @@ VERSION=${VERSION:-"latest"}
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.10" \
+    "ghcr.io/mamanakis/devcontainers-features/apt-get-packages:1.0.10" \
     --option packages='curl,ca-certificates'
 
 case "$(uname -m)" in

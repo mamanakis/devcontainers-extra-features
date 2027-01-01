@@ -25,7 +25,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import dag  # noqa: E402
 
-DEFAULT_REPO = "mamanakis/devcontainers-extra-features"
+DEFAULT_REPO = "mamanakis/devcontainers-features"
 DEFAULT_STATUS_BRANCH = "status"
 BEGIN_MARKER = "<!-- BEGIN FEATURE STATUS -->"
 END_MARKER = "<!-- END FEATURE STATUS -->"

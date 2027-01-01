@@ -7,7 +7,7 @@ The blackbox exporter allows blackbox probing of endpoints over HTTP, HTTPS, DNS
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/blackbox-exporter:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/blackbox-exporter:1": {}
 }
 ```
 

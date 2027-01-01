@@ -9,7 +9,7 @@ while providing customizable options.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/jreleaser-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-features/jreleaser-sdkman:2": {}
 }
 ```
 

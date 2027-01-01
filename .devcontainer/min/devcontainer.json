@@ -19,8 +19,8 @@
       "moby": false
     },
     "ghcr.io/guiyomh/features/just:0": {},
-    "ghcr.io/mamanakis/devcontainers-extra-features/pre-commit:2": {},
-    "ghcr.io/mamanakis/devcontainers-extra-features/shellcheck:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/pre-commit:2": {},
+    "ghcr.io/mamanakis/devcontainers-features/shellcheck:1": {}
   },
   "postCreateCommand": "/bin/bash -ex ./.devcontainer/setup.sh > postCreateCommand.log"
 }

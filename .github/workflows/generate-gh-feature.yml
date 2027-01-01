@@ -167,7 +167,7 @@ jobs:
           gh_ver = json.loads(pathlib.Path("src/gh-release/devcontainer-feature.json").read_text(encoding="utf-8"))["version"]
           install_sh = pathlib.Path(f"src/{fid}/install.sh")
           updated = re.sub(
-              r"(ghcr\.io/mamanakis/devcontainers-extra-features/gh-release:)[A-Za-z0-9_.-]+",
+              r"(ghcr\.io/mamanakis/devcontainers-features/gh-release:)[A-Za-z0-9_.-]+",
               rf"\g<1>{gh_ver}",
               install_sh.read_text(encoding="utf-8"),
           )

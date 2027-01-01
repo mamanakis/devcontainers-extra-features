@@ -1,6 +1,6 @@
 # Support & Non-EOL Policy
 
-`devcontainers-extra-features` follows a **strict non-EOL support policy** so maintenance stays focused on secure, actively supported distributions, runtimes, and upstream tools.
+`devcontainers-features` follows a **strict non-EOL support policy** so maintenance stays focused on secure, actively supported distributions, runtimes, and upstream tools.
 
 ## Supported Linux Distributions
 

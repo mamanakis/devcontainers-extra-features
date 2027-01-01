@@ -7,7 +7,7 @@ Scripted uploads to Youtube.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/youtubeuploader:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/youtubeuploader:1": {}
 }
 ```
 

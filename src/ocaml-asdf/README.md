@@ -7,7 +7,7 @@ OCaml is a general-purpose, industrial-strength programming language with an emp
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/ocaml-asdf:2": {}
+    "ghcr.io/mamanakis/devcontainers-features/ocaml-asdf:2": {}
 }
 ```
 

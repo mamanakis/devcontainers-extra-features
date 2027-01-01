@@ -23,7 +23,7 @@ fi
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.30" \
+    "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.30" \
     --option repo='kiron1/bazel-compile-commands' \
     --option binaryNames='bazel-compile-commands' \
     --option version="$VERSION" \

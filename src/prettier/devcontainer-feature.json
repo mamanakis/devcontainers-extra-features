@@ -2,7 +2,7 @@
     "id": "prettier",
     "version": "1.0.6",
     "name": "Prettier (via npm)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/prettier",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/prettier",
     "description": "Prettier is an opinionated code formatter.",
     "options": {
         "version": {
@@ -15,7 +15,7 @@
         }
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/npm-package",
+        "ghcr.io/mamanakis/devcontainers-features/npm-package",
         "ghcr.io/devcontainers/features/node"
     ]
 }

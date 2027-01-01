@@ -11,7 +11,7 @@ can be run.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/gradle-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-features/gradle-sdkman:2": {}
 }
 ```
 

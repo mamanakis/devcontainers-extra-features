@@ -2,7 +2,7 @@
     "id": "graalvm-asdf",
     "version": "2.0.20",
     "name": "GraalVM (via asdf)",
-    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/graalvm-asdf",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/graalvm-asdf",
     "description": "GraalVM is a high-performance JDK designed to accelerate Java application performance while consuming fewer resources.",
     "options": {
         "version": {
@@ -18,6 +18,6 @@
         "JAVA_HOME": "/usr/local/graalvm"
     },
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages"
+        "ghcr.io/mamanakis/devcontainers-features/apt-get-packages"
     ]
 }

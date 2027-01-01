@@ -7,7 +7,7 @@ Prettier is an opinionated code formatter.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/prettier:1": {}
+    "ghcr.io/mamanakis/devcontainers-features/prettier:1": {}
 }
 ```
 

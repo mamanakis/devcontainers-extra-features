@@ -7,7 +7,7 @@ Less is a backwards-compatible language extension for CSS
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/less:2": {}
+    "ghcr.io/mamanakis/devcontainers-features/less:2": {}
 }
 ```
 

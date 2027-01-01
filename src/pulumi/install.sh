@@ -18,7 +18,7 @@ ensure_nanolayer nanolayer_location "v0.8.0"
 # making sure curl is there, you never know
 "$nanolayer_location" install apt-get "ca-certificates,curl"
 
-# We run as the non-root user so to fix https://github.com/mamanakis/devcontainers-extra-features/issues/80
+# We run as the non-root user so to fix https://github.com/mamanakis/devcontainers-features/issues/80
 # Note that we substitute SOME variables before evaluation, and some are
 # substituted inside the $_REMOTE_USER shell. Particularily $HOME which needs to
 # be from the $_REMOTE_USER, and $VERSION which needs to come from this script.

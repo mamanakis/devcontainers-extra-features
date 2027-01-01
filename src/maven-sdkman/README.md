@@ -9,7 +9,7 @@ reporting and documentation from a central piece of information.
 
 ```json
 "features": {
-    "ghcr.io/mamanakis/devcontainers-extra-features/maven-sdkman:2": {}
+    "ghcr.io/mamanakis/devcontainers-features/maven-sdkman:2": {}
 }
 ```
 
