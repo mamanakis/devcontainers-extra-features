@@ -50,7 +50,7 @@ compile things from source code and may take a while!
 ## Feature Status
 
 <!-- BEGIN FEATURE STATUS -->
-Status badges for all **478** features are published to the [`status`](https://github.com/mamanakis/devcontainers-extra-features/tree/status) branch during release and scheduled CI runs.
+Status badges for all **477** features are published to the [`status`](https://github.com/mamanakis/devcontainers-extra-features/tree/status) branch during release and scheduled CI runs.
 
 <details open>
 <summary><b>Features A-C</b> (95)</summary>
@@ -436,7 +436,7 @@ Status badges for all **478** features are published to the [`status`](https://g
 </details>
 
 <details>
-<summary><b>Features Q-S</b> (52)</summary>
+<summary><b>Features Q-S</b> (51)</summary>
 
 | Feature | Version | CI Status | Build Date |
 | :--- | :---: | :---: | :---: |
@@ -454,7 +454,6 @@ Status badges for all **478** features are published to the [`status`](https://g
 | [`ruby-asdf`](./src/ruby-asdf) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/ruby-asdf/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/ruby-asdf/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/ruby-asdf/build.svg) |
 | [`ruff`](./src/ruff) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/ruff/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/ruff/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/ruff/build.svg) |
 | [`salesforce-cli`](./src/salesforce-cli) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/salesforce-cli/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/salesforce-cli/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/salesforce-cli/build.svg) |
-| [`salesforce-sfdx`](./src/salesforce-sfdx) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/salesforce-sfdx/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/salesforce-sfdx/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/salesforce-sfdx/build.svg) |
 | [`sanity-cli`](./src/sanity-cli) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sanity-cli/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sanity-cli/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sanity-cli/build.svg) |
 | [`sap-piper`](./src/sap-piper) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sap-piper/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sap-piper/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sap-piper/build.svg) |
 | [`sbt-sdkman`](./src/sbt-sdkman) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sbt-sdkman/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sbt-sdkman/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/sbt-sdkman/build.svg) |
