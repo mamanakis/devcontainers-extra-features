@@ -183,6 +183,42 @@ def fetch_sdkman_candidates() -> set[str] | None:
     return {item.strip() for item in text.split(",") if item.strip()}
 
 
+def _normalize_npm_package(identifier: str) -> str:
+    """Strip any trailing @version or @dist-tag specifier while preserving @scope/name."""
+    if identifier.startswith("@"):
+        slash_idx = identifier.find("/")
+        if slash_idx != -1:
+            at_idx = identifier.find("@", slash_idx + 1)
+            if at_idx != -1:
+                return identifier[:at_idx]
+        return identifier
+    return identifier.split("@", 1)[0]
+
+
+def _resolve_homebrew_alias(formula: str) -> str | None:
+    """Resolve a Homebrew Core formula alias or rename to its canonical formula name."""
+    encoded = urllib.parse.quote(formula, safe="")
+    status, text = _http_get_text(
+        f"https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Aliases/{encoded}"
+    )
+    if status == 200 and text.strip():
+        target = text.strip().splitlines()[0].strip()
+        if target.endswith(".rb"):
+            canonical = target.rsplit("/", 1)[-1].removesuffix(".rb")
+            if canonical and canonical != formula:
+                return canonical
+
+    ren_status, renames = _http_get_json(
+        "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/formula_renames.json"
+    )
+    if ren_status == 200 and isinstance(renames, dict):
+        canonical = renames.get(formula)
+        if isinstance(canonical, str) and canonical and canonical != formula:
+            return canonical
+
+    return None
+
+
 def audit_single(feature: str, repo: str, token: str | None) -> UpstreamAuditResult:
     status, data = _gh_get(f"/repos/{repo}", token)
     if status == 404:
@@ -225,7 +261,14 @@ def audit_target(
 
     if target.ecosystem == "homebrew":
         formula = target.identifier.split("/")[-1]
+        resolved_alias: str | None = None
         status, data = _http_get_json(f"https://formulae.brew.sh/api/formula/{urllib.parse.quote(formula, safe='')}.json")
+        if status == 404:
+            resolved_alias = _resolve_homebrew_alias(formula)
+            if resolved_alias:
+                status, data = _http_get_json(
+                    f"https://formulae.brew.sh/api/formula/{urllib.parse.quote(resolved_alias, safe='')}.json"
+                )
         if status == 404:
             return UpstreamAuditResult(
                 target.feature, target.identifier, "MISSING", "Homebrew formula returned HTTP 404", ecosystem="homebrew"
@@ -243,12 +286,14 @@ def audit_target(
             return UpstreamAuditResult(
                 target.feature, target.identifier, "DEPRECATED", "Homebrew formula is deprecated", latest_tag=stable, ecosystem="homebrew"
             )
+        detail = f"Active (alias of {resolved_alias})" if resolved_alias else "Active"
         return UpstreamAuditResult(
-            target.feature, target.identifier, "OK", "Active", latest_tag=stable, ecosystem="homebrew"
+            target.feature, target.identifier, "OK", detail, latest_tag=stable, ecosystem="homebrew"
         )
 
     if target.ecosystem == "npm":
-        encoded = urllib.parse.quote(target.identifier, safe="@")
+        pkg_name = _normalize_npm_package(target.identifier)
+        encoded = urllib.parse.quote(pkg_name, safe="@")
         status, data = _http_get_json(f"https://registry.npmjs.org/{encoded}/latest")
         if status == 404:
             return UpstreamAuditResult(

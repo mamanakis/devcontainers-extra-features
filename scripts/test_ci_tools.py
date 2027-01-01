@@ -1273,6 +1273,53 @@ class TestPhase2AutomationScripts(unittest.TestCase):
                 )
                 self.assertEqual(brew_res.status, "DEPRECATED")
 
+            # Homebrew alias resolution (e.g. mongodb-atlas -> mongodb-atlas-cli)
+            def fake_brew_json(url: str) -> tuple[int, dict | None]:
+                if url.endswith("/mongodb-atlas.json"):
+                    return (404, None)
+                if url.endswith("/mongodb-atlas-cli.json"):
+                    return (200, {"deprecated": False, "disabled": False, "versions": {"stable": "1.40.0"}})
+                return (404, None)
+
+            with (
+                mock.patch.object(audit_upstreams, "_http_get_json", side_effect=fake_brew_json),
+                mock.patch.object(
+                    audit_upstreams,
+                    "_http_get_text",
+                    return_value=(200, "../Formula/m/mongodb-atlas-cli.rb\n"),
+                ),
+            ):
+                alias_res = audit_upstreams.audit_target(
+                    audit_upstreams.UpstreamTarget("mongodb-atlas-cli-homebrew", "homebrew", "mongodb-atlas"), None
+                )
+                self.assertEqual(alias_res.status, "OK")
+                self.assertEqual(alias_res.latest_tag, "1.40.0")
+                self.assertIn("mongodb-atlas-cli", alias_res.detail)
+
+            # npm packages with @latest / @version specifiers (unscoped & scoped)
+            seen_npm_urls: list[str] = []
+
+            def fake_npm_json(url: str) -> tuple[int, dict | None]:
+                seen_npm_urls.append(url)
+                return (200, {"version": "1.1295.0"})
+
+            with mock.patch.object(audit_upstreams, "_http_get_json", side_effect=fake_npm_json):
+                snyk_res = audit_upstreams.audit_target(
+                    audit_upstreams.UpstreamTarget("snyk-cli", "npm", "snyk@latest"), None
+                )
+                scoped_res = audit_upstreams.audit_target(
+                    audit_upstreams.UpstreamTarget("scoped-cli", "npm", "@scope/pkg@latest"), None
+                )
+                self.assertEqual(snyk_res.status, "OK")
+                self.assertEqual(scoped_res.status, "OK")
+                self.assertEqual(
+                    seen_npm_urls,
+                    [
+                        "https://registry.npmjs.org/snyk/latest",
+                        "https://registry.npmjs.org/@scope%2Fpkg/latest",
+                    ],
+                )
+
     def test_archive_feature_moves_and_syncs_docs(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
