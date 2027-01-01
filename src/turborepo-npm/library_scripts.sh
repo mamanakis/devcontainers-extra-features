@@ -125,25 +125,26 @@ _cd_install_temp_wget() {
             if ! dpkg -s ca-certificates >/dev/null 2>&1; then
                 _cd_pkgs="wget ca-certificates"
             fi
-            printf '%s\n' "$_cd_pkgs" >"$_cd_state_dir/pkgs"
+            # shellcheck disable=SC2086 # Intentional word-splitting over package list
             DEBIAN_FRONTEND=noninteractive apt-get update -y \
                 && DEBIAN_FRONTEND=noninteractive apt-get -y install --no-install-recommends $_cd_pkgs
             ;;
         apk)
-            apk add --no-cache --virtual .nanolayer-download-deps wget ca-certificates
+            apk add --no-cache ca-certificates
+            apk add --no-cache --virtual .nanolayer-download-deps wget
             ;;
         microdnf | dnf | yum | tdnf)
             if ! rpm -q ca-certificates >/dev/null 2>&1; then
                 _cd_pkgs="wget ca-certificates"
             fi
-            printf '%s\n' "$_cd_pkgs" >"$_cd_state_dir/pkgs"
+            # shellcheck disable=SC2086 # Intentional word-splitting over package list
             "$_cd_pm" -y install $_cd_pkgs
             ;;
         zypper)
             if ! rpm -q ca-certificates >/dev/null 2>&1; then
                 _cd_pkgs="wget ca-certificates"
             fi
-            printf '%s\n' "$_cd_pkgs" >"$_cd_state_dir/pkgs"
+            # shellcheck disable=SC2086 # Intentional word-splitting over package list
             zypper --non-interactive install --no-recommends $_cd_pkgs
             ;;
         pacman)
@@ -158,16 +159,11 @@ _cd_install_temp_wget() {
 _cd_cleanup_temp_wget() {
     _cd_pm=$1
     _cd_state_dir=$2
-    _cd_pkgs="wget"
-    if [ -f "$_cd_state_dir/pkgs" ]; then
-        _cd_pkgs=$(cat "$_cd_state_dir/pkgs")
-    fi
 
     echo "removing temporary download dependencies"
     case "$_cd_pm" in
         apt-get)
-            # shellcheck disable=SC2086 # Intentional word-splitting over package list
-            DEBIAN_FRONTEND=noninteractive apt-get -y purge $_cd_pkgs --auto-remove
+            DEBIAN_FRONTEND=noninteractive apt-get -y purge wget --auto-remove
             echo "reverting apt lists"
             rm -rf /var/lib/apt/lists
             mkdir -p /var/lib/apt/lists
@@ -179,13 +175,11 @@ _cd_cleanup_temp_wget() {
             apk del --no-network .nanolayer-download-deps 2>/dev/null || apk del .nanolayer-download-deps
             ;;
         microdnf | dnf | yum | tdnf)
-            # shellcheck disable=SC2086
-            "$_cd_pm" -y remove $_cd_pkgs >/dev/null 2>&1 || true
+            "$_cd_pm" -y remove wget >/dev/null 2>&1 || true
             "$_cd_pm" clean all >/dev/null 2>&1 || true
             ;;
         zypper)
-            # shellcheck disable=SC2086
-            zypper --non-interactive remove -u $_cd_pkgs >/dev/null 2>&1 || true
+            zypper --non-interactive remove -u wget >/dev/null 2>&1 || true
             zypper clean -a >/dev/null 2>&1 || true
             ;;
         pacman)
