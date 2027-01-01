@@ -8,7 +8,7 @@ ensure_nanolayer nanolayer_location "v0.8.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.29" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.30" \
     --option repo='argoproj/argo-workflows' --option binaryNames='argo' --option version="$VERSION"
 
 echo 'Done!'

@@ -1,6 +1,6 @@
 {
     "id": "protoc",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "name": "Protocol Buffer (Protobuf) Compiler (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/protoc",
     "description": "A compiler for protocol buffer definition files.",

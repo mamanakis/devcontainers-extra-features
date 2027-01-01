@@ -15,6 +15,6 @@ ensure_nanolayer nanolayer_location "v0.8.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/curl-apt-get:1.0.20"
+    "ghcr.io/mamanakis/devcontainers-extra-features/curl-apt-get:1.0.21"
 
 curl -fL https://install-cli.jfrog.io | sh && chown $_REMOTE_USER /usr/local/bin/jf && chmod a+x /usr/local/bin/jf

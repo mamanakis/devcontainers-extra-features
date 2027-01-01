@@ -1,6 +1,6 @@
 {
     "id": "vault-asdf",
-    "version": "2.0.19",
+    "version": "2.0.20",
     "name": "Vault (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/vault-asdf",
     "description": "Vault secures, stores, and tightly controls access to tokens, passwords, certificates, API keys, and other secrets in modern computing.",

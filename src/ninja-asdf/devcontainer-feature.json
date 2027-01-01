@@ -1,6 +1,6 @@
 {
     "id": "ninja-asdf",
-    "version": "2.0.19",
+    "version": "2.0.20",
     "name": "Ninja (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ninja-asdf",
     "description": "Ninja is a small build system with a focus on speed.",

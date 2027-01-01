@@ -1,6 +1,6 @@
 {
     "id": "poetry",
-    "version": "2.0.21",
+    "version": "2.0.22",
     "name": "Poetry (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/poetry",
     "description": "Poetry is a tool for dependency management and packaging in Python.",

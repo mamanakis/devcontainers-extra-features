@@ -26,7 +26,7 @@ fi
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.29" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.30" \
     --option repo='aaif-goose/goose' \
     --option binaryNames="${BINARYNAMES:-goose}" \
     --option version="${VERSION:-latest}" \

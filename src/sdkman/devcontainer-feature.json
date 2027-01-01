@@ -1,6 +1,6 @@
 {
     "id": "sdkman",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "name": "SDKMAN!",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/sdkman",
     "description": "Installs SDKMAN! and optionally a specified candidate and JDK.",

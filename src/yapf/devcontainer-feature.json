@@ -1,6 +1,6 @@
 {
     "id": "yapf",
-    "version": "2.0.21",
+    "version": "2.0.22",
     "name": "yapf (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/yapf",
     "description": "yapf is a formatter for Python files.",

@@ -1,6 +1,6 @@
 {
     "id": "jrnl",
-    "version": "2.0.21",
+    "version": "2.0.22",
     "name": "jrnl (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/jrnl",
     "description": "jrnl is a simple journal application for the command line.",

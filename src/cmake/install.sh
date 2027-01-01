@@ -22,7 +22,7 @@ fi
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.29" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.30" \
     --option repo='Kitware/CMake' --option binaryNames='cmake,ctest,cpack' \
     --option libName='cmake' --option assetRegex='.*tar.gz$' \
     --option version="${VERSION}"

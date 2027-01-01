@@ -1,6 +1,6 @@
 {
     "id": "opam-asdf",
-    "version": "2.0.19",
+    "version": "2.0.20",
     "name": "Opam (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/opam-asdf",
     "description": "opam is a source-based package manager for OCaml.",

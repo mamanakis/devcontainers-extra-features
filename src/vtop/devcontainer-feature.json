@@ -1,6 +1,6 @@
 {
     "id": "vtop",
-    "version": "2.0.19",
+    "version": "2.0.20",
     "name": "vtop (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/vtop",
     "description": "vtop is a graphical activity monitor for the command line.",

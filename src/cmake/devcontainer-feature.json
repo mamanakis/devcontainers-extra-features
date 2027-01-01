@@ -1,6 +1,6 @@
 {
     "id": "cmake",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "name": "cmake (via GitHub Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/cmake",
     "description": "CMake is a cross-platform, open-source build system generator.",

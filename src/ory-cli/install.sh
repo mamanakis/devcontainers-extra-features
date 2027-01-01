@@ -28,7 +28,7 @@ fi
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.29" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.30" \
     --option repo='ory/cli' --option binaryNames='ory' --option version="$VERSION" --option assetRegex="^ory_.*-linux_${asset_variant}_${asset_arch}\.tar\.gz$"
 
 

@@ -16,7 +16,7 @@ ensure_nanolayer nanolayer_location "v0.8.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.10" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.11" \
     --option packages='ca-certificates'
 
 
@@ -24,7 +24,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package:1.1.0" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package:1.1.1" \
     --option plugin='raku' --option version="$VERSION"
 
 

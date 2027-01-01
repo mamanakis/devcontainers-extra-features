@@ -1,6 +1,6 @@
 {
     "id": "opengrep",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "name": "opengrep (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/opengrep",
     "description": "Static code analysis engine to find security issues in code.",

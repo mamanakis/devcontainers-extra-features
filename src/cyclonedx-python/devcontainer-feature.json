@@ -1,6 +1,6 @@
 {
     "id": "cyclonedx-python",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "name": "CycloneDX Python (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/cyclonedx-python",
     "description": "CycloneDX Python creates CycloneDX Software Bill of Materials (SBOM) from Python projects and environments.",

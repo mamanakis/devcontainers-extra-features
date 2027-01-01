@@ -1,6 +1,6 @@
 {
     "id": "pipenv",
-    "version": "2.0.21",
+    "version": "2.0.22",
     "name": "Pipenv (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/pipenv",
     "description": "Pipenv automatically creates and manages a virtualenv for your projects.",

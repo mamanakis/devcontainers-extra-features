@@ -764,8 +764,8 @@ class TestLibraryScriptsShell(unittest.TestCase):
         proc = self._run_sh(
             """
             set -e
-            [ "$(_normalize_version 'v0.8.0')" = "0.7.0" ]
-            [ "$(_normalize_version 'nanolayer 0.7.0')" = "0.7.0" ]
+            [ "$(_normalize_version 'v0.8.0')" = "0.8.0" ]
+            [ "$(_normalize_version 'nanolayer 0.8.0')" = "0.8.0" ]
             [ "$(_normalize_version '  nanolayer v0.6.0rc4 ')" = "0.6.0rc4" ]
             [ "$(detect_arch amd64)" = "x86_64" ]
             [ "$(detect_arch arm64)" = "aarch64" ]
@@ -801,7 +801,7 @@ class TestLibraryScriptsShell(unittest.TestCase):
             rel_dir = tmp_path / "v0.8.0"
             rel_dir.mkdir(parents=True)
             bin_src = tmp_path / "nanolayer"
-            bin_src.write_bytes(b"#!/bin/sh\necho 'nanolayer 0.7.0'\n")
+            bin_src.write_bytes(b"#!/bin/sh\necho 'nanolayer 0.8.0'\n")
             tar_path = rel_dir / "nanolayer-aarch64-unknown-linux-musl.tgz"
             with tarfile.open(tar_path, "w:gz") as tf:
                 info = tarfile.TarInfo(name="nanolayer")
@@ -821,7 +821,7 @@ class TestLibraryScriptsShell(unittest.TestCase):
                     ensure_nanolayer nl_bin "v0.8.0"
                     [ "$url" = "prev_url" ]
                     [ -x "$nl_bin" ]
-                    [ "$("$nl_bin" --version)" = "nanolayer 0.7.0" ]
+                    [ "$("$nl_bin" --version)" = "nanolayer 0.8.0" ]
                     printf '%s' "$nl_bin" > "{record_sh}"
                     """,
                     env={

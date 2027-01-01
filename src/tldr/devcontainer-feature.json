@@ -1,6 +1,6 @@
 {
     "id": "tldr",
-    "version": "2.0.19",
+    "version": "2.0.20",
     "name": "tldr (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/tldr",
     "description": "The tldr pages are a community effort to simplify the beloved man pages with practical examples.",

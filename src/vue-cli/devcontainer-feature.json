@@ -1,6 +1,6 @@
 {
     "id": "vue-cli",
-    "version": "2.0.19",
+    "version": "2.0.20",
     "name": "Vue CLI (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/vue-cli",
     "description": "Vue CLI is a full system for rapid Vue.js development.",

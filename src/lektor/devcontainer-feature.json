@@ -1,6 +1,6 @@
 {
     "id": "lektor",
-    "version": "2.0.21",
+    "version": "2.0.22",
     "name": "Lektor (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/lektor",
     "description": "Lektor is a static website generator.",

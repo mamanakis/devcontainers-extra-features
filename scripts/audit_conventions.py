@@ -63,26 +63,26 @@ WORKAROUND_RULES: tuple[WorkaroundRule, ...] = (
     WorkaroundRule(
         "NL-ARCH-X86",
         "Overrides nanolayer architecture/bitness asset filters",
-        "unreleased",
-        "Remove --no-filter-assets-by-architecture / --no-filter-assets-by-bitness override",
+        "v0.8.0",
+        "Verify with gh-release --dry-run --json, then remove --no-filter-assets-by-architecture / --no-filter-assets-by-bitness override",
     ),
     WorkaroundRule(
         "NL-LIBC-MUSL",
         "Manual Alpine/musl libc or 64bit assetRegex branching",
-        "unreleased",
+        "v0.8.0",
         "Convert custom arch/libc shell block to standard gh-release",
     ),
     WorkaroundRule(
         "NL-COMPACT-ARCH",
         "Manual uname -m compact arch / _static assetRegex mapping",
-        "unreleased",
+        "v0.8.0",
         "Strip uname -m block and redundant assetRegex",
     ),
     WorkaroundRule(
         "NL-BUILD-DEPS",
         "Manual apt-get-packages native build toolchain alongside npm/asdf",
         "v0.8.0",
-        "Replace manual apt-get-packages block with declarative Wave 0 buildDeps",
+        "Replace manual install/purge & distro blocks with install pkg --ephemeral or Wave 0 buildDeps",
     ),
 )
 

@@ -1,6 +1,6 @@
 {
     "id": "porter",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "name": "Porter (via porter.sh)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/porter",
     "description": "Porter enables you to package your application artifact, client tools, configuration and deployment logic together as an installer that you can distribute, and install with a single command.",

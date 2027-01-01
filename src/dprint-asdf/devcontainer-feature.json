@@ -1,6 +1,6 @@
 {
     "id": "dprint-asdf",
-    "version": "2.0.19",
+    "version": "2.0.20",
     "name": "dprint (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/dprint-asdf",
     "description": "dprint is a pluggable and configurable code formatting platform written in Rust.",

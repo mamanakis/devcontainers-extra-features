@@ -22,7 +22,7 @@ esac
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.29" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.30" \
     --option repo='cert-manager/cmctl' \
     --option binaryNames='cmctl' \
     --option version="${VERSION:-latest}" \

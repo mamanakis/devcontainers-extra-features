@@ -1,6 +1,6 @@
 {
     "id": "sanity-cli",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "name": "Sanity.io CLI (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/sanity-cli",
     "description": "The sanity Command Line Interface (CLI) is a collection of tools for managing, developing, debugging, and deploying your Sanity Studio projects.",

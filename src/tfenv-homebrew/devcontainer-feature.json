@@ -1,6 +1,6 @@
 {
     "id": "tfenv-homebrew",
-    "version": "1.0.20",
+    "version": "1.0.21",
     "name": "tfenv (via Homebrew)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/tfenv-homebrew",
     "description": "tfenv is an open-source Terraform version manager tool.",

@@ -16,7 +16,7 @@ ensure_nanolayer nanolayer_location "v0.8.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/curl-apt-get:1.0.20"
+    "ghcr.io/mamanakis/devcontainers-extra-features/curl-apt-get:1.0.21"
 
 
 

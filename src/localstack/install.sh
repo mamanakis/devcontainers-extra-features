@@ -13,7 +13,7 @@ ensure_nanolayer nanolayer_location "v0.8.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.10" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.11" \
     --option packages='build-essential,libsasl2-dev,g++,qemu-system,libvirt-daemon-system,libvirt-dev'
 
 $nanolayer_location \
@@ -31,13 +31,13 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package:1.1.15" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package:1.1.16" \
     --option package='localstack[runtime]' --option version="$VERSION" --option includeDeps='true' --option interpreter='/usr/local/python/3.10.8/bin/python3'
 
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/bash-command:1.0.4" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/bash-command:1.0.5" \
     --option command='mkdir -p /var/lib/localstack && chown -R $_REMOTE_USER /var/lib/localstack && chgrp -R docker /var/lib/localstack && chmod -R 775 /var/lib/localstack'
 
 echo 'Done!'

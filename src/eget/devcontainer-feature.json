@@ -1,6 +1,6 @@
 {
     "id": "eget",
-    "version": "1.0.19",
+    "version": "1.0.20",
     "name": "Eget (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/eget",
     "description": "Eget easily install prebuilt binaries from GitHub.",

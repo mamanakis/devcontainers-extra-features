@@ -30,7 +30,7 @@ esac
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.29" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.30" \
     --option repo='ory/keto' \
     --option binaryNames='keto' \
     --option assetRegex="$ASSET_REGEX" \

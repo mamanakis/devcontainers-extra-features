@@ -1,6 +1,6 @@
 {
     "id": "prettier",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "name": "Prettier (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/prettier",
     "description": "Prettier is an opinionated code formatter.",
