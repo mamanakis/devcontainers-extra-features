@@ -494,7 +494,7 @@ Status badges for all **477** features are published to the [`status`](https://g
 </details>
 
 <details>
-<summary><b>Features T-Z</b> (75)</summary>
+<summary><b>Features T-Z</b> (74)</summary>
 
 | Feature | Version | CI Status | Build Date |
 | :--- | :---: | :---: | :---: |
@@ -544,7 +544,6 @@ Status badges for all **477** features are published to the [`status`](https://g
 | [`vercel-cli`](./src/vercel-cli) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-cli/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-cli/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-cli/build.svg) |
 | [`vercel-ncc`](./src/vercel-ncc) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-ncc/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-ncc/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-ncc/build.svg) |
 | [`vercel-pkg`](./src/vercel-pkg) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-pkg/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-pkg/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-pkg/build.svg) |
-| [`vercel-release`](./src/vercel-release) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-release/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-release/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-release/build.svg) |
 | [`vercel-serve`](./src/vercel-serve) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-serve/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-serve/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vercel-serve/build.svg) |
 | [`vertx-sdkman`](./src/vertx-sdkman) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vertx-sdkman/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vertx-sdkman/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/vertx-sdkman/build.svg) |
 | [`visualvm-sdkman`](./src/visualvm-sdkman) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/visualvm-sdkman/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/visualvm-sdkman/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/visualvm-sdkman/build.svg) |
