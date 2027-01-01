@@ -32,7 +32,6 @@ import feature_status
 import generate_scenarios
 import lint_shell
 import sync_library_scripts
-import thin_features
 
 
 def _write_feature(
@@ -1357,18 +1356,14 @@ class TestPhase2AutomationScripts(unittest.TestCase):
             self.assertNotIn("old-tool", (root / "README.md").read_text(encoding="utf-8"))
 
 
-class TestThinFeatures(unittest.TestCase):
-    def _repo_templates(self) -> pathlib.Path:
-        return pathlib.Path(__file__).resolve().parent.parent / "templates" / "thin"
-
+class TestFeatureClassificationAndWorkarounds(unittest.TestCase):
     def test_classify_tiers(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             src = pathlib.Path(tmp) / "src"
             _write_feature(src, "gh-release", "1.0.29")
-            _write_feature(src, "homebrew-package", "1.0.4")
             _write_feature(
                 src,
-                "thin-cand",
+                "wrapper-feat",
                 "1.0.0",
                 install_sh=(
                     "#!/bin/sh\nset -e\n"
@@ -1392,107 +1387,18 @@ class TestThinFeatures(unittest.TestCase):
                 ),
             )
             _write_feature(src, "standalone-feat", "1.0.0", install_sh="#!/bin/sh\necho standalone\n")
-            _write_feature(src, "managed-brew", "1.0.0")
-            meta_path = src / "managed-brew" / "devcontainer-feature.json"
-            meta = json.loads(meta_path.read_text(encoding="utf-8"))
-            meta["x-thin"] = {"kind": "homebrew", "package": "btop"}
-            meta_path.write_text(json.dumps(meta, indent=4) + "\n", encoding="utf-8")
 
-            items = {i["feature"]: i["tier"] for i in thin_features.classify_all(src)}
-            self.assertEqual(items["gh-release"], "wave0-core")
-            self.assertEqual(items["managed-brew"], "thin-managed")
-            self.assertEqual(items["thin-cand"], "thin-candidate")
-            self.assertEqual(items["hybrid-feat"], "hybrid")
-            self.assertEqual(items["standalone-feat"], "standalone")
-
-    def test_sync_and_check_all_families_with_bump(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = pathlib.Path(tmp)
-            src = root / "src"
-            (root / "scripts").mkdir(parents=True)
-            (root / "scripts" / "library_scripts.sh").write_bytes(b"#!/bin/sh\n# canonical\n")
-
-            for upstream, ver in (
-                ("gh-release", "1.0.29"),
-                ("apt-get-packages", "1.0.7"),
-                ("homebrew-package", "1.0.4"),
-                ("npm-package", "1.0.5"),
-                ("pipx-package", "1.1.15"),
-                ("asdf-package", "1.0.14"),
-                ("sdkman", "1.0.0"),
-            ):
-                _write_feature(src, upstream, ver)
-
-            cases = {
-                "demo-gh": {"kind": "gh-release", "repo": "nektos/act", "binaryNames": "act"},
-                "demo-apt": {"kind": "apt-get", "packages": ["w3m", "curl"]},
-                "demo-brew": {"kind": "homebrew", "package": "btop"},
-                "demo-npm": {
-                    "kind": "npm",
-                    "package": "eslint",
-                    "buildDeps": ["python3", "make", "g++"],
-                    "nodeVersion": "22",
-                    "force": True,
-                },
-                "demo-pipx": {"kind": "pipx", "package": "ruff"},
-                "demo-asdf": {"kind": "asdf", "plugin": "alp", "pluginRepo": "https://github.com/org/asdf-alp"},
-                "demo-sdk": {"kind": "sdkman", "candidate": "jbang"},
+            nodes = dag.load_features(src)
+            tiers = {
+                name: audit_conventions.classify_feature(
+                    name, node, (node.path / "install.sh").read_text(encoding="utf-8")
+                )["tier"]
+                for name, node in nodes.items()
             }
-            for name, x_thin in cases.items():
-                _write_feature(src, name, "1.0.0", install_sh="#!/bin/sh\n# old\n")
-                mp = src / name / "devcontainer-feature.json"
-                m = json.loads(mp.read_text(encoding="utf-8"))
-                m["x-thin"] = x_thin
-                mp.write_text(json.dumps(m, indent=4) + "\n", encoding="utf-8")
-
-            tpl_dir = self._repo_templates()
-            with contextlib.redirect_stderr(io.StringIO()):
-                rc_chk_before = thin_features.main(
-                    ["--root", str(root), "--templates", str(tpl_dir), "--check"]
-                )
-            self.assertEqual(rc_chk_before, 1)
-
-            with contextlib.redirect_stdout(io.StringIO()):
-                rc_sync = thin_features.main(
-                    ["--root", str(root), "--templates", str(tpl_dir), "sync", "--bump", "patch"]
-                )
-                rc_chk_after = thin_features.main(
-                    ["--root", str(root), "--templates", str(tpl_dir), "--check"]
-                )
-            self.assertEqual(rc_sync, 0)
-            self.assertEqual(rc_chk_after, 0)
-
-            gh_sh = (src / "demo-gh" / "install.sh").read_text(encoding="utf-8")
-            self.assertIn("gh-release:1.0.29", gh_sh)
-            self.assertIn("--option repo='nektos/act'", gh_sh)
-            self.assertEqual(
-                json.loads((src / "demo-gh" / "devcontainer-feature.json").read_text(encoding="utf-8"))["version"],
-                "1.0.1",
-            )
-            self.assertTrue((src / "demo-gh" / "library_scripts.sh").is_file())
-
-            asdf_sh = (src / "demo-asdf" / "install.sh").read_text(encoding="utf-8")
-            self.assertIn("--option pluginRepo='https://github.com/org/asdf-alp'", asdf_sh)
-
-            apt_sh = (src / "demo-apt" / "install.sh").read_text(encoding="utf-8")
-            self.assertIn("--option packages='w3m,curl'", apt_sh)
-
-            npm_sh = (src / "demo-npm" / "install.sh").read_text(encoding="utf-8")
-            self.assertIn("--option buildDeps='python3,make,g++'", npm_sh)
-            self.assertIn("--option nodeVersion='22'", npm_sh)
-            self.assertIn("--option force='true'", npm_sh)
-            self.assertFalse(thin_features.has_bespoke_shell_logic(npm_sh))
-
-            # Verify bespoke OS/package-manager shell logic in a thin-managed feature fails --check and audit_conventions
-            (src / "demo-npm" / "install.sh").write_text(
-                npm_sh + "\nif command -v apt-get >/dev/null 2>&1; then apt-get update; fi\n",
-                encoding="utf-8",
-            )
-            drifted, _ = thin_features.sync_thin_features(root, templates_dir=tpl_dir, check=True)
-            self.assertEqual(len(drifted), 1)
-            self.assertIn("bespoke-shell-logic", drifted[0]["reasons"])
-            audit_rep = audit_conventions.audit_features(root, features=["demo-npm"])[0]
-            self.assertTrue(any("bespoke OS or package-manager shell logic" in i for i in audit_rep.issues))
+            self.assertEqual(tiers["gh-release"], "wave0-core")
+            self.assertEqual(tiers["wrapper-feat"], "wrapper")
+            self.assertEqual(tiers["hybrid-feat"], "hybrid")
+            self.assertEqual(tiers["standalone-feat"], "standalone")
 
     def test_detect_workarounds_catches_make_gpp_build_deps(self) -> None:
         sh = (

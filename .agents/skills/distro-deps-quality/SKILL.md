@@ -33,11 +33,10 @@ python3 scripts/audit_upstreams.py --ecosystem sdkman
 
 ## 3. Upgrading `nanolayer` & Retiring `NL-*` Workarounds
 
-1. Update `DEFAULT_NANOLAYER_VERSION` in `scripts/thin_features.py`, update `docs/nanolayer-reference.md` (current version + `Fixed In` column for any resolved `NL-*` workarounds), and update `WORKAROUND_RULES` in `scripts/audit_conventions.py`.
+1. Update `DEFAULT_NANOLAYER_VERSION` and `WORKAROUND_RULES` in `scripts/audit_conventions.py`, and update `docs/nanolayer-reference.md` (current version + `Fixed In` column for any resolved `NL-*` workarounds).
 2. Verify `scripts/library_scripts.sh` with `shellcheck --severity=warning scripts/library_scripts.sh` and `python3 -m unittest discover -s scripts -p "test_*.py" -v`, then run `python3 scripts/sync_library_scripts.py`.
-3. Sync all thin-managed features: `python3 scripts/thin_features.py sync --bump patch`.
-4. Surface newly retirable workarounds across hybrid features:
+3. Surface newly retirable workarounds across features:
    ```bash
    python3 scripts/audit_conventions.py
    ```
-5. Refactor each flagged feature individually via `/feature refactor <name>`.
+4. Refactor each flagged feature individually via `/feature refactor <name>`.

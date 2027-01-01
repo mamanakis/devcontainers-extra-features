@@ -11,7 +11,7 @@ This repository enforces a **strict non-EOL policy** for Linux distributions, la
 ```mermaid
 flowchart TD
     subgraph PR["PR & Branch Validation (test.yml)"]
-        PF["Preflight Gate<br/>dag.py validate --strict-ids<br/>dag.py check-pr-versions<br/>sync_library_scripts.py --check<br/>thin_features.py --check<br/>lint_shell.py --scope library<br/>feature_status.py readme --check<br/>dag.py mermaid --check"]
+        PF["Preflight Gate<br/>dag.py validate --strict-ids<br/>dag.py check-pr-versions<br/>sync_library_scripts.py --check<br/>lint_shell.py --scope library<br/>feature_status.py readme --check<br/>dag.py mermaid --check"]
         RES["Resolve Changed Features + Wave-0 Canaries"]
         FILT["Filter Unpublished Versions<br/>dag.py filter-unpublished"]
         MAT["Binned Test & ShellCheck Matrix<br/>(src + test .sh, Non-EOL Distros Only)"]
@@ -48,7 +48,6 @@ flowchart TD
 | `scripts/bump.py` | Semver `patch`/`minor`/`major` bumps by feature list, glob, or regex with downstream pin cascading (`--cascade`). | `bump-features.yml` | Targeted or bulk feature version bumps before a release cycle. |
 | `scripts/sync_library_scripts.py` | Syncs or checks LF-normalized `scripts/library_scripts.sh` across `src/*` and `templates/*`. | `test.yml`, `maintenance.yml`, `generate-gh-feature.yml` | Run after editing `scripts/library_scripts.sh` or scaffolding a new feature. |
 | `scripts/lint_shell.py` | Runs tiered ShellCheck static analysis across `scripts/library_scripts.sh` (`warning`), `src/<feature>/*.sh` (`error`), and `test/<feature>/*.sh` (`error`), skipping unrendered `{{...}}` templates and deduplicating synced `library_scripts.sh` copies. | `test.yml`, `release.yml`, `generate-gh-feature.yml`, `maintenance.yml` | Run `python3 scripts/lint_shell.py` repo-wide or `python3 scripts/lint_shell.py <feature>` before opening a PR. |
-| `scripts/thin_features.py` | Classifies features by tier, renders canonical `install.sh` from `templates/thin/*` via `"x-thin"` metadata, and enforces zero drift (`--check`). | `test.yml` | Run `thin_features.py classify` or `thin_features.py sync --feature <id> --bump patch`. |
 | `scripts/feature_status.py` | Renders SVG badges + `status.json` (with GHCR backfill) and syncs alphabetical `README.md` badge tables. | `update-status.yml`, `test.yml`, `generate-gh-feature.yml` | Run `feature_status.py readme` after adding or archiving features. |
 | `scripts/ci_test_helpers.py` | Matrix binning, transient `GITHUB_TOKEN` injection, BuildKit log slicing, and root-cause failure grouping. | `test.yml` | Verified via `python3 -m unittest discover -s scripts -p "test_*.py"`. |
 | `scripts/audit_upstreams.py` | Audits upstream health across `gh-release`, `sdkman`, `homebrew`, `npm`, `pipx`, and `asdf`. | `maintenance.yml` | Run with `--feature <name>` or `--ecosystem <eco>` during triage. |

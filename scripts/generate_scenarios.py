@@ -165,9 +165,9 @@ def generate_for_feature(
             written.append(scen_path)
 
         binary_hint = None
-        x_thin = meta.get("x-thin")
-        if isinstance(x_thin, dict) and x_thin.get("binaryNames"):
-            binary_hint = str(x_thin["binaryNames"]).split(",")[0].strip()
+        bin_match = re.search(r"""--option\s+binaryNames=['"]?([^'"\s]+)['"]?""", sh_text)
+        if bin_match:
+            binary_hint = bin_match.group(1).split(",")[0].strip()
 
         baseline = test_dir / "test.sh"
         if not baseline.is_file():

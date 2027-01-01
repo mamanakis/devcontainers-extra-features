@@ -1,6 +1,6 @@
 {
     "id": "erlang-asdf",
-    "version": "2.0.25",
+    "version": "2.0.26",
     "name": "Erlang (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/erlang-asdf",
     "description": "Erlang is a general-purpose, concurrent, functional programming language, and a garbage-collected runtime system.",
@@ -16,12 +16,5 @@
     },
     "installsAfter": [
         "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package"
-    ],
-    "x-thin": {
-        "kind": "asdf",
-        "plugin": "erlang",
-        "extraOptions": {
-            "buildDeps": "build-essential,autoconf,m4,libssl-dev,libgl1-mesa-dev,libglu1-mesa-dev,libpng-dev,libssh-dev,unixodbc-dev,xsltproc,fop,libxml2-utils,libncurses-dev,default-jdk,procps"
-        }
-    }
+    ]
 }

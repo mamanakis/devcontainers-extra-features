@@ -1,6 +1,6 @@
 {
     "id": "ruby-asdf",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "name": "Ruby (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ruby-asdf",
     "description": "Installs Ruby via asdf.",
@@ -16,12 +16,5 @@
     },
     "installsAfter": [
         "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package"
-    ],
-    "x-thin": {
-        "kind": "asdf",
-        "plugin": "ruby",
-        "extraOptions": {
-            "buildDeps": "build-essential,gnupg2,libreadline-dev,procps,dirmngr,gawk,autoconf,automake,bison,libffi-dev,libgdbm-dev,libncurses-dev,libsqlite3-dev,libtool,libyaml-dev,pkg-config,sqlite3,zlib1g-dev,libgmp-dev,libssl-dev"
-        }
-    }
+    ]
 }

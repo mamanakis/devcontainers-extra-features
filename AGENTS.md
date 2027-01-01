@@ -6,7 +6,7 @@ This repository builds and publishes Dev Container Features to `ghcr.io/mamanaki
 
 1. **Mandatory Semver Bump:** Any modification under `src/<feature>/` **must** increment `"version"` in `src/<feature>/devcontainer-feature.json` (numeric semver, e.g., `1.0.9 -> 1.0.10`). Use `scripts/bump.py` for targeted or cascaded bumps.
 2. **Strict Non-EOL Policy (`SUPPORT.md`):** Never add or keep EOL Linux distributions (`debian:buster`, `ubuntu:focal`, etc.), EOL language runtime defaults, or archived/deleted upstreams. All tests must target active non-EOL base images (`mcr.microsoft.com/devcontainers/base:debian`, `base:ubuntu`, `base:alpine`).
-3. **Thin-Redirect Default (`scripts/thin_features.py`):** Prefer declarative `"x-thin"` metadata + `templates/thin/<kind>/install.sh.tmpl` for single-binary `gh-release`, `apt-get`, `homebrew`, `npm`, `pipx`, `asdf`, and `sdkman` wrappers. Use hybrid or standalone scripts only when justified by `MAINTAINING.md`.
+3. **Wave 1 Wrapper Default:** Prefer Wave 1 `wrapper` scripts calling exact-pinned Wave 0 installers (`gh-release`, `apt-get-packages`, `homebrew-package`, `npm-package`, `pipx-package`, `asdf-package`, `sdkman`) via `ensure_nanolayer`. Use hybrid or standalone scripts only when justified by `MAINTAINING.md`.
 4. **Exact Wave 0 OCI Pins & Synced Helpers:** Pin sibling Wave 0 feature references in `install.sh` to exact semver tags (e.g., `gh-release:1.0.29`), pin `nanolayer` to `v0.7.0` (see `docs/nanolayer-reference.md`), and keep all `library_scripts.sh` copies byte-identical to `scripts/library_scripts.sh` with LF line endings.
 5. **OCI ID Stability & Naming:** Never rename existing published feature IDs. For new features, use bare `<tool>` for the primary installer and `<tool>-<manager>` (`-apt-get`, `-homebrew`, `-npm`, `-pipx`, `-asdf`, `-sdkman`) for package-manager variants; directory name must match `"id"`.
 
@@ -17,7 +17,6 @@ Run these checks before finishing any PR or feature change:
 ```bash
 python3 scripts/dag.py validate --strict-ids
 python3 scripts/sync_library_scripts.py --check
-python3 scripts/thin_features.py --check
 python3 scripts/feature_status.py readme --check
 python3 scripts/dag.py mermaid --check
 python3 -m unittest discover -s scripts -p "test_*.py" -v

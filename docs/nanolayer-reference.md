@@ -12,7 +12,7 @@ This document is the canonical reference for `nanolayer` usage, `scripts/library
 
 | Subcommand | Common Flags | Notes |
 | :--- | :--- | :--- |
-| `install devcontainer-feature <oci-ref>` | `--option key=value` | Primary entry point for all Wave 1+ thin redirect features. Always pin exact Wave 0 versions (e.g., `gh-release:1.0.29`). |
+| `install devcontainer-feature <oci-ref>` | `--option key=value` | Primary entry point for all Wave 1+ wrapper features. Always pin exact Wave 0 versions (e.g., `gh-release:1.0.29`). |
 | `install gh-release <owner/repo> <binaries>` | `--version`, `--asset-regex`, `--additional-flags`, `--lib-location` | Used inside Wave 0 `src/gh-release`. |
 | `install apt-get <packages>` / `install apt <packages>` | `--ppas`, `--force-ppas-on-non-ubuntu` | Flags must appear **before** positional `PACKAGES`. |
 | `install npm <package>` | `--version` | Used inside Wave 0 `src/npm-package`. |
@@ -47,7 +47,7 @@ All feature scripts sourcing `. ./library_scripts.sh` receive POSIX `sh`-compati
 | Workaround ID | Detected Pattern in `install.sh` | Why Introduced | Upstream `nanolayer` Resolution | Fixed In | `/feature refactor` Cleanup Action |
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | `NL-ARCH-X86` | `--no-filter-assets-by-architecture` / `--no-filter-assets-by-bitness` | Bare `*_x86` 64-bit Linux binaries rejected as `I386` (`opengrep`). | Unambiguous `--asset-regex` bypass or bare-`x86` 64-bit fallback in `AssetResolver`. | `unreleased` | Remove `additionalFlags` override. |
-| `NL-LIBC-MUSL` | `/sbin/apk` + `libmusl` / `64bit` custom `assetRegex` | `musl` vs `glibc` tie-breaking & `64bit` alias (`ory-*`). | Target libc auto-detection + `64bit` -> `x86_64` alias in `AssetResolver`. | `unreleased` | Convert custom arch/libc shell block to standard thin `gh-release`. |
+| `NL-LIBC-MUSL` | `/sbin/apk` + `libmusl` / `64bit` custom `assetRegex` | `musl` vs `glibc` tie-breaking & `64bit` alias (`ory-*`). | Target libc auto-detection + `64bit` -> `x86_64` alias in `AssetResolver`. | `unreleased` | Convert custom arch/libc shell block to standard `gh-release`. |
 | `NL-COMPACT-ARCH` | `uname -m` mapping for `linuxamd64`, Rust triples, `_static` | Multi-variant release assets (`akamai-cli`, `opa`, `codename-goose`). | Compact arch aliases & `_static` tie-breaker in `AssetResolver`. | `unreleased` | Strip `uname -m` block and redundant `assetRegex`. |
 | `NL-NOUNSET` | Legacy `library_scripts.sh` unset vars under `set -eu` | Older `library_scripts.sh` copies referenced unset vars under `nounset`. | Full `${var:-}` POSIX hygiene in canonical `scripts/library_scripts.sh`. | `v0.7.0` | Sync `library_scripts.sh` via `sync_library_scripts.py`; `set -eu` is now safe. |
 | `NL-BUILD-DEPS` | Manual `apt-get-packages` (`build-essential`, `python3`, `bison`) alongside `npm-package`/`asdf-package` | `node-gyp` & source `asdf` plugin builds (`n8n`, `postgres-asdf`). | Declarative `buildDeps` option in Wave 0 `npm-package:1.1.1` / `asdf-package:1.1.0`. | `v0.7.0` | Replace manual `apt-get-packages` block with declarative `buildDeps`. |

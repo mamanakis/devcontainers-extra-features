@@ -1,6 +1,6 @@
 {
     "id": "ccache-asdf",
-    "version": "2.0.23",
+    "version": "2.0.24",
     "name": "Ccache (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/ccache-asdf",
     "description": "Ccache is a compiler cache. It speeds up recompilation by caching previous compilations and detecting when the same compilation is being done again.",
@@ -16,12 +16,5 @@
     },
     "installsAfter": [
         "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package"
-    ],
-    "x-thin": {
-        "kind": "asdf",
-        "plugin": "ccache",
-        "extraOptions": {
-            "buildDeps": "build-essential,cmake"
-        }
-    }
+    ]
 }

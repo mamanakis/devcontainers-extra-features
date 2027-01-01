@@ -19,7 +19,28 @@ import audit_eol  # noqa: E402
 import dag  # noqa: E402
 import lint_shell  # noqa: E402
 import sync_library_scripts  # noqa: E402
-import thin_features  # noqa: E402
+
+DEFAULT_NANOLAYER_VERSION = "v0.7.0"
+UPSTREAM_TO_FAMILY: dict[str, str] = {
+    "gh-release": "gh-release",
+    "apt-get-packages": "apt-get",
+    "homebrew-package": "homebrew",
+    "npm-package": "npm",
+    "pipx-package": "pipx",
+    "asdf-package": "asdf",
+    "sdkman": "sdkman",
+}
+WAVE0_CORE_FEATURES: frozenset[str] = dag.WAVE0_BASE_FEATURES | frozenset({"bash-command"})
+
+COMMENT_LINE_RE = re.compile(r"^\s*#.*$", re.MULTILINE)
+ROOT_CHECK_BLOCK_RE = re.compile(
+    r'if\s+\[\s*"\$\(id -u\)"\s*-ne\s*0\s*\];\s*then[\s\S]*?\bfi\b',
+    re.MULTILINE,
+)
+BESPOKE_LOGIC_RE = re.compile(
+    r"(?:^|[;\s|&])(?:curl|wget|tar|unzip|apt-get(?!-packages)|apk|dnf|yum|case|if|for|while|clean_download|updaterc)\b",
+    re.MULTILINE,
+)
 
 KNOWN_EOL_RELEASES: dict[str, frozenset[str]] = {
     "debian": frozenset({"8", "9", "10", "11"}),
@@ -49,7 +70,7 @@ WORKAROUND_RULES: tuple[WorkaroundRule, ...] = (
         "NL-LIBC-MUSL",
         "Manual Alpine/musl libc or 64bit assetRegex branching",
         "unreleased",
-        "Convert custom arch/libc shell block to standard thin gh-release",
+        "Convert custom arch/libc shell block to standard gh-release",
     ),
     WorkaroundRule(
         "NL-COMPACT-ARCH",
@@ -64,6 +85,63 @@ WORKAROUND_RULES: tuple[WorkaroundRule, ...] = (
         "Replace manual apt-get-packages block with declarative Wave 0 buildDeps",
     ),
 )
+
+
+def _strip_standard_boilerplate(install_sh_text: str) -> str:
+    cleaned = COMMENT_LINE_RE.sub("", install_sh_text)
+    cleaned = ROOT_CHECK_BLOCK_RE.sub("", cleaned)
+    return cleaned
+
+
+def has_bespoke_shell_logic(install_sh_text: str) -> bool:
+    """Return True if install.sh contains bespoke OS or package-manager shell logic."""
+    return bool(BESPOKE_LOGIC_RE.search(_strip_standard_boilerplate(install_sh_text)))
+
+
+def classify_feature(
+    feat_name: str,
+    node: dag.FeatureNode,
+    install_sh_text: str,
+) -> dict[str, str]:
+    """Classify a feature into wave0-core, wrapper, hybrid, or standalone."""
+    if feat_name in WAVE0_CORE_FEATURES:
+        return {
+            "feature": feat_name,
+            "tier": "wave0-core",
+            "family": UPSTREAM_TO_FAMILY.get(feat_name, feat_name),
+        }
+
+    uses_nanolayer = "ensure_nanolayer" in install_sh_text or "nanolayer" in install_sh_text
+    stripped_sh = _strip_standard_boilerplate(install_sh_text)
+    if len(node.deps) == 1 and node.deps[0] in UPSTREAM_TO_FAMILY and uses_nanolayer:
+        if not has_bespoke_shell_logic(install_sh_text):
+            return {
+                "feature": feat_name,
+                "tier": "wrapper",
+                "family": UPSTREAM_TO_FAMILY[node.deps[0]],
+            }
+
+    if (
+        feat_name.endswith("-sdkman")
+        and node.deps == ("bash-command",)
+        and uses_nanolayer
+        and "sdk install" in stripped_sh
+        and not has_bespoke_shell_logic(install_sh_text)
+    ):
+        return {
+            "feature": feat_name,
+            "tier": "wrapper",
+            "family": "sdkman",
+        }
+
+    if uses_nanolayer or node.deps:
+        return {
+            "feature": feat_name,
+            "tier": "hybrid",
+            "family": ",".join(node.deps) if node.deps else "nanolayer",
+        }
+
+    return {"feature": feat_name, "tier": "standalone", "family": "none"}
 
 
 def _ver_tuple(raw: str) -> tuple[int, int, int] | None:
@@ -200,7 +278,7 @@ def audit_features(
     src_root: pathlib.Path | None = None,
     features: list[str] | None = None,
     namespace: str = dag.DEFAULT_NAMESPACE,
-    nanolayer_version: str = thin_features.DEFAULT_NANOLAYER_VERSION,
+    nanolayer_version: str = DEFAULT_NANOLAYER_VERSION,
     check_shellcheck: bool = False,
     shellcheck_bin: str | None = None,
 ) -> list[FeatureAuditReport]:
@@ -242,7 +320,7 @@ def audit_features(
         install_sh = node.path / "install.sh"
         sh_text = install_sh.read_text(encoding="utf-8", errors="replace") if install_sh.is_file() else ""
 
-        cls = thin_features.classify_feature(name, node, meta, sh_text)
+        cls = classify_feature(name, node, sh_text)
         issues: list[str] = []
         warnings: list[str] = []
 
@@ -250,8 +328,6 @@ def audit_features(
             issues.append(f"id '{node.feature_id}' does not match directory '{name}'")
         if not dag.SEMVER_RE.match(node.version):
             issues.append(f"invalid semver '{node.version}'")
-        if cls["tier"] == "thin-managed" and thin_features.has_bespoke_shell_logic(sh_text):
-            issues.append("thin-managed feature contains bespoke OS or package-manager shell logic")
 
         for pin in node.pins:
             if pin.dependency in nodes and pin.pinned_version != nodes[pin.dependency].version:
@@ -340,7 +416,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=pathlib.Path, default=pathlib.Path("."))
     parser.add_argument("--src", type=pathlib.Path, default=None)
     parser.add_argument("--namespace", default=dag.DEFAULT_NAMESPACE)
-    parser.add_argument("--nanolayer-version", default=thin_features.DEFAULT_NANOLAYER_VERSION)
+    parser.add_argument("--nanolayer-version", default=DEFAULT_NANOLAYER_VERSION)
     parser.add_argument("--shellcheck", action="store_true", help="Include ShellCheck static analysis per feature")
     parser.add_argument("--json", action="store_true", dest="as_json")
     parser.add_argument("--fail-on-issues", action="store_true")

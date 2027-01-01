@@ -35,11 +35,10 @@ Use this skill for cross-feature maintenance, releases, and CI operations.
   gh workflow run release.yml -f run_tests=true -f wave=all -f dry_run=false
   ```
 
-### 3. Sync Docs, Thin Templates, Helpers & Status Badges
+### 3. Sync Docs, Helpers & Status Badges
 
 ```bash
 python3 scripts/sync_library_scripts.py
-python3 scripts/thin_features.py sync --bump patch
 python3 scripts/feature_status.py readme
 python3 scripts/dag.py mermaid --sync
 ```

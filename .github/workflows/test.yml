@@ -117,7 +117,6 @@ jobs:
             python3 scripts/lint_shell.py --features "$TARGET_FEATURES" --require-shellcheck
           fi
           python3 scripts/sync_library_scripts.py --check
-          python3 scripts/thin_features.py --check
           python3 scripts/feature_status.py readme --check
           python3 scripts/dag.py mermaid --check
           python3 scripts/lint_shell.py --scope library --require-shellcheck
