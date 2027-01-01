@@ -1,6 +1,6 @@
 #!/bin/sh
 
-set -e
+set -eu
 
 . ./library_scripts.sh
 
@@ -11,20 +11,12 @@ set -e
 # of the script
 ensure_nanolayer nanolayer_location "v0.8.0"
 
-
-arch="$(uname -m)"
-case "$arch" in
-    x86_64|amd64) asset_arch="amd64" ;;
-    aarch64|arm64) asset_arch="arm64" ;;
-    *) echo "Unsupported architecture: $arch" >&2; exit 1 ;;
-esac
-
-$nanolayer_location \
+"$nanolayer_location" \
     install \
     devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.30" \
-    --option repo='open-policy-agent/opa' --option binaryNames='opa' --option version="$VERSION" --option assetRegex="^opa_linux_${asset_arch}_static$"
-
-
+    --option repo='open-policy-agent/opa' \
+    --option binaryNames='opa' \
+    --option version="${VERSION:-latest}"
 
 echo 'Done!'

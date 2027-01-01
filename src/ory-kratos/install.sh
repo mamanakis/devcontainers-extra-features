@@ -1,6 +1,6 @@
 #!/bin/sh
 
-set -e
+set -eu
 
 . ./library_scripts.sh
 
@@ -11,26 +11,13 @@ set -e
 # of the script
 ensure_nanolayer nanolayer_location "v0.8.0"
 
-
-arch="$(uname -m)"
-case "$arch" in
-    x86_64|amd64) asset_arch="64bit" ;;
-    aarch64|arm64) asset_arch="arm64" ;;
-    *) echo "Unsupported architecture: $arch" >&2; exit 1 ;;
-esac
-
-if [ -x "/sbin/apk" ]; then
-    asset_variant="sqlite_libmusl"
-else
-    asset_variant="sqlite"
-fi
-
-$nanolayer_location \
+"$nanolayer_location" \
     install \
     devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.30" \
-    --option repo='ory/kratos' --option binaryNames='kratos' --option version="$VERSION" --option assetRegex="^kratos_.*-linux_${asset_variant}_${asset_arch}\.tar\.gz$"
-
-
+    --option repo='ory/kratos' \
+    --option binaryNames='kratos' \
+    --option version="${VERSION:-latest}" \
+    --option assetRegex='^kratos_.*-linux_sqlite_.*\.tar\.gz$'
 
 echo 'Done!'

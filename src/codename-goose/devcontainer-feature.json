@@ -1,6 +1,6 @@
 {
     "id": "codename-goose",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "name": "codename-goose (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/codename-goose",
     "description": "Installs codename-goose from GitHub Releases.",
@@ -17,12 +17,11 @@
             "type": "string"
         },
         "assetRegex": {
-            "default": "^goose-x86_64-unknown-linux-gnu\\.tar\\.bz2$",
-            "description": "Regex used to select a single release asset archive.",
+            "default": "^goose-[^-]+-unknown-linux-(gnu|musl)\\.tar\\.(gz|bz2)$",
+            "description": "Regex used to disambiguate standard CLI release archives from vulkan/acp variants.",
             "proposals": [
-                "^goose-x86_64-unknown-linux-gnu\\.tar\\.bz2$",
-                "^goose-aarch64-unknown-linux-gnu\\.tar\\.bz2$",
-                "^goose-x86_64-unknown-linux-gnu\\.tar\\.gz$"
+                "^goose-[^-]+-unknown-linux-(gnu|musl)\\.tar\\.(gz|bz2)$",
+                "^goose-[^-]+-unknown-linux-gnu-vulkan\\.tar\\.(gz|bz2)$"
             ],
             "type": "string"
         }
