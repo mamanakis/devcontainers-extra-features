@@ -121,19 +121,19 @@
       "version": "1.0.15"
     },
     "apt-get-packages": {
-      "build_date": "2026-12-30",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "apt-get-packages",
-      "published_version": "1.0.10",
+      "published_version": "1.0.11",
       "version": "1.0.11"
     },
     "apt-packages": {
-      "build_date": "2026-12-30",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "apt-packages",
-      "published_version": "1.0.8",
+      "published_version": "1.0.9",
       "version": "1.0.9"
     },
     "archon": {
@@ -273,11 +273,11 @@
       "version": "1.0.15"
     },
     "bash-command": {
-      "build_date": "2026-12-30",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "bash-command",
-      "published_version": "1.0.4",
+      "published_version": "1.0.5",
       "version": "1.0.5"
     },
     "bazel-compile-commands": {
@@ -513,11 +513,11 @@
       "version": "1.0.13"
     },
     "claude-code": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "claude-code",
-      "published_version": "2.0.5",
+      "published_version": "2.0.6",
       "version": "2.0.6"
     },
     "clojure-asdf": {
@@ -761,11 +761,11 @@
       "version": "1.0.6"
     },
     "d": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "d",
-      "published_version": "1.0.6",
+      "published_version": "1.0.7",
       "version": "1.0.7"
     },
     "dart": {
@@ -1217,11 +1217,11 @@
       "version": "1.0.20"
     },
     "gh-release": {
-      "build_date": "2026-12-30",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "gh-release",
-      "published_version": "1.0.29",
+      "published_version": "1.0.30",
       "version": "1.0.30"
     },
     "git-lfs": {
@@ -1401,11 +1401,11 @@
       "version": "2.0.19"
     },
     "haskell": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "haskell",
-      "published_version": "2.2.7",
+      "published_version": "2.2.8",
       "version": "2.2.8"
     },
     "hatch": {
@@ -1433,19 +1433,19 @@
       "version": "1.0.5"
     },
     "heroku-cli": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "heroku-cli",
-      "published_version": "1.0.8",
+      "published_version": "1.0.9",
       "version": "1.0.9"
     },
     "homebrew-package": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "homebrew-package",
-      "published_version": "1.0.14",
+      "published_version": "1.0.15",
       "version": "1.0.15"
     },
     "hotel": {
@@ -1625,11 +1625,11 @@
       "version": "2.0.20"
     },
     "jfrog-cli": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jfrog-cli",
-      "published_version": "1.0.11",
+      "published_version": "1.0.13",
       "version": "1.0.13"
     },
     "jfrog-cli-homebrew": {
@@ -2305,11 +2305,11 @@
       "version": "2.0.20"
     },
     "netdata": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "netdata",
-      "published_version": "1.0.13",
+      "published_version": "1.0.15",
       "version": "1.0.15"
     },
     "netlify-cli": {
@@ -2609,11 +2609,11 @@
       "version": "2.0.22"
     },
     "pipx-package": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "pipx-package",
-      "published_version": "1.1.15",
+      "published_version": "1.1.16",
       "version": "1.1.16"
     },
     "pnpm": {
@@ -2753,11 +2753,11 @@
       "version": "1.0.11"
     },
     "pulumi": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "pulumi",
-      "published_version": "1.2.7",
+      "published_version": "1.2.8",
       "version": "1.2.8"
     },
     "pushgateway": {
@@ -2977,11 +2977,11 @@
       "version": "2.0.20"
     },
     "sdkman": {
-      "build_date": null,
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "sdkman",
-      "published_version": null,
+      "published_version": "1.1.2",
       "version": "1.1.2"
     },
     "sentinel-asdf": {
@@ -3209,11 +3209,11 @@
       "version": "1.0.11"
     },
     "tailscale": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tailscale",
-      "published_version": "1.0.14",
+      "published_version": "1.0.16",
       "version": "1.0.16"
     },
     "talosctl": {
@@ -3537,11 +3537,11 @@
       "version": "1.0.7"
     },
     "uv-tool": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "uv-tool",
-      "published_version": "1.0.2",
+      "published_version": "1.0.5",
       "version": "1.0.5"
     },
     "vault-asdf": {
@@ -3609,19 +3609,19 @@
       "version": "1.0.11"
     },
     "vscode-cli": {
-      "build_date": "2026-12-30",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "vscode-cli",
-      "published_version": "1.0.4",
+      "published_version": "1.0.5",
       "version": "1.0.5"
     },
     "vscode-server": {
-      "build_date": "2026-12-30",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "vscode-server",
-      "published_version": "1.0.4",
+      "published_version": "1.0.5",
       "version": "1.0.5"
     },
     "vtop": {
@@ -3673,11 +3673,11 @@
       "version": "2.0.20"
     },
     "webi-packages": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "webi-packages",
-      "published_version": "1.0.4",
+      "published_version": "1.0.5",
       "version": "1.0.5"
     },
     "webtau-sdkman": {
@@ -3785,22 +3785,22 @@
       "version": "2.0.22"
     },
     "zig": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "zig",
-      "published_version": "1.1.5",
+      "published_version": "1.1.6",
       "version": "1.1.6"
     },
     "zsh-plugins": {
-      "build_date": "2026-12-31",
+      "build_date": "2027-01-01",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "zsh-plugins",
-      "published_version": "0.0.8",
+      "published_version": "0.0.9",
       "version": "0.0.9"
     }
   },
   "schema_version": 1,
-  "updated_at": "2027-01-01T07:53:29Z"
+  "updated_at": "2027-01-01T07:56:28Z"
 }
