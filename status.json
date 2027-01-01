@@ -5,6 +5,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "act",
+      "last_tested_upstream": "v0.2.99",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -21,6 +22,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "actionlint",
+      "last_tested_upstream": "v1.7.12",
       "published_version": "1.0.13",
       "version": "1.0.13"
     },
@@ -29,6 +31,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "actions-runner",
+      "last_tested_upstream": "v2.339.1",
       "published_version": "1.0.19",
       "version": "1.0.19"
     },
@@ -45,6 +48,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "age",
+      "last_tested_upstream": "v1.4.0",
       "published_version": "1.0.22",
       "version": "1.0.22"
     },
@@ -53,6 +57,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "age-keygen",
+      "last_tested_upstream": "v1.4.0",
       "published_version": "1.0.23",
       "version": "1.0.23"
     },
@@ -61,6 +66,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "akamai-cli",
+      "last_tested_upstream": "v2.0.6",
       "published_version": "1.0.13",
       "version": "1.0.13"
     },
@@ -69,6 +75,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "alertmanager",
+      "last_tested_upstream": "v0.35.1",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -85,6 +92,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "amplify-cli",
+      "last_tested_upstream": "14.7.0",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -93,6 +101,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "angular-cli",
+      "last_tested_upstream": "22.3.2",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -101,6 +110,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ansible",
+      "last_tested_upstream": "2.22.1",
       "published_version": "2.1.7",
       "version": "2.1.7"
     },
@@ -117,6 +127,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "apko",
+      "last_tested_upstream": "v1.6.0",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -141,6 +152,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "archon",
+      "last_tested_upstream": "v0.21.2",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -149,6 +161,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "argo-cd",
+      "last_tested_upstream": "v3.6.7",
       "published_version": "1.1.6",
       "version": "1.1.6"
     },
@@ -157,6 +170,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "argo-workflows",
+      "last_tested_upstream": "v4.1.8",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -181,6 +195,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "assemblyscript",
+      "last_tested_upstream": "0.28.21",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -189,6 +204,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "atlantis",
+      "last_tested_upstream": "v0.50.0",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -197,6 +213,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "atmos",
+      "last_tested_upstream": "v1.236.0",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -205,6 +222,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "auditjs",
+      "last_tested_upstream": "5.0.2",
       "published_version": "1.0.11",
       "version": "1.0.11"
     },
@@ -213,6 +231,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "autoenv",
+      "last_tested_upstream": "0.3.0",
       "published_version": "1.0.11",
       "version": "1.0.11"
     },
@@ -221,6 +240,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "aws-cdk",
+      "last_tested_upstream": "2.1153.0",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -229,6 +249,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "aws-eb-cli",
+      "last_tested_upstream": "3.27.9",
       "published_version": "1.0.22",
       "version": "1.0.22"
     },
@@ -237,6 +258,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "aws-sso-cli",
+      "last_tested_upstream": "v2.4.1",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -245,6 +267,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "aztfexport",
+      "last_tested_upstream": "v0.21.1",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -261,6 +284,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "bandit",
+      "last_tested_upstream": "1.9.4",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -269,6 +293,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "bartib",
+      "last_tested_upstream": "v1.1.0",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -285,6 +310,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "bazel-compile-commands",
+      "last_tested_upstream": "bazel-compile-commands-v0.22.4",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -293,6 +319,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "beehive",
+      "last_tested_upstream": "v0.4.0",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -301,6 +328,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "bigcommerce-stencil-cli",
+      "last_tested_upstream": "10.2.2",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -309,6 +337,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "bikeshed",
+      "last_tested_upstream": "9.1.1",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -317,6 +346,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "bin",
+      "last_tested_upstream": "v0.30.4",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -325,6 +355,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "bitwarden-cli",
+      "last_tested_upstream": "web-v2026.11.6",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -333,6 +364,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "black",
+      "last_tested_upstream": "26.12.0",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -341,6 +373,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "blackbox-exporter",
+      "last_tested_upstream": "v0.30.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -349,6 +382,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "boilerplate",
+      "last_tested_upstream": "v0.18.0",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -357,6 +391,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "bomber",
+      "last_tested_upstream": "v0.5.1",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -373,6 +408,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "bower",
+      "last_tested_upstream": "1.8.14",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -389,6 +425,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "brownie",
+      "last_tested_upstream": "1.22.2",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -397,6 +434,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "browserify",
+      "last_tested_upstream": "17.0.1",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -405,6 +443,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "btm",
+      "last_tested_upstream": "0.16.1",
       "published_version": "1.0.23",
       "version": "1.0.23"
     },
@@ -413,6 +452,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "btop-homebrew",
+      "last_tested_upstream": "1.4.8",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -429,6 +469,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "budibase-cli",
+      "last_tested_upstream": "4.6.0",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -437,6 +478,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "buku",
+      "last_tested_upstream": "5.2",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -445,6 +487,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "bun",
+      "last_tested_upstream": "bun-v1.5.0",
       "published_version": "1.1.6",
       "version": "1.1.6"
     },
@@ -461,6 +504,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "caddy",
+      "last_tested_upstream": "v2.11.9",
       "published_version": "1.0.17",
       "version": "1.0.17"
     },
@@ -477,6 +521,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "cert-manager",
+      "last_tested_upstream": "v2.7.0",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -485,6 +530,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "checkov",
+      "last_tested_upstream": "3.4.20",
       "published_version": "1.0.22",
       "version": "1.0.22"
     },
@@ -501,6 +547,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "chisel",
+      "last_tested_upstream": "v1.13.1",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -509,6 +556,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "circleci-cli",
+      "last_tested_upstream": "v1.23.0",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -533,6 +581,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "cloud-nuke",
+      "last_tested_upstream": "v0.53.0",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -541,6 +590,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "cloudflare-wrangler",
+      "last_tested_upstream": "4.177.0",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -549,6 +599,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "cloudflared",
+      "last_tested_upstream": "2026.12.2",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -557,6 +608,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "cloudflared-fips",
+      "last_tested_upstream": "2026.12.2",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -565,6 +617,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "cloudinary-cli",
+      "last_tested_upstream": "1.18.0",
       "published_version": "1.0.22",
       "version": "1.0.22"
     },
@@ -573,6 +626,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "cmake",
+      "last_tested_upstream": "v4.5.2",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -589,6 +643,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "codebuddy-code",
+      "last_tested_upstream": "2.193.0",
       "published_version": "1.0.5",
       "version": "1.0.5"
     },
@@ -597,6 +652,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "codefresh-cli",
+      "last_tested_upstream": "v3.0.0",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -605,6 +661,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "codename-goose",
+      "last_tested_upstream": "v1.64.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -613,6 +670,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "composer",
+      "last_tested_upstream": "2.11.4",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -645,6 +703,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "consul-exporter",
+      "last_tested_upstream": "v0.13.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -653,6 +712,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "cookiecutter",
+      "last_tested_upstream": "2.7.1",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -661,6 +721,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "copier",
+      "last_tested_upstream": "9.19.3",
       "published_version": "7.0.20",
       "version": "7.0.20"
     },
@@ -669,6 +730,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "corepack",
+      "last_tested_upstream": "0.37.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -677,6 +739,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "cosign",
+      "last_tested_upstream": "v3.1.7",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -685,6 +748,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "coverage-py",
+      "last_tested_upstream": "7.18.1",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -693,6 +757,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "croc",
+      "last_tested_upstream": "v11.7.5",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -717,6 +782,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "curl-homebrew",
+      "last_tested_upstream": "8.24.0",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -725,6 +791,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "cve-bin-tool",
+      "last_tested_upstream": "3.4",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -741,6 +808,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "cyclonedx-cli",
+      "last_tested_upstream": "v0.33.1",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -749,6 +817,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "cyclonedx-python",
+      "last_tested_upstream": "9.0.2",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -757,6 +826,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "cz-cli",
+      "last_tested_upstream": "6.1.1",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -789,6 +859,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "dashlane-cli",
+      "last_tested_upstream": "v6.2652.0",
       "published_version": "1.0.19",
       "version": "1.0.19"
     },
@@ -797,6 +868,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "datadog-ci-cli",
+      "last_tested_upstream": "v6.0.0",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -805,6 +877,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "datasette",
+      "last_tested_upstream": "0.65.7",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -813,6 +886,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "dbt-coverage",
+      "last_tested_upstream": "0.5.0",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -829,6 +903,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ddgr-homebrew",
+      "last_tested_upstream": "2.3",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -837,6 +912,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "deno",
+      "last_tested_upstream": "v2.9.10",
       "published_version": "1.0.11",
       "version": "1.0.11"
     },
@@ -853,6 +929,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "devcontainers-cli",
+      "last_tested_upstream": "0.93.0",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -861,6 +938,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "digitalocean-cli",
+      "last_tested_upstream": "v2.20.0",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -869,6 +947,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "direnv",
+      "last_tested_upstream": "v2.38.2",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -885,6 +964,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "dive",
+      "last_tested_upstream": "v0.13.1",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -893,6 +973,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "dnote",
+      "last_tested_upstream": "cli-v0.19.0",
       "published_version": "1.0.15",
       "version": "1.0.15"
     },
@@ -917,6 +998,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "driftctl",
+      "last_tested_upstream": "v0.40.0",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -925,6 +1007,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "drone-cli",
+      "last_tested_upstream": "v1.9.0",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -933,6 +1016,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "dua",
+      "last_tested_upstream": "v3.2.0",
       "published_version": "1.0.20",
       "version": "1.0.20"
     },
@@ -941,6 +1025,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "duf",
+      "last_tested_upstream": "v0.9.1",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -949,6 +1034,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "dufs",
+      "last_tested_upstream": "v0.49.0",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -957,6 +1043,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "eas-cli",
+      "last_tested_upstream": "28.5.0",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -965,6 +1052,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "edge-impulse-cli",
+      "last_tested_upstream": "1.42.0",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -973,6 +1061,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "eget",
+      "last_tested_upstream": "v1.3.4",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -997,6 +1086,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ember-cli",
+      "last_tested_upstream": "7.5.0",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -1005,6 +1095,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "envoy",
+      "last_tested_upstream": "v1.40.2",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -1013,6 +1104,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "epinio",
+      "last_tested_upstream": "v1.14.5",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -1029,6 +1121,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "etcd",
+      "last_tested_upstream": "v3.7.5",
       "published_version": "1.0.18",
       "version": "1.0.18"
     },
@@ -1037,6 +1130,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "exa",
+      "last_tested_upstream": "v0.10.1",
       "published_version": "1.0.22",
       "version": "1.0.22"
     },
@@ -1045,6 +1139,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "exercism-cli",
+      "last_tested_upstream": "v3.5.9",
       "published_version": "1.0.13",
       "version": "1.0.13"
     },
@@ -1053,6 +1148,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "express-generator",
+      "last_tested_upstream": "4.16.1",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -1061,6 +1157,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "eza",
+      "last_tested_upstream": "v0.23.5",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -1069,6 +1166,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "fd",
+      "last_tested_upstream": "v10.5.2",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -1085,6 +1183,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ffmpeg-homebrew",
+      "last_tested_upstream": "9.1",
       "published_version": "1.0.27",
       "version": "1.0.27"
     },
@@ -1093,6 +1192,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "firebase-cli",
+      "last_tested_upstream": "16.0.1",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -1109,6 +1209,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "fkill",
+      "last_tested_upstream": "9.0.0",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -1117,6 +1218,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "flake8",
+      "last_tested_upstream": "7.5.0",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -1133,6 +1235,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "flit",
+      "last_tested_upstream": "4.2.0",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -1141,6 +1244,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "former2-cli",
+      "last_tested_upstream": "0.2.83",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -1157,6 +1261,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "fossil-homebrew",
+      "last_tested_upstream": "2.28",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -1165,6 +1270,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "fulcio",
+      "last_tested_upstream": "v1.10.2",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -1173,6 +1279,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "fzf",
+      "last_tested_upstream": "v0.77.0",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -1189,6 +1296,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ganache",
+      "last_tested_upstream": "7.9.2",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -1197,6 +1305,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "gcovr",
+      "last_tested_upstream": "8.9",
       "published_version": "1.0.5",
       "version": "1.0.5"
     },
@@ -1205,6 +1314,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "gdbgui",
+      "last_tested_upstream": "0.15.3.0",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -1213,6 +1323,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "gh-cli",
+      "last_tested_upstream": "v2.108.0",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -1229,6 +1340,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "git-lfs",
+      "last_tested_upstream": "v3.8.1",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -1237,6 +1349,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "gitmux",
+      "last_tested_upstream": "v0.11.5",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -1245,6 +1358,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "gitomatic",
+      "last_tested_upstream": "v0.2",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -1253,6 +1367,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "gitsign",
+      "last_tested_upstream": "v0.18.0",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -1261,6 +1376,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "gitsign-credential-cache",
+      "last_tested_upstream": "v0.18.0",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -1269,6 +1385,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "gitty",
+      "last_tested_upstream": "v0.7.0",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -1277,6 +1394,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "glances",
+      "last_tested_upstream": "5.0.1",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -1285,6 +1403,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "gleam",
+      "last_tested_upstream": "v1.20.0",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -1293,6 +1412,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "go-task",
+      "last_tested_upstream": "v3.55.0",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -1301,6 +1421,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "gofumpt",
+      "last_tested_upstream": "v0.12.0",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -1309,6 +1430,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "golangci-lint",
+      "last_tested_upstream": "v2.16.0",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -1341,6 +1463,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "graphite-cli",
+      "last_tested_upstream": "1.8.7",
       "published_version": "1.0.5",
       "version": "1.0.5"
     },
@@ -1349,6 +1472,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "graphite-exporter",
+      "last_tested_upstream": "v0.17.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -1381,6 +1505,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "grype",
+      "last_tested_upstream": "v0.124.0",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -1389,6 +1514,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "gulp-cli",
+      "last_tested_upstream": "3.1.0",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -1413,6 +1539,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "hatch",
+      "last_tested_upstream": "1.18.2",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -1429,6 +1556,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "helmfile",
+      "last_tested_upstream": "v1.10.0",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -1453,6 +1581,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "hotel",
+      "last_tested_upstream": "1.0.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -1461,6 +1590,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "how2",
+      "last_tested_upstream": "v3.0.3",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -1469,6 +1599,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "http-server",
+      "last_tested_upstream": "14.1.1",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -1485,6 +1616,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "hyperfine",
+      "last_tested_upstream": "v2.0.0",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -1493,6 +1625,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "immuadmin",
+      "last_tested_upstream": "v1.12.6",
       "published_version": "1.0.15",
       "version": "1.0.15"
     },
@@ -1501,6 +1634,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "immuadmin-fips",
+      "last_tested_upstream": "v1.12.6",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -1509,6 +1643,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "immuclient",
+      "last_tested_upstream": "v1.12.6",
       "published_version": "1.0.15",
       "version": "1.0.15"
     },
@@ -1517,6 +1652,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "immuclient-fips",
+      "last_tested_upstream": "v1.12.6",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -1525,6 +1661,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "immudb",
+      "last_tested_upstream": "v1.12.6",
       "published_version": "1.0.15",
       "version": "1.0.15"
     },
@@ -1533,6 +1670,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "immudb-fips",
+      "last_tested_upstream": "v1.12.6",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -1541,6 +1679,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "infisical",
+      "last_tested_upstream": "v0.46.5",
       "published_version": "1.0.5",
       "version": "1.0.5"
     },
@@ -1549,6 +1688,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "infracost",
+      "last_tested_upstream": "v0.10.54",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -1557,6 +1697,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "invoke",
+      "last_tested_upstream": "3.0.4",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -1565,6 +1706,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ionic-cli",
+      "last_tested_upstream": "7.2.1",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -1573,6 +1715,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "isort",
+      "last_tested_upstream": "9.0.2",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -1581,6 +1724,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "istioctl",
+      "last_tested_upstream": "1.32.2",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -1589,6 +1733,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jake",
+      "last_tested_upstream": "4.0.0",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -1613,6 +1758,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jenkinsx-cli",
+      "last_tested_upstream": "v3.17.171",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -1621,6 +1767,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jest",
+      "last_tested_upstream": "30.5.2",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -1637,6 +1784,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jfrog-cli-homebrew",
+      "last_tested_upstream": "2.140.0",
       "published_version": "1.0.22",
       "version": "1.0.22"
     },
@@ -1645,6 +1793,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jfrog-cli-npm",
+      "last_tested_upstream": "2.140.0",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -1653,6 +1802,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jira-cli",
+      "last_tested_upstream": "v1.8.0",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -1693,6 +1843,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jrnl",
+      "last_tested_upstream": "4.6",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -1701,6 +1852,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jshint",
+      "last_tested_upstream": "2.13.6",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -1709,6 +1861,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jsii",
+      "last_tested_upstream": "7.1.3",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -1717,6 +1870,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jsii-diff",
+      "last_tested_upstream": "1.501.1",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -1725,6 +1879,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jsii-pacmak",
+      "last_tested_upstream": "1.145.0",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -1733,6 +1888,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jsii-rosetta",
+      "last_tested_upstream": "7.1.4",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -1741,6 +1897,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "json-server",
+      "last_tested_upstream": "1.0.0-beta.15",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -1749,6 +1906,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "k2tf",
+      "last_tested_upstream": "v0.8.0",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -1757,6 +1915,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "k6",
+      "last_tested_upstream": "v2.4.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -1773,6 +1932,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "keepercommander",
+      "last_tested_upstream": "18.2.2",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -1789,6 +1949,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "kind",
+      "last_tested_upstream": "v0.33.0",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -1797,6 +1958,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ko",
+      "last_tested_upstream": "v0.19.2",
       "published_version": "1.0.17",
       "version": "1.0.17"
     },
@@ -1813,6 +1975,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "kops",
+      "last_tested_upstream": "v1.37.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -1845,6 +2008,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "kubectx-kubens",
+      "last_tested_upstream": "v0.11.0",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -1853,6 +2017,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "kubescape",
+      "last_tested_upstream": "v4.0.23",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -1861,6 +2026,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "kubie",
+      "last_tested_upstream": "v0.28.1",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -1869,6 +2035,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "kyverno-cli",
+      "last_tested_upstream": "v1.20.0",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -1877,6 +2044,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "lastpass-cli-homebrew",
+      "last_tested_upstream": "1.6.2",
       "published_version": "1.0.15",
       "version": "1.0.15"
     },
@@ -1917,6 +2085,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "lektor",
+      "last_tested_upstream": "3.3.14",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -1925,6 +2094,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "lerna-npm",
+      "last_tested_upstream": "10.1.3",
       "published_version": "1.0.17",
       "version": "1.0.17"
     },
@@ -1933,6 +2103,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "less",
+      "last_tested_upstream": "4.11.0",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -1949,6 +2120,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "lighthouse-cli",
+      "last_tested_upstream": "13.9.1",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -1957,6 +2129,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "linkerd2-cli-edge",
+      "last_tested_upstream": "edge-26.12.5",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -1965,6 +2138,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "linkerd2-cli-stable",
+      "last_tested_upstream": "edge-26.12.5",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -1973,6 +2147,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "linode-cli",
+      "last_tested_upstream": "5.72.0",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -1981,6 +2156,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "lite-server",
+      "last_tested_upstream": "3.0.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -1989,6 +2165,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "live-server",
+      "last_tested_upstream": "1.2.2",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -1997,6 +2174,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "localstack",
+      "last_tested_upstream": "2026.8.2",
       "published_version": "2.0.30",
       "version": "2.0.30"
     },
@@ -2005,6 +2183,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "localtunnel-npm",
+      "last_tested_upstream": "2.0.2",
       "published_version": "1.0.17",
       "version": "1.0.17"
     },
@@ -2013,6 +2192,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mackup",
+      "last_tested_upstream": "0.12.0",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -2021,6 +2201,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mage",
+      "last_tested_upstream": "v1.17.2",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -2029,6 +2210,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "markdownlint-cli",
+      "last_tested_upstream": "0.50.1",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -2037,6 +2219,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "markdownlint-cli2",
+      "last_tested_upstream": "0.25.0",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -2053,6 +2236,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "meltano",
+      "last_tested_upstream": "4.5.0",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -2061,6 +2245,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "memcached-exporter",
+      "last_tested_upstream": "v0.18.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -2101,6 +2286,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mise",
+      "last_tested_upstream": "v2026.12.23",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -2109,6 +2295,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mitmproxy",
+      "last_tested_upstream": "12.3.2",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -2117,6 +2304,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mkcert",
+      "last_tested_upstream": "v1.4.4",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -2125,6 +2313,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mkdocs",
+      "last_tested_upstream": "1.6.1",
       "published_version": "2.0.24",
       "version": "2.0.24"
     },
@@ -2141,6 +2330,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mocha",
+      "last_tested_upstream": "12.0.3",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -2149,6 +2339,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mongodb-atlas-cli-homebrew",
+      "last_tested_upstream": "1.60.3",
       "published_version": "1.0.22",
       "version": "1.0.22"
     },
@@ -2157,6 +2348,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mongosh-homebrew",
+      "last_tested_upstream": "2.14.4",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -2173,6 +2365,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mosh-homebrew",
+      "last_tested_upstream": "1.4.0",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -2205,6 +2398,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mypy",
+      "last_tested_upstream": "2.5.0",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -2213,6 +2407,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mysql-homebrew",
+      "last_tested_upstream": "26.10.0.1",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -2221,6 +2416,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mysqld-exporter",
+      "last_tested_upstream": "v0.21.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -2229,6 +2425,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "n8n",
+      "last_tested_upstream": "2.50.24",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -2237,6 +2434,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "namespace-cli",
+      "last_tested_upstream": "v0.0.615",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -2245,6 +2443,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "nancy",
+      "last_tested_upstream": "v2.1.1",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -2253,6 +2452,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "navi",
+      "last_tested_upstream": "v2.24.0",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -2293,6 +2493,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "neovim-homebrew",
+      "last_tested_upstream": "0.13.0",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -2301,6 +2502,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "nestjs-cli",
+      "last_tested_upstream": "12.1.0",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -2317,6 +2519,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "netlify-cli",
+      "last_tested_upstream": "27.33.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -2349,6 +2552,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "nmap-homebrew",
+      "last_tested_upstream": "7.993",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -2365,6 +2569,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "nnn-homebrew",
+      "last_tested_upstream": "5.3",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -2381,6 +2586,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "node-exporter",
+      "last_tested_upstream": "v1.13.1",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -2397,6 +2603,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "nox",
+      "last_tested_upstream": "2026.12.24",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -2421,6 +2628,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "nushell",
+      "last_tested_upstream": "0.118.0",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -2429,6 +2637,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "nx-npm",
+      "last_tested_upstream": "24.2.1",
       "published_version": "1.0.17",
       "version": "1.0.17"
     },
@@ -2445,6 +2654,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ocaml-opam",
+      "last_tested_upstream": "2.6.1",
       "published_version": "1.1.5",
       "version": "1.1.5"
     },
@@ -2453,6 +2663,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "oclif",
+      "last_tested_upstream": "6.0.23",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -2461,6 +2672,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "opa",
+      "last_tested_upstream": "v1.23.3",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -2477,6 +2689,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "opencode",
+      "last_tested_upstream": "v2.7.0",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -2485,6 +2698,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "opengrep",
+      "last_tested_upstream": "v2.3.0",
       "published_version": "1.0.11",
       "version": "1.0.11"
     },
@@ -2493,6 +2707,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "opentofu",
+      "last_tested_upstream": "v1.13.14",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -2501,6 +2716,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ory-cli",
+      "last_tested_upstream": "v1.3.3",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -2509,6 +2725,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ory-hydra",
+      "last_tested_upstream": "v26.2.0",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -2517,6 +2734,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ory-keto",
+      "last_tested_upstream": "v26.2.0",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -2525,6 +2743,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ory-kratos",
+      "last_tested_upstream": "v26.2.0",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -2533,6 +2752,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ory-oathkeeper",
+      "last_tested_upstream": "v26.2.0",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -2541,6 +2761,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "outagedeck",
+      "last_tested_upstream": "v0.1.3",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -2557,6 +2778,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "pandoc",
+      "last_tested_upstream": "3.15",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -2573,6 +2795,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "pdm",
+      "last_tested_upstream": "2.30.1",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -2597,6 +2820,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "pip-audit",
+      "last_tested_upstream": "2.10.1",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -2605,6 +2829,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "pipenv",
+      "last_tested_upstream": "2027.0.6",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -2621,6 +2846,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "pnpm",
+      "last_tested_upstream": "12.31.0",
       "published_version": "2.0.10",
       "version": "2.0.10"
     },
@@ -2629,6 +2855,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "podman-homebrew",
+      "last_tested_upstream": "6.2.1",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -2637,6 +2864,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "poetry",
+      "last_tested_upstream": "2.5.4",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -2677,6 +2905,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "powerbi-visuals-tools",
+      "last_tested_upstream": "7.2.2",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -2685,6 +2914,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "powershell",
+      "last_tested_upstream": "v7.7.1",
       "published_version": "1.0.20",
       "version": "1.0.20"
     },
@@ -2693,6 +2923,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "pre-commit",
+      "last_tested_upstream": "4.7.0",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -2701,6 +2932,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "prek",
+      "last_tested_upstream": "v0.6.2",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -2709,6 +2941,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "prettier",
+      "last_tested_upstream": "3.10.3",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -2717,6 +2950,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "prisma",
+      "last_tested_upstream": "8.0.2",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -2725,6 +2959,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "projen",
+      "last_tested_upstream": "0.105.52",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -2733,6 +2968,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "prometheus",
+      "last_tested_upstream": "v3.17.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -2741,6 +2977,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "protoc",
+      "last_tested_upstream": "v37.1",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -2765,6 +3002,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "pushgateway",
+      "last_tested_upstream": "v1.11.4",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -2773,6 +3011,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "pyinfra",
+      "last_tested_upstream": "3.12.0",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -2781,6 +3020,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "pylint",
+      "last_tested_upstream": "4.2.1",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -2789,6 +3029,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "pyoxidizer",
+      "last_tested_upstream": "0.24.0",
       "published_version": "1.0.11",
       "version": "1.0.11"
     },
@@ -2797,6 +3038,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "pyscaffold",
+      "last_tested_upstream": "4.6",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -2805,6 +3047,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "qrcode",
+      "last_tested_upstream": "8.3.1",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -2821,6 +3064,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "quasar-cli",
+      "last_tested_upstream": "5.0.10",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -2845,6 +3089,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "rclone",
+      "last_tested_upstream": "v1.76.1",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -2853,6 +3098,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "redis-homebrew",
+      "last_tested_upstream": "8.12.2",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -2861,6 +3107,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "rekor-cli",
+      "last_tested_upstream": "v1.6.6",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -2869,6 +3116,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "renovate-cli",
+      "last_tested_upstream": "45.61.0",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -2877,6 +3125,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ripgrep",
+      "last_tested_upstream": "16.0.0",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -2885,6 +3134,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "rollup",
+      "last_tested_upstream": "5.2.1",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -2901,6 +3151,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ruff",
+      "last_tested_upstream": "0.17.8",
       "published_version": "2.0.6",
       "version": "2.0.6"
     },
@@ -2909,6 +3160,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "salesforce-cli",
+      "last_tested_upstream": "2.162.7",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -2917,6 +3169,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "sanity-cli",
+      "last_tested_upstream": "8.46.1",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -2925,6 +3178,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "sap-piper",
+      "last_tested_upstream": "v1.539.0",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -2965,6 +3219,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "scancode-toolkit",
+      "last_tested_upstream": "33.0.0",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -3005,6 +3260,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "serverless",
+      "last_tested_upstream": "4.50.0",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -3013,6 +3269,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "shellcheck",
+      "last_tested_upstream": "v0.12.0",
       "published_version": "1.1.6",
       "version": "1.1.6"
     },
@@ -3021,6 +3278,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "shfmt",
+      "last_tested_upstream": "v3.15.0",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -3029,6 +3287,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "shopify-cli",
+      "last_tested_upstream": "5.2.10",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -3037,6 +3296,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "sigstore-python",
+      "last_tested_upstream": "4.6.0",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -3045,6 +3305,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "snyk-cli",
+      "last_tested_upstream": "1.1310.0",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -3053,6 +3314,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "sops",
+      "last_tested_upstream": "v3.13.3",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -3061,6 +3323,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "spacectl",
+      "last_tested_upstream": "v1.31.0",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -3077,6 +3340,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "spicedb",
+      "last_tested_upstream": "v1.58.0",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -3093,6 +3357,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "sqlfluff",
+      "last_tested_upstream": "4.6.1",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -3101,6 +3366,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "sqlfmt",
+      "last_tested_upstream": "0.32.0",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -3109,6 +3375,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "squarespace-server",
+      "last_tested_upstream": "1.10.3",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -3125,6 +3392,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "starship",
+      "last_tested_upstream": "v1.28.1",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -3133,6 +3401,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "starship-homebrew",
+      "last_tested_upstream": "1.28.1",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -3141,6 +3410,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "statsd-exporter",
+      "last_tested_upstream": "v0.31.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -3149,6 +3419,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "stew",
+      "last_tested_upstream": "v0.6.0",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -3157,6 +3428,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "supabase-cli",
+      "last_tested_upstream": "v3.8.0",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -3165,6 +3437,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "surge-cli",
+      "last_tested_upstream": "0.60.1",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -3173,6 +3446,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "sv2v",
+      "last_tested_upstream": "v0.0.13",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -3189,6 +3463,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "syft",
+      "last_tested_upstream": "v1.58.0",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -3197,6 +3472,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "syncthing",
+      "last_tested_upstream": "v2.2.0",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -3205,6 +3481,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "syntaqx-serve",
+      "last_tested_upstream": "v0.9.0",
       "published_version": "1.0.13",
       "version": "1.0.13"
     },
@@ -3221,6 +3498,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "talosctl",
+      "last_tested_upstream": "v1.15.0",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -3237,6 +3515,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tea",
+      "last_tested_upstream": "v2.11.2",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -3245,6 +3524,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tekton-cli",
+      "last_tested_upstream": "v0.47.1",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -3253,6 +3533,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tempo",
+      "last_tested_upstream": "v3.1.2",
       "published_version": "1.0.14",
       "version": "1.0.14"
     },
@@ -3261,6 +3542,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "temporal-cli",
+      "last_tested_upstream": "v1.11.0",
       "published_version": "1.0.13",
       "version": "1.0.13"
     },
@@ -3269,6 +3551,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "terracognita",
+      "last_tested_upstream": "v0.8.4",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -3285,6 +3568,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "terraform-docs",
+      "last_tested_upstream": "v0.25.1",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -3301,6 +3585,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "terragrunt",
+      "last_tested_upstream": "v1.2.4",
       "published_version": "1.0.22",
       "version": "1.0.22"
     },
@@ -3309,6 +3594,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "terramate",
+      "last_tested_upstream": "v0.17.4",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -3325,6 +3611,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tfcdk-cli",
+      "last_tested_upstream": "0.21.0",
       "published_version": "1.0.11",
       "version": "1.0.11"
     },
@@ -3333,6 +3620,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tfenv-homebrew",
+      "last_tested_upstream": "3.2.2",
       "published_version": "1.0.23",
       "version": "1.0.23"
     },
@@ -3341,6 +3629,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tflint",
+      "last_tested_upstream": "v0.66.0",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -3349,6 +3638,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tfsec",
+      "last_tested_upstream": "v1.28.14",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -3357,6 +3647,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tfswitch",
+      "last_tested_upstream": "v1.22.0",
       "published_version": "1.0.16",
       "version": "1.0.16"
     },
@@ -3365,6 +3656,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tldr",
+      "last_tested_upstream": "3.5.0",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -3389,6 +3681,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tmux-homebrew",
+      "last_tested_upstream": "3.8b",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -3405,6 +3698,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tooljet-cli",
+      "last_tested_upstream": "1.0.1",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -3421,6 +3715,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tox",
+      "last_tested_upstream": "4.71.1",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -3429,6 +3724,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "trello-cli",
+      "last_tested_upstream": "2.0.0",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -3445,6 +3741,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "trivy",
+      "last_tested_upstream": "v0.77.0",
       "published_version": "1.0.17",
       "version": "1.0.17"
     },
@@ -3453,6 +3750,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "truffle",
+      "last_tested_upstream": "5.11.5",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -3461,6 +3759,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ts-node",
+      "last_tested_upstream": "10.9.2",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -3469,6 +3768,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tsx",
+      "last_tested_upstream": "4.23.18",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -3477,6 +3777,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "turborepo-npm",
+      "last_tested_upstream": "2.11.19",
       "published_version": "1.0.18",
       "version": "1.0.18"
     },
@@ -3485,6 +3786,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "twine",
+      "last_tested_upstream": "7.0.0",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -3493,6 +3795,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ty",
+      "last_tested_upstream": "1.5.0",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -3501,6 +3804,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "typescript",
+      "last_tested_upstream": "7.1.2",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -3509,6 +3813,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "typst",
+      "last_tested_upstream": "v0.15.1",
       "published_version": "1.0.13",
       "version": "1.0.13"
     },
@@ -3517,6 +3822,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ufmt",
+      "last_tested_upstream": "2.9.1",
       "published_version": "1.0.7",
       "version": "1.0.7"
     },
@@ -3525,6 +3831,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "upx",
+      "last_tested_upstream": "v5.3.1",
       "published_version": "1.0.21",
       "version": "1.0.21"
     },
@@ -3533,6 +3840,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "uv",
+      "last_tested_upstream": "0.14.0",
       "published_version": "1.0.8",
       "version": "1.0.8"
     },
@@ -3557,6 +3865,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "vercel-cli",
+      "last_tested_upstream": "69.12.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -3565,6 +3874,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "vercel-ncc",
+      "last_tested_upstream": "0.45.1",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -3573,6 +3883,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "vercel-pkg",
+      "last_tested_upstream": "5.8.1",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -3581,6 +3892,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "vercel-serve",
+      "last_tested_upstream": "14.2.8",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -3605,6 +3917,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "volta",
+      "last_tested_upstream": "v2.0.2",
       "published_version": "1.0.12",
       "version": "1.0.12"
     },
@@ -3629,6 +3942,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "vtop",
+      "last_tested_upstream": "0.6.1",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -3637,6 +3951,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "vue-cli",
+      "last_tested_upstream": "5.0.9",
       "published_version": "2.0.21",
       "version": "2.0.21"
     },
@@ -3645,6 +3960,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "vulture",
+      "last_tested_upstream": "2.17",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -3661,6 +3977,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "w3m-homebrew",
+      "last_tested_upstream": "0.5.6",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -3701,6 +4018,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "wget-homebrew",
+      "last_tested_upstream": "1.25.0",
       "published_version": "1.0.28",
       "version": "1.0.28"
     },
@@ -3717,6 +4035,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "worktrunk",
+      "last_tested_upstream": "v0.86.0",
       "published_version": "1.0.6",
       "version": "1.0.6"
     },
@@ -3725,6 +4044,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "xmrig",
+      "last_tested_upstream": "v6.27.0",
       "published_version": "1.0.9",
       "version": "1.0.9"
     },
@@ -3733,6 +4053,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "xonsh",
+      "last_tested_upstream": "0.25.0",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -3741,6 +4062,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "xplr",
+      "last_tested_upstream": "v1.2.2",
       "published_version": "1.0.17",
       "version": "1.0.17"
     },
@@ -3749,6 +4071,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "yamllint",
+      "last_tested_upstream": "1.38.0",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -3757,6 +4080,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "yapf",
+      "last_tested_upstream": "0.43.0",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -3765,6 +4089,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "youtube-dl",
+      "last_tested_upstream": "2021.12.17",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -3773,6 +4098,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "youtubeuploader",
+      "last_tested_upstream": "v1.26.0",
       "published_version": "1.0.10",
       "version": "1.0.10"
     },
@@ -3781,6 +4107,7 @@
       "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "yt-dlp",
+      "last_tested_upstream": "2026.12.12",
       "published_version": "2.0.23",
       "version": "2.0.23"
     },
@@ -3802,5 +4129,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2027-01-01T20:17:27Z"
+  "updated_at": "2027-01-01T20:17:35Z"
 }
