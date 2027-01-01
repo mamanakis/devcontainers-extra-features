@@ -1,11 +1,11 @@
 {
     "id": "tailscale",
-    "version": "1.0.15",
+    "version": "1.0.16",
     "name": "Tailscale (via tailscale.com)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/tailscale",
     "description": "Tailscale is a VPN service that makes the devices and applications you own accessible anywhere in the world, securely and effortlessly.",
     "options": {},
     "installsAfter": [
-        "ghcr.io/mamanakis/devcontainers-extra-features/curl-apt-get"
+        "ghcr.io/devcontainers/features/common-utils"
     ]
 }

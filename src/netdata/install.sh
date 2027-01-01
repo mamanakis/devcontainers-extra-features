@@ -1,22 +1,23 @@
 #!/bin/sh
-
-
-set -e
+# shellcheck shell=sh
+set -eu
 
 . ./library_scripts.sh
 
-# nanolayer is a cli utility which keeps container layers as small as possible
-# source code: https://github.com/mamanakis/nanolayer
-# `ensure_nanolayer` is a bash function that will find any existing nanolayer installations,
-# and if missing - will download a temporary copy that automatically get deleted at the end
-# of the script
+require_root
+
 ensure_nanolayer nanolayer_location "v0.8.0"
+"$nanolayer_location" install pkg 'curl,ca-certificates'
 
-$nanolayer_location \
-    install \
-    devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/curl-apt-get:1.0.21"
+kickstart=$(mktemp)
+if ! clean_download "https://get.netdata.cloud/kickstart.sh" "${kickstart}"; then
+    rm -f "${kickstart}"
+    exit 1
+fi
+if ! sh "${kickstart}" --no-updates --stable-channel --disable-telemetry; then
+    rm -f "${kickstart}"
+    exit 1
+fi
+rm -f "${kickstart}"
 
-curl https://get.netdata.cloud/kickstart.sh >/tmp/netdata-kickstart.sh &&
-    sh /tmp/netdata-kickstart.sh --no-updates --stable-channel --disable-telemetry &&
-    rm /tmp/netdata-kickstart.sh
+echo "Done!"

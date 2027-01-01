@@ -34,6 +34,7 @@ WAVE0_BASE_FEATURES = frozenset(
         "asdf-package",
         "sdkman",
         "bun-package",
+        "uv-tool",
     }
 )
 SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")

@@ -82,7 +82,7 @@ Features can depend on sibling features in this repository (for example, `gh-rel
 ## Feature Dependency Graph (DAG)
 
 <!-- BEGIN FEATURE DAG -->
-_Auto-generated from `src/*/devcontainer-feature.json` and `src/*/install.sh` (475 features across 3 wave(s)) via `python3 scripts/dag.py mermaid --sync`._
+_Auto-generated from `src/*/devcontainer-feature.json` and `src/*/install.sh` (475 features across 2 wave(s)) via `python3 scripts/dag.py mermaid --sync`._
 
 ### High-Level Wave Overview
 
@@ -96,7 +96,7 @@ flowchart LR
         W0_homebrew_package["homebrew-package"]
         W0_npm_package["npm-package"]
         W0_pipx_package["pipx-package"]
-        W0_STANDALONE["Standalone Wave 0 (12 features)"]
+        W0_STANDALONE["Standalone Wave 0 (17 features)"]
     end
     subgraph Wave1["Wave 1+: Consumer Features (Auto-Scanned)"]
         C_apt_get_packages["apt-get-packages: 24 consumers"]
@@ -106,9 +106,6 @@ flowchart LR
         C_homebrew_package["homebrew-package: 21 consumers"]
         C_npm_package["npm-package: 82 consumers"]
         C_pipx_package["pipx-package: 59 consumers"]
-        INT_bun["bun (Wave 1, 1 consumer)"]
-        INT_curl_apt_get["curl-apt-get (Wave 1, 3 consumers)"]
-        INT_uv["uv (Wave 1, 1 consumer)"]
     end
     W0_apt_get_packages --> C_apt_get_packages
     W0_asdf_package --> C_asdf_package
@@ -117,9 +114,6 @@ flowchart LR
     W0_homebrew_package --> C_homebrew_package
     W0_npm_package --> C_npm_package
     W0_pipx_package --> C_pipx_package
-    W0_gh_release --> INT_bun
-    W0_apt_get_packages --> INT_curl_apt_get
-    W0_gh_release --> INT_uv
 ```
 
 ### Multi-Hop & Multi-Dependency Subgraph
@@ -128,25 +122,17 @@ flowchart LR
 flowchart LR
     N_bash_command["bash-command"] --> N_actions_runner["actions-runner"]
     N_gh_release["gh-release"] --> N_actions_runner["actions-runner"]
-    N_bun["bun"] --> N_bun_package["bun-package"]
-    N_curl_apt_get["curl-apt-get"] --> N_jfrog_cli["jfrog-cli"]
     N_apt_get_packages["apt-get-packages"] --> N_localstack["localstack"]
     N_bash_command["bash-command"] --> N_localstack["localstack"]
     N_pipx_package["pipx-package"] --> N_localstack["localstack"]
     N_apt_get_packages["apt-get-packages"] --> N_meson_asdf["meson-asdf"]
     N_asdf_package["asdf-package"] --> N_meson_asdf["meson-asdf"]
-    N_curl_apt_get["curl-apt-get"] --> N_netdata["netdata"]
     N_apt_get_packages["apt-get-packages"] --> N_porter["porter"]
     N_bash_command["bash-command"] --> N_porter["porter"]
     N_apt_get_packages["apt-get-packages"] --> N_raku_asdf["raku-asdf"]
     N_asdf_package["asdf-package"] --> N_raku_asdf["raku-asdf"]
     N_apt_get_packages["apt-get-packages"] --> N_scala_asdf["scala-asdf"]
     N_asdf_package["asdf-package"] --> N_scala_asdf["scala-asdf"]
-    N_curl_apt_get["curl-apt-get"] --> N_tailscale["tailscale"]
-    N_uv["uv"] --> N_uv_tool["uv-tool"]
-    N_gh_release["gh-release"] --> N_bun["bun"]
-    N_apt_get_packages["apt-get-packages"] --> N_curl_apt_get["curl-apt-get"]
-    N_gh_release["gh-release"] --> N_uv["uv"]
 ```
 
 ### Wave 0 Consumer Breakdown
@@ -273,7 +259,7 @@ When authoring a new feature, **default to `nanolayer`** (`gh-release`, `apt-get
 | Is available via a maintained **package manager** (`apt`, `npm`, `pipx`, `homebrew`, etc.) with no extra runtime penalty | **Use `nanolayer` package helper** | Keeps container layers minimal, reuses tested cleanup logic, and integrates cleanly into DAG wave pinning. |
 | Requires a **coordinated multi-tool toolchain**, **signed distro repo + daemon setup**, or **multi-binary plugin bundle** (e.g., `d`, `haskell`, `netdata`, `tailscale`, `pulumi`, `zsh-plugins`) | **Hybrid (`nanolayer` for prerequisites + official upstream script)** | Official scripts handle ABI-matched toolchains, distro/init detection, GPG repo setup, or bundled plugins that `gh-release` or stale distro packages cannot match. |
 | Publishes binaries exclusively on a **vendor CDN / JSON manifest** outside GitHub Releases (e.g., `zig`, `heroku-cli`, `jfrog-cli`, `vscode-cli`, `vscode-server`) | **Hybrid or Direct Download (`clean_download`)** | Avoids unmaintained third-party mirrors while still ensuring `curl`/`ca-certificates`/`jq` cleanly. |
-| Ships a **native standalone installer** that eliminates a heavy runtime dependency (e.g., `claude-code` avoiding Node.js) or is a **non-installer hook / unsupported package manager** (`bash-command`, `bun-package`) | **No `nanolayer` (standalone script)** | Avoids unnecessary dependencies or wrapper overhead when `nanolayer` adds no value. |
+| Ships a **native standalone installer** that eliminates a heavy runtime dependency (e.g., `claude-code` avoiding Node.js) or is a **non-installer hook** (`bash-command`) | **No `nanolayer` (standalone script)** | Avoids unnecessary dependencies or wrapper overhead when `nanolayer` adds no value. |
 
 ### Trade-offs Comparison
 
@@ -298,7 +284,6 @@ When authoring a new feature, **default to `nanolayer`** (`gh-release`, `apt-get
 | Feature | Current Install Method & Why | Can Use `nanolayer`? | Official Script Benefits vs. Package Manager / `gh-release` |
 | :--- | :--- | :--- | :--- |
 | `bash-command` | Executes an arbitrary user-supplied shell string (`bash -c "${COMMAND}"`). Not a package or binary installer. | **No** | N/A — generic command-execution hook, not a software installer. |
-| `bun-package` | Runs `bun add -g` with `BUN_INSTALL="/usr/local"`. Acts as the repository's reusable Bun package installer helper; `nanolayer` has no built-in `bun` installer. | **No** *(partial: could ensure `bun` via `devcontainer-feature`)* | N/A — lightweight wrapper around `bun pm` / `bun add -g` directly. |
 | `claude-code` | Runs a vendored copy of Anthropic's official native installer (`bootstrap.sh`) as `$_REMOTE_USER`, downloading from `downloads.claude.ai/claude-code-releases` and copying to `/usr/local/bin/claude`. | **Partial** *(could use `npm-package` for `@anthropic-ai/claude-code`; no GitHub Release binary exists for `gh-release`)* | **Significant:** Installs a standalone native binary with **no Node.js runtime dependency**, uses Anthropic's official release channels (`stable`/`latest`/semver) and checksum verification, sets up proper user-owned `~/.claude/` & `~/.local/share/claude/` directories, and aligns with Anthropic's deprecation of the npm package. |
 | `vscode-cli` | Downloads the VS Code CLI tarball directly from Microsoft's update CDN (`code.visualstudio.com/sha/download`) via `clean_download` in `library_scripts.sh`, detecting glibc vs. musl/Alpine and CPU arch. | **No** *(not published on GitHub Releases; only `curl`/`ca-certificates` could use `nanolayer` `apt`)* | N/A — Microsoft distributes official CLI tarballs exclusively through its own update API/CDN rather than GitHub Releases or standard distro `apt` repos. |
 | `vscode-server` | Downloads the VS Code Server (`vscode-server-${ARCH}-web`) tarball directly from Microsoft's update CDN via `clean_download`, extracts to `/usr/local/lib`, and symlinks `/usr/local/bin/code-server`. | **No** *(not published on GitHub Releases)* | N/A — Microsoft distributes VS Code Server exclusively through its update CDN; keeping direct download guarantees exact official builds for glibc and Alpine/musl. |

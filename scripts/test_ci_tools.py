@@ -1386,6 +1386,8 @@ class TestFeatureClassificationAndWorkarounds(unittest.TestCase):
                     "curl -fsSL https://example.com/setup.sh | sh\n"
                 ),
             )
+            _write_feature(src, "bun-package", "1.0.5", install_sh='#!/bin/sh\nensure_nanolayer nl "v0.8.0"\n')
+            _write_feature(src, "uv-tool", "1.0.5", install_sh='#!/bin/sh\nensure_nanolayer nl "v0.8.0"\n')
             _write_feature(src, "standalone-feat", "1.0.0", install_sh="#!/bin/sh\necho standalone\n")
 
             nodes = dag.load_features(src)
@@ -1396,6 +1398,8 @@ class TestFeatureClassificationAndWorkarounds(unittest.TestCase):
                 for name, node in nodes.items()
             }
             self.assertEqual(tiers["gh-release"], "wave0-core")
+            self.assertEqual(tiers["bun-package"], "wave0-core")
+            self.assertEqual(tiers["uv-tool"], "wave0-core")
             self.assertEqual(tiers["wrapper-feat"], "wrapper")
             self.assertEqual(tiers["hybrid-feat"], "hybrid")
             self.assertEqual(tiers["standalone-feat"], "standalone")

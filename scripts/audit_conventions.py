@@ -29,6 +29,8 @@ UPSTREAM_TO_FAMILY: dict[str, str] = {
     "pipx-package": "pipx",
     "asdf-package": "asdf",
     "sdkman": "sdkman",
+    "bun-package": "bun",
+    "uv-tool": "uv",
 }
 WAVE0_CORE_FEATURES: frozenset[str] = dag.WAVE0_BASE_FEATURES | frozenset({"bash-command"})
 
