@@ -56,11 +56,17 @@ if ! command -v bun >/dev/null 2>&1 || [ "${BUN_VERSION}" != "latest" ]; then
     ensure_nanolayer nanolayer_location "v0.8.0"
     "$nanolayer_location" install pkg 'ca-certificates,curl,unzip,tar,libstdc++6|libstdc++|gcc-libs,libgcc-s1|libgcc|libgcc_s1|gcc-libs'
 
+    if [ "${architecture}" = "x86_64" ]; then
+        bun_arch="x64"
+    else
+        bun_arch="${architecture}"
+    fi
+
     libc=$(detect_libc)
     if [ "${libc}" = "musl" ]; then
-        bun_asset_regex='^bun-linux-(x64|aarch64)-musl\.zip$'
+        bun_asset_regex="^bun-linux-${bun_arch}-musl\\.zip\$"
     else
-        bun_asset_regex='^bun-linux-(x64|aarch64)\.zip$'
+        bun_asset_regex="^bun-linux-${bun_arch}\\.zip\$"
     fi
 
     resolved_bun_ver="${BUN_VERSION}"
@@ -75,6 +81,14 @@ if ! command -v bun >/dev/null 2>&1 || [ "${BUN_VERSION}" != "latest" ]; then
         --release-tag-regex '^bun-v' \
         --asset-regex "${bun_asset_regex}" \
         --force
+fi
+
+if [ -x "/usr/local/bin/bun" ] && ! [ -x "/usr/local/bin/bunx" ]; then
+    cat >/usr/local/bin/bunx <<'EOF'
+#!/bin/sh
+exec bun x "$@"
+EOF
+    chmod +x /usr/local/bin/bunx
 fi
 
 export BUN_INSTALL="/usr/local"

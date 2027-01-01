@@ -85,6 +85,18 @@ ensure_node_and_npm() {
 	fi
 }
 
+expose_nvm_bins() {
+	if [ -d /usr/local/share/nvm/current/bin ]; then
+		for bin_path in /usr/local/share/nvm/current/bin/*; do
+			[ -e "$bin_path" ] || continue
+			bin_name=$(basename "$bin_path")
+			if [ ! -e "/usr/local/bin/$bin_name" ]; then
+				ln -s "$bin_path" "/usr/local/bin/$bin_name"
+			fi
+		done
+	fi
+}
+
 install_via_npm() {
 	PACKAGE=$1
 
@@ -99,6 +111,7 @@ install_via_npm() {
 
 	if [ "$FORCE" != "true" ] && npm list --global --depth 0 --omit dev 2>/dev/null | grep -Fq "$npm_installation"; then
 		echo "$PACKAGE already exists - skipping installation"
+		expose_nvm_bins
 		exit 0
 	fi
 
@@ -107,6 +120,8 @@ install_via_npm() {
 	else
 		npm install -g --omit=dev "$npm_installation"
 	fi
+
+	expose_nvm_bins
 }
 
 install_via_npm "$PACKAGE" "$VERSION"

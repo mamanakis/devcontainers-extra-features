@@ -197,7 +197,11 @@ if [ -z "${resolved_version}" ]; then
 fi
 
 asdf install "${plugin}" "${resolved_version}"
-if asdf help 2>&1 | grep -q "asdf global"; then
+asdf_help=$(asdf help 2>&1 || true)
+if grep -Eq '^[[:space:]]*(asdf[[:space:]]+)?global[[:space:]]' <<ASDF_HELP_EOF
+${asdf_help}
+ASDF_HELP_EOF
+then
     asdf global "${plugin}" "${resolved_version}"
 else
     asdf set --home "${plugin}" "${resolved_version}"
