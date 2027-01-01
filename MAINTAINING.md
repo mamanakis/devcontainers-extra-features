@@ -83,7 +83,7 @@ Features can depend on sibling features in this repository (for example, `gh-rel
 ## Feature Dependency Graph (DAG)
 
 <!-- BEGIN FEATURE DAG -->
-_Auto-generated from `src/*/devcontainer-feature.json` and `src/*/install.sh` (478 features across 3 wave(s)) via `python3 scripts/dag.py mermaid --sync`._
+_Auto-generated from `src/*/devcontainer-feature.json` and `src/*/install.sh` (475 features across 3 wave(s)) via `python3 scripts/dag.py mermaid --sync`._
 
 ### High-Level Wave Overview
 
@@ -103,7 +103,7 @@ flowchart LR
         C_bash_command["bash-command: 57 consumers"]
         C_gh_release["gh-release: 167 consumers"]
         C_homebrew_package["homebrew-package: 21 consumers"]
-        C_npm_package["npm-package: 85 consumers"]
+        C_npm_package["npm-package: 82 consumers"]
         C_pipx_package["pipx-package: 59 consumers"]
         INT_asdf_package["asdf-package (Wave 1, 48 consumers)"]
         INT_bun["bun (Wave 1, 1 consumer)"]
@@ -205,9 +205,9 @@ flowchart LR
 </details>
 
 <details>
-<summary><b><code>npm-package</code> consumers</b> (85)</summary>
+<summary><b><code>npm-package</code> consumers</b> (82)</summary>
 
-`amplify-cli`, `angular-cli`, `assemblyscript`, `auditjs`, `autoenv`, `aws-cdk`, `bigcommerce-stencil-cli`, `bower`, `browserify`, `budibase-cli`, `cloudflare-wrangler`, `codebuddy-code`, `corepack`, `cz-cli`, `devcontainers-cli`, `eas-cli`, `edge-impulse-cli`, `ember-cli`, `expo-cli`, `express-generator`, `firebase-cli`, `fkill`, `former2-cli`, `ganache`, `graphite-cli`, `gulp-cli`, `hotel`, `http-server`, `ionic-cli`, `jest`, `jfrog-cli-npm`, `jshint`, `jsii`, `jsii-diff`, `jsii-pacmak`, `jsii-rosetta`, `json-server`, `lerna-npm`, `less`, `lighthouse-cli`, `lite-server`, `live-server`, `localtunnel-npm`, `markdownlint-cli`, `markdownlint-cli2`, `meteor-cli`, `mocha`, `n8n`, `nestjs-cli`, `netlify-cli`, `npm-packages`, `nx-npm`, `oclif`, `pnpm`, `powerbi-visuals-tools`, `prettier`, `prisma`, `projen`, `quasar-cli`, `renovate-cli`, `rollup`, `salesforce-cli`, `salesforce-sfdx`, `sanity-cli`, `serverless`, `shopify-cli`, `snyk-cli`, `squarespace-server`, `surge-cli`, `tfcdk-cli`, `tldr`, `tooljet-cli`, `trello-cli`, `truffle`, `ts-node`, `tsx`, `turborepo-npm`, `typescript`, `vercel-cli`, `vercel-ncc`, `vercel-pkg`, `vercel-release`, `vercel-serve`, `vtop`, `vue-cli`
+`amplify-cli`, `angular-cli`, `assemblyscript`, `auditjs`, `autoenv`, `aws-cdk`, `bigcommerce-stencil-cli`, `bower`, `browserify`, `budibase-cli`, `cloudflare-wrangler`, `codebuddy-code`, `corepack`, `cz-cli`, `devcontainers-cli`, `eas-cli`, `edge-impulse-cli`, `ember-cli`, `express-generator`, `firebase-cli`, `fkill`, `former2-cli`, `ganache`, `graphite-cli`, `gulp-cli`, `hotel`, `http-server`, `ionic-cli`, `jest`, `jfrog-cli-npm`, `jshint`, `jsii`, `jsii-diff`, `jsii-pacmak`, `jsii-rosetta`, `json-server`, `lerna-npm`, `less`, `lighthouse-cli`, `lite-server`, `live-server`, `localtunnel-npm`, `markdownlint-cli`, `markdownlint-cli2`, `meteor-cli`, `mocha`, `n8n`, `nestjs-cli`, `netlify-cli`, `npm-packages`, `nx-npm`, `oclif`, `pnpm`, `powerbi-visuals-tools`, `prettier`, `prisma`, `projen`, `quasar-cli`, `renovate-cli`, `rollup`, `salesforce-cli`, `sanity-cli`, `serverless`, `shopify-cli`, `snyk-cli`, `squarespace-server`, `surge-cli`, `tfcdk-cli`, `tldr`, `tooljet-cli`, `trello-cli`, `truffle`, `ts-node`, `tsx`, `turborepo-npm`, `typescript`, `vercel-cli`, `vercel-ncc`, `vercel-pkg`, `vercel-serve`, `vtop`, `vue-cli`
 
 </details>
 

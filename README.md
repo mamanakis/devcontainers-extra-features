@@ -50,7 +50,7 @@ compile things from source code and may take a while!
 ## Feature Status
 
 <!-- BEGIN FEATURE STATUS -->
-Status badges for all **477** features are published to the [`status`](https://github.com/mamanakis/devcontainers-extra-features/tree/status) branch during release and scheduled CI runs.
+Status badges for all **475** features are published to the [`status`](https://github.com/mamanakis/devcontainers-extra-features/tree/status) branch during release and scheduled CI runs.
 
 <details open>
 <summary><b>Features A-C</b> (95)</summary>
