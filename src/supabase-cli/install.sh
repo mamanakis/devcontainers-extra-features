@@ -15,7 +15,7 @@ VERSION=${VERSION:-"latest"}
 if [ "$VERSION" = "latest" ] && command -v curl >/dev/null 2>&1; then
     gh_token="${GITHUB_TOKEN:-${GH_TOKEN:-}}"
     if [ -n "$gh_token" ]; then
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.29"thub+json" -H "Authorization: Bearer ${gh_token}" "https://api.github.com/repos/supabase/cli/releases?per_page=30" || true)
+        releases_json=$(curl -fsSL -H "Accept: application/vnd.github+json" -H "Authorization: Bearer ${gh_token}" "https://api.github.com/repos/supabase/cli/releases?per_page=30" || true)
     else
         releases_json=$(curl -fsSL -H "Accept: application/vnd.github+json" "https://api.github.com/repos/supabase/cli/releases?per_page=30" || true)
     fi
