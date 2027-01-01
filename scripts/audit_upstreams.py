@@ -82,9 +82,13 @@ def extract_upstream_targets(
             continue
 
         if ("sdkman-package" in text or "/sdkman:" in text) and ecosystem in ("all", "sdkman"):
-            cand = CANDIDATE_OPTION_RE.search(text)
-            if cand:
-                targets.append(UpstreamTarget(name, "sdkman", cand.group(1)))
+            candidates = [
+                m.group(1)
+                for m in CANDIDATE_OPTION_RE.finditer(text)
+                if m.group(1).lower() != "none"
+            ]
+            if candidates:
+                targets.append(UpstreamTarget(name, "sdkman", candidates[-1]))
                 continue
 
         if "homebrew-package" in text and ecosystem in ("all", "homebrew"):

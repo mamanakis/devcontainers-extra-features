@@ -1222,6 +1222,15 @@ class TestPhase2AutomationScripts(unittest.TestCase):
             src = pathlib.Path(tmp)
             _write_feature(src, "btop-homebrew", "1.0.0", install_sh='homebrew-package:1 --option package="btop"')
             _write_feature(src, "jbang-sdkman", "1.0.0", install_sh='sdkman-package:1 --option candidate="jbang"')
+            _write_feature(
+                src,
+                "groovy-sdkman",
+                "1.0.0",
+                install_sh=(
+                    'ghcr.io/ebaskoro/devcontainer-features/sdkman:1.0.0 --option candidate=\'none\' --option version=\'none\'\n'
+                    'ghcr.io/ebaskoro/devcontainer-features/sdkman:1.0.0 --option candidate=\'groovy\' --option version="$VERSION"\n'
+                ),
+            )
             _write_feature(src, "eslint-npm", "1.0.0", install_sh='npm-package:1 --option package="eslint"')
             _write_feature(src, "ruff-pipx", "1.0.0", install_sh='pipx-package:1 --option package="ruff"')
             _write_feature(
@@ -1233,16 +1242,19 @@ class TestPhase2AutomationScripts(unittest.TestCase):
 
             targets = audit_upstreams.extract_upstream_targets(src)
             ecosystems = {t.feature: t.ecosystem for t in targets}
+            identifiers = {t.feature: t.identifier for t in targets}
             self.assertEqual(
                 ecosystems,
                 {
                     "btop-homebrew": "homebrew",
                     "jbang-sdkman": "sdkman",
+                    "groovy-sdkman": "sdkman",
                     "eslint-npm": "npm",
                     "ruff-pipx": "pipx",
                     "alp-asdf": "asdf",
                 },
             )
+            self.assertEqual(identifiers["groovy-sdkman"], "groovy")
 
             sdk_res = audit_upstreams.audit_target(
                 audit_upstreams.UpstreamTarget("jbang-sdkman", "sdkman", "jbang"),
