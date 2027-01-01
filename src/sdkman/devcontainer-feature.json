@@ -1,0 +1,75 @@
+{
+    "id": "sdkman",
+    "version": "1.1.0",
+    "name": "SDKMAN!",
+    "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/sdkman",
+    "description": "Installs SDKMAN! and optionally a specified candidate and JDK.",
+    "options": {
+        "candidate": {
+            "type": "string",
+            "default": "",
+            "description": "Select a SDKMAN! candidate to install (leave empty to install SDKMAN! only).",
+            "proposals": [
+                "activemq",
+                "ant",
+                "asciidoctorj",
+                "gradle",
+                "grails",
+                "groovy",
+                "hadoop",
+                "java",
+                "jbang",
+                "jmeter",
+                "kotlin",
+                "leiningen",
+                "maven",
+                "micronaut",
+                "quarkus",
+                "sbt",
+                "scala",
+                "scalacli",
+                "spark",
+                "springboot",
+                "tomcat",
+                "vertx"
+            ]
+        },
+        "version": {
+            "type": "string",
+            "proposals": [
+                "latest"
+            ],
+            "default": "latest",
+            "description": "Select or enter the candidate version to install."
+        },
+        "jdkVersion": {
+            "type": "string",
+            "proposals": [
+                "none",
+                "latest",
+                "21",
+                "17"
+            ],
+            "default": "none",
+            "description": "Optional JDK version to install via SDKMAN! before installing the candidate."
+        },
+        "jdkDistro": {
+            "type": "string",
+            "proposals": [
+                "tem",
+                "ms",
+                "zulu",
+                "amzn"
+            ],
+            "default": "tem",
+            "description": "JDK distribution identifier used when jdkVersion is specified."
+        }
+    },
+    "containerEnv": {
+        "SDKMAN_DIR": "/usr/local/sdkman",
+        "PATH": "/usr/local/sdkman/bin:${PATH}"
+    },
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/common-utils"
+    ]
+}

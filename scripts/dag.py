@@ -30,7 +30,7 @@ WAVE0_BASE_FEATURES = frozenset(
         "npm-package",
         "pipx-package",
         "asdf-package",
-        "sdkman-package",
+        "sdkman",
         "bun-package",
     }
 )

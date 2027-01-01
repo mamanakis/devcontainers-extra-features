@@ -81,7 +81,7 @@ def extract_upstream_targets(
             targets.append(UpstreamTarget(name, "gh-release", gh_match.group(1)))
             continue
 
-        if "sdkman-package" in text and ecosystem in ("all", "sdkman"):
+        if ("sdkman-package" in text or "/sdkman:" in text) and ecosystem in ("all", "sdkman"):
             cand = CANDIDATE_OPTION_RE.search(text)
             if cand:
                 targets.append(UpstreamTarget(name, "sdkman", cand.group(1)))

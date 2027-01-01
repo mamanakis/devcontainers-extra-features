@@ -255,10 +255,8 @@ check command), plus `bug-report.yml`, `eol-or-broken-upstream.yml`, and `config
                                                                                                                                           
 ## Phase 4: Thin-Layer Redirect / Macro Feature Architecture                                                                              
                                                                                                                                           
-### Milestone 4.1 — Consolidate All Installer Logic Into Wave 0                                                                           
-- [ ] Review all Wave 0 features (`gh-release`, `apt-get-packages`, `homebrew-package`, `npm-package`, `pipx-package`, `asdf-package`,    
-`sdkman-package`, `bun-package`) so retries, architecture/libc mapping, formula extraction, PPA cleanup, optional build-toolchain         
-installation (`buildDeps`), and cache pruning reside solely in Wave 0.                                                                    
+### Milestone 4.1 — Consolidate All Installer Logic Into Wave 0
+- [x] Review all Wave 0 features (`gh-release`, `apt-get-packages`, `homebrew-package`, `npm-package`, `pipx-package`, `asdf-package`, `sdkman`, `bun-package`) so retries, architecture/libc mapping, formula extraction, PPA cleanup, optional build-toolchain installation (`buildDeps`), and cache pruning reside solely in Wave 0.
 - [ ] Ensure thin Wave 1 wrapper features contain zero bespoke OS or package-manager shell logic.                                         
                                                                                                                                           
 ### Milestone 4.2 — Build Declarative Thin-Feature Engine (`scripts/thin_features.py`)                                                    

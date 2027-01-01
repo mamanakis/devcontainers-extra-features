@@ -10,35 +10,17 @@ PLUGIN=${PLUGIN:-""}
 VERSION=${VERSION:-"latest"}
 PLUGINREPO=${PLUGINREPO:-""}
 LATESTVERSIONPATTERN=${LATESTVERSIONPATTERN:-""}
+BUILDDEPS=${BUILDDEPS:-""}
 
 if [ -z "$PLUGIN" ]; then
 	echo "'plugin' variable is empty, skipping"
 	exit 0
 fi
 
-if [ "$(id -u)" -ne 0 ]; then
-	echo 'Script must be run as
-    root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
-	exit 1
-fi
+require_root
 
 check_alpine_packages() {
     apk add -v --no-cache "$@"
-}
-
-updaterc() {
-	if cat /etc/os-release | grep "ID_LIKE=.*alpine.*\|ID=.*alpine.*" ; then
-		echo "Updating /etc/profile"
-		printf '%s\n' "$1" >>/etc/profile
-	fi
-	if [ -f "/etc/bash.bashrc" ] && ! grep -Fq "$1" /etc/bash.bashrc; then
-		echo "Updating /etc/bash.bashrc"
-		printf '%s\n' "$1" >>/etc/bash.bashrc
-	fi
-	if [ -f "/etc/zsh/zshrc" ] && ! grep -Fq "$1" /etc/zsh/zshrc; then
-		echo "Updating /etc/zsh/zshrc"
-		printf '%s\n' "$1" >>/etc/zsh/zshrc
-	fi
 }
 
 install_via_asdf() {
@@ -46,12 +28,21 @@ install_via_asdf() {
 	VERSION=$2
 	REPO=$3
 
-	# install git and curl if does not exists
-	if cat /etc/os-release | grep "ID_LIKE=.*alpine.*\|ID=.*alpine.*" ; then
-        check_alpine_packages curl git ca-certificates
-	elif cat /etc/os-release | grep  "ID_LIKE=.*debian.*\|ID=.*debian.*"; then
+	# install git, curl, and optional native build dependencies
+	if grep -Eq '^(ID|ID_LIKE)=.*alpine' /etc/os-release 2>/dev/null; then
+		if [ -n "$BUILDDEPS" ]; then
+			# shellcheck disable=SC2046 # Intentional word-splitting of space-converted package list
+			check_alpine_packages curl git ca-certificates $(printf '%s' "$BUILDDEPS" | tr ',' ' ')
+		else
+			check_alpine_packages curl git ca-certificates
+		fi
+	elif grep -Eq '^(ID|ID_LIKE)=.*debian' /etc/os-release 2>/dev/null; then
+		apt_pkgs="curl,git,ca-certificates"
+		if [ -n "$BUILDDEPS" ]; then
+			apt_pkgs="${apt_pkgs},${BUILDDEPS}"
+		fi
 		ensure_nanolayer nanolayer_location "v0.7.0"
-		"$nanolayer_location" install apt-get "curl,git,ca-certificates"
+		"$nanolayer_location" install apt-get "$apt_pkgs"
 	fi
 
 

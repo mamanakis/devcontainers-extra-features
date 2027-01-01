@@ -34,7 +34,7 @@ body:
         - "npm-package"
         - "pipx-package"
         - "asdf-package"
-        - "sdkman-package"
+        - "sdkman"
         - "Official upstream install script / CDN"
     validations:
       required: true

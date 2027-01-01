@@ -1,7 +1,7 @@
 {
     "name": "NPM package",
     "id": "npm-package",
-    "version": "1.0.7",
+    "version": "1.1.0",
     "description": "Installs an npm package globally.",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/npm-package",
     "installsAfter": [
@@ -25,6 +25,14 @@
             ],
             "default": "latest",
             "description": "Select the version of the npm package to install."
+        },
+        "buildDeps": {
+            "type": "string",
+            "proposals": [
+                "build-essential,python3"
+            ],
+            "default": "",
+            "description": "Optional comma-separated list of apt packages required to compile native npm/node-gyp dependencies."
         }
     }
 }
