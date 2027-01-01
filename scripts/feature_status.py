@@ -14,7 +14,6 @@ import re
 import shutil
 import sys
 import tarfile
-import urllib.error
 import urllib.parse
 import urllib.request
 from typing import Any
@@ -125,7 +124,10 @@ def fetch_ghcr_build_date(
 ) -> str | None:
     """Fetch the publish/build date (YYYY-MM-DD) of a published feature tag from GHCR."""
     repo_path = f"{namespace.removeprefix('ghcr.io/')}/{feature_oci_id}"
-    token = dag._ghcr_bearer_token(repo_path)
+    try:
+        token = dag._ghcr_bearer_token(repo_path)
+    except dag._TRANSIENT_NET_ERRORS:
+        return None
     manifest_url = (
         f"https://ghcr.io/v2/{repo_path}/manifests/{urllib.parse.quote(version, safe='')}"
     )
@@ -141,9 +143,9 @@ def fetch_ghcr_build_date(
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            manifest = json.loads(resp.read().decode("utf-8"))
-    except (urllib.error.URLError, json.JSONDecodeError, KeyError):
+        _, _, body = dag._ghcr_request(req, timeout=20.0)
+        manifest = json.loads(body.decode("utf-8"))
+    except (*dag._TRANSIENT_NET_ERRORS, json.JSONDecodeError, KeyError):
         return None
 
     created = str((manifest.get("annotations") or {}).get("org.opencontainers.image.created") or "")
@@ -160,9 +162,9 @@ def fetch_ghcr_build_date(
     blob_url = f"https://ghcr.io/v2/{repo_path}/blobs/{urllib.parse.quote(str(digest), safe=':')}"
     blob_req = urllib.request.Request(blob_url, headers={"Authorization": f"Bearer {token}"})
     try:
-        with urllib.request.urlopen(blob_req, timeout=20) as resp:
-            return extract_tar_build_date(resp.read())
-    except urllib.error.URLError:
+        _, _, blob_body = dag._ghcr_request(blob_req, timeout=20.0)
+        return extract_tar_build_date(blob_body)
+    except dag._TRANSIENT_NET_ERRORS:
         return None
 
 

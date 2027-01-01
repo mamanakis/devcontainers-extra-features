@@ -7,6 +7,7 @@ import argparse
 import base64
 import concurrent.futures
 import difflib
+import http.client
 import json
 import os
 import pathlib
@@ -43,6 +44,13 @@ NANOLAYER_VER_RE = re.compile(r'ensure_nanolayer\s+\S+\s+"?(v\d+\.\d+\.\d+)"?')
 JSONC_RE = re.compile(r'("(?:\\.|[^"\\])*")|//[^\r\n]*|/\*[\s\S]*?\*/')
 DAG_BEGIN_MARKER = "<!-- BEGIN FEATURE DAG -->"
 DAG_END_MARKER = "<!-- END FEATURE DAG -->"
+_TRANSIENT_HTTP_CODES = frozenset({429, 500, 502, 503, 504})
+_TRANSIENT_NET_ERRORS = (
+    urllib.error.URLError,
+    TimeoutError,
+    OSError,
+    http.client.HTTPException,
+)
 
 
 @dataclass(frozen=True)
@@ -770,30 +778,66 @@ def cascade_all_pins(
     return sorted(updated, key=lambda item: item[0])
 
 
+def _ghcr_request(
+    req: urllib.request.Request,
+    *,
+    timeout: float = 20.0,
+    max_attempts: int = 4,
+    base_delay: float = 1.0,
+) -> tuple[int, Any, bytes]:
+    """Execute a GHCR HTTP request with retry and exponential backoff on transient failures."""
+    delay = base_delay
+    for attempt in range(max_attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.status, resp.headers, resp.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code in _TRANSIENT_HTTP_CODES and attempt < max_attempts - 1:
+                time.sleep(delay)
+                delay = min(delay * 2.0, 16.0)
+                continue
+            raise
+        except _TRANSIENT_NET_ERRORS:
+            if attempt < max_attempts - 1:
+                time.sleep(delay)
+                delay = min(delay * 2.0, 16.0)
+                continue
+            raise
+
+    raise RuntimeError(f"Exhausted retries for {req.full_url}")
+
+
 def _ghcr_bearer_token(repo_path: str) -> str:
     """Obtain a GHCR registry pull token (using GITHUB_TOKEN if set, else anonymous)."""
     url = f"https://ghcr.io/token?service=ghcr.io&scope=repository:{urllib.parse.quote(repo_path, safe='/')}:pull"
     gh_token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     use_auth = bool(gh_token)
     delay = 1.0
+    max_attempts = 4
 
-    for attempt in range(4):
+    for attempt in range(max_attempts):
         headers = {"Accept": "application/json"}
         if use_auth and gh_token:
             creds = base64.b64encode(f"token:{gh_token}".encode("utf-8")).decode("ascii")
             headers["Authorization"] = f"Basic {creds}"
         req = urllib.request.Request(url, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
+            with urllib.request.urlopen(req, timeout=20) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 return str(data["token"])
         except urllib.error.HTTPError as exc:
             if use_auth and exc.code in (401, 403):
                 use_auth = False
                 continue
-            if exc.code in (403, 429, 500, 502, 503, 504) and attempt < 3:
+            if (exc.code == 403 or exc.code in _TRANSIENT_HTTP_CODES) and attempt < max_attempts - 1:
                 time.sleep(delay)
-                delay *= 2.0
+                delay = min(delay * 2.0, 16.0)
+                continue
+            raise
+        except _TRANSIENT_NET_ERRORS:
+            if attempt < max_attempts - 1:
+                time.sleep(delay)
+                delay = min(delay * 2.0, 16.0)
                 continue
             raise
 
@@ -822,8 +866,8 @@ def oci_tag_exists(
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            return 200 <= resp.status < 300
+        status, _, _ = _ghcr_request(req)
+        return 200 <= status < 300
     except urllib.error.HTTPError as exc:
         if exc.code in (401, 403, 404):
             return False
@@ -860,9 +904,9 @@ def get_highest_published_version(
             },
         )
         try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                link_header = resp.headers.get("Link", "")
+            _, headers, body = _ghcr_request(req)
+            data = json.loads(body.decode("utf-8"))
+            link_header = headers.get("Link", "")
         except urllib.error.HTTPError as exc:
             if exc.code in (401, 403, 404):
                 return None
@@ -995,7 +1039,7 @@ def wait_for_oci_tag(
         try:
             if oci_tag_exists(feature, version, namespace):
                 return True
-        except urllib.error.URLError as exc:
+        except _TRANSIENT_NET_ERRORS as exc:
             print(f"[attempt {attempt}/{max_attempts}] transient error: {exc}", file=sys.stderr)
         if attempt < max_attempts:
             time.sleep(delay)
