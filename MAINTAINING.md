@@ -90,6 +90,7 @@ _Auto-generated from `src/*/devcontainer-feature.json` and `src/*/install.sh` (4
 flowchart LR
     subgraph Wave0["Wave 0: Core Installer Features"]
         W0_apt_get_packages["apt-get-packages"]
+        W0_asdf_package["asdf-package"]
         W0_bash_command["bash-command"]
         W0_gh_release["gh-release"]
         W0_homebrew_package["homebrew-package"]
@@ -98,24 +99,24 @@ flowchart LR
         W0_STANDALONE["Standalone Wave 0 (12 features)"]
     end
     subgraph Wave1["Wave 1+: Consumer Features (Auto-Scanned)"]
-        C_apt_get_packages["apt-get-packages: 25 consumers"]
+        C_apt_get_packages["apt-get-packages: 24 consumers"]
+        C_asdf_package["asdf-package: 48 consumers"]
         C_bash_command["bash-command: 57 consumers"]
         C_gh_release["gh-release: 167 consumers"]
         C_homebrew_package["homebrew-package: 21 consumers"]
         C_npm_package["npm-package: 82 consumers"]
         C_pipx_package["pipx-package: 59 consumers"]
-        INT_asdf_package["asdf-package (Wave 1, 48 consumers)"]
         INT_bun["bun (Wave 1, 1 consumer)"]
         INT_curl_apt_get["curl-apt-get (Wave 1, 3 consumers)"]
         INT_uv["uv (Wave 1, 1 consumer)"]
     end
     W0_apt_get_packages --> C_apt_get_packages
+    W0_asdf_package --> C_asdf_package
     W0_bash_command --> C_bash_command
     W0_gh_release --> C_gh_release
     W0_homebrew_package --> C_homebrew_package
     W0_npm_package --> C_npm_package
     W0_pipx_package --> C_pipx_package
-    W0_apt_get_packages --> INT_asdf_package
     W0_gh_release --> INT_bun
     W0_apt_get_packages --> INT_curl_apt_get
     W0_gh_release --> INT_uv
@@ -125,70 +126,24 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    N_asdf_package["asdf-package"] --> N_act_asdf["act-asdf"]
     N_bash_command["bash-command"] --> N_actions_runner["actions-runner"]
     N_gh_release["gh-release"] --> N_actions_runner["actions-runner"]
-    N_asdf_package["asdf-package"] --> N_alp_asdf["alp-asdf"]
-    N_asdf_package["asdf-package"] --> N_boundary_asdf["boundary-asdf"]
     N_bun["bun"] --> N_bun_package["bun-package"]
-    N_asdf_package["asdf-package"] --> N_ccache_asdf["ccache-asdf"]
-    N_asdf_package["asdf-package"] --> N_chezscheme_asdf["chezscheme-asdf"]
-    N_asdf_package["asdf-package"] --> N_clojure_asdf["clojure-asdf"]
-    N_asdf_package["asdf-package"] --> N_cmctl_asdf["cmctl-asdf"]
-    N_asdf_package["asdf-package"] --> N_consul_asdf["consul-asdf"]
-    N_asdf_package["asdf-package"] --> N_crystal_asdf["crystal-asdf"]
-    N_asdf_package["asdf-package"] --> N_dart["dart"]
-    N_asdf_package["asdf-package"] --> N_dasel_asdf["dasel-asdf"]
-    N_asdf_package["asdf-package"] --> N_deno_asdf["deno-asdf"]
-    N_asdf_package["asdf-package"] --> N_direnv_asdf["direnv-asdf"]
-    N_asdf_package["asdf-package"] --> N_dprint_asdf["dprint-asdf"]
-    N_asdf_package["asdf-package"] --> N_elixir_asdf["elixir-asdf"]
-    N_asdf_package["asdf-package"] --> N_elm_asdf["elm-asdf"]
-    N_asdf_package["asdf-package"] --> N_erlang_asdf["erlang-asdf"]
-    N_asdf_package["asdf-package"] --> N_grpcurl_asdf["grpcurl-asdf"]
-    N_asdf_package["asdf-package"] --> N_haxe_asdf["haxe-asdf"]
     N_curl_apt_get["curl-apt-get"] --> N_jfrog_cli["jfrog-cli"]
-    N_asdf_package["asdf-package"] --> N_kubectl_asdf["kubectl-asdf"]
-    N_asdf_package["asdf-package"] --> N_lean_asdf["lean-asdf"]
-    N_asdf_package["asdf-package"] --> N_lefthook_asdf["lefthook-asdf"]
-    N_asdf_package["asdf-package"] --> N_levant_asdf["levant-asdf"]
     N_apt_get_packages["apt-get-packages"] --> N_localstack["localstack"]
     N_bash_command["bash-command"] --> N_localstack["localstack"]
     N_pipx_package["pipx-package"] --> N_localstack["localstack"]
     N_apt_get_packages["apt-get-packages"] --> N_meson_asdf["meson-asdf"]
     N_asdf_package["asdf-package"] --> N_meson_asdf["meson-asdf"]
-    N_asdf_package["asdf-package"] --> N_neko_asdf["neko-asdf"]
     N_curl_apt_get["curl-apt-get"] --> N_netdata["netdata"]
-    N_asdf_package["asdf-package"] --> N_nim_asdf["nim-asdf"]
-    N_asdf_package["asdf-package"] --> N_ninja_asdf["ninja-asdf"]
-    N_asdf_package["asdf-package"] --> N_node_asdf["node-asdf"]
-    N_asdf_package["asdf-package"] --> N_nomad_asdf["nomad-asdf"]
-    N_asdf_package["asdf-package"] --> N_ocaml_asdf["ocaml-asdf"]
-    N_asdf_package["asdf-package"] --> N_opam_asdf["opam-asdf"]
-    N_asdf_package["asdf-package"] --> N_packer_asdf["packer-asdf"]
-    N_asdf_package["asdf-package"] --> N_perl_asdf["perl-asdf"]
     N_apt_get_packages["apt-get-packages"] --> N_porter["porter"]
     N_bash_command["bash-command"] --> N_porter["porter"]
-    N_asdf_package["asdf-package"] --> N_postgres_asdf["postgres-asdf"]
-    N_asdf_package["asdf-package"] --> N_protoc_asdf["protoc-asdf"]
-    N_asdf_package["asdf-package"] --> N_rabbitmq_asdf["rabbitmq-asdf"]
     N_apt_get_packages["apt-get-packages"] --> N_raku_asdf["raku-asdf"]
     N_asdf_package["asdf-package"] --> N_raku_asdf["raku-asdf"]
-    N_asdf_package["asdf-package"] --> N_ruby_asdf["ruby-asdf"]
     N_apt_get_packages["apt-get-packages"] --> N_scala_asdf["scala-asdf"]
     N_asdf_package["asdf-package"] --> N_scala_asdf["scala-asdf"]
-    N_asdf_package["asdf-package"] --> N_sentinel_asdf["sentinel-asdf"]
-    N_asdf_package["asdf-package"] --> N_serf_asdf["serf-asdf"]
-    N_asdf_package["asdf-package"] --> N_svu_asdf["svu-asdf"]
     N_curl_apt_get["curl-apt-get"] --> N_tailscale["tailscale"]
-    N_asdf_package["asdf-package"] --> N_terraform_asdf["terraform-asdf"]
-    N_asdf_package["asdf-package"] --> N_terraform_ls_asdf["terraform-ls-asdf"]
-    N_asdf_package["asdf-package"] --> N_tfc_agent_asdf["tfc-agent-asdf"]
-    N_asdf_package["asdf-package"] --> N_tridentctl_asdf["tridentctl-asdf"]
     N_uv["uv"] --> N_uv_tool["uv-tool"]
-    N_asdf_package["asdf-package"] --> N_vault_asdf["vault-asdf"]
-    N_asdf_package["asdf-package"] --> N_waypoint_asdf["waypoint-asdf"]
-    N_apt_get_packages["apt-get-packages"] --> N_asdf_package["asdf-package"]
     N_gh_release["gh-release"] --> N_bun["bun"]
     N_apt_get_packages["apt-get-packages"] --> N_curl_apt_get["curl-apt-get"]
     N_gh_release["gh-release"] --> N_uv["uv"]
@@ -225,9 +180,16 @@ flowchart LR
 </details>
 
 <details>
-<summary><b><code>apt-get-packages</code> consumers</b> (25)</summary>
+<summary><b><code>asdf-package</code> consumers</b> (48)</summary>
 
-`asdf-package`, `curl-apt-get`, `ddgr-apt-get`, `ffmpeg-apt-get`, `fish-apt-get`, `fossil-apt-get`, `localstack`, `meson-asdf`, `micro`, `mlocate-apt-get`, `mosh-apt-get`, `ncdu`, `neovim-apt-get`, `nmap-apt-get`, `nnn-apt-get`, `pass-apt-get`, `poppler-utils-apt-get`, `porter`, `raku-asdf`, `scala-asdf`, `tmate`, `tmux-apt-get`, `w3m-apt-get`, `wget-apt-get`, `wireguard-apt-get`
+`act-asdf`, `alp-asdf`, `boundary-asdf`, `ccache-asdf`, `chezscheme-asdf`, `clojure-asdf`, `cmctl-asdf`, `consul-asdf`, `crystal-asdf`, `dart`, `dasel-asdf`, `deno-asdf`, `direnv-asdf`, `dprint-asdf`, `elixir-asdf`, `elm-asdf`, `erlang-asdf`, `grpcurl-asdf`, `haxe-asdf`, `kubectl-asdf`, `lean-asdf`, `lefthook-asdf`, `levant-asdf`, `meson-asdf`, `neko-asdf`, `nim-asdf`, `ninja-asdf`, `node-asdf`, `nomad-asdf`, `ocaml-asdf`, `opam-asdf`, `packer-asdf`, `perl-asdf`, `postgres-asdf`, `protoc-asdf`, `rabbitmq-asdf`, `raku-asdf`, `ruby-asdf`, `scala-asdf`, `sentinel-asdf`, `serf-asdf`, `svu-asdf`, `terraform-asdf`, `terraform-ls-asdf`, `tfc-agent-asdf`, `tridentctl-asdf`, `vault-asdf`, `waypoint-asdf`
+
+</details>
+
+<details>
+<summary><b><code>apt-get-packages</code> consumers</b> (24)</summary>
+
+`curl-apt-get`, `ddgr-apt-get`, `ffmpeg-apt-get`, `fish-apt-get`, `fossil-apt-get`, `localstack`, `meson-asdf`, `micro`, `mlocate-apt-get`, `mosh-apt-get`, `ncdu`, `neovim-apt-get`, `nmap-apt-get`, `nnn-apt-get`, `pass-apt-get`, `poppler-utils-apt-get`, `porter`, `raku-asdf`, `scala-asdf`, `tmate`, `tmux-apt-get`, `w3m-apt-get`, `wget-apt-get`, `wireguard-apt-get`
 
 </details>
 
