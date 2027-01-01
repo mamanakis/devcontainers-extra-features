@@ -1048,14 +1048,6 @@
       "published_version": "1.0.10",
       "version": "1.0.11"
     },
-    "expo-cli": {
-      "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
-      "id": "expo-cli",
-      "published_version": "1.0.13",
-      "version": "1.0.14"
-    },
     "express-generator": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
@@ -2920,14 +2912,6 @@
       "published_version": "1.0.5",
       "version": "1.0.6"
     },
-    "salesforce-sfdx": {
-      "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
-      "id": "salesforce-sfdx",
-      "published_version": "1.0.5",
-      "version": "1.0.6"
-    },
     "sanity-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
@@ -3592,14 +3576,6 @@
       "published_version": "1.0.6",
       "version": "1.0.7"
     },
-    "vercel-release": {
-      "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
-      "id": "vercel-release",
-      "published_version": "1.0.6",
-      "version": "1.0.7"
-    },
     "vercel-serve": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
@@ -3826,5 +3802,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:20:57Z"
+  "updated_at": "2027-01-01T02:32:01Z"
 }
