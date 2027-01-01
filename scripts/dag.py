@@ -697,10 +697,74 @@ def cascade_upstream_pin(
         updated.append((name, old_ver, new_ver))
 
         if not dry_run:
-            install_sh.write_text(new_sh, encoding="utf-8")
-            meta_path.write_text(new_meta, encoding="utf-8")
+            install_sh.write_text(new_sh.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
+            meta_path.write_text(new_meta.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
 
     return updated
+
+
+def cascade_all_pins(
+    src_root: pathlib.Path,
+    namespace: str = DEFAULT_NAMESPACE,
+    dry_run: bool = False,
+) -> list[tuple[str, str, str]]:
+    """Topologically align all internal feature pins across waves and bump modified features once."""
+    nodes = load_features(src_root, namespace)
+    waves = compute_waves(nodes)
+    effective_versions: dict[str, str] = {name: node.version for name, node in nodes.items()}
+    updated: list[tuple[str, str, str]] = []
+
+    def _bump(m: re.Match[str]) -> str:
+        prefix, maj, minor, patch, suffix = m.groups()
+        return f"{prefix}{maj}.{minor}.{int(patch) + 1}{suffix}"
+
+    for wave in waves[1:]:
+        for name in wave:
+            node = nodes[name]
+            if not node.deps:
+                continue
+
+            install_sh = node.path / "install.sh"
+            original_sh = install_sh.read_text(encoding="utf-8") if install_sh.is_file() else ""
+            new_sh = original_sh
+
+            meta_path = node.path / "devcontainer-feature.json"
+            original_meta = meta_path.read_text(encoding="utf-8")
+            new_meta = original_meta
+
+            for dep in node.deps:
+                if dep not in effective_versions:
+                    continue
+                target_ver = effective_versions[dep]
+                pin_re = re.compile(
+                    rf"({re.escape(namespace)}/{re.escape(dep)}:)[A-Za-z0-9_.-]+"
+                )
+                if new_sh:
+                    new_sh = pin_re.sub(rf"\g<1>{target_ver}", new_sh)
+                new_meta = pin_re.sub(rf"\g<1>{target_ver}", new_meta)
+
+            if new_sh == original_sh and new_meta == original_meta:
+                continue
+
+            bumped_meta, count = VERSION_FIELD_RE.subn(_bump, new_meta, count=1)
+            if count == 0:
+                raise ValueError(f"Could not bump version in {meta_path}")
+
+            old_ver = effective_versions[name]
+            new_ver = str(json.loads(bumped_meta)["version"])
+            effective_versions[name] = new_ver
+            updated.append((name, old_ver, new_ver))
+
+            if not dry_run:
+                if install_sh.is_file() and new_sh != original_sh:
+                    install_sh.write_text(
+                        new_sh.replace("\r\n", "\n"), encoding="utf-8", newline="\n"
+                    )
+                meta_path.write_text(
+                    bumped_meta.replace("\r\n", "\n"), encoding="utf-8", newline="\n"
+                )
+
+    return sorted(updated, key=lambda item: item[0])
 
 
 def _ghcr_bearer_token(repo_path: str) -> str:
@@ -992,7 +1056,14 @@ def main(argv: list[str] | None = None) -> int:
     p_vers.add_argument("--fail-on-regression", action="store_true")
 
     p_casc = sub.add_parser("cascade", help="Update downstream pins and bump versions")
-    p_casc.add_argument("--upstream", required=True)
+    p_casc_grp = p_casc.add_mutually_exclusive_group(required=True)
+    p_casc_grp.add_argument("--upstream", help="Single upstream feature to cascade")
+    p_casc_grp.add_argument(
+        "--all",
+        action="store_true",
+        dest="cascade_all",
+        help="Topologically cascade all internal feature pins across waves",
+    )
     p_casc.add_argument("--dry-run", action="store_true")
 
     p_pub = sub.add_parser(
@@ -1178,7 +1249,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "cascade":
-        updated = cascade_upstream_pin(args.src, args.upstream, args.namespace, dry_run=args.dry_run)
+        if args.cascade_all:
+            updated = cascade_all_pins(args.src, args.namespace, dry_run=args.dry_run)
+        else:
+            updated = cascade_upstream_pin(args.src, args.upstream, args.namespace, dry_run=args.dry_run)
         prefix = "[dry-run] " if args.dry_run else ""
         for name, old_v, new_v in updated:
             print(f"{prefix}{name}: {old_v} -> {new_v}")

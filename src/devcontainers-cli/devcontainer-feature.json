@@ -1,6 +1,6 @@
 {
     "id": "devcontainers-cli",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "name": "devcontainers CLI (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/devcontainers-cli",
     "description": "The devcontainers CLI, which configures devcontainers from devcontainer.json. Requires the Docker client and access to a Docker engine socket (e.g. by mounting the host's Docker socket into the container)",

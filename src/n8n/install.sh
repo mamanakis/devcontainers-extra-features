@@ -27,7 +27,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/npm-package:1.0.7" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/npm-package:1.1.0" \
     --option package='n8n' --option version="$VERSION"
 
 

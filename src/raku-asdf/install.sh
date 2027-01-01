@@ -24,7 +24,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package:1.0.13" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package:1.1.0" \
     --option plugin='raku' --option version="$VERSION"
 
 

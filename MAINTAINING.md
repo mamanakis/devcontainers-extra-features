@@ -99,7 +99,7 @@ flowchart LR
         W0_STANDALONE["Standalone Wave 0 (12 features)"]
     end
     subgraph Wave1["Wave 1+: Consumer Features (Auto-Scanned)"]
-        C_apt_get_packages["apt-get-packages: 36 consumers"]
+        C_apt_get_packages["apt-get-packages: 28 consumers"]
         C_bash_command["bash-command: 57 consumers"]
         C_gh_release["gh-release: 167 consumers"]
         C_homebrew_package["homebrew-package: 21 consumers"]
@@ -134,9 +134,7 @@ flowchart LR
     N_npm_package["npm-package"] --> N_bigcommerce_stencil_cli["bigcommerce-stencil-cli"]
     N_asdf_package["asdf-package"] --> N_boundary_asdf["boundary-asdf"]
     N_bun["bun"] --> N_bun_package["bun-package"]
-    N_apt_get_packages["apt-get-packages"] --> N_ccache_asdf["ccache-asdf"]
     N_asdf_package["asdf-package"] --> N_ccache_asdf["ccache-asdf"]
-    N_apt_get_packages["apt-get-packages"] --> N_chezscheme_asdf["chezscheme-asdf"]
     N_asdf_package["asdf-package"] --> N_chezscheme_asdf["chezscheme-asdf"]
     N_asdf_package["asdf-package"] --> N_clojure_asdf["clojure-asdf"]
     N_asdf_package["asdf-package"] --> N_cmctl_asdf["cmctl-asdf"]
@@ -149,10 +147,8 @@ flowchart LR
     N_asdf_package["asdf-package"] --> N_dprint_asdf["dprint-asdf"]
     N_apt_get_packages["apt-get-packages"] --> N_edge_impulse_cli["edge-impulse-cli"]
     N_npm_package["npm-package"] --> N_edge_impulse_cli["edge-impulse-cli"]
-    N_apt_get_packages["apt-get-packages"] --> N_elixir_asdf["elixir-asdf"]
     N_asdf_package["asdf-package"] --> N_elixir_asdf["elixir-asdf"]
     N_asdf_package["asdf-package"] --> N_elm_asdf["elm-asdf"]
-    N_apt_get_packages["apt-get-packages"] --> N_erlang_asdf["erlang-asdf"]
     N_asdf_package["asdf-package"] --> N_erlang_asdf["erlang-asdf"]
     N_asdf_package["asdf-package"] --> N_grpcurl_asdf["grpcurl-asdf"]
     N_asdf_package["asdf-package"] --> N_haxe_asdf["haxe-asdf"]
@@ -180,14 +176,11 @@ flowchart LR
     N_asdf_package["asdf-package"] --> N_perl_asdf["perl-asdf"]
     N_apt_get_packages["apt-get-packages"] --> N_porter["porter"]
     N_bash_command["bash-command"] --> N_porter["porter"]
-    N_apt_get_packages["apt-get-packages"] --> N_postgres_asdf["postgres-asdf"]
     N_asdf_package["asdf-package"] --> N_postgres_asdf["postgres-asdf"]
     N_asdf_package["asdf-package"] --> N_protoc_asdf["protoc-asdf"]
-    N_apt_get_packages["apt-get-packages"] --> N_rabbitmq_asdf["rabbitmq-asdf"]
     N_asdf_package["asdf-package"] --> N_rabbitmq_asdf["rabbitmq-asdf"]
     N_apt_get_packages["apt-get-packages"] --> N_raku_asdf["raku-asdf"]
     N_asdf_package["asdf-package"] --> N_raku_asdf["raku-asdf"]
-    N_apt_get_packages["apt-get-packages"] --> N_ruby_asdf["ruby-asdf"]
     N_asdf_package["asdf-package"] --> N_ruby_asdf["ruby-asdf"]
     N_apt_get_packages["apt-get-packages"] --> N_scala_asdf["scala-asdf"]
     N_asdf_package["asdf-package"] --> N_scala_asdf["scala-asdf"]
@@ -198,8 +191,6 @@ flowchart LR
     N_asdf_package["asdf-package"] --> N_terraform_asdf["terraform-asdf"]
     N_asdf_package["asdf-package"] --> N_terraform_ls_asdf["terraform-ls-asdf"]
     N_asdf_package["asdf-package"] --> N_tfc_agent_asdf["tfc-agent-asdf"]
-    N_apt_get_packages["apt-get-packages"] --> N_tfcdk_cli["tfcdk-cli"]
-    N_npm_package["npm-package"] --> N_tfcdk_cli["tfcdk-cli"]
     N_asdf_package["asdf-package"] --> N_tridentctl_asdf["tridentctl-asdf"]
     N_uv["uv"] --> N_uv_tool["uv-tool"]
     N_asdf_package["asdf-package"] --> N_vault_asdf["vault-asdf"]
@@ -241,9 +232,9 @@ flowchart LR
 </details>
 
 <details>
-<summary><b><code>apt-get-packages</code> consumers</b> (36)</summary>
+<summary><b><code>apt-get-packages</code> consumers</b> (28)</summary>
 
-`asdf-package`, `bigcommerce-stencil-cli`, `ccache-asdf`, `chezscheme-asdf`, `curl-apt-get`, `ddgr-apt-get`, `edge-impulse-cli`, `elixir-asdf`, `erlang-asdf`, `ffmpeg-apt-get`, `fish-apt-get`, `fossil-apt-get`, `localstack`, `meson-asdf`, `micro`, `mlocate-apt-get`, `mosh-apt-get`, `n8n`, `ncdu`, `neovim-apt-get`, `nmap-apt-get`, `nnn-apt-get`, `pass-apt-get`, `poppler-utils-apt-get`, `porter`, `postgres-asdf`, `rabbitmq-asdf`, `raku-asdf`, `ruby-asdf`, `scala-asdf`, `tfcdk-cli`, `tmate`, `tmux-apt-get`, `w3m-apt-get`, `wget-apt-get`, `wireguard-apt-get`
+`asdf-package`, `bigcommerce-stencil-cli`, `curl-apt-get`, `ddgr-apt-get`, `edge-impulse-cli`, `ffmpeg-apt-get`, `fish-apt-get`, `fossil-apt-get`, `localstack`, `meson-asdf`, `micro`, `mlocate-apt-get`, `mosh-apt-get`, `n8n`, `ncdu`, `neovim-apt-get`, `nmap-apt-get`, `nnn-apt-get`, `pass-apt-get`, `poppler-utils-apt-get`, `porter`, `raku-asdf`, `scala-asdf`, `tmate`, `tmux-apt-get`, `w3m-apt-get`, `wget-apt-get`, `wireguard-apt-get`
 
 </details>
 

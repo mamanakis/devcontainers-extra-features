@@ -23,7 +23,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.29" \
     --option repo='caddyserver/caddy' --option binaryNames='caddy' --option version="$VERSION"
 
 

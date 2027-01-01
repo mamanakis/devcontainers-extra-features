@@ -1,6 +1,6 @@
 {
     "id": "projen",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "name": "projen (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/projen",
     "description": "projen synthesizes project configuration files such as package.json, tsconfig.json, .gitignore, GitHub Workflows, eslint, jest, etc from a well-typed definition written in JavaScript.",

@@ -1,6 +1,6 @@
 {
     "id": "pip-audit",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "name": "CVE Binary Tool (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/pip-audit",
     "description": "pip-audit is a tool for scanning Python environments for packages with known vulnerabilities.",

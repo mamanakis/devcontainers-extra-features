@@ -1,6 +1,6 @@
 {
     "id": "gdbgui",
-    "version": "2.0.20",
+    "version": "2.0.21",
     "name": "gdbgui (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/gdbgui",
     "description": "gdbgui is a browser-based frontend to gdb (gnu debugger).",

@@ -1,6 +1,6 @@
 {
     "id": "meltano",
-    "version": "2.0.20",
+    "version": "2.0.21",
     "name": "Meltano ELT (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/meltano",
     "description": "Meltano lets you extract and load data with a software development-inspired approach that that delivers flexibility and limitless collaboration.",

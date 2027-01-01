@@ -15,7 +15,7 @@ ensure_nanolayer nanolayer_location "v0.7.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.29" \
     --option repo='codenotary/immudb' --option binaryNames='immuadmin' --option version="$VERSION" --option assetRegex='^(?!.*(fips|static))'
 
 

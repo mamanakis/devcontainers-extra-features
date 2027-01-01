@@ -15,7 +15,7 @@ ensure_nanolayer nanolayer_location "v0.7.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package:1.1.14" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package:1.1.15" \
     --option package='sqlfluff' --option injections="$PLUGINS" --option version="$VERSION"
 
 

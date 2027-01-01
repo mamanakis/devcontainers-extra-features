@@ -30,7 +30,7 @@ ensure_nanolayer nanolayer_location "v0.7.0"
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/uv:1" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/uv:1.0.6" \
     --option version="$UV_VERSION"
 
 # Determine the appropriate non-root user

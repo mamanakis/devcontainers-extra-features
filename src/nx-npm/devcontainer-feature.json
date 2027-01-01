@@ -1,6 +1,6 @@
 {
     "id": "nx-npm",
-    "version": "1.0.13",
+    "version": "1.0.14",
     "name": "nx (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/nx-npm",
     "description": "Nx is a smart, fast and extensible build system with first class monorepo support and powerful integrations.",

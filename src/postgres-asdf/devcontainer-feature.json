@@ -1,6 +1,6 @@
 {
     "id": "postgres-asdf",
-    "version": "1.0.9",
+    "version": "1.0.11",
     "name": "PostgreSQL (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/postgres-asdf",
     "description": "PostgreSQL is a powerful, open source object-relational database system with over 35 years of active development that has earned it a strong reputation for reliability, feature robustness, and performance.",
@@ -16,5 +16,12 @@
     },
     "installsAfter": [
         "ghcr.io/mamanakis/devcontainers-extra-features/asdf-package"
-    ]
+    ],
+    "x-thin": {
+        "kind": "asdf",
+        "plugin": "postgres",
+        "extraOptions": {
+            "buildDeps": "build-essential,bison,flex,libssl-dev,libreadline-dev,zlib1g-dev,libcurl4-openssl-dev,uuid-dev,icu-devtools,libicu-dev,pkg-config"
+        }
+    }
 }

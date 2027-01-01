@@ -1,6 +1,6 @@
 {
     "id": "truffle",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "name": "Truffle (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/truffle",
     "description": "Truffle is a development environment, testing framework, and asset pipeline for Ethereum, aiming to make life as an Ethereum developer easier.",

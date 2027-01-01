@@ -1,6 +1,6 @@
 {
     "id": "expo-cli",
-    "version": "1.0.13",
+    "version": "1.0.14",
     "name": "Expo CLI (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/expo-cli",
     "description": "The Expo CLI is a command-line tool that is the primary interface between a developer and other Expo tools.",

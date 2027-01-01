@@ -111,6 +111,38 @@ class TestDagTools(unittest.TestCase):
             second = dag.cascade_upstream_pin(src, "gh-release")
             self.assertEqual(second, [])
 
+    def test_cascade_all_multi_wave_single_bump(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp)
+            _write_feature(src, "gh-release", "1.0.29")
+            _write_feature(src, "apt-get-packages", "1.0.10")
+            _write_feature(
+                src,
+                "uv",
+                "1.0.5",
+                install_sh=f'"{dag.DEFAULT_NAMESPACE}/gh-release:1.0"\n',
+            )
+            _write_feature(
+                src,
+                "uv-tool",
+                "1.0.2",
+                install_sh=(
+                    f'"{dag.DEFAULT_NAMESPACE}/apt-get-packages:1"\n'
+                    f'"{dag.DEFAULT_NAMESPACE}/uv:1"\n'
+                ),
+            )
+
+            updated = dag.cascade_all_pins(src)
+            self.assertEqual(
+                updated,
+                [("uv", "1.0.5", "1.0.6"), ("uv-tool", "1.0.2", "1.0.3")],
+            )
+            uv_tool_bytes = (src / "uv-tool" / "install.sh").read_bytes()
+            self.assertNotIn(b"\r\n", uv_tool_bytes)
+            self.assertIn(b"apt-get-packages:1.0.10", uv_tool_bytes)
+            self.assertIn(b"uv:1.0.6", uv_tool_bytes)
+            self.assertEqual(dag.cascade_all_pins(src), [])
+
     def test_id_mismatch_is_warning_not_error(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             src = pathlib.Path(tmp)

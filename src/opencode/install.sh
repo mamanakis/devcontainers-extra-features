@@ -27,7 +27,7 @@ esac
 "$nanolayer_location" \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.29" \
     --option repo='sst/opencode' \
     --option binaryNames='opencode' \
     --option releaseTagRegex='^v[0-9]+\.[0-9]+\.[0-9]+$' \

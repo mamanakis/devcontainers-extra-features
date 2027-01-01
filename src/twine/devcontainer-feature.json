@@ -1,6 +1,6 @@
 {
     "id": "twine",
-    "version": "2.0.20",
+    "version": "2.0.21",
     "name": "Twine (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/twine",
     "description": "Twine is a utility for publishing Python packages on PyPI.",

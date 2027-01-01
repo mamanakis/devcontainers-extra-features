@@ -31,7 +31,7 @@ $nanolayer_location \
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package:1.1.14" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/pipx-package:1.1.15" \
     --option package='localstack[runtime]' --option version="$VERSION" --option includeDeps='true' --option interpreter='/usr/local/python/3.10.8/bin/python3'
 
 $nanolayer_location \

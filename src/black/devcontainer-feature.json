@@ -1,6 +1,6 @@
 {
     "id": "black",
-    "version": "2.0.20",
+    "version": "2.0.21",
     "name": "Black (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/black",
     "description": "Black is an uncompromising Python code formatter.",

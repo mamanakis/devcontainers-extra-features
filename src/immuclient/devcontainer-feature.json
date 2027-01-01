@@ -1,6 +1,6 @@
 {
     "id": "immuclient",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "name": "immuclient (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/immuclient",
     "description": "immuclient is a CLI client for immudb - the lightweight, high-speed immutable database for systems and applications.",

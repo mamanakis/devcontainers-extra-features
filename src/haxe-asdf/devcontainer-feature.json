@@ -1,6 +1,6 @@
 {
     "id": "haxe-asdf",
-    "version": "2.0.18",
+    "version": "2.0.19",
     "name": "Haxe (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/haxe-asdf",
     "description": "Haxe is an open source high-level cross-platform programming language and compiler.",

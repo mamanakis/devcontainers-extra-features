@@ -1,6 +1,6 @@
 {
     "set_env": {
-        "image": "debian:bullseye",
+        "image": "mcr.microsoft.com/devcontainers/base:debian",
         "features": {
             "bash-command": {
                 "command": "echo -e HELLO=5 >> /etc/environment"

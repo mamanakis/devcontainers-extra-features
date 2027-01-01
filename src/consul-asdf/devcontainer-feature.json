@@ -1,6 +1,6 @@
 {
     "id": "consul-asdf",
-    "version": "2.0.18",
+    "version": "2.0.19",
     "name": "consul (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/consul-asdf",
     "description": "Consul is a service networking solution to automate network configurations, discover services, and enable secure connectivity across any cloud or runtime.",

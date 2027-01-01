@@ -1,6 +1,6 @@
 {
     "id": "nomad-asdf",
-    "version": "2.0.18",
+    "version": "2.0.19",
     "name": "Nomad (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/nomad-asdf",
     "description": "Nomad is an easy-to-use, flexible, and performant workload orchestrator that can deploy a mix of microservice, batch, containerized, and non-containerized applications.",

@@ -28,7 +28,7 @@ fi
 $nanolayer_location \
     install \
     devcontainer-feature \
-    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0" \
+    "ghcr.io/mamanakis/devcontainers-extra-features/gh-release:1.0.29" \
     --option repo='ory/oathkeeper' --option binaryNames='oathkeeper' --option version="$VERSION" --option assetRegex="^oathkeeper_.*-linux_${asset_variant}_${asset_arch}\.tar\.gz$"
 
 

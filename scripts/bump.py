@@ -92,7 +92,7 @@ def _cascade_dependents_in_root(
 
             in_memory_sh[install_sh] = new_sh
             if not dry_run:
-                install_sh.write_text(new_sh, encoding="utf-8")
+                install_sh.write_text(new_sh.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
 
             old_ver = effective_versions[dep_name]
             new_ver = old_ver
@@ -109,7 +109,7 @@ def _cascade_dependents_in_root(
                 already_bumped.add(dep_name)
                 queue.append(dep_name)
                 if not dry_run:
-                    meta_path.write_text(new_meta, encoding="utf-8")
+                    meta_path.write_text(new_meta.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
 
             cascaded.append(
                 {
@@ -199,7 +199,7 @@ def bump_features(
             assert new_match is not None
             new_ver = f"{new_match.group(2)}.{new_match.group(3)}.{new_match.group(4)}"
             if not dry_run:
-                path.write_text(updated, encoding="utf-8")
+                path.write_text(updated.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
             bumped.append(
                 {
                     "feature": feat_dir,

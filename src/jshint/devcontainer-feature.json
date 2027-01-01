@@ -1,6 +1,6 @@
 {
     "id": "jshint",
-    "version": "2.0.18",
+    "version": "2.0.19",
     "name": "JSHint (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/jshint",
     "description": "JSHint is a tool that helps to detect errors and potential problems in your JavaScript code.",

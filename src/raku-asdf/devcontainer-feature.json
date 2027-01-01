@@ -1,6 +1,6 @@
 {
     "id": "raku-asdf",
-    "version": "1.0.21",
+    "version": "1.0.22",
     "name": "Raku (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-extra-features/tree/main/src/raku-asdf",
     "description": "Raku is a general-purpose, interpreted, dynamic programming language.",
