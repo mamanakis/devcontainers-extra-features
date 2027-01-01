@@ -87,6 +87,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/dag.py validate --strict-ids
+          python3 scripts/lint_shell.py --scope library --require-shellcheck
 
           if [[ -n "$TARGET_FEATURES" ]]; then
             python3 scripts/dag.py validate-features --features "$TARGET_FEATURES"
@@ -130,6 +131,9 @@ jobs:
                 echo "Skipping ${feat_id}:${ver} (did not pass tests)"
                 echo "| $idx | \`$feat_id\` | \`$ver\` | Skipped (failed tests) |" >> "$GITHUB_STEP_SUMMARY"
               else
+                if [[ "$RUN_TESTS" != "true" ]]; then
+                  python3 scripts/lint_shell.py --features "$feat" --scope src --require-shellcheck
+                fi
                 cp -r "src/${feat}" "${STAGE_DIR}/${feat_id}"
                 to_publish+=("${feat_id}:${ver}")
               fi

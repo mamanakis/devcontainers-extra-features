@@ -17,6 +17,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import audit_eol  # noqa: E402
 import dag  # noqa: E402
+import lint_shell  # noqa: E402
 import sync_library_scripts  # noqa: E402
 import thin_features  # noqa: E402
 
@@ -196,6 +197,8 @@ def audit_features(
     features: list[str] | None = None,
     namespace: str = dag.DEFAULT_NAMESPACE,
     nanolayer_version: str = thin_features.DEFAULT_NANOLAYER_VERSION,
+    check_shellcheck: bool = False,
+    shellcheck_bin: str | None = None,
 ) -> list[FeatureAuditReport]:
     """Audit selected (or all) features against repository conventions."""
     resolved_src = src_root if src_root is not None else root / "src"
@@ -213,6 +216,19 @@ def audit_features(
     canonical_lib: bytes | None = None
     if lib_src.is_file():
         canonical_lib = lib_src.read_bytes().replace(b"\r\n", b"\n")
+
+    shell_findings_by_feat: dict[str, list[lint_shell.ShellFinding]] = {}
+    if check_shellcheck and target_names:
+        sc_report = lint_shell.lint_repository(
+            root,
+            src_root=resolved_src,
+            features=target_names,
+            scope="all",
+            shellcheck_bin=shellcheck_bin,
+        )
+        for finding in sc_report.findings:
+            if finding.feature:
+                shell_findings_by_feat.setdefault(finding.feature, []).append(finding)
 
     reports: list[FeatureAuditReport] = []
     for name in target_names:
@@ -257,6 +273,11 @@ def audit_features(
         scenario_count, eol_images, uncovered_opts = _inspect_tests(root, name, declared_opts)
         if eol_images:
             issues.append(f"EOL test base image(s): {', '.join(eol_images)}")
+
+        feat_sc = shell_findings_by_feat.get(name, [])
+        if feat_sc:
+            codes = ", ".join(sorted({f"SC{f.code}" for f in feat_sc}))
+            issues.append(f"ShellCheck error(s): {len(feat_sc)} finding(s) ({codes})")
 
         reports.append(
             FeatureAuditReport(
@@ -314,6 +335,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--src", type=pathlib.Path, default=None)
     parser.add_argument("--namespace", default=dag.DEFAULT_NAMESPACE)
     parser.add_argument("--nanolayer-version", default=thin_features.DEFAULT_NANOLAYER_VERSION)
+    parser.add_argument("--shellcheck", action="store_true", help="Include ShellCheck static analysis per feature")
     parser.add_argument("--json", action="store_true", dest="as_json")
     parser.add_argument("--fail-on-issues", action="store_true")
     args = parser.parse_args(argv)
@@ -325,6 +347,7 @@ def main(argv: list[str] | None = None) -> int:
             features=args.features or None,
             namespace=args.namespace,
             nanolayer_version=args.nanolayer_version,
+            check_shellcheck=args.shellcheck,
         )
     except ValueError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

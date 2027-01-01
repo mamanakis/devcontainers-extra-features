@@ -11,10 +11,10 @@ This repository enforces a **strict non-EOL policy** for Linux distributions, la
 ```mermaid
 flowchart TD
     subgraph PR["PR & Branch Validation (test.yml)"]
-        PF["Preflight Gate<br/>dag.py validate --strict-ids<br/>dag.py check-pr-versions<br/>sync_library_scripts.py --check<br/>feature_status.py readme --check<br/>dag.py mermaid --check"]
+        PF["Preflight Gate<br/>dag.py validate --strict-ids<br/>dag.py check-pr-versions<br/>sync_library_scripts.py --check<br/>thin_features.py --check<br/>lint_shell.py --scope library<br/>feature_status.py readme --check<br/>dag.py mermaid --check"]
         RES["Resolve Changed Features + Wave-0 Canaries"]
         FILT["Filter Unpublished Versions<br/>dag.py filter-unpublished"]
-        MAT["Binned Test & ShellCheck Matrix<br/>(Non-EOL Distros Only)"]
+        MAT["Binned Test & ShellCheck Matrix<br/>(src + test .sh, Non-EOL Distros Only)"]
         PF --> RES --> FILT --> MAT
     end
 
@@ -30,7 +30,7 @@ flowchart TD
         BUMP["bump-features.yml<br/>bump.py + dag.py cascade"]
         GEN["generate-gh-feature.yml<br/>Scaffold gh-release Feature"]
         PRE["build-push-prebuilt-devcontainer.yml<br/>Contributor Devcontainer Image"]
-        MAINT["maintenance.yml (Weekly Cron)<br/>audit_upstreams.py + audit_eol.py<br/>dag.py check-drift & check-versions"]
+        MAINT["maintenance.yml (Weekly Cron)<br/>audit_upstreams.py + audit_eol.py<br/>audit_conventions.py + lint_shell.py<br/>dag.py check-drift & check-versions"]
         STAT["update-status.yml<br/>feature_status.py -> orphan status branch"]
     end
 
@@ -47,12 +47,13 @@ flowchart TD
 | `scripts/dag.py` | Topological waves, metadata/schema/pin validation, input typo checks (`validate-features`), PR version-bump checks, GHCR tag/regression queries, `wait-oci`, and zero-tag Mermaid DAG rendering (`mermaid`). | `test.yml`, `release.yml`, `bump-features.yml`, `maintenance.yml` | Validate edits, cascade Wave 0 pins, sync DAG diagram (`dag.py mermaid --sync`). |
 | `scripts/bump.py` | Semver `patch`/`minor`/`major` bumps by feature list, glob, or regex with downstream pin cascading (`--cascade`). | `bump-features.yml` | Targeted or bulk feature version bumps before a release cycle. |
 | `scripts/sync_library_scripts.py` | Syncs or checks LF-normalized `scripts/library_scripts.sh` across `src/*` and `templates/*`. | `test.yml`, `maintenance.yml`, `generate-gh-feature.yml` | Run after editing `scripts/library_scripts.sh` or scaffolding a new feature. |
+| `scripts/lint_shell.py` | Runs tiered ShellCheck static analysis across `scripts/library_scripts.sh` (`warning`), `src/<feature>/*.sh` (`error`), and `test/<feature>/*.sh` (`error`), skipping unrendered `{{...}}` templates and deduplicating synced `library_scripts.sh` copies. | `test.yml`, `release.yml`, `generate-gh-feature.yml`, `maintenance.yml` | Run `python3 scripts/lint_shell.py` repo-wide or `python3 scripts/lint_shell.py <feature>` before opening a PR. |
 | `scripts/thin_features.py` | Classifies features by tier, renders canonical `install.sh` from `templates/thin/*` via `"x-thin"` metadata, and enforces zero drift (`--check`). | `test.yml` | Run `thin_features.py classify` or `thin_features.py sync --feature <id> --bump patch`. |
 | `scripts/feature_status.py` | Renders SVG badges + `status.json` (with GHCR backfill) and syncs alphabetical `README.md` badge tables. | `update-status.yml`, `test.yml`, `generate-gh-feature.yml` | Run `feature_status.py readme` after adding or archiving features. |
 | `scripts/ci_test_helpers.py` | Matrix binning, transient `GITHUB_TOKEN` injection, BuildKit log slicing, and root-cause failure grouping. | `test.yml` | Verified via `python3 -m unittest discover -s scripts -p "test_*.py"`. |
 | `scripts/audit_upstreams.py` | Audits upstream health across `gh-release`, `sdkman`, `homebrew`, `npm`, `pipx`, and `asdf`. | `maintenance.yml` | Run with `--feature <name>` or `--ecosystem <eco>` during triage. |
 | `scripts/audit_eol.py` | Audits Linux distro images (`debian`, `ubuntu`, `alpine`) and runtime defaults against `endoflife.date`. | `maintenance.yml` | Run locally with `--fail-on-eol` to verify non-EOL compliance. |
-| `scripts/audit_conventions.py` | Audits feature tiers, pin/`nanolayer`/`library_scripts.sh` drift, EOL test images, uncovered options, and retirable `NL-*` workarounds (`docs/nanolayer-reference.md`). | `maintenance.yml` | Run `python3 scripts/audit_conventions.py [feature ...]` during `/feature analyze` or `/feature refactor`. |
+| `scripts/audit_conventions.py` | Audits feature tiers, pin/`nanolayer`/`library_scripts.sh` drift, EOL test images, uncovered options, optional `--shellcheck` findings, and retirable `NL-*` workarounds (`docs/nanolayer-reference.md`). | `maintenance.yml` | Run `python3 scripts/audit_conventions.py --shellcheck [feature ...]` during `/feature analyze` or `/feature refactor`. |
 | `scripts/generate_scenarios.py` | Synthesizes minimum-runtime, non-EOL `test/<feature>/scenarios.json` and `.sh` scripts via orthogonal option packing and heavy sub-component pruning. | Audited via `audit_conventions.py` | Run `python3 scripts/generate_scenarios.py <feature> --write` during `/feature create` or `/feature refactor`. |
 | `scripts/archive_feature.py` | Moves retired features to `archive/{src,test}` and syncs `MAINTAINING.md`, `README.md`, and DAG Mermaid. | Maintainer / agent workflow | Run `python3 scripts/archive_feature.py <feature> --reason "<reason>"`. |
 

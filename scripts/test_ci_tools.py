@@ -30,6 +30,7 @@ import ci_test_helpers
 import dag
 import feature_status
 import generate_scenarios
+import lint_shell
 import sync_library_scripts
 import thin_features
 
@@ -1328,6 +1329,99 @@ class TestPhase5And6Tools(unittest.TestCase):
             self.assertIn("test_alpine", scen)
             self.assertTrue((root / "test" / "smart-tool" / "test.sh").is_file())
             self.assertTrue((root / "test" / "smart-tool" / "test_options_packed.sh").is_file())
+
+
+class TestLintShell(unittest.TestCase):
+    def _setup_shell_repo(self, root: pathlib.Path) -> bytes:
+        canonical = b"#!/bin/sh\necho canonical\n"
+        (root / "scripts").mkdir(parents=True, exist_ok=True)
+        (root / "scripts" / "library_scripts.sh").write_bytes(canonical)
+        (root / "templates" / "gh-release").mkdir(parents=True, exist_ok=True)
+        (root / "templates" / "gh-release" / "library_scripts.sh").write_bytes(canonical)
+        (root / "templates" / "gh-release" / "install.sh").write_text(
+            '#!/bin/sh\necho "{{.Repository}}"\n', encoding="utf-8"
+        )
+        (root / "templates" / "test").mkdir(parents=True, exist_ok=True)
+        (root / "templates" / "test" / "test.sh").write_text(
+            '#!/usr/bin/env bash\ncheck "{{.BinaryNames}}"\n', encoding="utf-8"
+        )
+
+        _write_feature(root / "src", "act", "1.0.0", install_sh="#!/bin/sh\n. ./library_scripts.sh\n")
+        (root / "src" / "act" / "library_scripts.sh").write_bytes(canonical)
+        (root / "test" / "act").mkdir(parents=True, exist_ok=True)
+        (root / "test" / "act" / "test.sh").write_text(
+            "#!/usr/bin/env bash\nsource dev-container-features-test-lib\n", encoding="utf-8"
+        )
+        return canonical
+
+    def test_collect_targets_skips_templates_and_dedupes_synced_library(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            self._setup_shell_repo(root)
+            targets, deduped = lint_shell.collect_shell_targets(root)
+            rels = [t.rel_path for t in targets]
+            self.assertEqual(deduped, 1)
+            self.assertIn("scripts/library_scripts.sh", rels)
+            self.assertIn("templates/gh-release/library_scripts.sh", rels)
+            self.assertIn("src/act/install.sh", rels)
+            self.assertIn("test/act/test.sh", rels)
+            self.assertNotIn("src/act/library_scripts.sh", rels)
+            self.assertNotIn("templates/gh-release/install.sh", rels)
+            self.assertNotIn("templates/test/test.sh", rels)
+
+    def test_missing_shellcheck_and_mocked_json1_findings(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            self._setup_shell_repo(root)
+
+            with (
+                mock.patch.object(lint_shell, "find_shellcheck", return_value=None),
+                contextlib.redirect_stderr(io.StringIO()),
+            ):
+                self.assertEqual(lint_shell.main(["--root", str(root)]), 0)
+                self.assertEqual(lint_shell.main(["--root", str(root), "--require-shellcheck"]), 2)
+
+            fake_json = json.dumps(
+                {
+                    "comments": [
+                        {
+                            "file": "src/act/install.sh",
+                            "line": 2,
+                            "column": 3,
+                            "level": "error",
+                            "code": 2068,
+                            "message": "Double quote array expansions to avoid re-splitting elements.",
+                        }
+                    ]
+                }
+            )
+
+            def fake_run(cmd: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+                if "src/act/install.sh" in cmd:
+                    return subprocess.CompletedProcess(args=cmd, returncode=1, stdout=fake_json, stderr="")
+                return subprocess.CompletedProcess(args=cmd, returncode=0, stdout='{"comments": []}', stderr="")
+
+            out_json = io.StringIO()
+            out_md = io.StringIO()
+            with (
+                mock.patch.object(lint_shell, "find_shellcheck", return_value="/usr/bin/shellcheck"),
+                mock.patch.object(lint_shell.subprocess, "run", side_effect=fake_run),
+            ):
+                with contextlib.redirect_stdout(out_json):
+                    rc_fail = lint_shell.main(["--root", str(root), "--json"])
+                with contextlib.redirect_stdout(out_md):
+                    rc_nofail = lint_shell.main(["--root", str(root), "--markdown", "--no-fail"])
+                reports = audit_conventions.audit_features(
+                    root, features=["act"], check_shellcheck=True, shellcheck_bin="/usr/bin/shellcheck"
+                )
+
+            self.assertEqual(rc_fail, 1)
+            self.assertEqual(rc_nofail, 0)
+            payload = json.loads(out_json.getvalue())
+            self.assertEqual(payload["finding_count"], 1)
+            self.assertEqual(payload["affected_features"], ["act"])
+            self.assertIn("`SC2068`", out_md.getvalue())
+            self.assertTrue(any("ShellCheck error(s): 1 finding(s) (SC2068)" in i for i in reports[0].issues))
 
 
 if __name__ == "__main__":
