@@ -26,7 +26,7 @@
     },
     "actions-runner": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "actions-runner",
       "published_version": "1.0.15",
@@ -410,7 +410,7 @@
     },
     "btop-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "btop-homebrew",
       "published_version": "1.0.24",
@@ -490,7 +490,7 @@
     },
     "chezscheme-asdf": {
       "build_date": "2027-01-01",
-      "ci_status": "passing",
+      "ci_status": "failing",
       "ci_updated_at": "2027-01-01",
       "id": "chezscheme-asdf",
       "published_version": "2.0.26",
@@ -602,7 +602,7 @@
     },
     "codename-goose": {
       "build_date": "2026-12-30",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "codename-goose",
       "published_version": "1.0.4",
@@ -714,7 +714,7 @@
     },
     "curl-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "curl-homebrew",
       "published_version": "1.0.24",
@@ -826,7 +826,7 @@
     },
     "ddgr-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ddgr-homebrew",
       "published_version": "1.0.24",
@@ -1082,7 +1082,7 @@
     },
     "ffmpeg-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "ffmpeg-homebrew",
       "published_version": "1.0.23",
@@ -1154,7 +1154,7 @@
     },
     "fossil-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "fossil-homebrew",
       "published_version": "1.0.24",
@@ -1418,7 +1418,7 @@
     },
     "haxe-asdf": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "haxe-asdf",
       "published_version": "2.0.18",
@@ -1498,7 +1498,7 @@
     },
     "immuadmin-fips": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "immuadmin-fips",
       "published_version": "1.0.12",
@@ -1514,7 +1514,7 @@
     },
     "immuclient-fips": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "immuclient-fips",
       "published_version": "1.0.12",
@@ -1530,7 +1530,7 @@
     },
     "immudb-fips": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "immudb-fips",
       "published_version": "1.0.12",
@@ -1634,7 +1634,7 @@
     },
     "jfrog-cli-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "jfrog-cli-homebrew",
       "published_version": "1.0.18",
@@ -1874,7 +1874,7 @@
     },
     "lastpass-cli-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "lastpass-cli-homebrew",
       "published_version": "1.0.11",
@@ -2146,7 +2146,7 @@
     },
     "mongodb-atlas-cli-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mongodb-atlas-cli-homebrew",
       "published_version": "1.0.18",
@@ -2154,7 +2154,7 @@
     },
     "mongosh-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mongosh-homebrew",
       "published_version": "1.0.24",
@@ -2170,7 +2170,7 @@
     },
     "mosh-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mosh-homebrew",
       "published_version": "1.0.24",
@@ -2210,7 +2210,7 @@
     },
     "mysql-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "mysql-homebrew",
       "published_version": "1.0.24",
@@ -2290,7 +2290,7 @@
     },
     "neovim-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "neovim-homebrew",
       "published_version": "1.0.24",
@@ -2346,7 +2346,7 @@
     },
     "nmap-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "nmap-homebrew",
       "published_version": "1.0.24",
@@ -2362,7 +2362,7 @@
     },
     "nnn-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "nnn-homebrew",
       "published_version": "1.0.24",
@@ -2626,7 +2626,7 @@
     },
     "podman-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "podman-homebrew",
       "published_version": "1.0.24",
@@ -2850,7 +2850,7 @@
     },
     "redis-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "redis-homebrew",
       "published_version": "1.0.24",
@@ -3010,7 +3010,7 @@
     },
     "shellcheck": {
       "build_date": "2026-12-30",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "shellcheck",
       "published_version": "1.1.3",
@@ -3130,7 +3130,7 @@
     },
     "starship-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "starship-homebrew",
       "published_version": "1.0.24",
@@ -3202,7 +3202,7 @@
     },
     "syntaqx-serve": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "syntaqx-serve",
       "published_version": "1.0.9",
@@ -3330,7 +3330,7 @@
     },
     "tfenv-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tfenv-homebrew",
       "published_version": "1.0.19",
@@ -3386,7 +3386,7 @@
     },
     "tmux-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "tmux-homebrew",
       "published_version": "1.0.24",
@@ -3658,7 +3658,7 @@
     },
     "w3m-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "w3m-homebrew",
       "published_version": "1.0.24",
@@ -3698,7 +3698,7 @@
     },
     "wget-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "wget-homebrew",
       "published_version": "1.0.24",
@@ -3802,5 +3802,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:33:00Z"
+  "updated_at": "2027-01-01T18:50:16Z"
 }
