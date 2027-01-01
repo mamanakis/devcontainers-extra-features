@@ -490,11 +490,11 @@
     },
     "chezscheme-asdf": {
       "build_date": "2027-01-01",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "chezscheme-asdf",
       "published_version": "2.0.26",
-      "version": "2.0.27"
+      "version": "2.0.28"
     },
     "chisel": {
       "build_date": "2027-01-01",
@@ -2482,11 +2482,11 @@
     },
     "opengrep": {
       "build_date": "2026-12-30",
-      "ci_status": "failing",
+      "ci_status": "passing",
       "ci_updated_at": "2027-01-01",
       "id": "opengrep",
       "published_version": "1.0.5",
-      "version": "1.0.10"
+      "version": "1.0.11"
     },
     "opentofu": {
       "build_date": "2027-01-01",
@@ -3802,5 +3802,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:58:50Z"
+  "updated_at": "2027-01-01T19:07:57Z"
 }
