@@ -58,7 +58,7 @@ flowchart TD
 | `scripts/audit_eol.py` | Audits Linux distro images (`debian`, `ubuntu`, `alpine`) and runtime defaults against `endoflife.date`. | `maintenance.yml` | Run locally with `--fail-on-eol` to verify non-EOL compliance. |
 | `scripts/audit_conventions.py` | Audits feature tiers, pin/`nanolayer`/`library_scripts.sh` drift, EOL test images, uncovered options, optional `--shellcheck` findings, and retirable `NL-*` workarounds (`docs/nanolayer-reference.md`). | `maintenance.yml` | Run `python3 scripts/audit_conventions.py --shellcheck [feature ...]` during `/feature analyze` or `/feature refactor`. |
 | `scripts/generate_scenarios.py` | Synthesizes minimum-runtime, non-EOL `test/<feature>/scenarios.json` and `.sh` scripts via orthogonal option packing and heavy sub-component pruning. | Audited via `audit_conventions.py` | Run `python3 scripts/generate_scenarios.py <feature> --write` during `/feature create` or `/feature refactor`. |
-| `scripts/archive_feature.py` | Moves retired features to `archive/{src,test}` and syncs `MAINTAINING.md`, `README.md`, and DAG Mermaid. | Maintainer / agent workflow | Run `python3 scripts/archive_feature.py <feature> --reason "<reason>"`. |
+| `scripts/archive_feature.py` | Moves retired features to `archive/{src,test}` and syncs `MAINTAINING.md`, `README.md`, and DAG Mermaid. | `archive-feature.yml` | Run `python3 scripts/archive_feature.py <feature> --reason "<reason>"` or dispatch `Ops - Archive Feature`. |
 
 ## DAG Wave Architecture & Version-Bump Cascade
 
@@ -200,7 +200,7 @@ flowchart LR
 
 ## Triggering a Wave Release
 
-Trigger `.github/workflows/release.yml` (`CI - Release Waves`) on `main` via GitHub Actions UI or `gh`:
+`.github/workflows/release.yml` (`CI - Release Waves`) runs **automatically on every push to `main` touching `src/**`** (serialized by `concurrency: feature-wave-release`), and can also be triggered manually on `main` via GitHub Actions UI or `gh`:
 
 ```bash
 gh workflow run release.yml -f run_tests=true -f wave=all -f dry_run=false

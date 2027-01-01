@@ -74,3 +74,70 @@ jobs:
       upstream_versions_json: ${{ needs.plan.outputs.upstream_versions_json || '{}' }}
       seed_missing_upstream: true
     secrets: inherit
+
+  sync-failure-issue:
+    needs: [plan, run-tests]
+    if: ${{ always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.features_csv != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Open, update, or close scheduled failure issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FAILED_JSON: ${{ needs.run-tests.outputs.failed_features || '[]' }}
+          PASSED_JSON: ${{ needs.run-tests.outputs.passed_features || '[]' }}
+          TEST_RESULT: ${{ needs.run-tests.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [[ "$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.has_issues')" != "true" ]]; then
+            echo "::warning::Repository issues are disabled; skipping scheduled failure issue sync."
+            exit 0
+          fi
+
+          TITLE="Scheduled Test Failures (Monthly Canaries & Upstream-Delta)"
+          EXISTING=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+
+          python3 - << 'EOF' > /tmp/sched_issue_state.env
+          import json, os
+
+          failed = json.loads(os.environ.get("FAILED_JSON") or "[]")
+          passed = json.loads(os.environ.get("PASSED_JSON") or "[]")
+          run_url = os.environ["RUN_URL"]
+          test_result = os.environ["TEST_RESULT"]
+
+          if failed:
+              lines = [
+                  "## Monthly Scheduled Test Failures",
+                  "",
+                  f"- **Workflow Run:** [{run_url}]({run_url})",
+                  f"- **Passed:** **{len(passed)}** | **Failed:** **{len(failed)}**",
+                  "",
+                  "### Failed Features",
+                  "",
+                  *[f"- `{feat}`" for feat in failed],
+                  "",
+                  "Inspect the workflow summary and `scheduled-failure-details` artifact for full logs.",
+              ]
+              open("/tmp/sched_issue_body.md", "w", encoding="utf-8").write("\n".join(lines) + "\n")
+              print("ACTION=open")
+          elif test_result == "success":
+              print("ACTION=close")
+          else:
+              print("ACTION=noop")
+          EOF
+
+          # shellcheck disable=SC1091
+          source /tmp/sched_issue_state.env
+
+          if [[ "$ACTION" == "open" ]]; then
+            if [[ -n "$EXISTING" ]]; then
+              gh issue edit "$EXISTING" --body-file /tmp/sched_issue_body.md
+            else
+              gh issue create --title "$TITLE" --body-file /tmp/sched_issue_body.md
+            fi
+          elif [[ "$ACTION" == "close" && -n "$EXISTING" ]]; then
+            gh issue close "$EXISTING" --comment "✅ Latest monthly scheduled test run passed (${RUN_URL}). Auto-closing."
+          fi

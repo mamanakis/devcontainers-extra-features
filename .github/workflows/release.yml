@@ -1,6 +1,11 @@
 name: CI - Release Waves
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
   workflow_dispatch:
     inputs:
       run_tests:
@@ -49,8 +54,8 @@ jobs:
         id: plan_waves
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TARGET_WAVE: ${{ inputs.wave }}
-          TARGET_FEATURES: ${{ inputs.features }}
+          TARGET_WAVE: ${{ inputs.wave || 'all' }}
+          TARGET_FEATURES: ${{ inputs.features || '' }}
         run: |
           set -euo pipefail
           python3 scripts/dag.py validate --strict-ids
@@ -73,9 +78,9 @@ jobs:
     with:
       wave: 0
       features: ${{ needs.plan.outputs.wave0_features }}
-      run_tests: ${{ inputs.run_tests }}
-      dry_run: ${{ inputs.dry_run }}
-      publish_passing: ${{ inputs.publish_passing }}
+      run_tests: ${{ github.event_name == 'push' || inputs.run_tests }}
+      dry_run: ${{ github.event_name != 'push' && inputs.dry_run }}
+      publish_passing: ${{ github.event_name == 'push' || inputs.publish_passing }}
 
   wave-1:
     needs: [plan, wave-0]
@@ -90,7 +95,7 @@ jobs:
           needs.wave-0.result == 'skipped' ||
           (
             needs.wave-0.result == 'failure' &&
-            inputs.publish_passing &&
+            (github.event_name == 'push' || inputs.publish_passing) &&
             needs.wave-0.outputs.publish_completed == 'true'
           )
         )
@@ -104,9 +109,9 @@ jobs:
       wave: 1
       features: ${{ needs.plan.outputs.wave1_features }}
       blocked_upstream_features: ${{ needs.wave-0.outputs.blocked_features || '[]' }}
-      run_tests: ${{ inputs.run_tests }}
-      dry_run: ${{ inputs.dry_run }}
-      publish_passing: ${{ inputs.publish_passing }}
+      run_tests: ${{ github.event_name == 'push' || inputs.run_tests }}
+      dry_run: ${{ github.event_name != 'push' && inputs.dry_run }}
+      publish_passing: ${{ github.event_name == 'push' || inputs.publish_passing }}
 
   wave-2:
     needs: [plan, wave-0, wave-1]
@@ -121,7 +126,7 @@ jobs:
           needs.wave-0.result == 'skipped' ||
           (
             needs.wave-0.result == 'failure' &&
-            inputs.publish_passing &&
+            (github.event_name == 'push' || inputs.publish_passing) &&
             needs.wave-0.outputs.publish_completed == 'true'
           )
         ) &&
@@ -130,7 +135,7 @@ jobs:
           needs.wave-1.result == 'skipped' ||
           (
             needs.wave-1.result == 'failure' &&
-            inputs.publish_passing &&
+            (github.event_name == 'push' || inputs.publish_passing) &&
             needs.wave-1.outputs.publish_completed == 'true'
           )
         )
@@ -144,6 +149,6 @@ jobs:
       wave: 2
       features: ${{ needs.plan.outputs.wave2_features }}
       blocked_upstream_features: ${{ format('[{0},{1}]', needs.wave-0.outputs.blocked_features || '[]', needs.wave-1.outputs.blocked_features || '[]') }}
-      run_tests: ${{ inputs.run_tests }}
-      dry_run: ${{ inputs.dry_run }}
-      publish_passing: ${{ inputs.publish_passing }}
+      run_tests: ${{ github.event_name == 'push' || inputs.run_tests }}
+      dry_run: ${{ github.event_name != 'push' && inputs.dry_run }}
+      publish_passing: ${{ github.event_name == 'push' || inputs.publish_passing }}

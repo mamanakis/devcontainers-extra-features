@@ -7,6 +7,19 @@ on:
         description: 'Name of the feature to archive'
         required: true
         type: string
+      reason:
+        description: 'Archival reason recorded in MAINTAINING.md'
+        required: false
+        type: string
+        default: 'Upstream repository archived or unmaintained.'
+      category:
+        description: 'MAINTAINING.md archival table category'
+        required: false
+        type: choice
+        options:
+          - archived
+          - removed
+        default: archived
 
 permissions:
   contents: write
@@ -45,19 +58,23 @@ jobs:
             exit 1
           fi
 
-      - name: Install just
-        uses: extractions/setup-just@v4
-
       - name: Create branch for archiving
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH_NAME"
 
-      - name: Archive feature
+      - name: Archive feature and sync docs
+        env:
+          ARCHIVE_REASON: ${{ inputs.reason }}
+          ARCHIVE_CATEGORY: ${{ inputs.category }}
         run: |
-          just archive "$FEATURE_NAME"
-          python3 scripts/feature_status.py readme
+          python3 scripts/archive_feature.py "$FEATURE_NAME" \
+            --reason "$ARCHIVE_REASON" \
+            --category "$ARCHIVE_CATEGORY"
+          python3 scripts/dag.py validate --strict-ids
+          python3 scripts/feature_status.py readme --check
+          python3 scripts/dag.py mermaid --check
 
       - name: Commit changes
         run: |

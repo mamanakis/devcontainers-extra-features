@@ -15,23 +15,55 @@ jobs:
     permissions:
       contents: read
       issues: write
+    outputs:
+      mechanical_drift: ${{ steps.drift.outputs.mechanical_drift }}
     steps:
       - uses: actions/checkout@v7
 
-      - name: Check nanolayer & internal pin drift
+      - name: Check nanolayer, CLI, library, doc & internal pin drift
         id: drift
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 scripts/dag.py validate --strict-ids
-          python3 scripts/sync_library_scripts.py --check
+          lib_drift=0
+          if ! python3 scripts/sync_library_scripts.py --check; then
+            lib_drift=1
+          fi
+          doc_drift=0
+          if ! python3 scripts/feature_status.py readme --check; then
+            doc_drift=$((doc_drift + 1))
+          fi
+          if ! python3 scripts/dag.py mermaid --check; then
+            doc_drift=$((doc_drift + 1))
+          fi
+          cli_latest=$(npm view @devcontainers/cli version 2>/dev/null || echo "")
           python3 scripts/dag.py check-drift --check-nanolayer --json > /tmp/drift.json
-          python3 - << 'EOF' >> "$GITHUB_OUTPUT"
-          import json
+          LIB_DRIFT="$lib_drift" DOC_DRIFT="$doc_drift" CLI_LATEST="$cli_latest" python3 - << 'EOF' >> "$GITHUB_OUTPUT"
+          import json, os, pathlib, re
+
           data = json.load(open("/tmp/drift.json", encoding="utf-8"))
+          lib_drift = int(os.environ["LIB_DRIFT"])
+          doc_drift = int(os.environ["DOC_DRIFT"])
+          cli_latest = os.environ["CLI_LATEST"].strip()
+
+          action_yml = pathlib.Path(".github/actions/setup-devcontainer-cli/action.yml").read_text(encoding="utf-8")
+          m = re.search(r'default:\s*"([^"]+)"', action_yml)
+          cli_current = m.group(1) if m else "unknown"
+          cli_drift = 1 if (cli_latest and cli_current != "unknown" and cli_current != cli_latest) else 0
+
+          pin_drift = int(data["pin_drift_count"])
+          mechanical = "true" if (pin_drift > 0 or lib_drift > 0 or doc_drift > 0) else "false"
+
           print(f"nl_drift={data['nanolayer_drift_count']}")
-          print(f"pin_drift={data['pin_drift_count']}")
+          print(f"pin_drift={pin_drift}")
           print(f"latest_nl={data['latest_nanolayer'] or 'unknown'}")
+          print(f"lib_drift={lib_drift}")
+          print(f"doc_drift={doc_drift}")
+          print(f"cli_current={cli_current}")
+          print(f"cli_latest={cli_latest or 'unknown'}")
+          print(f"cli_drift={cli_drift}")
+          print(f"mechanical_drift={mechanical}")
           EOF
 
       - name: Check local versions against GHCR
@@ -116,6 +148,11 @@ jobs:
           LATEST_NL: ${{ steps.drift.outputs.latest_nl }}
           NL_DRIFT: ${{ steps.drift.outputs.nl_drift }}
           PIN_DRIFT: ${{ steps.drift.outputs.pin_drift }}
+          LIB_DRIFT: ${{ steps.drift.outputs.lib_drift }}
+          DOC_DRIFT: ${{ steps.drift.outputs.doc_drift }}
+          CLI_CURRENT: ${{ steps.drift.outputs.cli_current }}
+          CLI_LATEST: ${{ steps.drift.outputs.cli_latest }}
+          CLI_DRIFT: ${{ steps.drift.outputs.cli_drift }}
           VERSION_REGRESSIONS: ${{ steps.versions.outputs.version_regressions }}
           UPSTREAM_ISSUES: ${{ steps.upstreams.outputs.upstream_issues }}
           EOL_ISSUES: ${{ steps.eol.outputs.eol_issues }}
@@ -130,7 +167,10 @@ jobs:
             echo "| :--- | :--- |"
             echo "| Latest \`nanolayer\` release | \`$LATEST_NL\` |"
             echo "| Features with \`nanolayer\` drift | **$NL_DRIFT** |"
+            echo "| \`@devcontainers/cli\` (pinned / latest) | \`$CLI_CURRENT\` / \`$CLI_LATEST\` (drift: **$CLI_DRIFT**) |"
             echo "| Internal pin drift references | **$PIN_DRIFT** |"
+            echo "| \`library_scripts.sh\` drift | **$LIB_DRIFT** |"
+            echo "| Generated doc drift (README / DAG Mermaid) | **$DOC_DRIFT** |"
             echo "| Local versions behind GHCR | **$VERSION_REGRESSIONS** |"
             echo "| Upstream package/repo issues | **$UPSTREAM_ISSUES** |"
             echo "| EOL distro/runtime issues | **$EOL_ISSUES** |"
@@ -157,6 +197,9 @@ jobs:
         if: >-
           steps.drift.outputs.nl_drift != '0' ||
           steps.drift.outputs.pin_drift != '0' ||
+          steps.drift.outputs.lib_drift != '0' ||
+          steps.drift.outputs.doc_drift != '0' ||
+          steps.drift.outputs.cli_drift != '0' ||
           steps.versions.outputs.version_regressions != '0' ||
           steps.upstreams.outputs.upstream_issues != '0' ||
           steps.eol.outputs.eol_issues != '0' ||
@@ -176,6 +219,103 @@ jobs:
             gh issue edit "$EXISTING" --body-file /tmp/maintenance_digest.md
           else
             gh issue create --title "$TITLE" --body-file /tmp/maintenance_digest.md
+          fi
+
+      - name: Close maintenance issue when all checks are green
+        if: >-
+          steps.drift.outputs.nl_drift == '0' &&
+          steps.drift.outputs.pin_drift == '0' &&
+          steps.drift.outputs.lib_drift == '0' &&
+          steps.drift.outputs.doc_drift == '0' &&
+          steps.drift.outputs.cli_drift == '0' &&
+          steps.versions.outputs.version_regressions == '0' &&
+          steps.upstreams.outputs.upstream_issues == '0' &&
+          steps.eol.outputs.eol_issues == '0' &&
+          steps.conventions.outputs.convention_issues == '0' &&
+          steps.conventions.outputs.retirable_workarounds == '0' &&
+          steps.shellcheck.outputs.shellcheck_issues == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ "$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.has_issues')" != "true" ]]; then
+            exit 0
+          fi
+          TITLE="Maintenance Digest: Upstream Health & Pin Drift"
+          EXISTING=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [[ -n "$EXISTING" ]]; then
+            gh issue close "$EXISTING" --comment "✅ All weekly maintenance checks are green. Auto-closing digest."
+          fi
+
+  auto-fix-pr:
+    needs: [maintenance-audit]
+    if: ${{ github.ref == 'refs/heads/main' && needs.maintenance-audit.outputs.mechanical_drift == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.ARCHIVE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Auto-fix mechanical pin, library, and doc drift
+        env:
+          GH_TOKEN: ${{ secrets.ARCHIVE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BRANCH_NAME="chore/maintenance-auto-fix"
+          TITLE="chore(maintenance): sync internal pins, library scripts, and generated docs"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH_NAME"
+
+          python3 scripts/dag.py cascade --all
+          python3 scripts/sync_library_scripts.py
+          python3 scripts/feature_status.py readme
+          python3 scripts/dag.py mermaid --sync
+          python3 scripts/dag.py validate --strict-ids
+
+          git add src/ templates/ README.md MAINTAINING.md
+          if git diff --cached --quiet; then
+            echo "No mechanical drift changes to commit."
+            exit 0
+          fi
+
+          git commit -m "$TITLE"
+          if git ls-remote --exit-code --heads origin "$BRANCH_NAME" >/dev/null 2>&1; then
+            git fetch origin "+refs/heads/$BRANCH_NAME:refs/remotes/origin/$BRANCH_NAME"
+          fi
+          git push --force-with-lease origin "$BRANCH_NAME"
+
+          BODY=$(cat <<'EOF'
+          ## Automated Weekly Maintenance Sync
+
+          This PR resolves mechanical drift detected by `maintenance.yml`:
+          - Internal Wave 0/1 feature pin cascades (`scripts/dag.py cascade --all`)
+          - Canonical `library_scripts.sh` sync (`scripts/sync_library_scripts.py`)
+          - Generated `README.md` status table & `MAINTAINING.md` DAG Mermaid (`feature_status.py readme` & `dag.py mermaid --sync`)
+          EOF
+          )
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH_NAME" --base main --state open --json url --jq '.[0].url // empty')
+          if [[ -n "$EXISTING_PR" ]]; then
+            gh pr edit "$EXISTING_PR" --title "$TITLE" --body "$BODY"
+            echo "Updated existing maintenance PR: $EXISTING_PR"
+            exit 0
+          fi
+
+          if PR_URL=$(gh pr create --title "$TITLE" --body "$BODY" --base main --head "$BRANCH_NAME" 2>&1); then
+            echo "Created maintenance PR: $PR_URL"
+            echo "Created maintenance PR: $PR_URL" >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$PR_URL" == *"not permitted to create or approve pull requests"* ]]; then
+            COMPARE_URL="https://github.com/${GITHUB_REPOSITORY}/compare/main...${BRANCH_NAME}?expand=1"
+            echo "::warning::GitHub Actions is not permitted to create pull requests. Open PR manually: $COMPARE_URL"
+            echo "Open maintenance PR manually: [$COMPARE_URL]($COMPARE_URL)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "$PR_URL" >&2
+            exit 1
           fi
 
   update-status:

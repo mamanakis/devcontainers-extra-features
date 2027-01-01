@@ -1375,12 +1375,27 @@ class TestFeatureTemplatesAndWorkflow(unittest.TestCase):
 
         sched_wf = (repo_root / ".github" / "workflows" / "test-scheduled.yml").read_text(encoding="utf-8")
         status_wf = (repo_root / ".github" / "workflows" / "update-status.yml").read_text(encoding="utf-8")
+        maint_wf = (repo_root / ".github" / "workflows" / "maintenance.yml").read_text(encoding="utf-8")
+        arch_wf = (repo_root / ".github" / "workflows" / "archive-feature.yml").read_text(encoding="utf-8")
+        dep_cfg = (repo_root / ".github" / "dependabot.yml").read_text(encoding="utf-8")
+
+        self.assertIn('paths:\n      - "src/**"', rel_wf)
+        self.assertIn("github.event_name == 'push' || inputs.run_tests", rel_wf)
         self.assertIn('cron: "0 2 1 * *"', sched_wf)
         self.assertIn("plan-scheduled", sched_wf)
         self.assertIn("skip_published: false", sched_wf)
         self.assertIn("seed_missing_upstream: true", sched_wf)
+        self.assertIn("sync-failure-issue:", sched_wf)
+        self.assertIn("gh issue close", sched_wf)
         self.assertIn("upstream_versions_json:", status_wf)
         self.assertIn("--upstream-versions-file", status_wf)
+        self.assertIn("auto-fix-pr:", maint_wf)
+        self.assertIn("scripts/dag.py cascade --all", maint_wf)
+        self.assertIn("gh issue close", maint_wf)
+        self.assertIn("@devcontainers/cli", maint_wf)
+        self.assertIn("scripts/archive_feature.py", arch_wf)
+        self.assertIn("dag.py mermaid --check", arch_wf)
+        self.assertIn("groups:", dep_cfg)
 
 
 class TestCiTestHelpers(unittest.TestCase):
