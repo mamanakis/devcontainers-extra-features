@@ -19,11 +19,11 @@ flowchart TD
     end
 
     subgraph REL["DAG Wave Release (release.yml)"]
-        PLAN["Validate Feature Inputs & Compute Waves<br/>dag.py validate-features + waves"]
-        W0["Publish Wave 0 Base Installers"]
-        WOCI["Verify GHCR Manifest Visibility<br/>dag.py wait-oci"]
-        W1["Publish Wave 1..N Features<br/>(publish_passing=true)"]
-        PLAN --> W0 --> WOCI --> W1
+        PLAN["Validate Inputs & Plan Unpublished Waves<br/>dag.py validate + plan-release"]
+        W0["Test & Publish Wave 0<br/>dag.py publish-wave + wait-oci"]
+        W1["Test & Publish Wave 1<br/>(after Wave 0 on GHCR)"]
+        W2["Test & Publish Wave 2<br/>(publish_passing=true)"]
+        PLAN --> W0 --> W1 --> W2
     end
 
     subgraph OPS["Scheduled & Dispatch Operations"]
@@ -35,7 +35,7 @@ flowchart TD
     end
 
     MAT -->|main branch| STAT
-    W1 --> STAT
+    W2 --> STAT
     MAINT --> STAT
     MAINT -->|Action items > 0| ISS["Consolidated Maintenance Issue"]
 ```
@@ -44,7 +44,7 @@ flowchart TD
 
 | Script | Responsibility | Automated CI Caller | Manual / Maintainer Usage |
 | :--- | :--- | :--- | :--- |
-| `scripts/dag.py` | Topological waves, metadata/schema/pin validation, input typo checks (`validate-features`), PR version-bump checks, GHCR tag/regression queries, `wait-oci`, and zero-tag Mermaid DAG rendering (`mermaid`). | `test.yml`, `release.yml`, `bump-features.yml`, `maintenance.yml` | Validate edits, cascade Wave 0 pins, sync DAG diagram (`dag.py mermaid --sync`). |
+| `scripts/dag.py` | Topological waves, release wave planning & publishing (`plan-release`, `publish-wave`), metadata/schema/pin validation, input typo checks (`validate-features`), PR version-bump checks, GHCR tag/regression queries, `wait-oci`, and zero-tag Mermaid DAG rendering (`mermaid`). | `test.yml`, `release.yml`, `bump-features.yml`, `maintenance.yml` | Validate edits, cascade Wave 0 pins, sync DAG diagram (`dag.py mermaid --sync`). |
 | `scripts/bump.py` | Semver `patch`/`minor`/`major` bumps by feature list, glob, or regex with downstream pin cascading (`--cascade`). | `bump-features.yml` | Targeted or bulk feature version bumps before a release cycle. |
 | `scripts/sync_library_scripts.py` | Syncs or checks LF-normalized `scripts/library_scripts.sh` across `src/*` and `templates/*`. | `test.yml`, `maintenance.yml`, `generate-gh-feature.yml` | Run after editing `scripts/library_scripts.sh` or scaffolding a new feature. |
 | `scripts/lint_shell.py` | Runs tiered ShellCheck static analysis across `scripts/library_scripts.sh` (`warning`), `src/<feature>/*.sh` (`error`), and `test/<feature>/*.sh` (`error`), skipping unrendered `{{...}}` templates and deduplicating synced `library_scripts.sh` copies. | `test.yml`, `release.yml`, `generate-gh-feature.yml`, `maintenance.yml` | Run `python3 scripts/lint_shell.py` repo-wide or `python3 scripts/lint_shell.py <feature>` before opening a PR. |
@@ -130,8 +130,6 @@ flowchart LR
     N_bash_command["bash-command"] --> N_actions_runner["actions-runner"]
     N_gh_release["gh-release"] --> N_actions_runner["actions-runner"]
     N_asdf_package["asdf-package"] --> N_alp_asdf["alp-asdf"]
-    N_apt_get_packages["apt-get-packages"] --> N_bigcommerce_stencil_cli["bigcommerce-stencil-cli"]
-    N_npm_package["npm-package"] --> N_bigcommerce_stencil_cli["bigcommerce-stencil-cli"]
     N_asdf_package["asdf-package"] --> N_boundary_asdf["boundary-asdf"]
     N_bun["bun"] --> N_bun_package["bun-package"]
     N_asdf_package["asdf-package"] --> N_ccache_asdf["ccache-asdf"]
@@ -162,8 +160,6 @@ flowchart LR
     N_pipx_package["pipx-package"] --> N_localstack["localstack"]
     N_apt_get_packages["apt-get-packages"] --> N_meson_asdf["meson-asdf"]
     N_asdf_package["asdf-package"] --> N_meson_asdf["meson-asdf"]
-    N_apt_get_packages["apt-get-packages"] --> N_n8n["n8n"]
-    N_npm_package["npm-package"] --> N_n8n["n8n"]
     N_asdf_package["asdf-package"] --> N_neko_asdf["neko-asdf"]
     N_curl_apt_get["curl-apt-get"] --> N_netdata["netdata"]
     N_asdf_package["asdf-package"] --> N_nim_asdf["nim-asdf"]

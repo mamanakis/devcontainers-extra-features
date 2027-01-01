@@ -99,7 +99,8 @@ jobs:
           fi
 
           "${cmd[@]}" > /tmp/bump_result.json
-          python3 scripts/dag.py validate
+          python3 scripts/dag.py validate --strict-ids
+          python3 scripts/thin_features.py --check
 
           python3 - << 'EOF' >> "$GITHUB_OUTPUT"
           import json, os, re

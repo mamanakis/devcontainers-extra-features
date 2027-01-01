@@ -11,8 +11,10 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -1000,6 +1002,260 @@ def wait_for_oci_tag(
     return False
 
 
+def _parse_bool_flag(raw: str) -> bool:
+    return raw.strip().lower() in ("1", "true", "yes")
+
+
+def plan_release(
+    nodes: dict[str, FeatureNode],
+    *,
+    target_wave: str = "all",
+    target_features: list[str] | None = None,
+    skip_published: bool = True,
+    max_wave_slots: int = 3,
+    namespace: str = DEFAULT_NAMESPACE,
+    max_workers: int = 8,
+) -> dict[str, Any]:
+    """Compute per-wave release lists (preserving true wave indices) and filter published tags."""
+    if target_features:
+        name_errors = validate_feature_names(nodes, target_features)
+        if name_errors:
+            raise ValueError("; ".join(name_errors))
+        feature_filter: set[str] | None = set(target_features)
+    else:
+        feature_filter = None
+
+    full_waves = compute_waves(nodes)
+    wave_norm = target_wave.strip() or "all"
+    selected_wave_idx: int | None = None
+    if wave_norm != "all":
+        if not wave_norm.isdigit():
+            raise ValueError(
+                f"Invalid wave {target_wave!r}: expected 'all' or an integer in 0..{len(full_waves) - 1}"
+            )
+        selected_wave_idx = int(wave_norm)
+        if not (0 <= selected_wave_idx < len(full_waves)):
+            raise ValueError(f"Wave {selected_wave_idx} out of range (0..{len(full_waves) - 1})")
+
+    wave_of: dict[str, int] = {}
+    candidates: list[str] = []
+    for idx, wave_feats in enumerate(full_waves):
+        if selected_wave_idx is not None and idx != selected_wave_idx:
+            continue
+        for feat in wave_feats:
+            if feature_filter is not None and feat not in feature_filter:
+                continue
+            wave_of[feat] = idx
+            candidates.append(feat)
+
+    if skip_published and candidates:
+        to_publish_flat, skipped_raw = filter_unpublished_features(
+            nodes, candidates, namespace=namespace, max_workers=max_workers
+        )
+    else:
+        to_publish_flat = list(candidates)
+        skipped_raw = []
+
+    to_publish_set = set(to_publish_flat)
+    per_wave: dict[int, list[str]] = {i: [] for i in range(max(max_wave_slots, len(full_waves)))}
+    for feat in candidates:
+        if feat in to_publish_set:
+            per_wave[wave_of[feat]].append(feat)
+
+    overflow = {idx: feats for idx, feats in per_wave.items() if idx >= max_wave_slots and feats}
+    if overflow:
+        details = ", ".join(f"wave {idx}: {feats}" for idx, feats in sorted(overflow.items()))
+        raise ValueError(
+            f"Unpublished features found beyond max_wave_slots={max_wave_slots} ({details})"
+        )
+
+    skipped = [{**item, "wave": wave_of[item["feature"]]} for item in skipped_raw]
+    return {
+        "wave_count": len(full_waves),
+        "target_wave": wave_norm,
+        "waves": {str(i): per_wave.get(i, []) for i in range(max_wave_slots)},
+        "wave_csv": {str(i): ",".join(per_wave.get(i, [])) for i in range(max_wave_slots)},
+        "total_candidates": len(candidates),
+        "total_to_publish": len(to_publish_flat),
+        "skipped": skipped,
+    }
+
+
+def format_release_plan_summary(plan: dict[str, Any]) -> str:
+    """Render a Markdown step summary for plan_release()."""
+    lines = [
+        "## DAG Wave Release Plan",
+        "",
+        f"**Target Wave:** `{plan['target_wave']}` | "
+        f"**Unpublished Candidates:** `{plan['total_to_publish']}` / `{plan['total_candidates']}`",
+        "",
+        "| Wave | Count | Planned Features |",
+        "| :---: | :---: | :--- |",
+    ]
+    for wave_key, feats in sorted(plan["waves"].items(), key=lambda kv: int(kv[0])):
+        feat_str = ", ".join(f"`{f}`" for f in feats) if feats else "_none_"
+        lines.append(f"| {wave_key} | {len(feats)} | {feat_str} |")
+
+    skipped = plan.get("skipped") or []
+    if skipped:
+        lines.extend(
+            [
+                "",
+                "<details>",
+                f"<summary>Skipped already-published features ({len(skipped)})</summary>",
+                "",
+                "| Wave | Feature | Local Version | Highest Published |",
+                "| :---: | :--- | :---: | :---: |",
+            ]
+        )
+        for item in skipped:
+            lines.append(
+                f"| {item['wave']} | `{item['id']}` | `{item['version']}` | `{item['published']}` |"
+            )
+        lines.extend(["", "</details>"])
+    lines.append("")
+    return "\n".join(lines)
+
+
+def publish_wave(
+    src_root: pathlib.Path,
+    wave_index: int,
+    features: list[str],
+    *,
+    repo_namespace: str = "mamanakis/devcontainers-extra-features",
+    namespace: str | None = None,
+    run_tests: bool = True,
+    passed_features: set[str] | None = None,
+    dry_run: bool = False,
+    max_publish_attempts: int = 3,
+    retry_delay_base: float = 5.0,
+    summary_path: pathlib.Path | None = None,
+    github_output_path: pathlib.Path | None = None,
+) -> tuple[list[str], list[str]]:
+    """Publish passing features for a single wave, verify wait-oci, and emit GitHub outputs."""
+    effective_ns = namespace or f"ghcr.io/{repo_namespace}"
+    nodes = load_features(src_root, effective_ns)
+    published_all: list[str] = []
+    failed_publish: list[str] = []
+    summary_rows: list[str] = []
+
+    try:
+        for feat in features:
+            if feat not in nodes:
+                raise ValueError(f"Unknown feature in wave {wave_index}: {feat!r}")
+            node = nodes[feat]
+            feat_id = node.feature_id or feat
+            ver = node.version
+
+            should_publish, _ = needs_publish(feat_id, ver, effective_ns)
+            if not should_publish:
+                print(f"Skipping {feat_id}:{ver} (version <= highest published on GHCR)")
+                summary_rows.append(
+                    f"| {wave_index} | `{feat_id}` | `{ver}` | Skipped (version <= published) |"
+                )
+                continue
+
+            if run_tests and (passed_features is None or not ({feat, feat_id} & passed_features)):
+                print(f"Skipping {feat_id}:{ver} (did not pass tests)")
+                summary_rows.append(f"| {wave_index} | `{feat_id}` | `{ver}` | Skipped (failed tests) |")
+                continue
+
+            if not run_tests:
+                lint_script = pathlib.Path(__file__).resolve().parent / "lint_shell.py"
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(lint_script),
+                        "--root",
+                        str(src_root.resolve().parent),
+                        "--src",
+                        str(src_root.resolve()),
+                        "--features",
+                        feat,
+                        "--scope",
+                        "src",
+                        "--require-shellcheck",
+                    ],
+                    check=True,
+                )
+
+            if dry_run:
+                print(f"[dry-run] Would publish {feat_id}:{ver}")
+                summary_rows.append(
+                    f"| {wave_index} | `{feat_id}` | `{ver}` | Dry-run (would publish) |"
+                )
+                continue
+
+            with tempfile.TemporaryDirectory(prefix=f"wave-{wave_index}-") as stage_tmp:
+                shutil.copytree(node.path, pathlib.Path(stage_tmp) / feat_id)
+                published = False
+                for attempt in range(1, max_publish_attempts + 1):
+                    proc = subprocess.run(
+                        [
+                            "devcontainer",
+                            "features",
+                            "publish",
+                            "-r",
+                            "ghcr.io",
+                            "-n",
+                            repo_namespace,
+                            stage_tmp,
+                        ]
+                    )
+                    if proc.returncode == 0:
+                        published = True
+                        break
+                    if attempt < max_publish_attempts:
+                        wait_s = retry_delay_base * attempt
+                        print(
+                            f"Publish attempt {attempt}/{max_publish_attempts} failed for "
+                            f"{feat_id}:{ver}; retrying in {wait_s:g}s..."
+                        )
+                        time.sleep(wait_s)
+
+            if not published:
+                print(
+                    f"::error title=Publish Failed: {feat_id}::"
+                    f"Failed to publish {feat_id}:{ver} after {max_publish_attempts} attempts"
+                )
+                summary_rows.append(f"| {wave_index} | `{feat_id}` | `{ver}` | Failed to publish |")
+                failed_publish.append(f"{feat_id}:{ver}")
+                continue
+
+            if not wait_for_oci_tag(feat_id, ver, namespace=effective_ns):
+                print(
+                    f"::error title=OCI Visibility Timeout: {feat_id}::"
+                    f"Timed out waiting for {feat_id}:{ver} on GHCR"
+                )
+                summary_rows.append(
+                    f"| {wave_index} | `{feat_id}` | `{ver}` | Failed (OCI visibility timeout) |"
+                )
+                failed_publish.append(f"{feat_id}:{ver}")
+                continue
+
+            published_all.append(feat_id)
+            summary_rows.append(f"| {wave_index} | `{feat_id}` | `{ver}` | Published & verified |")
+    finally:
+        if summary_path and summary_rows:
+            block = "\n".join(
+                [
+                    f"### Wave {wave_index} Release Results",
+                    "",
+                    "| Wave | Feature | Version | Action |",
+                    "| :---: | :--- | :---: | :--- |",
+                    *summary_rows,
+                    "",
+                ]
+            )
+            with summary_path.open("a", encoding="utf-8") as fh:
+                fh.write(block + "\n")
+        if github_output_path:
+            with github_output_path.open("a", encoding="utf-8") as fh:
+                fh.write(f"published_features={json.dumps(published_all)}\n")
+
+    return published_all, failed_publish
+
+
 def _latest_nanolayer_version() -> str | None:
     req = urllib.request.Request(
         "https://api.github.com/repos/mamanakis/nanolayer/releases/latest",
@@ -1114,6 +1370,32 @@ def main(argv: list[str] | None = None) -> int:
         default=os.environ.get("GITHUB_BASE_REF", "main"),
         help="Base branch to compare changes against (default: GITHUB_BASE_REF or 'main')",
     )
+
+    p_plan = sub.add_parser(
+        "plan-release",
+        help="Compute unpublished per-wave feature lists for release.yml",
+    )
+    p_plan.add_argument("--wave", default="all", help="Wave index ('0', '1', ...) or 'all'")
+    p_plan.add_argument("--features", default="", help="Optional comma-separated feature subset")
+    p_plan.add_argument("--no-skip-published", action="store_true")
+    p_plan.add_argument("--max-wave-slots", type=int, default=3)
+    p_plan.add_argument("--workers", type=int, default=8)
+    p_plan.add_argument("--github-output", type=pathlib.Path, default=None)
+    p_plan.add_argument("--summary-file", type=pathlib.Path, default=None)
+    p_plan.add_argument("--json", action="store_true", dest="as_json")
+
+    p_pub_wave = sub.add_parser(
+        "publish-wave",
+        help="Publish a single wave of features with retries and wait-oci verification",
+    )
+    p_pub_wave.add_argument("--wave", type=int, required=True)
+    p_pub_wave.add_argument("--features", default="", help="Comma-separated features in this wave")
+    p_pub_wave.add_argument("--repo-namespace", default="mamanakis/devcontainers-extra-features")
+    p_pub_wave.add_argument("--run-tests", default="true", help="'true' or 'false'")
+    p_pub_wave.add_argument("--passed-features-json", default="[]")
+    p_pub_wave.add_argument("--dry-run", nargs="?", const="true", default="false")
+    p_pub_wave.add_argument("--github-output", type=pathlib.Path, default=None)
+    p_pub_wave.add_argument("--summary-file", type=pathlib.Path, default=None)
 
     args = parser.parse_args(argv)
 
@@ -1361,6 +1643,70 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Error: {exc}", file=sys.stderr)
             return 1
         return 0 if ok else 1
+
+    if args.cmd == "plan-release":
+        nodes = load_features(args.src, args.namespace)
+        requested = [s.strip() for s in args.features.split(",") if s.strip()] or None
+        try:
+            plan = plan_release(
+                nodes,
+                target_wave=args.wave,
+                target_features=requested,
+                skip_published=not args.no_skip_published,
+                max_wave_slots=args.max_wave_slots,
+                namespace=args.namespace,
+                max_workers=args.workers,
+            )
+        except ValueError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
+
+        if args.github_output:
+            with args.github_output.open("a", encoding="utf-8") as fh:
+                for wave_key, csv_val in sorted(plan["wave_csv"].items(), key=lambda kv: int(kv[0])):
+                    fh.write(f"wave{wave_key}_features={csv_val}\n")
+                fh.write(f"total_to_publish={plan['total_to_publish']}\n")
+        if args.summary_file:
+            with args.summary_file.open("a", encoding="utf-8") as fh:
+                fh.write(format_release_plan_summary(plan) + "\n")
+
+        if args.as_json:
+            print(json.dumps(plan, indent=2))
+        else:
+            for wave_key, feats in sorted(plan["waves"].items(), key=lambda kv: int(kv[0])):
+                print(f"Wave {wave_key} ({len(feats)}): {', '.join(feats) or 'none'}")
+            print(f"Skipped already-published: {len(plan['skipped'])}")
+        return 0
+
+    if args.cmd == "publish-wave":
+        feats = [s.strip() for s in args.features.split(",") if s.strip()]
+        passed_raw = args.passed_features_json.strip()
+        passed_set = {str(x).strip() for x in json.loads(passed_raw) if str(x).strip()} if passed_raw else set()
+        effective_ns = (
+            f"ghcr.io/{args.repo_namespace}"
+            if args.namespace == DEFAULT_NAMESPACE and args.repo_namespace
+            else args.namespace
+        )
+        try:
+            _, failed = publish_wave(
+                args.src,
+                args.wave,
+                feats,
+                repo_namespace=args.repo_namespace,
+                namespace=effective_ns,
+                run_tests=_parse_bool_flag(args.run_tests),
+                passed_features=passed_set,
+                dry_run=_parse_bool_flag(args.dry_run),
+                summary_path=args.summary_file,
+                github_output_path=args.github_output,
+            )
+        except Exception as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
+        if failed:
+            print(f"Failed to publish in wave {args.wave}: {' '.join(failed)}", file=sys.stderr)
+            return 1
+        return 0
 
     return 2
 

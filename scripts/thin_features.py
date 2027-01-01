@@ -129,6 +129,11 @@ def _strip_standard_boilerplate(install_sh_text: str) -> str:
     return cleaned
 
 
+def has_bespoke_shell_logic(install_sh_text: str) -> bool:
+    """Return True if install.sh contains bespoke OS or package-manager shell logic."""
+    return bool(BESPOKE_LOGIC_RE.search(_strip_standard_boilerplate(install_sh_text)))
+
+
 def _shell_single_quote(value: str) -> str:
     return "'" + value.replace("'", "'\\''") + "'"
 
@@ -148,6 +153,22 @@ def _build_extra_options(kind: str, cfg: dict[str, Any]) -> str:
         ppa_str = ",".join(str(p).strip() for p in ppas if str(p).strip()) if isinstance(ppas, list) else str(ppas)
         if ppa_str:
             parts.append(_format_option_arg("ppas", ppa_str))
+
+    if kind in ("npm", "asdf") and cfg.get("buildDeps"):
+        raw_deps = cfg["buildDeps"]
+        deps_str = (
+            ",".join(str(d).strip() for d in raw_deps if str(d).strip())
+            if isinstance(raw_deps, list)
+            else str(raw_deps).strip()
+        )
+        if deps_str:
+            parts.append(_format_option_arg("buildDeps", deps_str))
+
+    if kind == "npm":
+        if cfg.get("nodeVersion"):
+            parts.append(_format_option_arg("nodeVersion", str(cfg["nodeVersion"]).strip()))
+        if cfg.get("force") is True or str(cfg.get("force", "")).lower() == "true":
+            parts.append(_format_option_arg("force", "true"))
 
     if kind == "asdf" and cfg.get("pluginRepo"):
         parts.append(_format_option_arg("pluginRepo", str(cfg["pluginRepo"])))
@@ -260,7 +281,7 @@ def classify_feature(
     uses_nanolayer = "ensure_nanolayer" in install_sh_text or "nanolayer" in install_sh_text
     stripped_sh = _strip_standard_boilerplate(install_sh_text)
     if len(node.deps) == 1 and node.deps[0] in UPSTREAM_TO_FAMILY and uses_nanolayer:
-        if not BESPOKE_LOGIC_RE.search(stripped_sh):
+        if not has_bespoke_shell_logic(install_sh_text):
             return {
                 "feature": feat_name,
                 "tier": "thin-candidate",
@@ -272,7 +293,7 @@ def classify_feature(
         and node.deps == ("bash-command",)
         and uses_nanolayer
         and "sdk install" in stripped_sh
-        and not BESPOKE_LOGIC_RE.search(stripped_sh)
+        and not has_bespoke_shell_logic(install_sh_text)
     ):
         return {
             "feature": feat_name,
@@ -382,6 +403,8 @@ def sync_thin_features(
         reasons: list[str] = []
         if current_sh != expected_sh:
             reasons.append("install.sh")
+        if check and has_bespoke_shell_logic(current_sh):
+            reasons.append("bespoke-shell-logic")
 
         expected_after_ref = f"{namespace}/{upstream_feat}"
         installs_after = meta.get("installsAfter")

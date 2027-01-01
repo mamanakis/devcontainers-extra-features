@@ -273,6 +273,127 @@ class TestDagTools(unittest.TestCase):
             self.assertEqual(rc, 0)
             self.assertEqual(json.loads(out.getvalue()), ["act", "age"])
 
+    def test_plan_release_preserves_true_waves_and_filters_published(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            _write_feature(src, "npm-package", "1.1.1")
+            _write_feature(src, "gh-release", "1.0.29")
+            _write_feature(
+                src,
+                "nx-npm",
+                "1.0.14",
+                install_sh=f'"{dag.DEFAULT_NAMESPACE}/npm-package:1.1.1"\n',
+            )
+            _write_feature(
+                src,
+                "bun",
+                "1.0.5",
+                install_sh=f'"{dag.DEFAULT_NAMESPACE}/gh-release:1.0.29"\n',
+            )
+            _write_feature(
+                src,
+                "bun-package",
+                "1.0.2",
+                install_sh=f'"{dag.DEFAULT_NAMESPACE}/bun:1.0.5"\n',
+            )
+            nodes = dag.load_features(src)
+
+            def fake_needs_publish(feat: str, ver: str, _ns: str = dag.DEFAULT_NAMESPACE):
+                if feat in ("gh-release", "bun"):
+                    return (False, ver)
+                return (True, "1.0.0")
+
+            gh_out = root / "github_output.txt"
+            summary_md = root / "summary.md"
+            with mock.patch.object(dag, "needs_publish", side_effect=fake_needs_publish):
+                plan = dag.plan_release(nodes, target_wave="all")
+                self.assertEqual(plan["waves"], {"0": ["npm-package"], "1": ["nx-npm"], "2": ["bun-package"]})
+                self.assertEqual(plan["total_to_publish"], 3)
+                self.assertEqual({s["feature"]: s["wave"] for s in plan["skipped"]}, {"gh-release": 0, "bun": 1})
+
+                # Selecting a Wave 1 subset with target_wave="1" preserves true wave index 1
+                wave1_only = dag.plan_release(nodes, target_wave="1", target_features=["nx-npm"])
+                self.assertEqual(wave1_only["waves"], {"0": [], "1": ["nx-npm"], "2": []})
+
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc = dag.main(
+                        [
+                            "--src",
+                            str(src),
+                            "plan-release",
+                            "--github-output",
+                            str(gh_out),
+                            "--summary-file",
+                            str(summary_md),
+                        ]
+                    )
+                self.assertEqual(rc, 0)
+
+            out_text = gh_out.read_text(encoding="utf-8")
+            self.assertIn("wave0_features=npm-package\n", out_text)
+            self.assertIn("wave1_features=nx-npm\n", out_text)
+            self.assertIn("wave2_features=bun-package\n", out_text)
+            self.assertIn("DAG Wave Release Plan", summary_md.read_text(encoding="utf-8"))
+
+            with self.assertRaises(ValueError):
+                dag.plan_release(nodes, target_wave="9", skip_published=False)
+            with self.assertRaises(ValueError):
+                dag.plan_release(nodes, target_features=["nx-nmp"], skip_published=False)
+            with self.assertRaises(ValueError):
+                dag.plan_release(nodes, max_wave_slots=2, skip_published=False)
+
+    def test_publish_wave_retries_gates_tests_and_records_partial_publishes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            src = root / "src"
+            _write_feature(src, "act", "1.0.19")
+            _write_feature(src, "opa", "1.0.6")
+            _write_feature(src, "broken", "1.0.2")
+
+            gh_out = root / "out.txt"
+            summary_md = root / "summary.md"
+            attempts = {"act": 0, "broken": 0}
+
+            def fake_run(cmd: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+                stage_dir = pathlib.Path(cmd[-1])
+                staged_feat = next(p.name for p in stage_dir.iterdir())
+                attempts[staged_feat] += 1
+                if staged_feat == "act" and attempts["act"] == 1:
+                    return subprocess.CompletedProcess(args=cmd, returncode=1)
+                if staged_feat == "broken":
+                    return subprocess.CompletedProcess(args=cmd, returncode=1)
+                return subprocess.CompletedProcess(args=cmd, returncode=0)
+
+            with (
+                mock.patch.object(dag, "needs_publish", return_value=(True, "1.0.0")),
+                mock.patch.object(dag, "wait_for_oci_tag", return_value=True),
+                mock.patch.object(dag.subprocess, "run", side_effect=fake_run),
+                mock.patch.object(dag.time, "sleep"),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                published, failed = dag.publish_wave(
+                    src,
+                    1,
+                    ["act", "opa", "broken"],
+                    run_tests=True,
+                    passed_features={"act", "broken"},
+                    max_publish_attempts=2,
+                    retry_delay_base=0.0,
+                    summary_path=summary_md,
+                    github_output_path=gh_out,
+                )
+
+            # 'act' succeeded on retry 2, 'opa' skipped (failed tests), 'broken' failed publish
+            self.assertEqual(published, ["act"])
+            self.assertEqual(failed, ["broken:1.0.2"])
+            self.assertEqual(attempts["act"], 2)
+            self.assertIn('published_features=["act"]', gh_out.read_text(encoding="utf-8"))
+            summary_text = summary_md.read_text(encoding="utf-8")
+            self.assertIn("Skipped (failed tests)", summary_text)
+            self.assertIn("Published & verified", summary_text)
+            self.assertIn("Failed to publish", summary_text)
+
 
 class TestBumpScript(unittest.TestCase):
     def test_bump_dry_run_does_not_modify_files(self) -> None:
@@ -925,6 +1046,21 @@ class TestFeatureTemplatesAndWorkflow(unittest.TestCase):
         self.assertEqual(match.group(1), "owner/demo")
         self.assertIn('--option version="${VERSION:-latest}"', rendered_sh)
 
+    def test_release_and_test_workflows_enforce_wave_order_and_artifact_isolation(self) -> None:
+        repo_root = pathlib.Path(__file__).resolve().parent.parent
+        test_wf = (repo_root / ".github" / "workflows" / "test.yml").read_text(encoding="utf-8")
+        rel_wf = (repo_root / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+
+        self.assertIn("artifact_prefix:", test_wf)
+        self.assertIn("format('{0}-test-results-*', inputs.artifact_prefix)", test_wf)
+
+        for wave_idx in (0, 1, 2):
+            self.assertIn(f"test-wave-{wave_idx}:", rel_wf)
+            self.assertIn(f"publish-wave-{wave_idx}:", rel_wf)
+            self.assertIn(f"artifact_prefix: wave-{wave_idx}", rel_wf)
+        self.assertLess(rel_wf.index("publish-wave-0:"), rel_wf.index("test-wave-1:"))
+        self.assertLess(rel_wf.index("publish-wave-1:"), rel_wf.index("test-wave-2:"))
+
 
 class TestCiTestHelpers(unittest.TestCase):
     def test_bin_features(self) -> None:
@@ -1232,7 +1368,13 @@ class TestThinFeatures(unittest.TestCase):
                 "demo-gh": {"kind": "gh-release", "repo": "nektos/act", "binaryNames": "act"},
                 "demo-apt": {"kind": "apt-get", "packages": ["w3m", "curl"]},
                 "demo-brew": {"kind": "homebrew", "package": "btop"},
-                "demo-npm": {"kind": "npm", "package": "eslint"},
+                "demo-npm": {
+                    "kind": "npm",
+                    "package": "eslint",
+                    "buildDeps": ["python3", "make", "g++"],
+                    "nodeVersion": "22",
+                    "force": True,
+                },
                 "demo-pipx": {"kind": "pipx", "package": "ruff"},
                 "demo-asdf": {"kind": "asdf", "plugin": "alp", "pluginRepo": "https://github.com/org/asdf-alp"},
                 "demo-sdk": {"kind": "sdkman", "candidate": "jbang"},
@@ -1275,6 +1417,35 @@ class TestThinFeatures(unittest.TestCase):
 
             apt_sh = (src / "demo-apt" / "install.sh").read_text(encoding="utf-8")
             self.assertIn("--option packages='w3m,curl'", apt_sh)
+
+            npm_sh = (src / "demo-npm" / "install.sh").read_text(encoding="utf-8")
+            self.assertIn("--option buildDeps='python3,make,g++'", npm_sh)
+            self.assertIn("--option nodeVersion='22'", npm_sh)
+            self.assertIn("--option force='true'", npm_sh)
+            self.assertFalse(thin_features.has_bespoke_shell_logic(npm_sh))
+
+            # Verify bespoke OS/package-manager shell logic in a thin-managed feature fails --check and audit_conventions
+            (src / "demo-npm" / "install.sh").write_text(
+                npm_sh + "\nif command -v apt-get >/dev/null 2>&1; then apt-get update; fi\n",
+                encoding="utf-8",
+            )
+            drifted, _ = thin_features.sync_thin_features(root, templates_dir=tpl_dir, check=True)
+            self.assertEqual(len(drifted), 1)
+            self.assertIn("bespoke-shell-logic", drifted[0]["reasons"])
+            audit_rep = audit_conventions.audit_features(root, features=["demo-npm"])[0]
+            self.assertTrue(any("bespoke OS or package-manager shell logic" in i for i in audit_rep.issues))
+
+    def test_detect_workarounds_catches_make_gpp_build_deps(self) -> None:
+        sh = (
+            'ensure_nanolayer nl "v0.7.0"\n'
+            '"$nl" install devcontainer-feature "ghcr.io/mamanakis/devcontainers-extra-features/apt-get-packages:1.0.10" '
+            "--option packages='python3,make,g++'\n"
+            '"$nl" install devcontainer-feature "ghcr.io/mamanakis/devcontainers-extra-features/npm-package:1.0.7" '
+            "--option package='n8n'\n"
+        )
+        found = audit_conventions.detect_workarounds(sh, "v0.7.0")
+        self.assertEqual([w["id"] for w in found], ["NL-BUILD-DEPS"])
+        self.assertTrue(found[0]["ready_to_retire"])
 
 
 class TestPhase5And6Tools(unittest.TestCase):

@@ -17,5 +17,10 @@
     "installsAfter": [
         "ghcr.io/mamanakis/devcontainers-extra-features/npm-package",
         "ghcr.io/devcontainers/features/node"
-    ]
+    ],
+    "x-thin": {
+        "kind": "npm",
+        "package": "edge-impulse-cli",
+        "buildDeps": "python3,make,g++"
+    }
 }
