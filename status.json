@@ -3,7 +3,7 @@
     "act": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "act",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -11,7 +11,7 @@
     "act-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "act-asdf",
       "published_version": "2.0.17",
       "version": "2.0.20"
@@ -19,15 +19,15 @@
     "actionlint": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "actionlint",
       "published_version": "1.0.10",
       "version": "1.0.13"
     },
     "actions-runner": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "actions-runner",
       "published_version": "1.0.15",
       "version": "1.0.18"
@@ -35,7 +35,7 @@
     "activemq-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "activemq-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -43,7 +43,7 @@
     "age": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "age",
       "published_version": "1.0.19",
       "version": "1.0.22"
@@ -51,7 +51,7 @@
     "age-keygen": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "age-keygen",
       "published_version": "1.0.20",
       "version": "1.0.23"
@@ -59,7 +59,7 @@
     "akamai-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "akamai-cli",
       "published_version": "1.0.10",
       "version": "1.0.13"
@@ -67,7 +67,7 @@
     "alertmanager": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "alertmanager",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -75,7 +75,7 @@
     "alp-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "alp-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -83,7 +83,7 @@
     "amplify-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "amplify-cli",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -91,7 +91,7 @@
     "angular-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "angular-cli",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -99,7 +99,7 @@
     "ansible": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ansible",
       "published_version": "2.1.4",
       "version": "2.1.7"
@@ -107,7 +107,7 @@
     "ant-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ant-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -115,7 +115,7 @@
     "apko": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "apko",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -139,7 +139,7 @@
     "archon": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "archon",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -147,7 +147,7 @@
     "argo-cd": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "argo-cd",
       "published_version": "1.1.3",
       "version": "1.1.6"
@@ -155,7 +155,7 @@
     "argo-workflows": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "argo-workflows",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -163,7 +163,7 @@
     "asciidoctorj-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "asciidoctorj-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -179,7 +179,7 @@
     "assemblyscript": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "assemblyscript",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -187,7 +187,7 @@
     "atlantis": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "atlantis",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -195,7 +195,7 @@
     "atmos": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "atmos",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -203,7 +203,7 @@
     "auditjs": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "auditjs",
       "published_version": "1.0.8",
       "version": "1.0.11"
@@ -211,7 +211,7 @@
     "autoenv": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "autoenv",
       "published_version": "1.0.8",
       "version": "1.0.11"
@@ -219,7 +219,7 @@
     "aws-cdk": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "aws-cdk",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -227,7 +227,7 @@
     "aws-eb-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "aws-eb-cli",
       "published_version": "1.0.19",
       "version": "1.0.22"
@@ -235,7 +235,7 @@
     "aws-sso-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "aws-sso-cli",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -243,7 +243,7 @@
     "aztfexport": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "aztfexport",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -251,7 +251,7 @@
     "ballerina-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ballerina-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -259,7 +259,7 @@
     "bandit": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "bandit",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -267,7 +267,7 @@
     "bartib": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "bartib",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -283,7 +283,7 @@
     "bazel-compile-commands": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "bazel-compile-commands",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -291,7 +291,7 @@
     "beehive": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "beehive",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -299,7 +299,7 @@
     "bigcommerce-stencil-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "bigcommerce-stencil-cli",
       "published_version": "1.0.4",
       "version": "1.0.8"
@@ -307,7 +307,7 @@
     "bikeshed": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "bikeshed",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -315,7 +315,7 @@
     "bin": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "bin",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -323,7 +323,7 @@
     "bitwarden-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "bitwarden-cli",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -331,7 +331,7 @@
     "black": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "black",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -339,7 +339,7 @@
     "blackbox-exporter": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "blackbox-exporter",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -347,7 +347,7 @@
     "boilerplate": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "boilerplate",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -355,7 +355,7 @@
     "bomber": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "bomber",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -363,7 +363,7 @@
     "boundary-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "boundary-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -371,7 +371,7 @@
     "bower": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "bower",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -379,7 +379,7 @@
     "bpipe-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "bpipe-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -387,7 +387,7 @@
     "brownie": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "brownie",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -395,7 +395,7 @@
     "browserify": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "browserify",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -403,15 +403,15 @@
     "btm": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "btm",
       "published_version": "1.0.20",
       "version": "1.0.23"
     },
     "btop-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "btop-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -419,7 +419,7 @@
     "btrace-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "btrace-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -427,7 +427,7 @@
     "budibase-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "budibase-cli",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -435,7 +435,7 @@
     "buku": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "buku",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -443,7 +443,7 @@
     "bun": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "bun",
       "published_version": "1.1.3",
       "version": "1.1.6"
@@ -459,7 +459,7 @@
     "caddy": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "caddy",
       "published_version": "1.0.14",
       "version": "1.0.17"
@@ -467,7 +467,7 @@
     "ccache-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ccache-asdf",
       "published_version": "2.0.21",
       "version": "2.0.26"
@@ -475,7 +475,7 @@
     "cert-manager": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "cert-manager",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -483,7 +483,7 @@
     "checkov": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "checkov",
       "published_version": "1.0.19",
       "version": "1.0.22"
@@ -491,7 +491,7 @@
     "chezscheme-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "chezscheme-asdf",
       "published_version": "2.0.21",
       "version": "2.0.26"
@@ -499,7 +499,7 @@
     "chisel": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "chisel",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -507,7 +507,7 @@
     "circleci-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "circleci-cli",
       "published_version": "1.0.11",
       "version": "1.0.14"
@@ -523,7 +523,7 @@
     "clojure-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "clojure-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -531,7 +531,7 @@
     "cloud-nuke": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "cloud-nuke",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -539,7 +539,7 @@
     "cloudflare-wrangler": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "cloudflare-wrangler",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -547,7 +547,7 @@
     "cloudflared": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "cloudflared",
       "published_version": "1.0.11",
       "version": "1.0.14"
@@ -555,7 +555,7 @@
     "cloudflared-fips": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "cloudflared-fips",
       "published_version": "1.0.11",
       "version": "1.0.14"
@@ -563,7 +563,7 @@
     "cloudinary-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "cloudinary-cli",
       "published_version": "1.0.19",
       "version": "1.0.22"
@@ -571,7 +571,7 @@
     "cmake": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "cmake",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -579,7 +579,7 @@
     "cmctl-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "cmctl-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -587,7 +587,7 @@
     "codebuddy-code": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "codebuddy-code",
       "published_version": "1.0.2",
       "version": "1.0.5"
@@ -595,15 +595,15 @@
     "codefresh-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "codefresh-cli",
       "published_version": "1.0.11",
       "version": "1.0.14"
     },
     "codename-goose": {
       "build_date": "2026-12-30",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "codename-goose",
       "published_version": "1.0.4",
       "version": "1.0.9"
@@ -611,7 +611,7 @@
     "composer": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "composer",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -619,7 +619,7 @@
     "concurnas-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "concurnas-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -627,7 +627,7 @@
     "connor-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "connor-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -635,7 +635,7 @@
     "consul-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "consul-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -643,7 +643,7 @@
     "consul-exporter": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "consul-exporter",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -651,7 +651,7 @@
     "cookiecutter": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "cookiecutter",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -659,7 +659,7 @@
     "copier": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "copier",
       "published_version": "7.0.17",
       "version": "7.0.20"
@@ -667,7 +667,7 @@
     "corepack": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "corepack",
       "published_version": "1.0.5",
       "version": "1.0.9"
@@ -675,7 +675,7 @@
     "cosign": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "cosign",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -683,7 +683,7 @@
     "coverage-py": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "coverage-py",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -691,7 +691,7 @@
     "croc": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "croc",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -699,7 +699,7 @@
     "crystal-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "crystal-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -707,15 +707,15 @@
     "curl-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "curl-apt-get",
       "published_version": "1.0.20",
       "version": "1.0.22"
     },
     "curl-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "curl-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -723,7 +723,7 @@
     "cve-bin-tool": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "cve-bin-tool",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -731,7 +731,7 @@
     "cxf-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "cxf-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -739,7 +739,7 @@
     "cyclonedx-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "cyclonedx-cli",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -747,7 +747,7 @@
     "cyclonedx-python": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "cyclonedx-python",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -755,7 +755,7 @@
     "cz-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "cz-cli",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -771,7 +771,7 @@
     "dart": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "dart",
       "published_version": "1.0.2",
       "version": "1.0.5"
@@ -779,7 +779,7 @@
     "dasel-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "dasel-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -787,7 +787,7 @@
     "dashlane-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "dashlane-cli",
       "published_version": "1.0.16",
       "version": "1.0.19"
@@ -795,7 +795,7 @@
     "datadog-ci-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "datadog-ci-cli",
       "published_version": "1.0.11",
       "version": "1.0.14"
@@ -803,7 +803,7 @@
     "datasette": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "datasette",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -811,7 +811,7 @@
     "dbt-coverage": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "dbt-coverage",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -819,15 +819,15 @@
     "ddgr-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ddgr-apt-get",
       "published_version": "1.0.19",
       "version": "1.0.21"
     },
     "ddgr-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "ddgr-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -835,7 +835,7 @@
     "deno": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "deno",
       "published_version": "1.0.8",
       "version": "1.0.11"
@@ -843,7 +843,7 @@
     "deno-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "deno-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -851,7 +851,7 @@
     "devcontainers-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "devcontainers-cli",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -859,7 +859,7 @@
     "digitalocean-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "digitalocean-cli",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -867,7 +867,7 @@
     "direnv": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "direnv",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -875,7 +875,7 @@
     "direnv-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "direnv-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -883,7 +883,7 @@
     "dive": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "dive",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -891,7 +891,7 @@
     "dnote": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "dnote",
       "published_version": "1.0.12",
       "version": "1.0.15"
@@ -899,7 +899,7 @@
     "doctoolchain-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "doctoolchain-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -907,7 +907,7 @@
     "dprint-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "dprint-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -915,7 +915,7 @@
     "driftctl": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "driftctl",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -923,7 +923,7 @@
     "drone-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "drone-cli",
       "published_version": "1.0.11",
       "version": "1.0.14"
@@ -931,7 +931,7 @@
     "dua": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "dua",
       "published_version": "1.0.17",
       "version": "1.0.20"
@@ -939,7 +939,7 @@
     "duf": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "duf",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -947,7 +947,7 @@
     "dufs": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "dufs",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -955,7 +955,7 @@
     "eas-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "eas-cli",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -963,7 +963,7 @@
     "edge-impulse-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "edge-impulse-cli",
       "published_version": "1.0.6",
       "version": "1.0.10"
@@ -971,7 +971,7 @@
     "eget": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "eget",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -979,7 +979,7 @@
     "elixir-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "elixir-asdf",
       "published_version": "2.0.24",
       "version": "2.0.28"
@@ -987,7 +987,7 @@
     "elm-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "elm-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -995,7 +995,7 @@
     "ember-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ember-cli",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -1003,7 +1003,7 @@
     "envoy": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "envoy",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -1011,7 +1011,7 @@
     "epinio": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "epinio",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -1019,7 +1019,7 @@
     "erlang-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "erlang-asdf",
       "published_version": "2.0.23",
       "version": "2.0.28"
@@ -1027,7 +1027,7 @@
     "etcd": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "etcd",
       "published_version": "1.0.15",
       "version": "1.0.18"
@@ -1035,7 +1035,7 @@
     "exa": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "exa",
       "published_version": "1.0.19",
       "version": "1.0.22"
@@ -1043,7 +1043,7 @@
     "exercism-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "exercism-cli",
       "published_version": "1.0.10",
       "version": "1.0.13"
@@ -1051,7 +1051,7 @@
     "express-generator": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "express-generator",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -1059,7 +1059,7 @@
     "eza": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "eza",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -1067,7 +1067,7 @@
     "fd": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "fd",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -1075,15 +1075,15 @@
     "ffmpeg-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ffmpeg-apt-get",
       "published_version": "1.0.19",
       "version": "1.0.21"
     },
     "ffmpeg-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "ffmpeg-homebrew",
       "published_version": "1.0.23",
       "version": "1.0.26"
@@ -1091,7 +1091,7 @@
     "firebase-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "firebase-cli",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -1099,7 +1099,7 @@
     "fish-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "fish-apt-get",
       "published_version": "1.0.7",
       "version": "1.0.9"
@@ -1107,7 +1107,7 @@
     "fkill": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "fkill",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -1115,7 +1115,7 @@
     "flake8": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "flake8",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -1123,7 +1123,7 @@
     "flink-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "flink-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -1131,7 +1131,7 @@
     "flit": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "flit",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -1139,7 +1139,7 @@
     "former2-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "former2-cli",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -1147,15 +1147,15 @@
     "fossil-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "fossil-apt-get",
       "published_version": "1.0.19",
       "version": "1.0.21"
     },
     "fossil-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "fossil-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -1163,7 +1163,7 @@
     "fulcio": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "fulcio",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -1171,7 +1171,7 @@
     "fzf": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "fzf",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -1179,7 +1179,7 @@
     "gaiden-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "gaiden-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1187,7 +1187,7 @@
     "ganache": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ganache",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -1195,7 +1195,7 @@
     "gcovr": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "gcovr",
       "published_version": "1.0.2",
       "version": "1.0.5"
@@ -1203,7 +1203,7 @@
     "gdbgui": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "gdbgui",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -1211,7 +1211,7 @@
     "gh-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "gh-cli",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -1227,7 +1227,7 @@
     "git-lfs": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "git-lfs",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -1235,7 +1235,7 @@
     "gitmux": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "gitmux",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -1243,7 +1243,7 @@
     "gitomatic": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "gitomatic",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -1251,7 +1251,7 @@
     "gitsign": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "gitsign",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -1259,7 +1259,7 @@
     "gitsign-credential-cache": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "gitsign-credential-cache",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -1267,7 +1267,7 @@
     "gitty": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "gitty",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -1275,7 +1275,7 @@
     "glances": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "glances",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -1283,7 +1283,7 @@
     "gleam": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "gleam",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -1291,7 +1291,7 @@
     "go-task": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "go-task",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -1299,7 +1299,7 @@
     "gofumpt": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "gofumpt",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -1307,7 +1307,7 @@
     "golangci-lint": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "golangci-lint",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -1315,7 +1315,7 @@
     "gradle-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "gradle-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1323,7 +1323,7 @@
     "gradleprofiler-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "gradleprofiler-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1331,7 +1331,7 @@
     "grails-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "grails-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1339,7 +1339,7 @@
     "graphite-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "graphite-cli",
       "published_version": "1.0.2",
       "version": "1.0.5"
@@ -1347,7 +1347,7 @@
     "graphite-exporter": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "graphite-exporter",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -1355,7 +1355,7 @@
     "groovy-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "groovy-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1363,7 +1363,7 @@
     "groovyserv-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "groovyserv-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1371,7 +1371,7 @@
     "grpcurl-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "grpcurl-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -1379,7 +1379,7 @@
     "grype": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "grype",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -1387,7 +1387,7 @@
     "gulp-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "gulp-cli",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -1395,7 +1395,7 @@
     "hadoop-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "hadoop-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1411,15 +1411,15 @@
     "hatch": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "hatch",
       "published_version": "2.0.20",
       "version": "2.0.23"
     },
     "haxe-asdf": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "haxe-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -1427,7 +1427,7 @@
     "helmfile": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "helmfile",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -1451,7 +1451,7 @@
     "hotel": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "hotel",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -1459,7 +1459,7 @@
     "how2": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "how2",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -1467,7 +1467,7 @@
     "http-server": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "http-server",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -1475,7 +1475,7 @@
     "http4k-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "http4k-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1483,7 +1483,7 @@
     "hyperfine": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "hyperfine",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -1491,15 +1491,15 @@
     "immuadmin": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "immuadmin",
       "published_version": "1.0.12",
       "version": "1.0.15"
     },
     "immuadmin-fips": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "immuadmin-fips",
       "published_version": "1.0.12",
       "version": "1.0.15"
@@ -1507,15 +1507,15 @@
     "immuclient": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "immuclient",
       "published_version": "1.0.12",
       "version": "1.0.15"
     },
     "immuclient-fips": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "immuclient-fips",
       "published_version": "1.0.12",
       "version": "1.0.15"
@@ -1523,15 +1523,15 @@
     "immudb": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "immudb",
       "published_version": "1.0.12",
       "version": "1.0.15"
     },
     "immudb-fips": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "immudb-fips",
       "published_version": "1.0.12",
       "version": "1.0.15"
@@ -1539,7 +1539,7 @@
     "infisical": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "infisical",
       "published_version": "1.0.2",
       "version": "1.0.5"
@@ -1547,7 +1547,7 @@
     "infracost": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "infracost",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -1555,7 +1555,7 @@
     "invoke": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "invoke",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -1563,7 +1563,7 @@
     "ionic-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ionic-cli",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -1571,7 +1571,7 @@
     "isort": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "isort",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -1579,7 +1579,7 @@
     "istioctl": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "istioctl",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -1587,7 +1587,7 @@
     "jake": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jake",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -1595,7 +1595,7 @@
     "jbake-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jbake-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1603,7 +1603,7 @@
     "jbang-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jbang-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1611,7 +1611,7 @@
     "jenkinsx-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "jenkinsx-cli",
       "published_version": "1.0.11",
       "version": "1.0.14"
@@ -1619,7 +1619,7 @@
     "jest": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jest",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -1634,8 +1634,8 @@
     },
     "jfrog-cli-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "jfrog-cli-homebrew",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -1643,7 +1643,7 @@
     "jfrog-cli-npm": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jfrog-cli-npm",
       "published_version": "1.0.12",
       "version": "1.0.16"
@@ -1651,7 +1651,7 @@
     "jira-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "jira-cli",
       "published_version": "1.0.11",
       "version": "1.0.14"
@@ -1659,7 +1659,7 @@
     "jmc-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jmc-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1667,7 +1667,7 @@
     "jmeter-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jmeter-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1675,7 +1675,7 @@
     "joern-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "joern-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1683,7 +1683,7 @@
     "jreleaser-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jreleaser-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1691,7 +1691,7 @@
     "jrnl": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jrnl",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -1699,7 +1699,7 @@
     "jshint": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jshint",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -1707,7 +1707,7 @@
     "jsii": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jsii",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -1715,7 +1715,7 @@
     "jsii-diff": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jsii-diff",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -1723,7 +1723,7 @@
     "jsii-pacmak": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jsii-pacmak",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -1731,7 +1731,7 @@
     "jsii-rosetta": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "jsii-rosetta",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -1739,7 +1739,7 @@
     "json-server": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "json-server",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -1747,7 +1747,7 @@
     "k2tf": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "k2tf",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -1755,7 +1755,7 @@
     "k6": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "k6",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -1763,7 +1763,7 @@
     "karaf-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "karaf-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -1771,7 +1771,7 @@
     "keepercommander": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "keepercommander",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -1779,7 +1779,7 @@
     "ki-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ki-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1787,7 +1787,7 @@
     "kind": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "kind",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -1795,7 +1795,7 @@
     "ko": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "ko",
       "published_version": "1.0.14",
       "version": "1.0.17"
@@ -1803,7 +1803,7 @@
     "kobweb-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "kobweb-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1811,7 +1811,7 @@
     "kops": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "kops",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -1819,7 +1819,7 @@
     "kotlin-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "kotlin-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1827,7 +1827,7 @@
     "kscript-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "kscript-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1835,7 +1835,7 @@
     "kubectl-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "kubectl-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -1843,7 +1843,7 @@
     "kubectx-kubens": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "kubectx-kubens",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -1851,7 +1851,7 @@
     "kubescape": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "kubescape",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -1859,7 +1859,7 @@
     "kubie": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "kubie",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -1867,15 +1867,15 @@
     "kyverno-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "kyverno-cli",
       "published_version": "1.0.13",
       "version": "1.0.16"
     },
     "lastpass-cli-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "lastpass-cli-homebrew",
       "published_version": "1.0.11",
       "version": "1.0.14"
@@ -1883,7 +1883,7 @@
     "layrry-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "layrry-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1891,7 +1891,7 @@
     "lean-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "lean-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -1899,7 +1899,7 @@
     "lefthook-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "lefthook-asdf",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -1907,7 +1907,7 @@
     "leiningen-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "leiningen-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -1915,7 +1915,7 @@
     "lektor": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "lektor",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -1923,7 +1923,7 @@
     "lerna-npm": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "lerna-npm",
       "published_version": "1.0.13",
       "version": "1.0.17"
@@ -1931,7 +1931,7 @@
     "less": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "less",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -1939,7 +1939,7 @@
     "levant-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "levant-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -1947,7 +1947,7 @@
     "lighthouse-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "lighthouse-cli",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -1955,7 +1955,7 @@
     "linkerd2-cli-edge": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "linkerd2-cli-edge",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -1963,7 +1963,7 @@
     "linkerd2-cli-stable": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "linkerd2-cli-stable",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -1971,7 +1971,7 @@
     "linode-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "linode-cli",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -1979,7 +1979,7 @@
     "lite-server": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "lite-server",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -1987,7 +1987,7 @@
     "live-server": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "live-server",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -1995,7 +1995,7 @@
     "localstack": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "localstack",
       "published_version": "2.0.27",
       "version": "2.0.30"
@@ -2003,7 +2003,7 @@
     "localtunnel-npm": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "localtunnel-npm",
       "published_version": "1.0.13",
       "version": "1.0.17"
@@ -2011,7 +2011,7 @@
     "mackup": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "mackup",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -2019,7 +2019,7 @@
     "mage": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "mage",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -2027,7 +2027,7 @@
     "markdownlint-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "markdownlint-cli",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -2035,7 +2035,7 @@
     "markdownlint-cli2": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "markdownlint-cli2",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -2043,7 +2043,7 @@
     "maven-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "maven-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -2051,7 +2051,7 @@
     "meltano": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "meltano",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -2059,7 +2059,7 @@
     "memcached-exporter": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "memcached-exporter",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -2067,7 +2067,7 @@
     "meson-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "meson-asdf",
       "published_version": "2.0.19",
       "version": "2.0.22"
@@ -2075,7 +2075,7 @@
     "meteor-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "meteor-cli",
       "published_version": "1.0.5",
       "version": "1.0.6"
@@ -2083,7 +2083,7 @@
     "micro": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "micro",
       "published_version": "1.0.9",
       "version": "1.0.11"
@@ -2091,7 +2091,7 @@
     "micronaut-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "micronaut-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -2099,7 +2099,7 @@
     "mise": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "mise",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -2107,7 +2107,7 @@
     "mitmproxy": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "mitmproxy",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -2115,7 +2115,7 @@
     "mkcert": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "mkcert",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -2123,7 +2123,7 @@
     "mkdocs": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "mkdocs",
       "published_version": "2.0.21",
       "version": "2.0.24"
@@ -2131,7 +2131,7 @@
     "mlocate-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "mlocate-apt-get",
       "published_version": "1.0.19",
       "version": "1.0.21"
@@ -2139,23 +2139,23 @@
     "mocha": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "mocha",
       "published_version": "2.0.18",
       "version": "2.0.21"
     },
     "mongodb-atlas-cli-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "mongodb-atlas-cli-homebrew",
       "published_version": "1.0.18",
       "version": "1.0.21"
     },
     "mongosh-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "mongosh-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -2163,15 +2163,15 @@
     "mosh-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "mosh-apt-get",
       "published_version": "1.0.19",
       "version": "1.0.21"
     },
     "mosh-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "mosh-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -2179,7 +2179,7 @@
     "mulefd-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "mulefd-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -2187,7 +2187,7 @@
     "mvnd-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "mvnd-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -2195,7 +2195,7 @@
     "mybatis-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "mybatis-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -2203,15 +2203,15 @@
     "mypy": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "mypy",
       "published_version": "2.0.20",
       "version": "2.0.23"
     },
     "mysql-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "mysql-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -2219,7 +2219,7 @@
     "mysqld-exporter": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "mysqld-exporter",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -2227,7 +2227,7 @@
     "n8n": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "n8n",
       "published_version": "1.0.5",
       "version": "1.0.9"
@@ -2235,7 +2235,7 @@
     "namespace-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "namespace-cli",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -2243,7 +2243,7 @@
     "nancy": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "nancy",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -2251,7 +2251,7 @@
     "navi": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "navi",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -2259,7 +2259,7 @@
     "ncdu": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ncdu",
       "published_version": "1.0.9",
       "version": "1.0.11"
@@ -2267,7 +2267,7 @@
     "neko-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "neko-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2275,7 +2275,7 @@
     "neo4jmigrations-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "neo4jmigrations-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -2283,15 +2283,15 @@
     "neovim-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "neovim-apt-get",
       "published_version": "1.0.23",
       "version": "1.0.25"
     },
     "neovim-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "neovim-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -2299,7 +2299,7 @@
     "nestjs-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "nestjs-cli",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2315,7 +2315,7 @@
     "netlify-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "netlify-cli",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -2323,7 +2323,7 @@
     "nim-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "nim-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2331,7 +2331,7 @@
     "ninja-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ninja-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2339,15 +2339,15 @@
     "nmap-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "nmap-apt-get",
       "published_version": "1.0.19",
       "version": "1.0.21"
     },
     "nmap-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "nmap-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -2355,15 +2355,15 @@
     "nnn-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "nnn-apt-get",
       "published_version": "1.0.19",
       "version": "1.0.21"
     },
     "nnn-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "nnn-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -2371,7 +2371,7 @@
     "node-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "node-asdf",
       "published_version": "0.0.4",
       "version": "0.0.7"
@@ -2379,7 +2379,7 @@
     "node-exporter": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "node-exporter",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -2387,7 +2387,7 @@
     "nomad-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "nomad-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2395,7 +2395,7 @@
     "nox": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "nox",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -2411,7 +2411,7 @@
     "npm-packages": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "npm-packages",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -2419,7 +2419,7 @@
     "nushell": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "nushell",
       "published_version": "1.0.11",
       "version": "1.0.14"
@@ -2427,7 +2427,7 @@
     "nx-npm": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "nx-npm",
       "published_version": "1.0.13",
       "version": "1.0.17"
@@ -2435,7 +2435,7 @@
     "ocaml-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ocaml-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2443,7 +2443,7 @@
     "ocaml-opam": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ocaml-opam",
       "published_version": "1.1.2",
       "version": "1.1.5"
@@ -2451,7 +2451,7 @@
     "oclif": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "oclif",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -2459,7 +2459,7 @@
     "opa": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "opa",
       "published_version": "1.0.10",
       "version": "1.0.14"
@@ -2467,7 +2467,7 @@
     "opam-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "opam-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2475,15 +2475,15 @@
     "opencode": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "opencode",
       "published_version": "1.0.3",
       "version": "1.0.6"
     },
     "opengrep": {
       "build_date": "2026-12-30",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "opengrep",
       "published_version": "1.0.5",
       "version": "1.0.9"
@@ -2491,7 +2491,7 @@
     "opentofu": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "opentofu",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -2499,7 +2499,7 @@
     "ory-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "ory-cli",
       "published_version": "1.0.10",
       "version": "1.0.14"
@@ -2507,7 +2507,7 @@
     "ory-hydra": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "ory-hydra",
       "published_version": "1.0.10",
       "version": "1.0.14"
@@ -2515,7 +2515,7 @@
     "ory-keto": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "ory-keto",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -2523,7 +2523,7 @@
     "ory-kratos": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "ory-kratos",
       "published_version": "1.0.10",
       "version": "1.0.14"
@@ -2531,7 +2531,7 @@
     "ory-oathkeeper": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "ory-oathkeeper",
       "published_version": "1.0.10",
       "version": "1.0.14"
@@ -2539,7 +2539,7 @@
     "outagedeck": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "outagedeck",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -2547,7 +2547,7 @@
     "packer-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "packer-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2555,7 +2555,7 @@
     "pandoc": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "pandoc",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -2563,7 +2563,7 @@
     "pass-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "pass-apt-get",
       "published_version": "1.0.7",
       "version": "1.0.9"
@@ -2571,7 +2571,7 @@
     "pdm": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "pdm",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -2579,7 +2579,7 @@
     "perl-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "perl-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2587,7 +2587,7 @@
     "pierrot-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "pierrot-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -2595,7 +2595,7 @@
     "pip-audit": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "pip-audit",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -2603,7 +2603,7 @@
     "pipenv": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "pipenv",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -2619,15 +2619,15 @@
     "pnpm": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "pnpm",
       "published_version": "2.0.7",
       "version": "2.0.10"
     },
     "podman-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "podman-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -2635,7 +2635,7 @@
     "poetry": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "poetry",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -2643,7 +2643,7 @@
     "pomchecker-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "pomchecker-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -2651,7 +2651,7 @@
     "poppler-utils-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "poppler-utils-apt-get",
       "published_version": "1.0.3",
       "version": "1.0.5"
@@ -2659,7 +2659,7 @@
     "porter": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "porter",
       "published_version": "1.0.7",
       "version": "1.0.9"
@@ -2667,7 +2667,7 @@
     "postgres-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "postgres-asdf",
       "published_version": "1.0.9",
       "version": "1.0.14"
@@ -2675,7 +2675,7 @@
     "powerbi-visuals-tools": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "powerbi-visuals-tools",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2683,7 +2683,7 @@
     "powershell": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "powershell",
       "published_version": "1.0.17",
       "version": "1.0.20"
@@ -2691,7 +2691,7 @@
     "pre-commit": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "pre-commit",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -2699,7 +2699,7 @@
     "prek": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "prek",
       "published_version": "1.0.3",
       "version": "1.0.7"
@@ -2707,7 +2707,7 @@
     "prettier": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "prettier",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -2715,7 +2715,7 @@
     "prisma": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "prisma",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2723,7 +2723,7 @@
     "projen": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "projen",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -2731,7 +2731,7 @@
     "prometheus": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "prometheus",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -2739,7 +2739,7 @@
     "protoc": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "protoc",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -2747,7 +2747,7 @@
     "protoc-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "protoc-asdf",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -2763,7 +2763,7 @@
     "pushgateway": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "pushgateway",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -2771,7 +2771,7 @@
     "pyinfra": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "pyinfra",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -2779,7 +2779,7 @@
     "pylint": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "pylint",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -2787,7 +2787,7 @@
     "pyoxidizer": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "pyoxidizer",
       "published_version": "1.0.8",
       "version": "1.0.11"
@@ -2795,7 +2795,7 @@
     "pyscaffold": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "pyscaffold",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -2803,7 +2803,7 @@
     "qrcode": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "qrcode",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -2811,7 +2811,7 @@
     "quarkus-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "quarkus-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -2819,7 +2819,7 @@
     "quasar-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "quasar-cli",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2827,7 +2827,7 @@
     "rabbitmq-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "rabbitmq-asdf",
       "published_version": "1.0.10",
       "version": "1.0.14"
@@ -2835,7 +2835,7 @@
     "raku-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "raku-asdf",
       "published_version": "1.0.21",
       "version": "1.0.24"
@@ -2843,15 +2843,15 @@
     "rclone": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "rclone",
       "published_version": "1.0.18",
       "version": "1.0.21"
     },
     "redis-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "redis-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -2859,7 +2859,7 @@
     "rekor-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "rekor-cli",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -2867,7 +2867,7 @@
     "renovate-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "renovate-cli",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2875,7 +2875,7 @@
     "ripgrep": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "ripgrep",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -2883,7 +2883,7 @@
     "rollup": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "rollup",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2891,7 +2891,7 @@
     "ruby-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ruby-asdf",
       "published_version": "0.0.6",
       "version": "0.0.11"
@@ -2899,7 +2899,7 @@
     "ruff": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "ruff",
       "published_version": "2.0.3",
       "version": "2.0.6"
@@ -2907,7 +2907,7 @@
     "salesforce-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "salesforce-cli",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -2915,7 +2915,7 @@
     "sanity-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "sanity-cli",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -2923,7 +2923,7 @@
     "sap-piper": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "sap-piper",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -2931,7 +2931,7 @@
     "sbt-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "sbt-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -2939,7 +2939,7 @@
     "scala-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "scala-asdf",
       "published_version": "2.0.22",
       "version": "2.0.25"
@@ -2947,7 +2947,7 @@
     "scala-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "scala-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -2955,7 +2955,7 @@
     "scalacli-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "scalacli-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -2963,7 +2963,7 @@
     "scancode-toolkit": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "scancode-toolkit",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -2971,7 +2971,7 @@
     "schemacrawler-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "schemacrawler-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -2987,7 +2987,7 @@
     "sentinel-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "sentinel-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -2995,7 +2995,7 @@
     "serf-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "serf-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -3003,15 +3003,15 @@
     "serverless": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "serverless",
       "published_version": "2.0.18",
       "version": "2.0.21"
     },
     "shellcheck": {
       "build_date": "2026-12-30",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "shellcheck",
       "published_version": "1.1.3",
       "version": "1.1.6"
@@ -3019,7 +3019,7 @@
     "shfmt": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "shfmt",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -3027,7 +3027,7 @@
     "shopify-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "shopify-cli",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -3035,7 +3035,7 @@
     "sigstore-python": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "sigstore-python",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -3043,7 +3043,7 @@
     "snyk-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "snyk-cli",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -3051,7 +3051,7 @@
     "sops": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "sops",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -3059,7 +3059,7 @@
     "spacectl": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "spacectl",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -3067,7 +3067,7 @@
     "spark-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "spark-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -3075,7 +3075,7 @@
     "spicedb": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "spicedb",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -3083,7 +3083,7 @@
     "springboot-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "springboot-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -3091,7 +3091,7 @@
     "sqlfluff": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "sqlfluff",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -3099,7 +3099,7 @@
     "sqlfmt": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "sqlfmt",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -3107,7 +3107,7 @@
     "squarespace-server": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "squarespace-server",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -3115,7 +3115,7 @@
     "sshoogr-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "sshoogr-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -3123,15 +3123,15 @@
     "starship": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "starship",
       "published_version": "1.0.13",
       "version": "1.0.16"
     },
     "starship-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "starship-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -3139,7 +3139,7 @@
     "statsd-exporter": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "statsd-exporter",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -3147,7 +3147,7 @@
     "stew": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "stew",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -3155,7 +3155,7 @@
     "supabase-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "supabase-cli",
       "published_version": "1.0.10",
       "version": "1.0.14"
@@ -3163,7 +3163,7 @@
     "surge-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "surge-cli",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -3171,7 +3171,7 @@
     "sv2v": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "sv2v",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -3179,7 +3179,7 @@
     "svu-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "svu-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -3187,7 +3187,7 @@
     "syft": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "syft",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -3195,15 +3195,15 @@
     "syncthing": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "syncthing",
       "published_version": "1.0.4",
       "version": "1.0.7"
     },
     "syntaqx-serve": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "syntaqx-serve",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -3219,7 +3219,7 @@
     "talosctl": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "talosctl",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -3227,7 +3227,7 @@
     "taxi-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "taxi-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -3235,7 +3235,7 @@
     "tea": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "tea",
       "published_version": "1.0.13",
       "version": "1.0.16"
@@ -3243,7 +3243,7 @@
     "tekton-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "tekton-cli",
       "published_version": "1.0.11",
       "version": "1.0.14"
@@ -3251,7 +3251,7 @@
     "tempo": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "tempo",
       "published_version": "1.0.11",
       "version": "1.0.14"
@@ -3259,7 +3259,7 @@
     "temporal-cli": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "temporal-cli",
       "published_version": "1.0.10",
       "version": "1.0.13"
@@ -3267,7 +3267,7 @@
     "terracognita": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "terracognita",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -3275,7 +3275,7 @@
     "terraform-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "terraform-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -3283,7 +3283,7 @@
     "terraform-docs": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "terraform-docs",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -3291,7 +3291,7 @@
     "terraform-ls-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "terraform-ls-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -3299,7 +3299,7 @@
     "terragrunt": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "terragrunt",
       "published_version": "1.0.19",
       "version": "1.0.22"
@@ -3307,7 +3307,7 @@
     "terramate": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "terramate",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -3315,7 +3315,7 @@
     "tfc-agent-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "tfc-agent-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -3323,15 +3323,15 @@
     "tfcdk-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "tfcdk-cli",
       "published_version": "1.0.6",
       "version": "1.0.11"
     },
     "tfenv-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "tfenv-homebrew",
       "published_version": "1.0.19",
       "version": "1.0.22"
@@ -3339,7 +3339,7 @@
     "tflint": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "tflint",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -3347,7 +3347,7 @@
     "tfsec": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "tfsec",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -3355,7 +3355,7 @@
     "tfswitch": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "tfswitch",
       "published_version": "1.0.14",
       "version": "1.0.16"
@@ -3363,7 +3363,7 @@
     "tldr": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "tldr",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -3371,7 +3371,7 @@
     "tmate": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "tmate",
       "published_version": "1.0.9",
       "version": "1.0.11"
@@ -3379,15 +3379,15 @@
     "tmux-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "tmux-apt-get",
       "published_version": "1.0.19",
       "version": "1.0.21"
     },
     "tmux-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "tmux-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -3395,7 +3395,7 @@
     "tomcat-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "tomcat-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -3403,7 +3403,7 @@
     "tooljet-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "tooljet-cli",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -3411,7 +3411,7 @@
     "toolkit-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "toolkit-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -3419,7 +3419,7 @@
     "tox": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "tox",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -3427,7 +3427,7 @@
     "trello-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "trello-cli",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -3435,7 +3435,7 @@
     "tridentctl-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "tridentctl-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -3443,7 +3443,7 @@
     "trivy": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "trivy",
       "published_version": "1.0.14",
       "version": "1.0.17"
@@ -3451,7 +3451,7 @@
     "truffle": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "truffle",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -3459,7 +3459,7 @@
     "ts-node": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ts-node",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -3467,7 +3467,7 @@
     "tsx": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "tsx",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -3475,7 +3475,7 @@
     "turborepo-npm": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "turborepo-npm",
       "published_version": "1.0.14",
       "version": "1.0.18"
@@ -3483,7 +3483,7 @@
     "twine": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "twine",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -3491,7 +3491,7 @@
     "ty": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "ty",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -3499,7 +3499,7 @@
     "typescript": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "typescript",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -3507,7 +3507,7 @@
     "typst": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "typst",
       "published_version": "1.0.10",
       "version": "1.0.13"
@@ -3515,7 +3515,7 @@
     "ufmt": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "ufmt",
       "published_version": "1.0.4",
       "version": "1.0.7"
@@ -3523,7 +3523,7 @@
     "upx": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "upx",
       "published_version": "1.0.18",
       "version": "1.0.21"
@@ -3531,7 +3531,7 @@
     "uv": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "uv",
       "published_version": "1.0.5",
       "version": "1.0.8"
@@ -3547,7 +3547,7 @@
     "vault-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "vault-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -3555,7 +3555,7 @@
     "vercel-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "vercel-cli",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -3563,7 +3563,7 @@
     "vercel-ncc": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "vercel-ncc",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -3571,7 +3571,7 @@
     "vercel-pkg": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "vercel-pkg",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -3579,7 +3579,7 @@
     "vercel-serve": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "vercel-serve",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -3587,7 +3587,7 @@
     "vertx-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "vertx-sdkman",
       "published_version": "2.0.21",
       "version": "2.0.23"
@@ -3595,7 +3595,7 @@
     "visualvm-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "visualvm-sdkman",
       "published_version": "2.0.19",
       "version": "2.0.21"
@@ -3603,7 +3603,7 @@
     "volta": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "volta",
       "published_version": "1.0.9",
       "version": "1.0.12"
@@ -3627,7 +3627,7 @@
     "vtop": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "vtop",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -3635,7 +3635,7 @@
     "vue-cli": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "vue-cli",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -3643,7 +3643,7 @@
     "vulture": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "vulture",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -3651,15 +3651,15 @@
     "w3m-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "w3m-apt-get",
       "published_version": "1.0.19",
       "version": "1.0.21"
     },
     "w3m-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "w3m-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -3667,7 +3667,7 @@
     "waypoint-asdf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "waypoint-asdf",
       "published_version": "2.0.18",
       "version": "2.0.21"
@@ -3683,7 +3683,7 @@
     "webtau-sdkman": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "webtau-sdkman",
       "published_version": "2.0.18",
       "version": "2.0.20"
@@ -3691,15 +3691,15 @@
     "wget-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "wget-apt-get",
       "published_version": "1.0.19",
       "version": "1.0.21"
     },
     "wget-homebrew": {
       "build_date": "2026-12-31",
-      "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_status": "failing",
+      "ci_updated_at": "2027-01-01",
       "id": "wget-homebrew",
       "published_version": "1.0.24",
       "version": "1.0.27"
@@ -3707,7 +3707,7 @@
     "wireguard-apt-get": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "wireguard-apt-get",
       "published_version": "1.0.14",
       "version": "1.0.16"
@@ -3715,7 +3715,7 @@
     "worktrunk": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "worktrunk",
       "published_version": "1.0.3",
       "version": "1.0.6"
@@ -3723,7 +3723,7 @@
     "xmrig": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "xmrig",
       "published_version": "1.0.6",
       "version": "1.0.9"
@@ -3731,7 +3731,7 @@
     "xonsh": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "xonsh",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -3739,7 +3739,7 @@
     "xplr": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "xplr",
       "published_version": "1.0.14",
       "version": "1.0.17"
@@ -3747,7 +3747,7 @@
     "yamllint": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "yamllint",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -3755,7 +3755,7 @@
     "yapf": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "yapf",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -3763,7 +3763,7 @@
     "youtube-dl": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "youtube-dl",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -3771,7 +3771,7 @@
     "youtubeuploader": {
       "build_date": "2026-12-30",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-30",
+      "ci_updated_at": "2027-01-01",
       "id": "youtubeuploader",
       "published_version": "1.0.7",
       "version": "1.0.10"
@@ -3779,7 +3779,7 @@
     "yt-dlp": {
       "build_date": "2026-12-31",
       "ci_status": "passing",
-      "ci_updated_at": "2026-12-31",
+      "ci_updated_at": "2027-01-01",
       "id": "yt-dlp",
       "published_version": "2.0.20",
       "version": "2.0.23"
@@ -3802,5 +3802,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:02:10Z"
+  "updated_at": "2027-01-01T10:56:24Z"
 }
