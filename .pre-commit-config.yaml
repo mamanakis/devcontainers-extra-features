@@ -31,3 +31,18 @@ repos:
       - id: check-json
       - id: check-toml
       - id: check-yaml
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.10.0.1
+    hooks:
+      # Shell script static analysis (aligned with AGENTS.md severity tiers)
+      - id: shellcheck
+        name: shellcheck (feature & test scripts)
+        files: \.sh$
+        exclude: ^templates/(gh-release/install\.sh|test/.*\.sh)$
+        args: [--severity=error, -e, SC2148, -e, SC1091]
+      - id: shellcheck
+        alias: shellcheck-library-scripts
+        name: shellcheck (library_scripts.sh strict)
+        files: (^|/)library_scripts\.sh$
+        args: [--severity=warning]

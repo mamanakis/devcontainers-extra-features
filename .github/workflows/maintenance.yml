@@ -100,6 +100,17 @@ jobs:
           print(f"retirable_workarounds={data['retirable_workaround_count']}")
           EOF
 
+      - name: Audit shell scripts with ShellCheck
+        id: shellcheck
+        run: |
+          python3 scripts/lint_shell.py --json --no-fail > /tmp/shellcheck.json
+          python3 scripts/lint_shell.py --markdown --no-fail > /tmp/shellcheck.md
+          python3 - << 'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          data = json.load(open("/tmp/shellcheck.json", encoding="utf-8"))
+          print(f"shellcheck_issues={data['finding_count']}")
+          EOF
+
       - name: Build maintenance digest
         env:
           LATEST_NL: ${{ steps.drift.outputs.latest_nl }}
@@ -110,6 +121,7 @@ jobs:
           EOL_ISSUES: ${{ steps.eol.outputs.eol_issues }}
           CONVENTION_ISSUES: ${{ steps.conventions.outputs.convention_issues }}
           RETIRABLE_WORKAROUNDS: ${{ steps.conventions.outputs.retirable_workarounds }}
+          SHELLCHECK_ISSUES: ${{ steps.shellcheck.outputs.shellcheck_issues }}
         run: |
           {
             echo "## Weekly Maintenance & Upstream Health Digest"
@@ -124,6 +136,7 @@ jobs:
             echo "| EOL distro/runtime issues | **$EOL_ISSUES** |"
             echo "| Convention issues | **$CONVENTION_ISSUES** |"
             echo "| Retirable \`NL-*\` workarounds | **$RETIRABLE_WORKAROUNDS** |"
+            echo "| ShellCheck issues | **$SHELLCHECK_ISSUES** |"
             cat /tmp/versions.md
             echo ""
             echo "### Upstream Health Details"
@@ -134,6 +147,9 @@ jobs:
             echo ""
             echo "### Feature Conventions & Workarounds"
             cat /tmp/conventions.md
+            echo ""
+            echo "### ShellCheck Static Analysis"
+            cat /tmp/shellcheck.md
           } > /tmp/maintenance_digest.md
           cat /tmp/maintenance_digest.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -145,7 +161,8 @@ jobs:
           steps.upstreams.outputs.upstream_issues != '0' ||
           steps.eol.outputs.eol_issues != '0' ||
           steps.conventions.outputs.convention_issues != '0' ||
-          steps.conventions.outputs.retirable_workarounds != '0'
+          steps.conventions.outputs.retirable_workarounds != '0' ||
+          steps.shellcheck.outputs.shellcheck_issues != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
