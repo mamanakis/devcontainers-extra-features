@@ -54,12 +54,28 @@ install_via_homebrew() {
 			devcontainer-feature \
 			"ghcr.io/meaningful-ooo/devcontainer-features/homebrew:2.0.3" \
 			--option shallow_clone='true' --option update="true"
+		if [ -d /home/linuxbrew/.linuxbrew/bin ] && [ -d /etc/profile.d ]; then
+			cat <<'BREW_PROFILE_EOF' >/etc/profile.d/nanolayer-homebrew.sh
+export HOMEBREW_PREFIX="/home/linuxbrew/.linuxbrew"
+export HOMEBREW_CELLAR="/home/linuxbrew/.linuxbrew/Cellar"
+export HOMEBREW_REPOSITORY="/home/linuxbrew/.linuxbrew/Homebrew"
+export PATH="/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:${PATH}"
+export MANPATH="/home/linuxbrew/.linuxbrew/share/man:${MANPATH:-}"
+export INFOPATH="/home/linuxbrew/.linuxbrew/share/info:${INFOPATH:-}"
+BREW_PROFILE_EOF
+			chmod 0644 /etc/profile.d/nanolayer-homebrew.sh
+		fi
 		if [ -s /etc/profile.d/nanolayer-homebrew.sh ]; then
 			# shellcheck disable=SC1091
 			. /etc/profile.d/nanolayer-homebrew.sh
 		fi
 	fi
 
+	brew_prefix="${HOMEBREW_PREFIX:-/home/linuxbrew/.linuxbrew}"
+	if [ ! -d "${brew_prefix}/Homebrew" ] && command -v brew >/dev/null 2>&1; then
+		brew_bin=$(command -v brew)
+		brew_prefix=$(dirname "$(dirname "$brew_bin")")
+	fi
 
 	if [ "$version" = "latest" ]; then
 		package_full="$package"
@@ -68,7 +84,7 @@ install_via_homebrew() {
 	fi
 	# Solves CVE-2022-24767 mitigation in Git >2.35.2
 	# For more information: https://github.blog/2022-04-12-git-security-vulnerability-announced/
-	git config --system --add safe.directory "$(brew --prefix)/Homebrew/Library/Taps/homebrew/homebrew-core"
+	git config --system --add safe.directory "${brew_prefix}/Homebrew/Library/Taps/homebrew/homebrew-core"
 
 	su - "$_REMOTE_USER" <<EOF
 		set -eu

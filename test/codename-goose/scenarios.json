@@ -2,13 +2,13 @@
     "test_debian": {
         "image": "mcr.microsoft.com/devcontainers/base:debian",
         "features": {
-            "codename-goose-cli": {}
+            "codename-goose": {}
         }
     },
     "test_specific_version": {
         "image": "mcr.microsoft.com/devcontainers/base:debian",
         "features": {
-            "codename-goose-cli": {
+            "codename-goose": {
                 "version": "v1.61.1"
             }
         }

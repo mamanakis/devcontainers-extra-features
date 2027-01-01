@@ -128,11 +128,13 @@ case "${_REMOTE_USER_HOME}" in
 esac
 
 work_dir=$(mktemp -d)
+github_token="${GITHUB_API_TOKEN:-${GITHUB_TOKEN:-${GH_TOKEN:-}}}"
 printf '%s' "${PLUGIN}" >"${work_dir}/plugin"
 printf '%s' "${VERSION}" >"${work_dir}/version"
 printf '%s' "${PLUGINREPO}" >"${work_dir}/repo"
 printf '%s' "${LATESTVERSIONPATTERN}" >"${work_dir}/pattern"
 printf '%s' "${_REMOTE_USER_HOME}" >"${work_dir}/home"
+printf '%s' "${github_token}" >"${work_dir}/github_token"
 
 cat <<'EOF' >"${work_dir}/run.sh"
 #!/usr/bin/env bash
@@ -144,6 +146,12 @@ version=$(cat "${work_dir}/version")
 repo=$(cat "${work_dir}/repo")
 pattern=$(cat "${work_dir}/pattern")
 user_home=$(cat "${work_dir}/home")
+github_token=$(cat "${work_dir}/github_token")
+if [ -n "${github_token}" ]; then
+    export GITHUB_API_TOKEN="${github_token}"
+    export GITHUB_TOKEN="${github_token}"
+    export GH_TOKEN="${github_token}"
+fi
 
 if ! command -v asdf >/dev/null 2>&1; then
     if [ -s "${user_home}/.asdf/asdf.sh" ]; then
@@ -203,6 +211,8 @@ fi
 EOF
 
 chmod -R a+rX "${work_dir}"
+chmod 0600 "${work_dir}/github_token"
+chown "${_REMOTE_USER}" "${work_dir}/github_token"
 if ! su - "${_REMOTE_USER}" -c "bash '${work_dir}/run.sh' '${work_dir}'"; then
     rm -rf "${work_dir}"
     exit 1
