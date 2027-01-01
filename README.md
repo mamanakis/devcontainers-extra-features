@@ -156,7 +156,7 @@ Status badges for all **477** features are published to the [`status`](https://g
 </details>
 
 <details>
-<summary><b>Features D-G</b> (80)</summary>
+<summary><b>Features D-G</b> (79)</summary>
 
 | Feature | Version | CI Status | Build Date |
 | :--- | :---: | :---: | :---: |
@@ -196,7 +196,6 @@ Status badges for all **477** features are published to the [`status`](https://g
 | [`etcd`](./src/etcd) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/etcd/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/etcd/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/etcd/build.svg) |
 | [`exa`](./src/exa) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/exa/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/exa/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/exa/build.svg) |
 | [`exercism-cli`](./src/exercism-cli) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/exercism-cli/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/exercism-cli/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/exercism-cli/build.svg) |
-| [`expo-cli`](./src/expo-cli) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/expo-cli/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/expo-cli/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/expo-cli/build.svg) |
 | [`express-generator`](./src/express-generator) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/express-generator/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/express-generator/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/express-generator/build.svg) |
 | [`eza`](./src/eza) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/eza/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/eza/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/eza/build.svg) |
 | [`fd`](./src/fd) | ![version](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/fd/version.svg) | ![ci](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/fd/ci.svg) | ![build](https://raw.githubusercontent.com/mamanakis/devcontainers-extra-features/status/badges/fd/build.svg) |
