@@ -1,6 +1,6 @@
 {
     "id": "namespace-cli",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "name": "Namespace CLI (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/namespace-cli",
     "description": "The CLI for https://namespace.so",
