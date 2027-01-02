@@ -1,14 +1,17 @@
 #!/bin/sh
-set -e
+set -eu
 
 . ./library_scripts.sh
 
 ensure_nanolayer nanolayer_location "v0.8.0"
 
-$nanolayer_location \
+"$nanolayer_location" \
     install \
     devcontainer-feature \
     "ghcr.io/mamanakis/devcontainers-features/gh-release:1.0.31" \
-    --option repo='denoland/deno' --option binaryNames='deno' --option version="$VERSION" --option assetRegex='^deno-.*\.zip$'
+    --option repo='denoland/deno' \
+    --option binaryNames='deno' \
+    --option version="${VERSION:-latest}" \
+    --option assetRegex='^deno-.*\.zip$'
 
 echo 'Done!'
