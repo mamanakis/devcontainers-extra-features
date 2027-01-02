@@ -1,6 +1,6 @@
 {
     "id": "edge-impulse-cli",
-    "version": "1.0.10",
+    "version": "1.0.11",
     "name": "Edge Impulse CLI (via npm)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/edge-impulse-cli",
     "description": "Edge Impulse CLI is used to control local devices, act as a proxy to synchronise data for devices that don't have an internet connection, and to upload and convert local files.",

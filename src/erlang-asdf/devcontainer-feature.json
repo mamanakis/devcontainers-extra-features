@@ -1,6 +1,6 @@
 {
     "id": "erlang-asdf",
-    "version": "2.0.29",
+    "version": "2.0.30",
     "name": "Erlang (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/erlang-asdf",
     "description": "Erlang is a general-purpose, concurrent, functional programming language, and a garbage-collected runtime system.",

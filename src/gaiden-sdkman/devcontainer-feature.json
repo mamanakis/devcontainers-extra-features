@@ -1,6 +1,6 @@
 {
     "id": "gaiden-sdkman",
-    "version": "2.0.20",
+    "version": "2.0.21",
     "name": "Gaiden (via SDKMAN)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/gaiden-sdkman",
     "description": "Gaiden is a tool that makes it easy to create documentation with Markdown.",
