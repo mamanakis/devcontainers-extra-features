@@ -1,5 +1,5 @@
 #!/bin/sh
-set -e
+set -eu
 
 . ./library_scripts.sh
 

@@ -1,17 +1,17 @@
 #!/bin/sh
 
-set -e
+set -eu
 
 . ./library_scripts.sh
 
 # nanolayer is a cli utility which keeps container layers as small as possible
 # source code: https://github.com/mamanakis/nanolayer
-# `ensure_nanolayer` is a bash function that will find any existing nanolayer installations,
+# `ensure_nanolayer` is a POSIX function that will find any existing nanolayer installations,
 # and if missing - will download a temporary copy that automatically get deleted at the end
 # of the script
+resolve_remote_user_home
 ensure_nanolayer nanolayer_location "v0.8.0"
 
-# Example nanolayer installation via devcontainer-feature
 "$nanolayer_location" \
     install \
     devcontainer-feature \
@@ -22,6 +22,7 @@ ensure_nanolayer nanolayer_location "v0.8.0"
     --option releaseTagRegex='^(?!.*(alpha|beta|rc)).*$'
 
 # Initialise opam
+VERSION="${VERSION:-latest}"
 compiler_flag=""
 if [ -n "$VERSION" ] && [ "$VERSION" != "latest" ]; then
     compiler_flag="--compiler=$VERSION"
@@ -35,7 +36,7 @@ fi
 
 # Collect packages using newline-separated list (POSIX safe)
 pkg_list=""
-if [ "$INSTALLPLATFORMTOOLS" = "true" ]; then
+if [ "${INSTALLPLATFORMTOOLS:-true}" = "true" ]; then
     pkg_list="ocaml-lsp-server
 odoc
 ocamlformat
