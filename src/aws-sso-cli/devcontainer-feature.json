@@ -1,6 +1,6 @@
 {
     "id": "aws-sso-cli",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "name": "aws-sso-cli (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/aws-sso-cli",
     "description": "",
