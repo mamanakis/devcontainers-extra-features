@@ -1,6 +1,6 @@
 {
     "id": "flit",
-    "version": "2.0.23",
+    "version": "2.0.24",
     "name": "Flit (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/flit",
     "description": "Flit is a simple way to put Python packages and modules on PyPI.",

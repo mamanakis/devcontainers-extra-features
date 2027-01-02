@@ -1,6 +1,6 @@
 {
     "id": "grpcurl-asdf",
-    "version": "2.0.22",
+    "version": "2.0.23",
     "name": "gRPCurl (via asdf)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/grpcurl-asdf",
     "description": "gRPCurl is a command-line tool that lets you interact with gRPC servers.",
