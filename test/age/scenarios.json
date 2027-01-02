@@ -4,5 +4,13 @@
         "features": {
             "age": {}
         }
+    },
+    "test_specific_version_debian": {
+        "image": "mcr.microsoft.com/devcontainers/base:debian",
+        "features": {
+            "age": {
+                "version": "1.4.0"
+            }
+        }
     }
 }

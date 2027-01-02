@@ -4,5 +4,13 @@
         "features": {
             "apko": {}
         }
+    },
+    "test_specific_version_debian": {
+        "image": "mcr.microsoft.com/devcontainers/base:debian",
+        "features": {
+            "apko": {
+                "version": "1.6.0"
+            }
+        }
     }
 }

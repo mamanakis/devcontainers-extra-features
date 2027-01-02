@@ -4,5 +4,13 @@
         "features": {
             "atmos": {}
         }
+    },
+    "test_specific_version_debian": {
+        "image": "mcr.microsoft.com/devcontainers/base:debian",
+        "features": {
+            "atmos": {
+                "version": "1.236.0"
+            }
+        }
     }
 }

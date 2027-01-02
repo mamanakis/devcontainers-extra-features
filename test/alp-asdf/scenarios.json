@@ -4,5 +4,13 @@
         "features": {
             "alp-asdf": {}
         }
+    },
+    "test_specific_version_debian": {
+        "image": "mcr.microsoft.com/devcontainers/base:debian",
+        "features": {
+            "alp-asdf": {
+                "version": "1.0.22"
+            }
+        }
     }
 }
