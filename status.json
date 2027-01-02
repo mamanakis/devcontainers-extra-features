@@ -1,134 +1,134 @@
 {
   "features": {
     "act": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "act",
       "last_tested_upstream": "v0.2.99",
-      "published_version": "1.0.21",
+      "published_version": "1.0.22",
       "version": "1.0.22"
     },
     "act-asdf": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "act-asdf",
-      "published_version": "2.0.21",
+      "published_version": "2.0.22",
       "version": "2.0.22"
     },
     "actionlint": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "actionlint",
       "last_tested_upstream": "v1.7.12",
-      "published_version": "1.0.13",
+      "published_version": "1.0.14",
       "version": "1.0.14"
     },
     "actions-runner": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "actions-runner",
       "last_tested_upstream": "v2.339.1",
-      "published_version": "1.0.19",
+      "published_version": "1.0.20",
       "version": "1.0.20"
     },
     "activemq-sdkman": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "activemq-sdkman",
-      "published_version": "2.0.20",
+      "published_version": "2.0.21",
       "version": "2.0.21"
     },
     "age": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "age",
       "last_tested_upstream": "v1.4.0",
-      "published_version": "1.0.22",
+      "published_version": "1.0.23",
       "version": "1.0.23"
     },
     "age-keygen": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "age-keygen",
       "last_tested_upstream": "v1.4.0",
-      "published_version": "1.0.23",
+      "published_version": "1.0.24",
       "version": "1.0.24"
     },
     "akamai-cli": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "akamai-cli",
       "last_tested_upstream": "v2.0.6",
-      "published_version": "1.0.13",
+      "published_version": "1.0.14",
       "version": "1.0.14"
     },
     "alertmanager": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "alertmanager",
       "last_tested_upstream": "v0.35.1",
-      "published_version": "1.0.9",
+      "published_version": "1.0.10",
       "version": "1.0.10"
     },
     "alp-asdf": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "alp-asdf",
-      "published_version": "2.0.22",
+      "published_version": "2.0.23",
       "version": "2.0.23"
     },
     "amplify-cli": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "amplify-cli",
       "last_tested_upstream": "14.7.0",
-      "published_version": "2.0.21",
+      "published_version": "2.0.22",
       "version": "2.0.22"
     },
     "angular-cli": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "angular-cli",
       "last_tested_upstream": "22.3.2",
-      "published_version": "2.0.21",
+      "published_version": "2.0.22",
       "version": "2.0.22"
     },
     "ansible": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "ansible",
       "last_tested_upstream": "2.22.1",
-      "published_version": "2.1.7",
+      "published_version": "2.1.8",
       "version": "2.1.8"
     },
     "ant-sdkman": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "ant-sdkman",
-      "published_version": "2.0.20",
+      "published_version": "2.0.21",
       "version": "2.0.21"
     },
     "apko": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "apko",
       "last_tested_upstream": "v1.6.0",
-      "published_version": "1.0.16",
+      "published_version": "1.0.17",
       "version": "1.0.17"
     },
     "apt-get-packages": {
@@ -148,38 +148,38 @@
       "version": "1.0.10"
     },
     "archon": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "archon",
       "last_tested_upstream": "v0.21.2",
-      "published_version": "1.0.7",
+      "published_version": "1.0.8",
       "version": "1.0.8"
     },
     "argo-cd": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "argo-cd",
       "last_tested_upstream": "v3.6.7",
-      "published_version": "1.1.6",
+      "published_version": "1.1.7",
       "version": "1.1.7"
     },
     "argo-workflows": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "argo-workflows",
       "last_tested_upstream": "v4.1.8",
-      "published_version": "1.0.9",
+      "published_version": "1.0.10",
       "version": "1.0.10"
     },
     "asciidoctorj-sdkman": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "asciidoctorj-sdkman",
-      "published_version": "2.0.20",
+      "published_version": "2.0.21",
       "version": "2.0.21"
     },
     "asdf-package": {
@@ -191,30 +191,30 @@
       "version": "1.1.5"
     },
     "assemblyscript": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "assemblyscript",
       "last_tested_upstream": "0.28.21",
-      "published_version": "2.0.21",
+      "published_version": "2.0.22",
       "version": "2.0.22"
     },
     "atlantis": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "atlantis",
       "last_tested_upstream": "v0.50.0",
-      "published_version": "1.0.12",
+      "published_version": "1.0.13",
       "version": "1.0.13"
     },
     "atmos": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "atmos",
       "last_tested_upstream": "v1.236.0",
-      "published_version": "1.0.12",
+      "published_version": "1.0.13",
       "version": "1.0.13"
     },
     "auditjs": {
@@ -3085,12 +3085,12 @@
       "version": "1.0.25"
     },
     "rclone": {
-      "build_date": "2027-01-01",
+      "build_date": "2027-01-02",
       "ci_status": "passing",
       "ci_updated_at": "2027-01-02",
       "id": "rclone",
       "last_tested_upstream": "v1.76.1",
-      "published_version": "1.0.21",
+      "published_version": "1.0.22",
       "version": "1.0.22"
     },
     "redis-homebrew": {
@@ -4129,5 +4129,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:42:45Z"
+  "updated_at": "2027-01-02T05:45:54Z"
 }
