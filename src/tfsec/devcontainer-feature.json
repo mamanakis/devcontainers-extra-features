@@ -1,6 +1,6 @@
 {
     "id": "tfsec",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "name": "tfsec (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/tfsec",
     "description": "tfsec is a static analysis security scanner for your Terraform code. Designed to run locally and in your CI pipelines, developer-friendly output and fully documented checks mean detection and remediation can take place as quickly and efficiently as possible",

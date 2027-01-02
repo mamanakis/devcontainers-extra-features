@@ -1,6 +1,6 @@
 {
     "id": "yamllint",
-    "version": "2.0.23",
+    "version": "2.0.24",
     "name": "yamllint (via pipx)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/yamllint",
     "description": "yamllint is a Python utility / library to sort imports alphabetically, and automatically separated into sections and by type.",

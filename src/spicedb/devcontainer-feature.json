@@ -1,6 +1,6 @@
 {
     "id": "spicedb",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "name": "SpiceDB (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/spicedb",
     "description": "SpiceDB is an open source, Google Zanzibar-inspired, database system for creating and managing security-critical application permissions.",
