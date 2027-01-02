@@ -1,6 +1,6 @@
 {
     "id": "neovim-homebrew",
-    "version": "1.0.28",
+    "version": "1.0.29",
     "name": "Neovim (via Homebrew)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/neovim-homebrew",
     "description": "Neovim is a fork of Vim focused on modern code and features, rather than running in legacy environments.",

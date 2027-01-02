@@ -1,6 +1,6 @@
 {
     "id": "mysql-homebrew",
-    "version": "1.0.28",
+    "version": "1.0.29",
     "name": "MySQL (via Homebrew)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/mysql-homebrew",
     "description": "MySQL is an open-source relational database management system (RDBMS)",

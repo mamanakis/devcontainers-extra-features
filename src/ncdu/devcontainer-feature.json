@@ -1,6 +1,6 @@
 {
     "id": "ncdu",
-    "version": "1.0.11",
+    "version": "1.0.12",
     "name": "ncdu (via apt-get)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/ncdu",
     "description": "ncdu (NCurses Disk Usage) is a disk utility for Unix systems.",
