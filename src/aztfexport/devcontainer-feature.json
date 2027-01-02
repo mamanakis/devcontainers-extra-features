@@ -1,6 +1,6 @@
 {
     "id": "aztfexport",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "name": "aztfexport (via Github Releases)",
     "documentationURL": "https://github.com/mamanakis/devcontainers-features/tree/main/src/aztfexport",
     "description": "aztfexport is a tool to bring existing Azure resources under Terraform's management.",
